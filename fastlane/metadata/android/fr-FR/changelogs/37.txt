@@ -1,0 +1,3 @@
+Entraînez-vous à votre façon, vos données restent à vous.
+
+Nouveau : un programme de départ corps entier ou une séance vide. Le minuteur de repos s'affiche en notification avec Passer et +30 s. Appui long sur l'icône : Séance et Corps. Le bilan IA utilise désormais votre propre clé Gemini. Vous choisissez si la composition corporelle et les notes de douleur se synchronisent. L'export couvre tout votre compte. L'app demande la vibration (VIBRATE) pour le retour haptique.

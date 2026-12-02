@@ -1,0 +1,3 @@
+Train your way, keep your data your way.
+
+New: a ready full-body starter program, or start an empty workout. The rest timer runs as a notification with Skip and +30 s. Long-press the app icon for Log workout and Body. The workout debrief AI now uses your own Gemini key. You decide whether body-composition readings and pain notes sync. Export my data now covers everything your account holds. The app now asks for vibration (VIBRATE) for haptic feedback.

@@ -1,0 +1,3 @@
+Entrena a tu manera, tus datos siguen siendo tuyos.
+
+Nuevo: un programa de inicio de cuerpo completo o un entrenamiento vacío. El temporizador de descanso aparece como notificación con Saltar y +30 s. Mantén pulsado el icono: Registrar entrenamiento y Cuerpo. El análisis con IA usa ahora tu propia clave de Gemini. Tú decides si se sincronizan la composición corporal y las notas de dolor. Exportar mis datos incluye toda tu cuenta. La app pide vibración (VIBRATE) para la respuesta háptica.

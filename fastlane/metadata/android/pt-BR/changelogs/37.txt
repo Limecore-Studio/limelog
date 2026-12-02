@@ -1,0 +1,3 @@
+Treine do seu jeito, seus dados continuam seus.
+
+Novo: um programa inicial de corpo inteiro ou um treino vazio. O cronômetro de descanso aparece como notificação com Pular e +30 s. Toque e segure o ícone: Registrar treino e Corpo. A análise com IA agora usa sua própria chave do Gemini. Você decide se a composição corporal e as notas de dor sincronizam. Exportar meus dados inclui tudo da sua conta. O app agora pede vibração (VIBRATE) para resposta tátil.

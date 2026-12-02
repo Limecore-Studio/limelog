@@ -1,0 +1,3 @@
+Trainiere auf deine Art, deine Daten bleiben deine.
+
+Neu: ein fertiges Ganzkörper-Startprogramm oder ein leeres Training. Der Pausentimer läuft als Benachrichtigung mit Überspringen und +30 s. Lange auf das App-Symbol drücken: Training erfassen und Körper. Die KI-Auswertung nutzt jetzt deinen eigenen Gemini-Schlüssel. Du entscheidest, ob Körperwerte und Schmerznotizen synchronisiert werden. Der Datenexport umfasst alles in deinem Konto. Neu: Vibration (VIBRATE) für haptisches Feedback.
