@@ -53,6 +53,13 @@
     "personalRecord": "个人纪录"
   },
   "auth": {
+    "nexusErr": {
+      "unavailable": "未安装 Nexus Command Center，或无法连接。",
+      "noSession": "请先登录 Nexus Command Center，然后重试。",
+      "failed": "Nexus 登录失败。请正常登录。",
+      "offline": "通过 Nexus 登录需要网络连接。",
+      "timedOut": "通过 Nexus 登录超时。请检查网络后重试。"
+    },
     "tagline": "周期化力量训练 · 专注",
     "titleGetStarted": "开始使用",
     "titleSignInEmail": "使用邮箱登录",
@@ -83,7 +90,6 @@
     "nexusOtherRemove": "继续使用该账户会从此设备上删除这些数据。重新登录原账户即可保留。",
     "nexusOtherConfirm": "切换账户",
     "notConfigured": "Supabase 未配置，无法登录。点击“以访客身份继续”即可在本地使用应用。",
-    "errNexus": "无法继承 Nexus 会话。",
     "errInvalidCredentials": "邮箱或密码不正确。",
     "errAlreadyRegistered": "该邮箱已注册。请尝试登录。",
     "errWeakPassword": "请选择更强的密码。",
@@ -169,6 +175,19 @@
     "ormCaption": "{{unit}} —— 估算 1RM，每次训练取最佳"
   },
   "today": {
+    "emptyWorkout": "开始空白训练",
+    "emptyWorkoutName": "训练",
+    "emptyProgramName": "我的训练",
+    "starterTitle": "今天开始训练",
+    "starterBody": "选择一个现成的全身计划（每周三天，包含主要动作），或创建你自己的。之后可以随时修改。",
+    "starterUse": "使用全身计划",
+    "starterOwn": "自己创建",
+    "starterProgramName": "全身入门",
+    "starterProgramDesc": "每周三天全身训练，包含主要动作。",
+    "starterPhaseName": "基础",
+    "starterDayA": "全身 A",
+    "starterDayB": "全身 B",
+    "starterDayC": "全身 C",
     "noProgramTitle": "没有进行中的计划",
     "noProgramBody": "在“计划”标签中创建一个计划即可开始。",
     "goToPrograms": "前往计划",
@@ -201,6 +220,7 @@
     "resumeWorkout": "继续训练"
   },
   "settings": {
+    "exportInterrupted": "导出已中断，因为文件选择器打开时 Android 关闭了 LimeLog。未保存任何内容。请再次点按导出。",
     "errorReports": "发送错误报告",
     "errorReportsSub": "默认关闭 · 仅限账户",
     "errorReportsNote": "当应用遇到无法恢复的错误时，会向我们发送错误类型、出错的代码位置、应用及 Android 或浏览器版本，以及当时打开的页面。绝不包含你输入的内容。保留 90 天。",
@@ -210,7 +230,6 @@
     "aiOff": "关闭",
     "aiFeaturesOnSub": "AI 复盘已开启 — 训练后填写的笔记会发送至 Google Gemini。",
     "aiFeaturesOffSub": "AI 复盘已关闭 — 不会向 Google 发送任何内容。请用上方的圆点评估疲劳度。",
-    "aiTrainingNote": "Google 通过免费方案运行此功能，因此你发送的内容可能被用于训练其未来的模型。若不能接受，请保持关闭。",
     "privacyPolicy": "隐私政策",
     "yourData": "你的数据",
     "yourDataNote": "带走一份完整副本，或将其抹除。一个账户涵盖 Nexus Command Center、LimeLog 和 StudyDesk。",
@@ -240,6 +259,14 @@
     "fdroidCheckNote": "LimeLog 每天向 f-droid.org 查询一次最新版本，不会发送任何关于你的信息。关闭后将不再发送该请求。"
   },
   "body": {
+    "savePhotoCopy": "保存 {{date}} 照片的副本",
+    "photoCopySaved": "已保存 {{name}}",
+    "photoCopyFailed": "无法保存副本。",
+    "photoFullTitle": "照片存储已满",
+    "photoFullConfirm": "此设备最多保存 30 张进度照片。拍摄新照片会删除最早的一张（{{date}}）。如需保留，请取消并先保存它的副本。",
+    "photoFullContinue": "删除最早的并继续",
+    "photoRestored": "你在 {{date}} 的进度照片已保存。",
+    "photoRestoreFailed": "你刚拍的进度照片无法保存。请重新拍摄。",
     "title": "身体",
     "subtitle": "体重、围度与进度照片",
     "currentWeight": "当前体重",
@@ -310,6 +337,8 @@
     }
   },
   "program": {
+    "defaultPhaseName": "基础",
+    "renameSession": "重命名训练课",
     "title": "训练计划",
     "new": "新建",
     "back": "训练计划",
@@ -357,9 +386,12 @@
       "sat": "六"
     },
     "deactivate": "停用",
-    "deletePhaseConfirm": "删除阶段“{{name}}”及其训练？已完成的训练仍保留在“进度”中。"
+    "deletePhaseConfirm": "删除阶段“{{name}}”及其训练？已完成的训练仍保留在“进度”中。",
+    "deleteSessionConfirm": "删除训练课“{{name}}”？已完成的训练仍保留在进度中。"
   },
   "library": {
+    "deleteConfirm": "从你的动作库中移除“{{name}}”？",
+    "deleteInUseConfirm": "从你的动作库中移除“{{name}}”？它在你的计划或以往训练中被使用，因此会保留在那里和进度中，只是不再推荐。",
     "title": "动作库",
     "inLibrary_one": "你的动作库中有 {{count}} 个动作",
     "inLibrary_other": "你的动作库中有 {{count}} 个动作",
@@ -468,6 +500,14 @@
     "restrictExercises": "限制特定动作"
   },
   "log": {
+    "restNotifTitle": "休息 · {{name}}",
+    "restNotifSkip": "跳过",
+    "restNotifPlus30": "+30 秒",
+    "addExercise": "添加动作",
+    "emptyWorkoutHint": "添加你今天要做的动作。它们会保留在这次训练课中，供下次使用。",
+    "prBadge": "纪录",
+    "pillReturn": "返回训练",
+    "pillRest": "休息 {{time}}",
     "override": "忽略限制",
     "swap": "替换",
     "swapAria": "本次训练替换 {{name}}",
@@ -655,5 +695,16 @@
     "body": "出现问题时，LimeLog 可以把技术细节发给我们：应用版本、错误本身以及出错时所在的页面。绝不包含你输入的内容。你可以在设置中更改。",
     "yes": "好，发送",
     "notNow": "暂不"
+  },
+  "guestData": {
+    "title": "未登录时记录的数据",
+    "body": "此设备上有以访客身份记录的训练或测量数据。要将它们添加到 {{email}} 吗？之后它们会同步到该账户。",
+    "thisAccount": "此账户",
+    "counts": "训练：{{workouts}} · 身体测量：{{measurements}} · 进度照片：{{photos}}",
+    "keep": "添加到我的账户",
+    "notMine": "不添加",
+    "removeTitle": "删除访客数据？",
+    "removeBody": "以访客身份记录的训练、测量和照片将从此设备删除。此操作无法撤销。",
+    "removeFailed": "部分访客数据无法删除。没有向你的账户添加任何内容。请重试。"
   }
 }

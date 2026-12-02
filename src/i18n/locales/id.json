@@ -20,6 +20,13 @@
     "ok": "OK"
   },
   "auth": {
+    "nexusErr": {
+      "unavailable": "Nexus Command Center tidak terpasang, atau tidak dapat dihubungi.",
+      "noSession": "Masuk ke Nexus Command Center terlebih dahulu, lalu coba lagi.",
+      "failed": "Masuk lewat Nexus gagal. Masuk dengan cara biasa.",
+      "offline": "Masuk lewat Nexus memerlukan koneksi jaringan.",
+      "timedOut": "Masuk lewat Nexus kehabisan waktu. Periksa koneksi lalu coba lagi."
+    },
     "tagline": "KEKUATAN TERPERIODISASI · FOKUS",
     "titleGetStarted": "Mulai",
     "titleSignInEmail": "Masuk dengan email",
@@ -50,7 +57,6 @@
     "nexusOtherRemove": "Jika kamu lanjut dengan akun itu, data tersebut akan dihapus dari perangkat ini. Masuk lagi ke akun semula untuk menyimpannya.",
     "nexusOtherConfirm": "Ganti akun",
     "notConfigured": "Supabase belum dikonfigurasi — proses masuk tidak tersedia. Ketuk Lanjutkan sebagai tamu untuk memakai aplikasi secara lokal.",
-    "errNexus": "Tidak dapat mewarisi sesi Nexus.",
     "errInvalidCredentials": "Email atau kata sandi salah.",
     "errAlreadyRegistered": "Email itu sudah punya akun. Coba masuk saja.",
     "errWeakPassword": "Pilih kata sandi yang lebih kuat.",
@@ -169,6 +175,19 @@
     "ormCaption": "{{unit}} — estimasi 1RM, terbaik per sesi"
   },
   "today": {
+    "emptyWorkout": "Mulai latihan kosong",
+    "emptyWorkoutName": "Latihan",
+    "emptyProgramName": "Latihan saya",
+    "starterTitle": "Mulai berlatih hari ini",
+    "starterBody": "Pilih program seluruh tubuh yang siap pakai (tiga hari seminggu dengan latihan utama) atau buat sendiri. Anda bisa mengubah semuanya nanti.",
+    "starterUse": "Pakai program seluruh tubuh",
+    "starterOwn": "Buat sendiri",
+    "starterProgramName": "Pemula seluruh tubuh",
+    "starterProgramDesc": "Tiga hari latihan seluruh tubuh seminggu dengan latihan utama.",
+    "starterPhaseName": "Dasar",
+    "starterDayA": "Seluruh tubuh A",
+    "starterDayB": "Seluruh tubuh B",
+    "starterDayC": "Seluruh tubuh C",
     "noProgramTitle": "Tidak ada program aktif",
     "noProgramBody": "Buat program di tab Program untuk memulai.",
     "goToPrograms": "Buka Program",
@@ -200,6 +219,7 @@
     "resumeWorkout": "Lanjutkan latihan"
   },
   "settings": {
+    "exportInterrupted": "Ekspor terputus karena Android menutup LimeLog saat pemilih file terbuka. Tidak ada yang disimpan. Ketuk Ekspor lagi.",
     "errorReports": "Kirim laporan kesalahan",
     "errorReportsSub": "Mati secara bawaan · khusus akun",
     "errorReportsNote": "Saat aplikasi mengalami kesalahan yang tidak bisa dipulihkan, aplikasi mengirimkan jenis kesalahan, lokasinya di kode kami, versi aplikasi dan Android atau browser, serta layar yang terbuka. Tidak pernah apa yang Anda masukkan. Disimpan 90 hari.",
@@ -209,7 +229,6 @@
     "aiOff": "Nonaktif",
     "aiFeaturesOnSub": "Rangkuman AI aktif — catatan yang Anda tulis setelah latihan dikirim ke Google Gemini.",
     "aiFeaturesOffSub": "Rangkuman AI nonaktif — tidak ada yang dikirim ke Google. Nilai kelelahan dengan titik di atas.",
-    "aiTrainingNote": "Google menjalankannya di tingkat gratis, jadi apa yang Anda kirim dapat dipakai untuk melatih model mereka berikutnya. Biarkan nonaktif jika itu tidak cocok bagi Anda.",
     "privacyPolicy": "Kebijakan privasi",
     "yourData": "Data Anda",
     "yourDataNote": "Ambil salinan semuanya, atau hapus. Satu akun mencakup LimeLog, Nexus Command Center, dan StudyDesk.",
@@ -259,6 +278,14 @@
     "noCustomFilter": "Tidak ada gerakan kustom yang cocok dengan filtermu."
   },
   "body": {
+    "savePhotoCopy": "Simpan salinan foto dari {{date}}",
+    "photoCopySaved": "{{name}} disimpan",
+    "photoCopyFailed": "Salinan tidak dapat disimpan.",
+    "photoFullTitle": "Penyimpanan foto penuh",
+    "photoFullConfirm": "Perangkat ini menyimpan hingga 30 foto progres. Mengambil foto baru akan menghapus yang terlama, dari {{date}}. Untuk menyimpannya, batalkan dan simpan salinannya terlebih dahulu.",
+    "photoFullContinue": "Hapus yang terlama dan lanjutkan",
+    "photoRestored": "Foto progres Anda untuk {{date}} telah disimpan.",
+    "photoRestoreFailed": "Foto progres yang baru Anda ambil tidak dapat disimpan. Silakan ambil lagi.",
     "title": "Tubuh",
     "subtitle": "Berat, ukuran, dan foto progres",
     "currentWeight": "Berat saat ini",
@@ -369,6 +396,14 @@
     }
   },
   "log": {
+    "restNotifTitle": "Istirahat · {{name}}",
+    "restNotifSkip": "Lewati",
+    "restNotifPlus30": "+30 dtk",
+    "addExercise": "Tambah latihan",
+    "emptyWorkoutHint": "Tambahkan latihan yang Anda lakukan hari ini. Latihan itu tetap ada di sesi ini untuk lain kali.",
+    "prBadge": "PR",
+    "pillReturn": "Kembali ke latihan",
+    "pillRest": "Istirahat {{time}}",
     "override": "Tetap lakukan",
     "swap": "Ganti",
     "swapAria": "Ganti {{name}} untuk latihan ini",
@@ -420,6 +455,8 @@
     "restrictionModify": "{{label}} — sesuaikan beban atau rentang gerak"
   },
   "program": {
+    "defaultPhaseName": "Dasar",
+    "renameSession": "Ganti nama sesi",
     "title": "Program",
     "new": "Baru",
     "back": "Program",
@@ -464,9 +501,12 @@
       "sat": "Sab"
     },
     "deactivate": "Nonaktifkan",
-    "deletePhaseConfirm": "Hapus fase “{{name}}” beserta sesinya? Latihan yang selesai tetap ada di Progres."
+    "deletePhaseConfirm": "Hapus fase “{{name}}” beserta sesinya? Latihan yang selesai tetap ada di Progres.",
+    "deleteSessionConfirm": "Hapus sesi “{{name}}”? Latihan yang selesai tetap ada di Progres."
   },
   "library": {
+    "deleteConfirm": "Hapus “{{name}}” dari pustaka Anda?",
+    "deleteInUseConfirm": "Hapus “{{name}}” dari pustaka Anda? Latihan ini dipakai di program atau latihan sebelumnya, jadi tetap ada di sana dan di Progres. Hanya tidak akan ditawarkan lagi.",
     "title": "Pustaka gerakan",
     "inLibrary_other": "{{count}} gerakan di pustakamu",
     "customCount": "{{count}} kustom",
@@ -650,5 +690,16 @@
     "body": "Jika ada yang rusak, LimeLog dapat mengirimi kami detail teknisnya: versi aplikasi, galatnya, dan layar tempat terjadinya. Tidak pernah apa yang kamu ketik. Kamu bisa mengubahnya di Pengaturan.",
     "yes": "Ya, kirim",
     "notNow": "Nanti saja"
+  },
+  "guestData": {
+    "title": "Dicatat tanpa akun",
+    "body": "Perangkat ini memiliki latihan atau pengukuran yang dicatat sebagai tamu. Tambahkan ke {{email}}? Data itu lalu akan disinkronkan ke akun tersebut.",
+    "thisAccount": "akun ini",
+    "counts": "Latihan: {{workouts}} · Ukuran tubuh: {{measurements}} · Foto progres: {{photos}}",
+    "keep": "Tambahkan ke akun saya",
+    "notMine": "Jangan tambahkan",
+    "removeTitle": "Hapus data tamu?",
+    "removeBody": "Latihan, pengukuran, dan foto yang dicatat sebagai tamu akan dihapus dari perangkat ini. Tindakan ini tidak dapat dibatalkan.",
+    "removeFailed": "Sebagian data tamu tidak dapat dihapus. Tidak ada yang ditambahkan ke akun Anda. Coba lagi."
   }
 }

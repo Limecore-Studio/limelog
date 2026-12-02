@@ -11,6 +11,8 @@ import { TodayPage } from '@/pages/TodayPage';
 import { useProgramStore } from '@/store/programStore';
 import { useNexusStore } from '@/store/nexusStore';
 import { useLogStore } from '@/store/logStore';
+import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
+import type { BodyMetric } from '@/types/bodyMetrics';
 import { isGuestMode } from '@/lib/guestMode';
 import { isOnboarded, setOnboarded, hydrateOnboardedFromCloud, markOnboardedCloud, canAnswerLocallyNow } from '@/lib/onboarding';
 import { phaseSessions, resolvePhase } from '@/lib/todaySessions';
@@ -25,6 +27,8 @@ const notifications = () => import('@/utils/notifications');
 import { OptionalChunk } from '@/components/OptionalChunk';
 import { useDataReady, showsSignIn } from '@/lib/dataReady';
 import { DataHold } from '@/components/DataHold';
+import { useConfirm } from '@/components/confirmContext';
+import { initDeepLinks, onDeepLink } from '@/lib/deepLinks';
 
 // v1.17 (limecore#13): every page a launch does not open on is its own chunk,
 // loaded the first time it is visited. Today (the index route) and the
@@ -48,7 +52,10 @@ const OnboardingFlow = lazy(() => import('@/components/OnboardingFlow').then((m)
 const PRCelebrationModal = lazy(() => import('@/components/PRCelebrationModal').then((m) => ({ default: m.PRCelebrationModal })));
 const ReferralPrompt = lazy(() => import('@/components/ReferralPrompt').then((m) => ({ default: m.ReferralPrompt })));
 // v1.21.1 (limecore#87): the opt-in question for the app-open record and the update check.
+const HealthConsentPrompt = lazy(() => import('@/components/HealthConsentPrompt').then((m) => ({ default: m.HealthConsentPrompt })));
 const ConsentPrompt = lazy(() => import('@/components/ConsentPrompt').then((m) => ({ default: m.ConsentPrompt })));
+// v1.22 (limecore#95): the guest-data question, loaded only when it is asked.
+const GuestDataPrompt = lazy(() => import('@/components/GuestDataPrompt').then((m) => ({ default: m.GuestDataPrompt })));
 
 // v1.20 — the workout pull loads on demand: it runs after sign-in, never on the
 // way to the first screen, and the startup bundle needed the room (LimeLog#110).
@@ -70,6 +77,18 @@ const recoveryGate = createRecoveryGate({
   ready: (userId) => readOwner() === userId,
 });
 
+// v1.22 (limelog#124) - body metrics come back the same way, once per
+// sign-in, into the same owner's data only. Its own gate, so a failure of one
+// pull does not hold the other back.
+const bodyRecoveryGate = createRecoveryGate<BodyMetric[]>({
+  read: () => useNexusStore.getState(),
+  pull: (userId) => import('@/lib/nexusRecovery').then((m) => m.pullBodyMetricsFromCloud(userId)),
+  apply: (rows) =>
+    readOwner() === useNexusStore.getState().userId ? useBodyMetricsStore.getState().recoverMetrics(rows) : 0,
+  ready: (userId) => readOwner() === userId,
+  what: 'body metric',
+});
+
 // v1.20 (LimeLog#110) — live sync: hints to NCC and the user's other devices
 // after each push, and a workout pull when another device finishes one. Runs
 // for the same account the recovery gate trusts (see lib/liveSync.ts); the
@@ -83,6 +102,21 @@ const liveSync = createLiveSync({
   load: () => import('@/lib/liveEngine'),
   onPushed,
 });
+
+/** v1.22 (limecore#127) — deep links (launcher shortcuts, the rest-timer
+ *  notification, NCC) navigate once the router is up; one that came while the
+ *  sign-in screen showed waits for it (lib/deepLinks.ts). */
+function DeepLinkBridge() {
+  const navigate = useNavigate();
+  useEffect(() => onDeepLink((route) => navigate(route)), [navigate]);
+  return null;
+}
+
+initDeepLinks();
+
+// v1.22 (limecore#127): Skip / +30 s on the rest notification, including a
+// tap that launched the app. Native only; the module loads on demand.
+if (Capacitor.isNativePlatform()) void import('@/lib/restNotification').then((m) => m.initRestActions());
 
 /**
  * Subscribes to action-button taps on workout reminders and routes the user
@@ -130,6 +164,7 @@ export default function App() {
   // sign-in screen (and its code step) into the views.
   const userId = useNexusStore((s) => s.userId);
   const sessionUnverified = useNexusStore((s) => s.sessionUnverified);
+  const guestAsking = useNexusStore((s) => s.guestDataAsk !== null);
   const isNexusConfigured = useNexusStore((s) => s.configured);
   // v1.18.1 (LimeLog#94) — whether the local data is the signed-in
   // account's yet; until it is, the views below are not rendered.
@@ -246,9 +281,11 @@ export default function App() {
   useEffect(() => {
     if (!nexusInitialized) return;
     recoveryGate.evaluate();
+    bodyRecoveryGate.evaluate();
     liveSync.evaluate();
     return useNexusStore.subscribe(() => {
       recoveryGate.evaluate();
+      bodyRecoveryGate.evaluate();
       liveSync.evaluate();
     });
   }, [nexusInitialized]);
@@ -297,6 +334,29 @@ export default function App() {
       void handle.then((h) => h.remove());
     };
   }, [activeProgram, exerciseLibrary, i18n.language]);
+
+  // v1.22 (limelog#125, #136) — a camera photo or an export picked while
+  // Android killed LimeLog comes back only as this event (lib/restoredResult.ts
+  // has why). Capacitor holds it until a listener attaches, so attaching here
+  // at start is in time; the handler loads on demand.
+  const confirm = useConfirm();
+  useEffect(() => {
+    if (!Capacitor.isNativePlatform()) return;
+    const handle = CapacitorApp.addListener('appRestoredResult', (e) => {
+      void import('@/lib/restoredResult').then(async (m) => {
+        const out = await m.handleRestoredResult(e);
+        if (!out) return;
+        const message =
+          out.kind === 'photoSaved' ? t('body.photoRestored', { date: out.date })
+            : out.kind === 'photoFailed' ? t('body.photoRestoreFailed')
+              : t('settings.exportInterrupted');
+        await confirm({ message, notice: true, destructive: false, confirmLabel: t('common.close') });
+      });
+    });
+    return () => {
+      void handle.then((h) => h.remove());
+    };
+  }, [confirm, t]);
 
   // Auth gate: show the first-launch screen on a fresh install (no email,
   // not in guest mode). Skipped when Supabase isn't configured (env vars
@@ -375,6 +435,7 @@ export default function App() {
   return (
     <BrowserRouter>
       <NotificationActionBridge />
+      <DeepLinkBridge />
       {/* Pages are lazy chunks (limecore#13). This boundary covers the
           fullscreen workout view; Layout has its own around <Outlet /> so the
           bottom nav stays put while a page loads. */}
@@ -407,6 +468,15 @@ export default function App() {
       <OptionalChunk>
         <ConsentPrompt />
       </OptionalChunk>
+      {/* v1.22 (limecore#91) — the health-data consent, asked once. */}
+      <OptionalChunk>
+        <HealthConsentPrompt />
+      </OptionalChunk>
+      {guestAsking && (
+        <OptionalChunk>
+          <GuestDataPrompt />
+        </OptionalChunk>
+      )}
     </BrowserRouter>
   );
 }

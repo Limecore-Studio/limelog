@@ -7,6 +7,7 @@ import { useUserStore } from '@/store/userStore';
 import { formatWeight, toDisplayWeight, fromDisplayWeight } from '@/utils/helpers';
 import { playRestComplete } from '@/utils/audio';
 import { getLastSessionSets, type LastSessionRef } from '@/lib/lastSessionSets';
+import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
 import type { SetLog, ExercisePR } from '@/types/logging';
 import { WeightUpModal, type QualifyingExercise } from '@/components/WeightUpModal';
@@ -19,9 +20,13 @@ import { WeightInput } from '@/components/WeightInput';
 import { convertLoad, usesBarbell } from '@/utils/plateMath';
 import { useThemeStore } from '@/store/themeStore';
 import { SwapExerciseSheet } from '@/components/SwapExerciseSheet';
+import { AddExerciseSheet } from '@/components/AddExerciseSheet';
 import { effectiveExerciseId } from '@/lib/exerciseSwap';
-import { ChevronLeft, Plus, Trash2, X, Flag, Play, Timer, ArrowLeftRight, Disc } from 'lucide-react';
+import { ChevronLeft, Plus, Trash2, X, Flag, Play, Timer, ArrowLeftRight, Disc, Trophy } from 'lucide-react';
+import { prSetId } from '@/lib/prDetection';
 import './WorkoutPage.css';
+import { haptic } from '@/lib/haptic';
+import { loadActiveRest, saveActiveRest, clearActiveRest, type RestState } from '@/lib/activeRest';
 
 const DEFAULT_REST_SECONDS = 90;
 
@@ -41,45 +46,8 @@ function parseRepCeiling(targetReps: string): number {
 // resume we just recompute from wall-clock), and a kill-then-resume rehydrates
 // the live timer from storage. The persisted record is scoped to the workout's
 // logId so a stale timer never bleeds into a different session.
-interface RestState {
-  /** Absolute epoch ms when the rest ends. */
-  endsAt: number;
-  total: number;
-  exerciseName: string;
-}
-
-interface PersistedRest extends RestState {
-  logId: string;
-}
-
-const ACTIVE_REST_KEY = 'wt_active_rest';
-
-function loadActiveRest(): PersistedRest | null {
-  try {
-    const raw = localStorage.getItem(ACTIVE_REST_KEY);
-    if (!raw) return null;
-    const p = JSON.parse(raw) as PersistedRest;
-    return typeof p?.endsAt === 'number' && typeof p?.logId === 'string' ? p : null;
-  } catch {
-    return null;
-  }
-}
-
-function saveActiveRest(r: RestState, logId: string): void {
-  try {
-    localStorage.setItem(ACTIVE_REST_KEY, JSON.stringify({ ...r, logId }));
-  } catch {
-    /* non-fatal — the in-memory timer still works this session */
-  }
-}
-
-function clearActiveRest(): void {
-  try {
-    localStorage.removeItem(ACTIVE_REST_KEY);
-  } catch {
-    /* ignore */
-  }
-}
+// v1.22 (limelog#147): the record lives in lib/activeRest.ts, shared with
+// the workout pill in Layout.
 
 function remainingSecs(rest: RestState | null, now: number): number {
   return rest ? Math.max(0, Math.ceil((rest.endsAt - now) / 1000)) : 0;
@@ -90,7 +58,7 @@ export function WorkoutPage() {
   const confirm = useConfirm();
   const { logId = '' } = useParams();
   const navigate = useNavigate();
-  const { programs, exercises, updateSessionExercise } = useProgramStore();
+  const { programs, exercises, updateSessionExercise, addSessionExercise } = useProgramStore();
   const { sessionLogs, logSet, updateSet, deleteSet, swapExercise, setPerceivedFatigue, finalizeSession, discardSession, currentPRFor } = useLogStore();
   const { profile } = useUserStore();
   // v1.14 Item 13 — the bay is a Cast Iron idea, so the weight-up modal
@@ -113,6 +81,21 @@ export function WorkoutPage() {
   const [modal, setModal] = useState<{ qualifying: QualifyingExercise[] } | null>(null);
   // v1.15 Item 8 — the SessionExercise whose swap sheet is open.
   const [swapSeId, setSwapSeId] = useState<string | null>(null);
+  // v1.22 (limelog#149, M part): the Add exercise sheet.
+  const [adding, setAdding] = useState(false);
+
+  // v1.22 (limecore#127): Skip / +30 s on the rest notification change the
+  // stored rest; adopt it.
+  useEffect(() => {
+    const reread = () => {
+      const saved = loadActiveRest();
+      setRest(saved && saved.logId === logId && saved.endsAt > Date.now()
+        ? { endsAt: saved.endsAt, total: saved.total, exerciseName: saved.exerciseName }
+        : null);
+    };
+    window.addEventListener('limelog:rest-changed', reread);
+    return () => window.removeEventListener('limelog:rest-changed', reread);
+  }, [logId]);
 
   // Rehydrate a still-running rest on mount (covers process-death + resume, and
   // a plain remount). Only adopt it if it belongs to THIS workout and hasn't
@@ -228,12 +211,20 @@ export function WorkoutPage() {
     return result;
   }
 
+  // v1.22 (limecore#130): a finished workout is the user's own action, so it
+  // gets the success haptic. Not in finalizeSession, which also finishes
+  // stale workouts quietly in the background (#120).
+  function finishWorkout() {
+    finalizeSession(log!.id);
+    haptic.success();
+  }
+
   function handleFinish() {
     const qualifying = computeQualifying();
     if (qualifying.length > 0) {
       setModal({ qualifying });
     } else {
-      finalizeSession(log!.id);
+      finishWorkout();
       clearActiveRest();
       navigate('/today');
     }
@@ -247,14 +238,14 @@ export function WorkoutPage() {
         updateSessionExercise(item.sessionId, item.se.id, { targetWeight: newWeight });
       }
     }
-    finalizeSession(log!.id);
+    finishWorkout();
     clearActiveRest();
     setModal(null);
     navigate('/today');
   }
 
   function handleModalSkip() {
-    finalizeSession(log!.id);
+    finishWorkout();
     clearActiveRest();
     setModal(null);
     navigate('/today');
@@ -378,6 +369,8 @@ export function WorkoutPage() {
               equipment={exercise.equipment}
               lastSession={lastSession}
               pr={pr}
+              // v1.22 (limelog#148): the set that beats the record, badged now.
+              prSet={prSetId(mySets, pr)}
               targetSetsCount={se.targetSets}
               targetReps={se.targetReps}
               targetRpe={se.targetRpe}
@@ -402,6 +395,8 @@ export function WorkoutPage() {
               onDeleteSet={(setId) => deleteSet(log.id, setId)}
               onCompleteSet={(setId, completed, restSecs) => {
                 updateSet(log.id, setId, { completed });
+                // v1.22 (limecore#130): confirms the tick (and the rest it starts).
+                if (completed) haptic.light();
                 // v1.18.1 (LimeLog#75): no stall check here any more. It ran on
                 // every tick against the workout still in progress, so the first
                 // set of a session flagged a plateau the rest of it then broke.
@@ -411,6 +406,30 @@ export function WorkoutPage() {
             />
           );
         })}
+
+        {/* v1.22 (limelog#149, M part): an empty workout starts with no
+            exercises; any workout can take one more. It joins this session,
+            so the next one has it planned. */}
+        {orderedExercises.length === 0 && <p className="workout-empty-hint">{t('log.emptyWorkoutHint')}</p>}
+        <button type="button" className="workout-add-exercise" onClick={() => setAdding(true)}>
+          <Plus size={14} aria-hidden="true" />
+          <span>{t('log.addExercise')}</span>
+        </button>
+        {adding && (
+          <AddExerciseSheet
+            exercises={exercises}
+            onClose={() => setAdding(false)}
+            onPick={(exerciseId) => {
+              addSessionExercise(session.id, {
+                exerciseId,
+                orderIndex: orderedExercises.length,
+                targetSets: 3,
+                targetReps: '8-10',
+              });
+              setAdding(false);
+            }}
+          />
+        )}
 
         <div className="workout-finalize">
           <FatigueRating
@@ -438,7 +457,7 @@ export function WorkoutPage() {
           <SwapExerciseSheet
             current={current}
             programmed={programmed}
-            exercises={exercises}
+            exercises={exercises.filter((e) => !e.archived)}
             restrictions={profile.activeRestrictions}
             onClose={() => setSwapSeId(null)}
             onPick={(toId) => {
@@ -469,6 +488,8 @@ interface ExerciseSectionProps {
   equipment?: string;
   lastSession?: LastSessionRef | null;
   pr?: ExercisePR | null;
+  /** v1.22 (limelog#148) — the set Finish will record as a new PR. */
+  prSet: string | null;
   targetSetsCount: number;
   targetReps: string;
   targetRpe?: number;
@@ -484,7 +505,7 @@ interface ExerciseSectionProps {
   doneSets: number;
   allDone: boolean;
   unit: 'kg' | 'lb';
-  onLogSet: (set: Omit<SetLog, 'id' | 'sessionLogId' | 'exerciseId' | 'setNumber'>) => void;
+  onLogSet: (set: Omit<SetLog, 'id' | 'sessionLogId' | 'exerciseId' | 'setNumber'>) => SetLog;
   onUpdateSet: (setId: string, updates: Partial<SetLog>) => void;
   onDeleteSet: (setId: string) => void;
   onCompleteSet: (setId: string, completed: boolean, restSecs: number | undefined) => void;
@@ -496,6 +517,7 @@ function ExerciseSection({
   equipment,
   lastSession,
   pr,
+  prSet,
   targetSetsCount,
   targetReps,
   targetRpe,
@@ -574,6 +596,25 @@ function ExerciseSection({
     if (Object.keys(r.fill).length > 0) onUpdateSet(s.id, r.fill);
     setRepsNeeded(null);
     onCompleteSet(s.id, true, restSeconds);
+  }
+
+  // v1.22 (limelog#151) — the planned sets not logged yet, as ghost rows. Only
+  // the first is live (sets are done in order); touching it creates the set.
+  const ghosts = restricted ? 0 : ghostCount(targetSetsCount, sets.length);
+  const firstGhostWeight = ghostWeightKg(sets.length, targetWeight, lastSession?.sets);
+  function ghostEdit(fields: Partial<Pick<SetLog, 'weightKg' | 'reps' | 'rpe'>>) {
+    onLogSet({ weightKg: null, reps: null, rpe: null, completed: false, ...fields });
+  }
+  function tapGhostDone() {
+    const r = resolveDone({ reps: null, weightKg: null }, targetReps, firstGhostWeight);
+    if (!r.ok) {
+      setRepsNeeded('ghost');
+      document.getElementById('reps-ghost')?.focus();
+      return;
+    }
+    const created = onLogSet({ weightKg: r.fill.weightKg ?? null, reps: r.fill.reps ?? null, rpe: null, completed: false });
+    setRepsNeeded(null);
+    onCompleteSet(created.id, true, restSeconds);
   }
 
   function addSet() {
@@ -689,21 +730,31 @@ function ExerciseSection({
             <span />
           </div>
 
-          {sets.map((s) => (
+          {/* v1.22 (limelog#151): keyed by position, so a ghost row that becomes
+              a set keeps its inputs (and the focus, mid-typing). */}
+          {sets.map((s, i) => (
             <div
-              key={s.id}
-              className={`ex-section__set-grid ex-section__set-row${s.completed ? ' ex-section__set-row--done' : ''}`}
+              key={`row-${i}`}
+              className={`ex-section__set-grid ex-section__set-row${s.completed ? ' ex-section__set-row--done' : ''}${s.id === prSet ? ' ex-section__set-row--pr' : ''}`}
             >
               <button
                 className="ex-section__set-check"
                 onClick={() => tapDone(s)}
-                aria-label={s.completed ? t('log.setDone', { n: s.setNumber }) : t('log.markSetDone', { n: s.setNumber })}
+                aria-label={(s.completed ? t('log.setDone', { n: s.setNumber }) : t('log.markSetDone', { n: s.setNumber }))
+                  + (s.id === prSet ? `, ${t('workout.personalRecord')}` : '')}
               >
                 {s.completed ? '✓' : s.setNumber}
+                {s.id === prSet && (
+                  <span className="ex-section__pr-badge" title={t('workout.personalRecord')}>
+                    <Trophy size={9} aria-hidden="true" />
+                    {t('log.prBadge')}
+                  </span>
+                )}
               </button>
               <WeightInput
                 weightKg={s.weightKg}
                 unit={unit}
+                ariaLabel={unit}
                 placeholder={targetWeight !== undefined ? String(toDisplayWeight(targetWeight, unit)) : '—'}
                 onChange={(weightKg) => onUpdateSet(s.id, { weightKg })}
               />
@@ -711,6 +762,7 @@ function ExerciseSection({
                 type="number" inputMode="numeric" min="0" step="1"
                 id={`reps-${s.id}`}
                 aria-invalid={repsNeeded === s.id || undefined}
+                aria-label={t('log.colReps2')}
                 value={s.reps ?? ''} placeholder={targetReps}
                 onChange={(e) => {
                   if (repsNeeded === s.id) setRepsNeeded(null);
@@ -719,6 +771,7 @@ function ExerciseSection({
               />
               <input
                 type="number" inputMode="decimal" min="6" max="10" step="0.5"
+                aria-label={t('log.colRpe')}
                 value={s.rpe ?? ''} placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
                 onChange={(e) => onUpdateSet(s.id, { rpe: e.target.value === '' ? null : Number(e.target.value) })}
               />
@@ -731,6 +784,59 @@ function ExerciseSection({
               </button>
             </div>
           ))}
+          {Array.from({ length: ghosts }, (_, g) => {
+            const n = sets.length + g + 1;
+            const live = g === 0;
+            const w = live ? firstGhostWeight : ghostWeightKg(n - 1, targetWeight, lastSession?.sets);
+            return (
+              <div
+                key={`row-${n - 1}`}
+                className={`ex-section__set-grid ex-section__set-row ex-section__set-row--ghost${live ? '' : ' ex-section__set-row--later'}`}
+              >
+                <button
+                  className="ex-section__set-check"
+                  onClick={tapGhostDone}
+                  disabled={!live}
+                  aria-label={t('log.markSetDone', { n })}
+                >
+                  {n}
+                </button>
+                <WeightInput
+                  weightKg={null}
+                  unit={unit}
+                  ariaLabel={unit}
+                  disabled={!live}
+                  placeholder={w !== undefined ? String(toDisplayWeight(w, unit)) : '—'}
+                  onChange={(weightKg) => weightKg != null && ghostEdit({ weightKg })}
+                />
+                <input
+                  type="number" inputMode="numeric" min="0" step="1"
+                  id={live ? 'reps-ghost' : undefined}
+                  aria-invalid={(live && repsNeeded === 'ghost') || undefined}
+                  aria-label={t('log.colReps2')}
+                  disabled={!live}
+                  value="" placeholder={targetReps}
+                  onChange={(e) => {
+                    if (e.target.value === '') return;
+                    setRepsNeeded(null);
+                    ghostEdit({ reps: Math.max(0, Number(e.target.value)) });
+                  }}
+                />
+                <input
+                  type="number" inputMode="decimal" min="6" max="10" step="0.5"
+                  aria-label={t('log.colRpe')}
+                  disabled={!live}
+                  value="" placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
+                  onChange={(e) => e.target.value !== '' && ghostEdit({ rpe: Number(e.target.value) })}
+                />
+                {/* Same shape as a set row, so the row keeps its DOM when it
+                    becomes one; nothing to delete yet. */}
+                <button className="ex-section__set-del ex-section__set-del--ghost" disabled aria-hidden="true" tabIndex={-1}>
+                  <Trash2 size={13} />
+                </button>
+              </div>
+            );
+          })}
 
           <div className="ex-section__actions">
             <button className="ex-section__add" onClick={addSet}>

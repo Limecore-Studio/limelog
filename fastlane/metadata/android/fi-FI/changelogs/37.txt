@@ -1,0 +1,3 @@
+Treenaa omalla tavallasi, pidä tietosi omanasi.
+
+Uutta: valmis koko kehon aloitusohjelma tai tyhjä treeni. Lepoajastin näkyy ilmoituksena, jossa on Ohita ja +30 s. Pidä kuvaketta painettuna: Kirjaa treeni ja Keho. Treenin tekoälykooste käyttää nyt omaa Gemini-avaintasi. Sinä päätät, synkronoidaanko kehonkoostumus ja kipumerkinnät. Tietojen vienti kattaa kaiken tililläsi. Sovellus pyytää nyt värinää (VIBRATE) tuntopalautteeseen.

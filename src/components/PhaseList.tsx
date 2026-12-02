@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
 import { useConfirm } from '@/components/confirmContext';
-import type { Program, PhaseType } from '@/types/program';
+import type { Program, PhaseType, DayOfWeek } from '@/types/program';
 import { Button, Badge } from '@/components/ui';
 import { SessionEditor } from '@/components/SessionEditor';
 import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react';
@@ -50,25 +50,35 @@ export function PhaseList({ program }: Props) {
   }
 
   const phaseSessions = (phaseId: string) =>
-    program.sessions.filter((s) => s.phaseId === phaseId).sort((a, b) => a.orderIndex - b.orderIndex);
+    program.sessions.filter((s) => s.phaseId === phaseId && !s.retired).sort((a, b) => a.orderIndex - b.orderIndex);
 
   return (
     <div className="phase-list">
       {program.phases.map((phase) => (
         <div key={phase.id} className="phase-list__item">
-          <button className="phase-list__header" onClick={() => setOpenPhase(openPhase === phase.id ? null : phase.id)}>
-            <div className="phase-list__header-left">
-              <Badge label={t(`program.phaseType.${phase.type}`)} variant={PHASE_VARIANT[phase.type]} />
-              <span className="phase-list__name">{phase.name}</span>
-            </div>
-            <div className="phase-list__header-right">
-              <span className="phase-list__weeks">{t('program.weekRange', { start: phase.weekStart, end: phase.weekEnd })}</span>
-              <button className="phase-list__del" onClick={(e) => { e.stopPropagation(); void handleDeletePhase(phase.id, phase.name); }}>
-                <Trash2 size={13} />
-              </button>
-              {openPhase === phase.id ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
-            </div>
-          </button>
+          {/* v1.22 (limelog#152, #158): the delete sat inside the header
+              <button> (a button nested in a button). The toggle and the delete
+              are siblings now. */}
+          <div className="phase-list__header">
+            <button
+              type="button"
+              className="phase-list__toggle"
+              aria-expanded={openPhase === phase.id}
+              onClick={() => setOpenPhase(openPhase === phase.id ? null : phase.id)}
+            >
+              <span className="phase-list__header-left">
+                <Badge label={t(`program.phaseType.${phase.type}`)} variant={PHASE_VARIANT[phase.type]} />
+                <span className="phase-list__name">{phase.name}</span>
+              </span>
+              <span className="phase-list__header-right">
+                <span className="phase-list__weeks">{t('program.weekRange', { start: phase.weekStart, end: phase.weekEnd })}</span>
+                {openPhase === phase.id ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
+              </span>
+            </button>
+            <button type="button" className="phase-list__del" aria-label={t('common.delete')} onClick={() => void handleDeletePhase(phase.id, phase.name)}>
+              <Trash2 size={13} />
+            </button>
+          </div>
 
           {openPhase === phase.id && (
             <div className="phase-list__body">
@@ -78,7 +88,9 @@ export function PhaseList({ program }: Props) {
               <Button size="sm" variant="ghost" onClick={() => addSession({
                 phaseId: phase.id,
                 name: t('program.newSession'),
-                dayOfWeek: 1,
+                // v1.22 (limelog#149): today, not Monday whatever today is,
+                // so a new session can be started straight away.
+                dayOfWeek: new Date().getDay() as DayOfWeek,
                 orderIndex: phaseSessions(phase.id).length,
               })}>
                 <Plus size={13} /> {t('program.addSession')}

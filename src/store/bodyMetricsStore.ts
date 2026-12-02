@@ -11,12 +11,39 @@
 //      states; nothing here blocks on the network.
 
 import { create } from 'zustand';
+import { reportWriteFailure } from '@/utils/storage';
 import type { BodyMetric, BodyMetricsPrefs } from '@/types/bodyMetrics';
 import { DEFAULT_PREFS } from '@/types/bodyMetrics';
 import { enqueue } from '@/lib/outbox';
+import { syncAllowed } from '@/lib/syncSetting';
+import { healthConsent, requestHealthAsk, HEALTH_BODY_FIELDS } from '@/lib/healthConsent';
+import { readOwner } from '@/lib/accountOwner';
 
 const STORAGE_KEY = 'limelog-body-metrics';
 const PREFS_KEY = 'limelog-body-metrics-prefs';
+// v1.22 (limelog#124) - days deleted on this device. The recovery pull runs at
+// every launch and sign-in, and can fetch a day before its queued delete has
+// landed; without this it would put the deleted entry back. Cleared when the
+// day is logged again, and by sign-out and erase with the other keys.
+export const DELETED_KEY = 'limelog-body-metrics-deleted';
+
+function loadDeleted(): string[] {
+  try {
+    const arr = JSON.parse(localStorage.getItem(DELETED_KEY) ?? '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveDeleted(dates: string[]): void {
+  try {
+    if (dates.length === 0) localStorage.removeItem(DELETED_KEY);
+    else localStorage.setItem(DELETED_KEY, JSON.stringify(dates));
+  } catch (e) {
+    console.error('[bodyMetrics] deleted-days save failed:', e);
+  }
+}
 
 function loadFromStorage(): BodyMetric[] {
   try {
@@ -33,7 +60,9 @@ function saveToStorage(rows: BodyMetric[]): void {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(rows));
   } catch (e) {
-    console.error('[bodyMetrics] save failed:', e);
+    // v1.22 (limelog#127) — told, not silent: the weigh-in shows now but is
+    // gone after a restart.
+    reportWriteFailure(STORAGE_KEY, e);
   }
 }
 
@@ -66,6 +95,10 @@ interface BodyMetricsStore {
     input: Omit<BodyMetric, 'id' | 'createdAt' | 'updatedAt'> & { id?: string },
   ) => BodyMetric;
   remove: (id: string) => void;
+  /** v1.22 (limelog#124) - add pulled cloud rows for days this device has no
+   *  entry for (and did not delete). Local entries win; nothing is pushed.
+   *  Returns how many were added. */
+  recoverMetrics: (incoming: BodyMetric[]) => number;
   updatePrefs: (patch: Partial<BodyMetricsPrefs>) => void;
 
   // ── Selectors ────────────────────────────────────────────────────────
@@ -112,7 +145,20 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
       : [...get().metrics, merged];
     saveToStorage(next);
     set({ metrics: next });
-    enqueue('upsert_body_metric', {
+    const deleted = loadDeleted();
+    if (deleted.includes(merged.date)) saveDeleted(deleted.filter((d) => d !== merged.date));
+    // v1.22 (limecore#95) — queued only when sync is on, as workouts are. It
+    // used to queue every save, so a guest's or a sync-off user's readings
+    // went up with the next account to sign in or the next time sync was on.
+    // v1.22 (limecore#91) — a body-composition reading synced for the first
+    // time asks the health-data question; until it is answered the push
+    // leaves those fields out (nexusSync.ts).
+    // v1.22 (limelog#185) — signed in only: a guest never syncs, so there is
+    // nothing to store on the server to ask about (syncAllowed() is true for
+    // a guest too). The guest is asked after signing in, when the data is
+    // found on the device (HealthConsentPrompt).
+    if (readOwner() && syncAllowed() && healthConsent() === 'unasked' && HEALTH_BODY_FIELDS.some((f) => merged[f] !== undefined)) requestHealthAsk();
+    if (syncAllowed()) enqueue('upsert_body_metric', {
       id: merged.id,
       date: merged.date,
       weightKg: merged.weightKg,
@@ -140,7 +186,24 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
     const next = get().metrics.filter((m) => m.id !== id);
     saveToStorage(next);
     set({ metrics: next });
-    enqueue('delete_body_metric', { id, date: gone?.date });
+    const deleted = loadDeleted();
+    if (gone && !deleted.includes(gone.date)) saveDeleted([...deleted, gone.date]);
+    if (syncAllowed()) enqueue('delete_body_metric', { id, date: gone?.date });
+  },
+
+  recoverMetrics(incoming) {
+    const skip = new Set([...get().metrics.map((m) => m.date), ...loadDeleted()]);
+    const add: BodyMetric[] = [];
+    for (const m of incoming) {
+      if (skip.has(m.date)) continue;
+      skip.add(m.date);
+      add.push(m);
+    }
+    if (add.length === 0) return 0;
+    const next = [...get().metrics, ...add];
+    saveToStorage(next);
+    set({ metrics: next });
+    return add.length;
   },
 
   updatePrefs(patch) {

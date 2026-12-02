@@ -1,12 +1,12 @@
-import { lazy, useMemo, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { lazy, useEffect, useMemo, useState } from 'react';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
 import { useUserStore } from '@/store/userStore';
 import type { SessionTemplate } from '@/types/program';
 import { getDayOfWeek, formatWeight, formatDate } from '@/utils/helpers';
-import { sessionsForDay, resolvePhase, deloadTargetReps, todaysLog, resumableLogs } from '@/lib/todaySessions';
+import { sessionsForDay, resolvePhase, deloadTargetReps, todaysLog, resumableLogs, activeWorkoutId } from '@/lib/todaySessions';
 import { bestEstimateForExercise, missedRepRatio } from '@/utils/oneRepMax';
 import { EmptyState, Button, Badge } from '@/components/ui';
 import { Dumbbell, AlertTriangle, CheckCircle2, TrendingUp, ChevronRight, Footprints } from 'lucide-react';
@@ -31,9 +31,49 @@ export function TodayPage() {
   // someone who only runs has no program, so gating it behind the program view
   // would hide it from exactly the person it exists for.
   const [showCardio, setShowCardio] = useState(false);
+  const [starting, setStarting] = useState(false);
+  // v1.22 (limelog#149, M part): log a lift without building a program first.
+  const startEmpty = () => {
+    void import('@/lib/emptyWorkout')
+      .then((m) => navigate(`/workout/${m.startEmptyWorkout(t)}`))
+      .catch((e) => console.error('[empty workout] could not start it:', e));
+  };
   const { programs, activeProgram, exercises, advancePhase } = useProgramStore();
-  const { sessionLogs, startSession, unfinalizeSession, discardSession, stallFlags } = useLogStore();
+  const { sessionLogs, startSession, unfinalizeSession, discardSession, stallFlags, finishStaleWorkouts } = useLogStore();
   const unit = useUserStore((s) => s.profile.unitPreference);
+  // v1.22 (limelog#120) — a workout with sets done that has aged out of the
+  // resume cards below is finished, so it reaches History like it reached
+  // the cloud. Today is the app's landing page, so this runs on each visit.
+  useEffect(() => {
+    finishStaleWorkouts();
+  }, [finishStaleWorkouts]);
+
+  // v1.22 (limecore#127) — the "Log today's workout" launcher shortcut
+  // (open/today?start=1): the workout already open, else today's first session
+  // not done yet, started; with nothing for today it stays here, where the
+  // empty state offers a program or an empty workout.
+  const [params, setParams] = useSearchParams();
+  const wantsStart = params.get('start') === '1';
+  useEffect(() => {
+    if (!wantsStart) return;
+    setParams({}, { replace: true });
+    const state = useLogStore.getState();
+    const open = activeWorkoutId(state.sessionLogs, Date.now());
+    if (open) {
+      navigate(`/workout/${open}`);
+      return;
+    }
+    const at = new Date();
+    for (const s of todaySessions) {
+      const existing = todaysLog(state.sessionLogs, s.id, at);
+      if (existing?.finalizedAt) continue;
+      const log = existing ?? (activeProgram ? state.startSession(s.id, activeProgram.id) : null);
+      if (log) navigate(`/workout/${log.id}`);
+      return;
+    }
+    // todaySessions and activeProgram are read once, at the moment of the tap.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [wantsStart]);
 
   const now = new Date();
   const today = getDayOfWeek();
@@ -130,12 +170,47 @@ export function TodayPage() {
           </div>
         </div>
         {resumeCards}
-        <EmptyState
-          icon={<Dumbbell size={36} />}
-          title={t('today.noProgramTitle')}
-          description={t('today.noProgramBody')}
-          action={<Button variant="primary" onClick={() => navigate('/program')}>{t('today.goToPrograms')}</Button>}
-        />
+        {programs.length === 0 ? (
+          // v1.22 (limelog#149, owner decision): no program at all, which is
+          // the first launch. A ready full-body program, or build your own as
+          // before. The program is built on demand (data/starterProgram.ts).
+          <EmptyState
+            icon={<Dumbbell size={36} />}
+            title={t('today.starterTitle')}
+            description={t('today.starterBody')}
+            action={
+              <div className="today-starter__actions">
+                <Button
+                  variant="primary"
+                  disabled={starting}
+                  onClick={() => {
+                    setStarting(true);
+                    void import('@/data/starterProgram')
+                      .then((m) => m.createStarterProgram(t))
+                      .catch((e) => console.error('[starter] could not create it:', e))
+                      .finally(() => setStarting(false));
+                  }}
+                >
+                  {t('today.starterUse')}
+                </Button>
+                <Button variant="ghost" onClick={() => navigate('/program')}>{t('today.starterOwn')}</Button>
+                <Button variant="ghost" onClick={startEmpty}>{t('today.emptyWorkout')}</Button>
+              </div>
+            }
+          />
+        ) : (
+          <EmptyState
+            icon={<Dumbbell size={36} />}
+            title={t('today.noProgramTitle')}
+            description={t('today.noProgramBody')}
+            action={
+              <div className="today-starter__actions">
+                <Button variant="primary" onClick={() => navigate('/program')}>{t('today.goToPrograms')}</Button>
+                <Button variant="ghost" onClick={startEmpty}>{t('today.emptyWorkout')}</Button>
+              </div>
+            }
+          />
+        )}
         {/* A program is for lifting. Cardio needs none, so it stays reachable
             here — this is the screen a runner who never builds a program sees
             every time they open the app. */}

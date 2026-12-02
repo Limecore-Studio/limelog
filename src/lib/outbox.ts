@@ -31,6 +31,8 @@
 import {
   pushWorkoutToNexus,
   pushBodyMetricToNexus,
+  clearHealthDataInNexus,
+  pushSessionDebriefToNexus,
   deleteBodyMetricFromNexus,
   pushExercisePRToNexus,
   deleteExercisePRFromNexus,
@@ -43,9 +45,11 @@ import {
   type NexusExercisePRPayload,
   type NexusFeedbackPayload,
   type NexusAppOpenPayload,
+  type NexusSessionDebriefPayload,
 } from './nexusSync';
 import { supabase, isNexusConfigured } from './supabase';
 import { readOwner } from './accountOwner';
+import { reportWriteFailure } from '@/utils/storage';
 
 const STORAGE_KEY = 'limelog-outbox';
 const META_KEY = 'limelog-outbox-meta';
@@ -70,7 +74,11 @@ export type OutboxKind =
   // v1.12 Item 0 - retention. Queued rather than pushed directly because a
   // cold start can foreground before the Nexus session has been adopted, and
   // RLS rejects the write with no session; offline is the same story.
-  | 'record_app_open';
+  | 'record_app_open'
+  // v1.22 (limecore#91) — health-data consent: withdrawn (erase the health
+  // columns on the server), and given (a debrief recorded before it).
+  | 'clear_health_data'
+  | 'upsert_session_debrief';
 
 interface OutboxItem<K extends OutboxKind = OutboxKind> {
   id: string;
@@ -91,6 +99,8 @@ interface KindPayload {
   delete_exercise_pr: { id: string };
   submit_feedback: NexusFeedbackPayload;
   record_app_open: NexusAppOpenPayload;
+  clear_health_data: Record<string, never>;
+  upsert_session_debrief: NexusSessionDebriefPayload;
 }
 
 interface OutboxMeta {
@@ -128,8 +138,10 @@ function saveItems(items: OutboxItem[]): void {
   } catch (e) {
     // Quota-exceeded is unrecoverable for the outbox — log and continue.
     // The next mutation will overwrite + try again with whatever fits.
-     
-    console.error('[outbox] storage write failed:', e);
+    // v1.22 (limelog#127) — and the user is told: a finished workout whose
+    // push could not be queued otherwise never synced, with the pending
+    // count showing 0.
+    reportWriteFailure(STORAGE_KEY, e);
   }
   cachedStatus = null;
 }
@@ -213,8 +225,10 @@ export function enqueue<K extends OutboxKind>(kind: K, payload: KindPayload[K]):
 /** Remove queued items of `kind` whose payload matches. Returns how many.
  *  v1.18.1 (LimeLog#72): a PR retracted while its insert is still queued. The
  *  delete queued after it is not enough on its own: an insert that has hit
- *  MAX_ATTEMPTS moves to the back, behind the delete, and lands after it. An
- *  item already being pushed is not in storage, and its delete follows it. */
+ *  MAX_ATTEMPTS moves to the back, behind the delete, and lands after it.
+ *  v1.22 (limelog#118): an item being pushed stays in storage while its push
+ *  is in flight, so cancelling removes it there too, and drain() does not
+ *  write it back if that push then fails. */
 export function cancel<K extends OutboxKind>(kind: K, match: (payload: KindPayload[K]) => boolean): number {
   const items = loadItems();
   const kept = items.filter((i) => i.kind !== kind || !match(i.payload as KindPayload[K]));
@@ -318,6 +332,15 @@ export async function drain(): Promise<{ sent: number; remaining: number }> {
       // drain send it under the new account. Nor does a push that found
       // another account signed in count as a failed attempt.
       if (readOwner() !== user.id || failure instanceof AccountChangedError) break;
+      // v1.22 (limelog#127) — a CHECK violation (23514) fails the same way on
+      // every retry and held up everything queued behind it. Dropped, and the
+      // error stays in Settings' sync status.
+      if ((failure as { code?: string } | null)?.code === '23514') {
+        console.error('[outbox] dropping item the server refuses (23514):', item.kind);
+        saveItems(loadItems().filter((i) => i.id !== item.id));
+        saveMeta({ ...loadMeta(), lastError: (failure as { message?: string }).message ?? '23514', lastErrorAt: new Date().toISOString() });
+        continue;
+      }
       if (failure === null) {
         // Success — remove THIS item from the queue as it is now, not from the
         // snapshot read before the push: anything enqueued during the await
@@ -333,11 +356,19 @@ export async function drain(): Promise<{ sent: number; remaining: number }> {
         const failed = { ...item, attempts, lastAttemptAt: new Date().toISOString(), lastError: errMsg };
         // Same rule as the success path: rebuild from the live queue so items
         // enqueued during the await survive (limelog#28).
-        const others = loadItems().filter((i) => i.id !== item.id);
-        // At ceiling? Move to the back of the queue so subsequent items can
-        // still attempt. We never silently drop — the stuck-queue warning in
-        // Settings surfaces this.
-        saveItems(attempts >= MAX_ATTEMPTS ? [...others, failed] : [failed, ...others]);
+        const live = loadItems();
+        const others = live.filter((i) => i.id !== item.id);
+        // v1.22 (limelog#118) — an item cancelled while its push was in flight
+        // (Finish or Discard replaced it) is gone from the live queue, and
+        // stays gone. Writing it back from this in-memory copy resurrected the
+        // stale payload; once at MAX_ATTEMPTS it landed after the final push
+        // and its set clean-up deleted the workout's later sets.
+        if (others.length !== live.length) {
+          // At ceiling? Move to the back of the queue so subsequent items can
+          // still attempt. We never silently drop — the stuck-queue warning in
+          // Settings surfaces this.
+          saveItems(attempts >= MAX_ATTEMPTS ? [...others, failed] : [failed, ...others]);
+        }
         saveMeta({ ...loadMeta(), lastError: errMsg, lastErrorAt: new Date().toISOString() });
         // Stop the drain pass — most likely the next item would hit the same
         // error. Next trigger (online / visibility / manual) tries again.
@@ -503,4 +534,6 @@ const KIND_DISPATCH: { [K in OutboxKind]: (p: KindPayload[K], forUserId: string)
   delete_exercise_pr: (p, uid) => deleteExercisePRFromNexus(p.id, uid),
   submit_feedback: (p, uid) => pushFeedbackToNexus(p, uid),
   record_app_open: (p, uid) => pushAppOpenToNexus(p, uid),
+  clear_health_data: (_p, uid) => clearHealthDataInNexus(uid),
+  upsert_session_debrief: (p, uid) => pushSessionDebriefToNexus(p, uid),
 };

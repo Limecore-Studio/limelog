@@ -1,10 +1,13 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
+import { useLogStore } from '@/store/logStore';
+import { useConfirm } from '@/components/confirmContext';
+import { sessionHasWorkouts } from '@/lib/exerciseRefs';
 import type { Program, SessionTemplate, DayOfWeek } from '@/types/program';
 import { Button } from '@/components/ui';
 import { SessionExerciseRow } from '@/components/SessionExerciseRow';
-import { ChevronDown, ChevronUp, Plus, Trash2, BookmarkPlus, FolderOpen } from 'lucide-react';
+import { ChevronDown, ChevronUp, Plus, Trash2, BookmarkPlus, FolderOpen, Pencil } from 'lucide-react';
 import './SessionEditor.css';
 import { enterSubmit } from '../lib/imeSubmit';
 
@@ -18,8 +21,17 @@ interface Props {
 export function SessionEditor({ session, program }: Props) {
   const { t } = useTranslation();
   const { updateSession, deleteSession, addSessionExercise, workoutTemplates, saveAsTemplate, applyTemplate, deleteWorkoutTemplate } = useProgramStore();
+  const confirm = useConfirm();
   const [open, setOpen] = useState(false);
   const [editingName, setEditingName] = useState(false);
+
+  // v1.22 (limelog#121) — asks first, as deleting a phase does, and keeps a
+  // session with workouts logged (retired) so History still names them and
+  // one in progress can still be finished.
+  async function handleDelete() {
+    if (!(await confirm({ message: t('program.deleteSessionConfirm', { name: session.name }), confirmLabel: t('common.delete') }))) return;
+    deleteSession(session.id, sessionHasWorkouts(session.id, useLogStore.getState().sessionLogs));
+  }
   const [name, setName] = useState(session.name);
 
   // Template UI state
@@ -63,35 +75,47 @@ export function SessionEditor({ session, program }: Props) {
 
   return (
     <div className="session-editor">
-      <button className="session-editor__header" onClick={() => setOpen((v) => !v)}>
-        <div className="session-editor__header-left">
-          {editingName ? (
+      {/* v1.22 (limelog#152, #158): the header <button> held the delete button
+          and, while renaming, the name input; neither is valid inside a
+          <button>. The toggle, the input and the delete are siblings now. */}
+      <div className="session-editor__header">
+        {editingName ? (
+          <div className="session-editor__header-left">
             <input
               className="session-editor__name-input"
               value={name}
               autoFocus
-              onClick={(e) => e.stopPropagation()}
               onChange={(e) => setName(e.target.value)}
               onBlur={handleNameSave}
               {...enterSubmit(handleNameSave)}
             />
-          ) : (
-            <span
-              className="session-editor__name"
-              onDoubleClick={(e) => { e.stopPropagation(); setEditingName(true); }}
-            >
-              {session.name}
+            <span className="session-editor__day">{t(`program.days.${DAY_KEYS[session.dayOfWeek]}`)}</span>
+          </div>
+        ) : (
+          <button type="button" className="session-editor__toggle" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
+            <span className="session-editor__header-left">
+              <span
+                className="session-editor__name"
+                onDoubleClick={(e) => { e.stopPropagation(); setEditingName(true); }}
+              >
+                {session.name}
+              </span>
+              <span className="session-editor__day">{t(`program.days.${DAY_KEYS[session.dayOfWeek]}`)}</span>
             </span>
-          )}
-          <span className="session-editor__day">{t(`program.days.${DAY_KEYS[session.dayOfWeek]}`)}</span>
-        </div>
-        <div className="session-editor__header-right">
-          <button className="session-editor__del" onClick={(e) => { e.stopPropagation(); deleteSession(session.id); }}>
-            <Trash2 size={12} />
+            {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
           </button>
-          {open ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
-        </div>
-      </button>
+        )}
+        {/* v1.22 (limelog#149): renaming was double-tap only, which nobody
+            finds on a phone. */}
+        {!editingName && (
+          <button type="button" className="session-editor__del" onClick={() => setEditingName(true)} aria-label={t('program.renameSession')}>
+            <Pencil size={12} />
+          </button>
+        )}
+        <button type="button" className="session-editor__del" onClick={() => void handleDelete()} aria-label={t('common.delete')}>
+          <Trash2 size={12} />
+        </button>
+      </div>
 
       {open && (
         <div className="session-editor__body">

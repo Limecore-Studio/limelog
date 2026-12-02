@@ -26,6 +26,7 @@
 import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConfirmContext, type Confirm, type ConfirmOptions } from './confirmContext';
+import { haptic } from '@/lib/haptic';
 import './ConfirmDialog.css';
 
 export function ConfirmProvider({ children }: { children: ReactNode }) {
@@ -63,12 +64,18 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
             {pending.title && <h2 className="cfd-title">{pending.title}</h2>}
             <p className="cfd-message">{pending.message}</p>
             <div className="cfd-actions">
-              <button className="cfd-btn" onClick={() => settle(false)}>
-                {pending.cancelLabel ?? t('common.cancel')}
-              </button>
+              {!pending.notice && (
+                <button className="cfd-btn" onClick={() => settle(false)}>
+                  {pending.cancelLabel ?? t('common.cancel')}
+                </button>
+              )}
               <button
                 className={`cfd-btn cfd-btn--${pending.destructive === false ? 'primary' : 'danger'}`}
-                onClick={() => settle(true)}
+                onClick={() => {
+                  // v1.22 (limecore#130): confirming a destructive action.
+                  if (pending.destructive !== false) haptic.warning();
+                  settle(true);
+                }}
                 autoFocus
               >
                 {pending.confirmLabel ?? t('common.confirm')}

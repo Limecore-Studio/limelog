@@ -12,7 +12,9 @@
 // measurement fields appear in the form, so a weight-only user isn't
 // confronted with six empty inputs.
 
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
+import { PHOTO_DATE_KEY } from '@/lib/restoredResult';
 import { useTranslation } from 'react-i18next';
 import { Capacitor } from '@capacitor/core';
 import {
@@ -21,9 +23,10 @@ import {
   CameraSource,
 } from '@capacitor/camera';
 import { Button, Card } from '@/components/ui';
-import { Camera, Trash2 } from 'lucide-react';
+import { Camera, Download, Trash2 } from 'lucide-react';
 import { useConfirm } from '@/components/confirmContext';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
+import type { BodyMetric } from '@/types/bodyMetrics';
 import {
   formatLength,
   formatWeight,
@@ -39,6 +42,9 @@ import {
 import {
   savePhoto,
   savePhotoFromDataUrl,
+  photoDataUrlFromWebPath,
+  photoToEvict,
+  savePhotoCopy,
   getPhoto,
   deletePhoto,
   listPhotos,
@@ -104,11 +110,37 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
   const updatePrefs = useBodyMetricsStore((s) => s.updatePrefs);
 
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
+  // v1.22 (limelog#127) — the entry loaded for editing, as stored and as its
+  // fields showed it: a field left as shown keeps the stored value, so an
+  // imperial edit does not round the weight through lb on every save.
+  const [loaded, setLoaded] = useState<{ row: BodyMetric; form: FormState } | null>(null);
+  // v1.22 (limelog#127) — a weight or girth outside the server's range.
+  const [fieldErr, setFieldErr] = useState<{ name: string; max: number } | null>(null);
   const [photoNotice, setPhotoNotice] = useState<string | null>(null);
   // v1.19 (LL#104) — which scale field is out of range, if any.
   const [scaleErr, setScaleErr] = useState<ScaleKey | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [photosNonce, setPhotosNonce] = useState(0); // re-renders gallery
+  // v1.22 (limecore#127) — the "Add body measurement" launcher shortcut
+  // (open/body?add=1) lands on the entry form, weight field focused.
+  const weightRef = useRef<HTMLInputElement | null>(null);
+  const [params, setParams] = useSearchParams();
+  const wantsAdd = params.get('add') === '1';
+  useEffect(() => {
+    if (!wantsAdd) return;
+    setParams({}, { replace: true });
+    const el = weightRef.current;
+    if (!el) return;
+    el.scrollIntoView({ block: 'center' });
+    el.focus();
+  }, [wantsAdd, setParams]);
+  // v1.22 (limelog#125) — a photo saved from a restored camera result
+  // (App.tsx) while this panel is open shows up at once.
+  useEffect(() => {
+    const bump = () => setPhotosNonce((n) => n + 1);
+    window.addEventListener('limelog:photos-changed', bump);
+    return () => window.removeEventListener('limelog:photos-changed', bump);
+  }, []);
 
   const unit = prefs.unitSystem;
   const isImperial = unit === 'imperial';
@@ -142,6 +174,14 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
     return isImperial ? inToCm(n) : n;
   }
 
+  // v1.22 (limelog#127) — the server's limits (body_metrics CHECKs): a value
+  // past them saved here and then failed every push, holding up the queue.
+  const LIMITS = { weightKg: 500, chestCm: 300, waistCm: 300, hipsCm: 300, armsCm: 200, legsCm: 200 } as const;
+  type Basic = keyof typeof LIMITS;
+  const FIELD: Record<Basic, 'weight' | 'chest' | 'waist' | 'hips' | 'arms' | 'legs'> = {
+    weightKg: 'weight', chestCm: 'chest', waistCm: 'waist', hipsCm: 'hips', armsCm: 'arms', legsCm: 'legs',
+  };
+
   function handleSave() {
     // v1.19 (LL#104) — only what the scale showed is stored; an empty field
     // is skipped, and an out-of-range one stops the save and says which.
@@ -154,17 +194,32 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
       }
     }
     setScaleErr(null);
+    // A field still showing what was loaded keeps the stored value.
+    const same = loaded && loaded.row.date === form.date ? loaded : null;
+    const keep = (k: Basic, parsed: number | undefined) =>
+      same && form[FIELD[k]] === same.form[FIELD[k]] ? same.row[k] : parsed;
     const payload = {
       ...scale,
       date: form.date,
-      weightKg: parseWeightInputToKg(form.weight),
-      chestCm: prefs.trackChest ? parseLengthInputToCm(form.chest) : undefined,
-      waistCm: prefs.trackWaist ? parseLengthInputToCm(form.waist) : undefined,
-      hipsCm: prefs.trackHips ? parseLengthInputToCm(form.hips) : undefined,
-      armsCm: prefs.trackArms ? parseLengthInputToCm(form.arms) : undefined,
-      legsCm: prefs.trackLegs ? parseLengthInputToCm(form.legs) : undefined,
+      weightKg: keep('weightKg', parseWeightInputToKg(form.weight)),
+      chestCm: prefs.trackChest ? keep('chestCm', parseLengthInputToCm(form.chest)) : undefined,
+      waistCm: prefs.trackWaist ? keep('waistCm', parseLengthInputToCm(form.waist)) : undefined,
+      hipsCm: prefs.trackHips ? keep('hipsCm', parseLengthInputToCm(form.hips)) : undefined,
+      armsCm: prefs.trackArms ? keep('armsCm', parseLengthInputToCm(form.arms)) : undefined,
+      legsCm: prefs.trackLegs ? keep('legsCm', parseLengthInputToCm(form.legs)) : undefined,
       notes: form.notes.trim() || undefined,
     };
+    for (const k of Object.keys(LIMITS) as Basic[]) {
+      const v = payload[k];
+      if (v != null && v >= LIMITS[k]) {
+        const max = k === 'weightKg'
+          ? (isImperial ? Math.floor(kgToLb(LIMITS[k])) : LIMITS[k])
+          : (isImperial ? Math.floor(cmToIn(LIMITS[k])) : LIMITS[k]);
+        setFieldErr({ name: t(`body.${FIELD[k]}`), max });
+        return;
+      }
+    }
+    setFieldErr(null);
     // Suppress if nothing actually filled in.
     const filled =
       payload.weightKg != null ||
@@ -178,12 +233,14 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
     if (!filled) return;
     addOrUpdate(payload);
     setForm(EMPTY_FORM);
+    setLoaded(null);
   }
 
   function loadEntryIntoForm(date: string) {
     const row = metrics.find((m) => m.date === date);
     if (!row) return;
-    setForm({
+    setFieldErr(null);
+    const next: FormState = {
       date: row.date,
       weight: row.weightKg != null
         ? String(isImperial ? kgToLb(row.weightKg).toFixed(1) : row.weightKg)
@@ -205,7 +262,9 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
         : '',
       scale: Object.fromEntries(SCALE_METRICS.map((m) => [m.key, scaleToInput(m, row[m.key], unit)])) as Record<ScaleKey, string>,
       notes: row.notes ?? '',
-    });
+    };
+    setForm(next);
+    setLoaded({ row, form: next });
   }
 
   // v1.2.1 — native capture via @capacitor/camera.
@@ -221,16 +280,48 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
   // and the photo is silently dropped.
   //
   // @capacitor/camera persists the capture URI on the native side and
-  // re-delivers the result on Activity recreation via a saved-instance
-  // bundle, so the Promise resolves correctly after process death. The
-  // plugin also applies width + quality at capture time, so we skip the
-  // canvas resize on this path (savePhotoFromDataUrl bypasses it).
+  // re-delivers the result on Activity recreation. v1.22 (limelog#125): that
+  // result does NOT resolve this Promise after process death (it died with
+  // the old WebView); it arrives as App's `appRestoredResult` event, which
+  // lib/restoredResult.ts handles, saving for the day put in PHOTO_DATE_KEY
+  // below. The plugin also applies width + quality at capture time, so we
+  // skip the canvas resize on this path (savePhotoFromDataUrl bypasses it).
   //
   // Web path keeps using <input type="file"> + canvas pipeline — no
   // process-kill risk in a browser tab, and Capacitor.isNativePlatform()
   // gates the plugin call so non-Android builds don't fail at import.
+  // v1.22 (limelog#126) — with the gallery full, a new day's photo deletes
+  // the oldest. Said BEFORE the camera opens, with the chance to keep a copy
+  // (Cancel, then save it) instead of a notice after it is gone.
+  async function okToEvict(): Promise<boolean> {
+    const oldest = photoToEvict(form.date);
+    if (!oldest) return true;
+    return confirm({
+      title: t('body.photoFullTitle'),
+      message: t('body.photoFullConfirm', { date: oldest }),
+      confirmLabel: t('body.photoFullContinue'),
+    });
+  }
+
+  async function handleSaveCopy(p: ProgressPhoto) {
+    setPhotoNotice(null);
+    try {
+      const name = await savePhotoCopy(p);
+      if (name) setPhotoNotice(t('body.photoCopySaved', { name }));
+    } catch (err) {
+      console.warn('[photos] save copy failed:', err);
+      setPhotoNotice(t('body.photoCopyFailed'));
+    }
+  }
+
   async function capturePhotoNative() {
     setPhotoNotice(null);
+    if (!(await okToEvict())) return;
+    try {
+      localStorage.setItem(PHOTO_DATE_KEY, form.date);
+    } catch {
+      /* without it a restored photo is saved for today */
+    }
     try {
       const photo = await CapacitorCamera.getPhoto({
         quality: 72,
@@ -260,7 +351,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
         setPhotoNotice(t('body.photoNoImage'));
         return;
       }
-      const dataUrl = await uriToDataUrl(webPath);
+      const dataUrl = await photoDataUrlFromWebPath(webPath);
       const { evicted } = await savePhotoFromDataUrl(form.date, dataUrl);
       setPhotosNonce((n) => n + 1);
       if (evicted > 0) {
@@ -279,22 +370,14 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
       // The plugin's and the fetch's are the platform's English.
       console.warn('[photos] capture failed:', msg);
       setPhotoNotice(t('body.photoSaveFailed'));
+    } finally {
+      // Back in the same process: this call handled it, not the restore path.
+      try {
+        localStorage.removeItem(PHOTO_DATE_KEY);
+      } catch {
+        /* nothing kept */
+      }
     }
-  }
-
-  // Read a captured-file URI (capacitor://… / file://…) into a JPEG data URL
-  // for local storage. Runs after we're back from the camera, so the heavy
-  // base64 only exists momentarily at save time — not across the camera intent.
-  async function uriToDataUrl(webPath: string): Promise<string> {
-    const res = await fetch(webPath);
-    const blob = await res.blob();
-    return await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onloadend = () => resolve(reader.result as string);
-      // A PhotoError, so the notice below shows its (translated) message.
-      reader.onerror = () => reject(new PhotoError('unreadable'));
-      reader.readAsDataURL(blob);
-    });
   }
 
   async function handlePhotoCapture(e: React.ChangeEvent<HTMLInputElement>) {
@@ -405,6 +488,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
               inputMode="decimal"
               step="0.1"
               placeholder={isImperial ? '180.0' : '82.5'}
+              ref={weightRef}
               value={form.weight}
               onChange={(e) => setForm((f) => ({ ...f, weight: e.target.value }))}
             />
@@ -479,6 +563,11 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
                 return <p className="body-metrics-error body-metrics-form__field--full" role="alert">{t('body.scale.outOfRange', { name: t(m.labelKey), min: scaleToInput(m, m.min, unit), max: scaleToInput(m, m.max, unit) })}</p>;
               })()}
             </>
+          )}
+          {fieldErr && (
+            <p className="body-metrics-error body-metrics-form__field--full" role="alert">
+              {t('body.scale.outOfRange', { name: fieldErr.name, min: 0, max: fieldErr.max })}
+            </p>
           )}
           <label className="body-metrics-form__field body-metrics-form__field--full">
             <span>{t('body.notes')}</span>
@@ -596,6 +685,12 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
                 accept="image/*"
                 capture="environment"
                 onChange={handlePhotoCapture}
+                onClick={(e) => {
+                  // v1.22 (limelog#126): ask before the picker when full.
+                  if (!photoToEvict(form.date)) return;
+                  e.preventDefault();
+                  void okToEvict().then((ok) => ok && fileInputRef.current?.click());
+                }}
                 className="body-metrics-photo-input"
               />
               <label htmlFor="body-metrics-photo-input" className="body-metrics-photo-label">
@@ -625,6 +720,15 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
                 <img src={p.dataUrl} alt={t('body.photoAlt', { date: p.date })} loading="lazy" />
                 <figcaption className="body-metrics-photo__caption">
                   {p.date}
+                  <button
+                    type="button"
+                    className="body-metrics-photo__delete"
+                    aria-label={t('body.savePhotoCopy', { date: p.date })}
+                    title={t('body.savePhotoCopy', { date: p.date })}
+                    onClick={() => void handleSaveCopy(p)}
+                  >
+                    <Download size={12} aria-hidden />
+                  </button>
                   <button
                     type="button"
                     className="body-metrics-photo__delete"

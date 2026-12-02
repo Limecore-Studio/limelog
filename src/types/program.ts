@@ -44,6 +44,11 @@ export interface Exercise {
   equipment: Equipment;
   isBilateral: boolean;
   notes?: string;
+  /** v1.22 (limelog#122) — removed from the library while programs or logged
+   *  workouts still refer to it: no longer offered, still resolved by id so
+   *  history, Progress and the cloud push keep its name. Adding the same
+   *  name again brings it back with its id. */
+  archived?: boolean;
 }
 
 export type PhaseType = 'accumulation' | 'intensification' | 'peaking' | 'deload';
@@ -69,6 +74,13 @@ export interface SessionTemplate {
   orderIndex: number;
   exercises: SessionExercise[];
   previousPerformance?: Record<string, number>;
+  /** v1.22 (limelog#121) — deleted while it had workouts logged: kept, like
+   *  deletePhase's kept sessions, so History can name them and an unfinished
+   *  one can still be finished, but never offered or reminded about. */
+  retired?: boolean;
+  /** v1.22 (limelog#149) — made by "Start an empty workout". Removed again
+   *  when that workout is discarded, or finished, with no exercises added. */
+  fromEmptyStart?: boolean;
 }
 
 export interface SessionExercise {
@@ -115,4 +127,7 @@ export interface Program {
    *  auto-progression by elapsed weeks (deferred until program start-date
    *  tracking lands). */
   activePhaseId?: string;
+  /** v1.22 (limelog#149) — created by "Start an empty workout"; removed
+   *  again when its last session goes the same way. */
+  fromEmptyStart?: boolean;
 }

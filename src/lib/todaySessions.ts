@@ -38,8 +38,9 @@ export function phaseSessions(
   if (!program) return [];
   // A session whose phase was deleted is kept only so History can name its
   // workouts (deletePhase); it is never offered or reminded about.
+  // v1.22 (limelog#121): nor is one deleted while it had workouts (retired).
   const phaseIds = program.phases?.length ? new Set(program.phases.map((ph) => ph.id)) : null;
-  const live = phaseIds ? program.sessions.filter((s) => phaseIds.has(s.phaseId)) : program.sessions;
+  const live = program.sessions.filter((s) => !s.retired && (!phaseIds || phaseIds.has(s.phaseId)));
   if (!currentPhaseId) return live;
   const mine = live.filter((s) => s.phaseId === currentPhaseId);
   return mine.length > 0 ? mine : live;
@@ -118,7 +119,7 @@ export function todaysLog(logs: SessionLog[], sessionId: string, now: Date): Ses
  * to vanish at midnight, so every Start tapped by mistake would otherwise sit
  * on Today for good.
  */
-const RESUME_WINDOW_MS = 7 * 24 * 3600 * 1000;
+export const RESUME_WINDOW_MS = 7 * 24 * 3600 * 1000;
 const EMPTY_LOG_WINDOW_MS = 24 * 3600 * 1000;
 
 export function resumableLogs(logs: SessionLog[], todaySessions: SessionTemplate[], now: Date): SessionLog[] {
@@ -128,4 +129,39 @@ export function resumableLogs(logs: SessionLog[], todaySessions: SessionTemplate
     .filter((l) => !l.finalizedAt && !l.activityType && !onCards.has(l.id))
     .filter((l) => age(l) <= RESUME_WINDOW_MS && (age(l) <= EMPTY_LOG_WINDOW_MS || l.sets.some((s) => s.completed)))
     .sort((a, b) => new Date(b.loggedAt).getTime() - new Date(a.loggedAt).getTime());
+}
+
+/**
+ * v1.22 (limelog#120) — unfinished workouts that have aged out of the resume
+ * window with at least one set done. Since v1.20 the first done set pushes the
+ * workout, so the cloud, NCC and the user's other devices already count it as
+ * done; on this device it could no longer be reached, finished or discarded.
+ * logStore.finishStaleWorkouts finishes these quietly.
+ */
+export function staleUnfinishedLogs(logs: SessionLog[], now: Date): SessionLog[] {
+  return logs.filter(
+    (l) =>
+      !l.finalizedAt &&
+      !l.activityType &&
+      now.getTime() - new Date(l.loggedAt).getTime() > RESUME_WINDOW_MS &&
+      l.sets.some((s) => s.completed),
+  );
+}
+
+/**
+ * v1.22 (limelog#147) — the workout the Layout pill shows: the newest
+ * unfinished strength workout started within the last 6 hours. Older ones
+ * (begun and forgotten) stay on Today's resume cards, not on every tab.
+ */
+const PILL_WINDOW_MS = 6 * 3600 * 1000;
+
+export function activeWorkoutId(logs: SessionLog[], now: number): string | null {
+  let best: SessionLog | null = null;
+  for (const l of logs) {
+    if (l.finalizedAt || l.activityType) continue;
+    const at = new Date(l.loggedAt).getTime();
+    if (!(now - at <= PILL_WINDOW_MS && at <= now + 60_000)) continue;
+    if (!best || at > new Date(best.loggedAt).getTime()) best = l;
+  }
+  return best?.id ?? null;
 }

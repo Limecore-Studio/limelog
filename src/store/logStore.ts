@@ -6,7 +6,8 @@ import { useProgramStore } from '@/store/programStore';
 import { useNexusStore } from '@/store/nexusStore';
 import { mapSessionLogToNexus } from '@/lib/nexusSync';
 import { enqueue as outboxEnqueue, cancel as outboxCancel } from '@/lib/outbox';
-import { detectNewPRs, currentPR } from '@/lib/prDetection';
+import { detectNewPRs, currentPR, rebuildPRs } from '@/lib/prDetection';
+import { staleUnfinishedLogs } from '@/lib/todaySessions';
 
 interface LogStore {
   sessionLogs: SessionLog[];
@@ -42,7 +43,12 @@ interface LogStore {
       noteSummary: string;
     } | null,
   ) => void;
-  finalizeSession: (logId: string) => void;
+  /** `at` dates the finish (defaults to now); `quiet` skips the PR
+   *  celebration. Both for workouts finished on the user's behalf. */
+  finalizeSession: (logId: string, opts?: { at?: string; quiet?: boolean }) => void;
+  /** v1.22 (limelog#120) — finish unfinished workouts with sets done that have
+   *  aged out of the resume window. Returns how many. */
+  finishStaleWorkouts: (now?: Date) => number;
   unfinalizeSession: (logId: string) => void;
   discardSession: (logId: string) => void;
 
@@ -52,7 +58,9 @@ interface LogStore {
   recoverSessions: (incoming: SessionLog[]) => number;
 
   // Set logging
-  logSet: (logId: string, set: Omit<SetLog, 'id' | 'sessionLogId'>) => void;
+  /** Returns the set that was added (v1.22, limelog#151: a ghost row ticked
+   *  done completes the set it just created). */
+  logSet: (logId: string, set: Omit<SetLog, 'id' | 'sessionLogId'>) => SetLog;
   updateSet: (logId: string, setId: string, updates: Partial<SetLog>) => void;
   deleteSet: (logId: string, setId: string) => void;
   /** v1.15 Item 8 — use `toExerciseId` for one programmed slot in this
@@ -98,9 +106,10 @@ function retractSessionPRs(logId: string): void {
   // An insert still queued is dropped whatever the sync setting.
   const ids = new Set(gone.map((p) => p.id));
   outboxCancel('upsert_exercise_pr', (p) => ids.has(p.id));
-  // Same gate as the push in finalizeSession and the discard tombstone.
+  // v1.22 (limelog#127) — signed in, whatever the sync setting, as for the
+  // discard tombstone: a retraction undoes what may already be upstream.
   const nexus = useNexusStore.getState();
-  if (!nexus.configured || !nexus.syncEnabled) return;
+  if (!nexus.configured || !nexus.userId) return;
   for (const pr of gone) outboxEnqueue('delete_exercise_pr', { id: pr.id });
   nexus.refreshPendingCount();
 }
@@ -207,9 +216,9 @@ export const useLogStore = create<LogStore>((set, get) => ({
     set({ sessionLogs });
   },
 
-  finalizeSession: (logId) => {
+  finalizeSession: (logId, opts) => {
     cancelLivePush(logId);
-    const finalizedAt = new Date().toISOString();
+    const finalizedAt = opts?.at ?? new Date().toISOString();
     const sessionLogs = get().sessionLogs.map((l) =>
       l.id === logId ? { ...l, finalizedAt } : l
     );
@@ -218,8 +227,12 @@ export const useLogStore = create<LogStore>((set, get) => ({
 
     const finalizedLog = sessionLogs.find((l) => l.id === logId);
     if (!finalizedLog) return;
+    // v1.22 (limelog#149): an empty workout finished with nothing added does
+    // not leave a session behind to be offered every week (kept retired, as
+    // this workout names it in History).
+    if (finalizedLog.sessionTemplateId) useProgramStore.getState().releaseEmptyStart(finalizedLog.sessionTemplateId, true);
 
-    const { exercises, activeProgram } = useProgramStore.getState();
+    const { exercises, programs } = useProgramStore.getState();
 
     // v1.6 — Personal Records. Detection is local-first and runs regardless of
     // cloud config: a PR is a PR even offline / signed-out. The celebration
@@ -230,7 +243,7 @@ export const useLogStore = create<LogStore>((set, get) => ({
     if (newPRs.length > 0) {
       const exercisePRs = [...newPRs, ...get().exercisePRs];
       storage.setExercisePRs(exercisePRs);
-      set({ exercisePRs, lastCelebratedPRs: newPRs });
+      set(opts?.quiet ? { exercisePRs } : { exercisePRs, lastCelebratedPRs: newPRs });
     }
 
     // v1.18.1 (LimeLog#75) — stall detection runs here, once per finished
@@ -242,7 +255,9 @@ export const useLogStore = create<LogStore>((set, get) => ({
     const nexus = useNexusStore.getState();
     if (!nexus.configured || !nexus.syncEnabled) return;
 
-    const session = activeProgram?.sessions.find((s) => s.id === finalizedLog.sessionTemplateId);
+    // v1.22 (limelog#127) — from any program, as WorkoutPage does: a workout
+    // resumed after its program was switched or archived went up as 'workout'.
+    const session = programs.flatMap((p) => p.sessions).find((s) => s.id === finalizedLog.sessionTemplateId);
     const payload = mapSessionLogToNexus(finalizedLog, session, exercises);
 
     // v1.2 — route through outbox.enqueue instead of pushOrQueue. The
@@ -273,7 +288,17 @@ export const useLogStore = create<LogStore>((set, get) => ({
     }
     const store = useNexusStore.getState();
     store.refreshPendingCount();
-    store.setLastPushAt(finalizedAt);
+    store.setLastPushAt(new Date().toISOString());
+  },
+
+  // v1.22 (limelog#120) — finished as of when it was started, which is the
+  // moment its in-progress push already gave the cloud row (sessionMoment
+  // falls back to loggedAt), so the workout keeps its day everywhere. Quiet:
+  // a PR found in a week-old workout is stored, not celebrated on app open.
+  finishStaleWorkouts: (now = new Date()) => {
+    const stale = staleUnfinishedLogs(get().sessionLogs, now);
+    for (const l of stale) get().finalizeSession(l.id, { at: l.loggedAt, quiet: true });
+    return stale.length;
   },
 
   unfinalizeSession: (logId) => {
@@ -289,9 +314,12 @@ export const useLogStore = create<LogStore>((set, get) => ({
 
   discardSession: (logId) => {
     cancelLivePush(logId);
+    const templateId = get().sessionLogs.find((l) => l.id === logId)?.sessionTemplateId;
     const sessionLogs = get().sessionLogs.filter((l) => l.id !== logId);
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });
+    // v1.22 (limelog#149): an empty workout's session goes with it.
+    if (templateId) useProgramStore.getState().releaseEmptyStart(templateId, sessionLogs.some((l) => l.sessionTemplateId === templateId));
     retractSessionPRs(logId);
     // v1.7 (BUG-6) — tombstone the discard so recovery-hydrate never resurrects
     // this workout from its still-present cloud row (push-only = no cloud
@@ -306,8 +334,10 @@ export const useLogStore = create<LogStore>((set, get) => ({
     // on any other device's recovery. There is no telling here whether this
     // log ever reached the cloud (Undo clears finalizedAt), so the tombstone
     // is always sent; for a workout that was never pushed it matches no row.
+    // v1.22 (limelog#127) — signed in, whatever the sync setting: a workout
+    // pushed before sync was turned off stayed live upstream otherwise.
     const nexus = useNexusStore.getState();
-    if (nexus.configured && nexus.syncEnabled) {
+    if (nexus.configured && nexus.userId) {
       // v1.20 — an in-progress push still queued would only be deleted again.
       outboxCancel('upsert_workout_session', (p) => p.sessionId === logId);
       outboxEnqueue('delete_workout_session', { id: logId });
@@ -331,13 +361,15 @@ export const useLogStore = create<LogStore>((set, get) => ({
     const byId = new Map(incoming.map((l) => [l.id, { ...l, origin: 'cloud' as const }]));
     let changed = 0;
     const kept: SessionLog[] = [];
+    // Cloud workouts removed or replaced here: their PR rows go with them.
+    const stale = new Set<string>();
     for (const l of get().sessionLogs) {
       const theirs = byId.get(l.id);
       byId.delete(l.id);
       if (l.origin !== 'cloud' || !l.finalizedAt) { kept.push(l); continue; }
-      if (!theirs) { changed++; continue; }
+      if (!theirs) { changed++; stale.add(l.id); continue; }
       if (sameLog(l, theirs)) kept.push(l);
-      else { kept.push(theirs); changed++; }
+      else { kept.push(theirs); changed++; stale.add(l.id); }
     }
     const toAdd = [...byId.values()].filter((l) => !tombstoned.has(l.id));
     changed += toAdd.length;
@@ -349,6 +381,24 @@ export const useLogStore = create<LogStore>((set, get) => ({
     );
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });
+    // v1.22 (limelog#119) — workouts that came from the cloud get their PRs,
+    // so the next workout is measured against the real history. Stored only:
+    // not celebrated, and not pushed (the cloud has its own rows for them, and
+    // a cloud workout is finished, undone or discarded on the device that made
+    // it, which retracts its own rows). A cloud workout removed or changed
+    // here drops its local rows, and a changed one is detected again.
+    if (toAdd.length > 0 || stale.size > 0) {
+      const { exercises } = useProgramStore.getState();
+      const nameOf = (id: string) =>
+        exercises.find((e) => e.id === id)?.name ?? (id.startsWith('rec:') ? id.slice(4).replace(/-/g, ' ') : 'Exercise');
+      const base = get().exercisePRs.filter((p) => !stale.has(p.sessionId));
+      const rebuilt = rebuildPRs(sessionLogs, base, nameOf, generateId);
+      if (rebuilt.length > 0 || base.length !== get().exercisePRs.length) {
+        const exercisePRs = [...rebuilt, ...base];
+        storage.setExercisePRs(exercisePRs);
+        set({ exercisePRs });
+      }
+    }
     return changed;
   },
 
@@ -360,6 +410,7 @@ export const useLogStore = create<LogStore>((set, get) => ({
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });
     scheduleLivePush(logId);
+    return newSet;
   },
 
   updateSet: (logId, setId, updates) => {

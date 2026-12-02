@@ -53,6 +53,13 @@
     "personalRecord": "Record personnel"
   },
   "auth": {
+    "nexusErr": {
+      "unavailable": "Nexus Command Center n’est pas installé ou est injoignable.",
+      "noSession": "Connectez-vous d’abord à Nexus Command Center, puis réessayez.",
+      "failed": "La connexion via Nexus a échoué. Connectez-vous normalement.",
+      "offline": "La connexion via Nexus nécessite une connexion réseau.",
+      "timedOut": "La connexion via Nexus a expiré. Vérifiez la connexion et réessayez."
+    },
     "tagline": "FORCE PÉRIODISÉE · CONCENTRATION",
     "titleGetStarted": "Commencer",
     "titleSignInEmail": "Se connecter par e-mail",
@@ -83,7 +90,6 @@
     "nexusOtherRemove": "Si vous continuez avec ce compte, ces données seront supprimées de cet appareil. Reconnectez-vous au compte d'origine pour les conserver.",
     "nexusOtherConfirm": "Changer de compte",
     "notConfigured": "Supabase non configuré — connexion indisponible. Touchez Continuer en invité pour utiliser l'app en local.",
-    "errNexus": "Impossible d'hériter de la session Nexus.",
     "errInvalidCredentials": "E-mail ou mot de passe incorrect.",
     "errAlreadyRegistered": "Un compte existe déjà pour cet e-mail. Essayez de vous connecter.",
     "errWeakPassword": "Choisissez un mot de passe plus fort.",
@@ -173,6 +179,19 @@
     "ormCaption": "{{unit}} — 1RM estimé, meilleur par séance"
   },
   "today": {
+    "emptyWorkout": "Commencer une séance vide",
+    "emptyWorkoutName": "Séance",
+    "emptyProgramName": "Mon entraînement",
+    "starterTitle": "Commencez à vous entraîner aujourd’hui",
+    "starterBody": "Choisissez un programme corps entier prêt (trois jours par semaine avec les mouvements de base) ou créez le vôtre. Vous pourrez tout modifier ensuite.",
+    "starterUse": "Utiliser le programme corps entier",
+    "starterOwn": "Créer le mien",
+    "starterProgramName": "Départ corps entier",
+    "starterProgramDesc": "Trois séances corps entier par semaine avec les mouvements de base.",
+    "starterPhaseName": "Base",
+    "starterDayA": "Corps entier A",
+    "starterDayB": "Corps entier B",
+    "starterDayC": "Corps entier C",
     "noProgramTitle": "Aucun programme actif",
     "noProgramBody": "Crée un programme dans l'onglet Programme pour commencer.",
     "goToPrograms": "Aller aux programmes",
@@ -208,6 +227,7 @@
     "resumeWorkout": "Reprendre la séance"
   },
   "settings": {
+    "exportInterrupted": "L’export a été interrompu car Android a fermé LimeLog pendant que le sélecteur de fichiers était ouvert. Rien n’a été enregistré. Touchez à nouveau Exporter.",
     "errorReports": "Envoyer les rapports d’erreur",
     "errorReportsSub": "Désactivé par défaut · compte requis",
     "errorReportsNote": "Quand l’app rencontre une erreur dont elle ne peut se remettre, elle nous envoie l’erreur, l’endroit de notre code, la version de l’app et d’Android ou du navigateur, et l’écran ouvert. Jamais ce que vous avez saisi. Conservés 90 jours.",
@@ -217,7 +237,6 @@
     "aiOff": "Désactivé",
     "aiFeaturesOnSub": "Bilan IA activé — la note que vous écrivez après la séance est envoyée à Google Gemini.",
     "aiFeaturesOffSub": "Bilan IA désactivé — rien n'est envoyé à Google. Évaluez la fatigue avec les points ci-dessus.",
-    "aiTrainingNote": "Google l'exécute sur son offre gratuite : ce que vous envoyez peut servir à entraîner ses futurs modèles. Laissez désactivé si cela ne vous convient pas.",
     "privacyPolicy": "Politique de confidentialité",
     "yourData": "Vos données",
     "yourDataNote": "Emportez une copie de tout, ou effacez-le. Un seul compte couvre LimeLog, Nexus Command Center et StudyDesk.",
@@ -247,6 +266,14 @@
     "fdroidCheckNote": "Une fois par jour, LimeLog demande à f-droid.org quelle est la version la plus récente. Rien vous concernant n’est envoyé. Désactivée, la requête n’est plus envoyée du tout."
   },
   "body": {
+    "savePhotoCopy": "Enregistrer une copie de la photo du {{date}}",
+    "photoCopySaved": "{{name}} enregistré",
+    "photoCopyFailed": "La copie n’a pas pu être enregistrée.",
+    "photoFullTitle": "Stockage des photos plein",
+    "photoFullConfirm": "Cet appareil conserve jusqu’à 30 photos de progression. En prendre une nouvelle supprime la plus ancienne, du {{date}}. Pour la garder, annulez et enregistrez-en d’abord une copie.",
+    "photoFullContinue": "Supprimer la plus ancienne et continuer",
+    "photoRestored": "Votre photo de progression du {{date}} a été enregistrée.",
+    "photoRestoreFailed": "La photo de progression que vous venez de prendre n’a pas pu être enregistrée. Reprenez-la.",
     "title": "Corps",
     "subtitle": "Poids, mensurations & photos de progression",
     "currentWeight": "Poids actuel",
@@ -319,6 +346,8 @@
     }
   },
   "program": {
+    "defaultPhaseName": "Base",
+    "renameSession": "Renommer la séance",
     "title": "Programmes",
     "new": "Nouveau",
     "back": "Programmes",
@@ -369,9 +398,12 @@
     "sessions_many": "{{count}} séances",
     "exercises_many": "{{count}} exercices",
     "deactivate": "Désactiver",
-    "deletePhaseConfirm": "Supprimer la phase « {{name}} » et ses séances ? Les entraînements terminés restent dans Progrès."
+    "deletePhaseConfirm": "Supprimer la phase « {{name}} » et ses séances ? Les entraînements terminés restent dans Progrès.",
+    "deleteSessionConfirm": "Supprimer la séance « {{name}} » ? Les séances terminées restent dans Progression."
   },
   "library": {
+    "deleteConfirm": "Retirer « {{name}} » de votre bibliothèque ?",
+    "deleteInUseConfirm": "Retirer « {{name}} » de votre bibliothèque ? Il est utilisé dans votre programme ou des séances passées : il y reste, ainsi que dans Progression. Il ne sera simplement plus proposé.",
     "title": "Bibliothèque d'exercices",
     "inLibrary_one": "{{count}} exercice dans votre bibliothèque",
     "inLibrary_other": "{{count}} exercices dans votre bibliothèque",
@@ -481,6 +513,14 @@
     "restrictExercises": "Restreindre des exercices précis"
   },
   "log": {
+    "restNotifTitle": "Repos · {{name}}",
+    "restNotifSkip": "Passer",
+    "restNotifPlus30": "+30 s",
+    "addExercise": "Ajouter un exercice",
+    "emptyWorkoutHint": "Ajoutez les exercices du jour. Ils restent dans cette séance pour la prochaine fois.",
+    "prBadge": "RP",
+    "pillReturn": "Revenir à la séance",
+    "pillRest": "Repos {{time}}",
     "override": "Passer outre",
     "swap": "Remplacer",
     "swapAria": "Remplacer {{name}} pour cette séance",
@@ -682,5 +722,16 @@
     "body": "En cas de problème, LimeLog peut nous envoyer les détails techniques : la version de l’app, l’erreur et l’écran où elle s’est produite. Jamais ce que vous saisissez. Vous pouvez changer cela dans les Réglages.",
     "yes": "Oui, envoyer",
     "notNow": "Pas maintenant"
+  },
+  "guestData": {
+    "title": "Enregistré sans compte",
+    "body": "Cet appareil contient des séances ou des mesures enregistrées en mode invité. Les ajouter à {{email}} ? Elles seront ensuite synchronisées avec ce compte.",
+    "thisAccount": "ce compte",
+    "counts": "Séances : {{workouts}} · Mesures corporelles : {{measurements}} · Photos de progression : {{photos}}",
+    "keep": "Ajouter à mon compte",
+    "notMine": "Ne pas ajouter",
+    "removeTitle": "Supprimer les données invité ?",
+    "removeBody": "Les séances, mesures et photos enregistrées en mode invité seront supprimées de cet appareil. Action irréversible.",
+    "removeFailed": "Une partie des données invité n’a pas pu être supprimée. Rien n’a été ajouté à votre compte. Réessayez."
   }
 }
