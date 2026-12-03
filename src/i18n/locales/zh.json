@@ -238,7 +238,7 @@
     "exportFailed": "导出失败：{{msg}}",
     "deleteAccount": "删除我的账户",
     "deletingAccount": "正在删除…",
-    "deleteAccountNote": "立即且不可逆地抹除你的账户及其全部数据，涵盖三款应用。没有恢复期。",
+    "deleteAccountNote": "不可逆地抹除你的账户及其全部数据，涵盖三款应用。输入密码可立即删除；否则 7 天后删除，并通过电子邮件发送取消链接。",
     "deleteAccountConfirm1": "删除你的账户及其中所有内容？此操作无法撤销。",
     "deleteAccountConfirm2": "最后确认 — 这同时会抹除你的 Nexus Command Center 和 StudyDesk 数据。继续吗？",
     "deleteAccountFailed": "删除失败：{{msg}}",

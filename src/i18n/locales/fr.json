@@ -245,7 +245,7 @@
     "exportFailed": "Échec de l'export : {{msg}}",
     "deleteAccount": "Supprimer mon compte",
     "deletingAccount": "Suppression…",
-    "deleteAccountNote": "Efface votre compte et toutes ses données, dans les trois applications, immédiatement et irréversiblement. Aucun délai de récupération.",
+    "deleteAccountNote": "Efface votre compte et toutes ses données, dans les trois applications, de façon irréversible. Avec votre mot de passe, c’est immédiat ; sinon, après 7 jours, avec un lien d’annulation envoyé par e-mail.",
     "deleteAccountConfirm1": "Supprimer votre compte et tout son contenu ? C'est irréversible.",
     "deleteAccountConfirm2": "Dernière vérification — cela efface aussi vos données Nexus Command Center et StudyDesk. Continuer ?",
     "deleteAccountFailed": "Échec de la suppression : {{msg}}",

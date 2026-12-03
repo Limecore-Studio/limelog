@@ -241,7 +241,7 @@
     "exportFailed": "Export failed: {{msg}}",
     "deleteAccount": "Delete my account",
     "deletingAccount": "Deleting…",
-    "deleteAccountNote": "Erases your account and all its data, in all three apps, immediately and irreversibly. There is no recovery window.",
+    "deleteAccountNote": "Erases your account and all its data, in all three apps, irreversibly. With your password it happens at once; otherwise after 7 days, with an emailed link to cancel.",
     "deleteAccountConfirm1": "Delete your account and everything in it? This cannot be undone.",
     "deleteAccountConfirm2": "Last check — this also erases your Nexus Command Center and StudyDesk data. Continue?",
     "deleteAccountFailed": "Deletion failed: {{msg}}",

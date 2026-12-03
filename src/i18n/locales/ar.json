@@ -257,7 +257,7 @@
     "exportFailed": "فشل التصدير: {{msg}}",
     "deleteAccount": "حذف حسابي",
     "deletingAccount": "جارٍ الحذف…",
-    "deleteAccountNote": "يمحو حسابك وكل بياناته في التطبيقات الثلاثة فورًا وبلا رجعة. لا توجد مهلة للاسترجاع.",
+    "deleteAccountNote": "يمحو حسابك وكل بياناته في التطبيقات الثلاثة بلا رجعة. بكلمة المرور يتم ذلك فورًا؛ وإلا فبعد 7 أيام، مع رابط للإلغاء يُرسل عبر البريد الإلكتروني.",
     "deleteAccountConfirm1": "حذف حسابك وكل ما فيه؟ لا يمكن التراجع عن هذا.",
     "deleteAccountConfirm2": "تأكيد أخير — سيمحو هذا أيضًا بيانات Nexus Command Center وStudyDesk. المتابعة؟",
     "deleteAccountFailed": "فشل الحذف: {{msg}}",

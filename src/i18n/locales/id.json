@@ -237,7 +237,7 @@
     "exportFailed": "Ekspor gagal: {{msg}}",
     "deleteAccount": "Hapus akun saya",
     "deletingAccount": "Menghapus…",
-    "deleteAccountNote": "Menghapus akun Anda dan seluruh datanya, di ketiga aplikasi, secara langsung dan permanen. Tidak ada masa pemulihan.",
+    "deleteAccountNote": "Menghapus akun Anda dan seluruh datanya, di ketiga aplikasi, secara permanen. Dengan kata sandi, langsung terjadi; jika tidak, setelah 7 hari, dengan tautan pembatalan lewat email.",
     "deleteAccountConfirm1": "Hapus akun Anda beserta seluruh isinya? Tindakan ini tidak dapat dibatalkan.",
     "deleteAccountConfirm2": "Pemeriksaan terakhir — ini juga menghapus data Nexus Command Center dan StudyDesk Anda. Lanjutkan?",
     "deleteAccountFailed": "Penghapusan gagal: {{msg}}",

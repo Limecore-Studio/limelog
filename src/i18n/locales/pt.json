@@ -245,7 +245,7 @@
     "exportFailed": "Falha na exportação: {{msg}}",
     "deleteAccount": "Excluir minha conta",
     "deletingAccount": "Excluindo…",
-    "deleteAccountNote": "Apaga sua conta e todos os dados dela, nos três aplicativos, de forma imediata e irreversível. Não há período de recuperação.",
+    "deleteAccountNote": "Apaga sua conta e todos os dados dela, nos três aplicativos, de forma irreversível. Com sua senha é imediato; caso contrário, após 7 dias, com um link por e-mail para cancelar.",
     "deleteAccountConfirm1": "Excluir sua conta e tudo o que há nela? Isso não pode ser desfeito.",
     "deleteAccountConfirm2": "Última verificação — isso também apaga seus dados do Nexus Command Center e do StudyDesk. Continuar?",
     "deleteAccountFailed": "Falha na exclusão: {{msg}}",

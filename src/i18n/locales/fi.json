@@ -241,7 +241,7 @@
     "exportFailed": "Vienti epäonnistui: {{msg}}",
     "deleteAccount": "Poista tilini",
     "deletingAccount": "Poistetaan…",
-    "deleteAccountNote": "Poistaa tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta välittömästi ja peruuttamattomasti. Palautusaikaa ei ole.",
+    "deleteAccountNote": "Poistaa tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta peruuttamattomasti. Salasanalla poisto tapahtuu heti, muuten 7 päivän päästä, ja sähköpostiin tulee linkki perumista varten.",
     "deleteAccountConfirm1": "Poistetaanko tilisi ja kaikki sen sisältö? Tätä ei voi perua.",
     "deleteAccountConfirm2": "Viimeinen varmistus — tämä poistaa myös Nexus Command Center- ja StudyDesk-tietosi. Jatketaanko?",
     "deleteAccountFailed": "Poisto epäonnistui: {{msg}}",
