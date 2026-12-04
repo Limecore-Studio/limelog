@@ -414,15 +414,16 @@ export function wipeAllLocalData(): void {
  *   - 'none': an account exists but there is no usable session. Nothing was
  *     deleted, here or on the server; the caller says so.
  *
- * v1.23 (limecore#136) — the request says `v: 2`. The function erases at once
- * only when this session's newest sign-in is under ten minutes old (the
- * caller re-checks the password first: reauthWithPassword). Any other request
- * is recorded as a deletion that runs after 7 days, with a cancel link
- * emailed to the account address, and answers `{ scheduled: true }`:
- *   - 'scheduled': the account goes in 7 days. The device is cleared and the
- *     session removed exactly as for 'account'; the caller says when.
+ * v1.23 (limecore#136, CTO design of 2026-12-04) — no request erases at
+ * once any more. The function records a `pending_deletions` row, emails the
+ * account address a notice (no link), and answers
+ * `{ scheduled: true, erase_after }`. Signing in to any of the three apps
+ * within those 7 days shows a Cancel banner (pendingDeletion.ts). So a stolen
+ * token can no longer erase an account outright. The body still says `v: 2`.
+ *   - 'scheduled': the account goes at `eraseAfter`. The device is cleared
+ *     and the session removed exactly as for 'account'; the caller says when.
  */
-export type DeleteResult = { deleted: 'local' | 'account' | 'scheduled' | 'none' };
+export type DeleteResult = { deleted: 'local' | 'account' | 'scheduled' | 'none'; eraseAfter?: string };
 
 /** limecore#124: how long the delete waits for the session before refusing. */
 export const SESSION_TIMEOUT_MS = 8000;
@@ -499,9 +500,11 @@ export async function deleteAccount({
     body: { confirm: true, v: 2 },
   });
   if (error) throw new Error(error.message || 'Account deletion failed');
-  // A function from before limecore#136 ignores `v` and erases at once; it
-  // never says `scheduled`, so that still reads as 'account'.
-  const scheduled = !!data && typeof data === 'object' && (data as { scheduled?: unknown }).scheduled === true;
+  // A function from before limecore#136 erases at once and never says
+  // `scheduled`, so that still reads as 'account'.
+  const answer = (data && typeof data === 'object' ? data : {}) as { scheduled?: unknown; erase_after?: unknown };
+  const scheduled = answer.scheduled === true;
+  const eraseAfter = typeof answer.erase_after === 'string' ? answer.erase_after : undefined;
 
   // Local scope: the user is gone on the server, so there is nothing to ask it,
   // and a global sign-out that fails there leaves the session in storage.
@@ -512,37 +515,6 @@ export async function deleteAccount({
   }
   await clearStoredSession();
   await clearAll(session.user.id);
-  return { deleted: scheduled ? 'scheduled' : 'account' };
+  return scheduled ? { deleted: 'scheduled', ...(eraseAfter ? { eraseAfter } : {}) } : { deleted: 'account' };
 }
 
-/**
- * v1.23 (limecore#136) — how this account can prove, right before a delete,
- * that the person holding the phone is its owner. 'password' for an account
- * that signs in with email and password (the providers test ChangeEmail.tsx
- * uses); 'none' otherwise (a Google-only account): its delete is the 7-day
- * one, with the emailed cancel link. A Google re-check is limelog#192.
- */
-export async function reauthMethod(): Promise<'password' | 'none'> {
-  if (!isNexusConfigured) return 'none';
-  const u = (await supabase.auth.getSession()).data.session?.user;
-  if (!u?.email || u.is_anonymous) return 'none';
-  const providers = (u.app_metadata?.providers as string[] | undefined) ?? [u.app_metadata?.provider];
-  return providers.includes('email') ? 'password' : 'none';
-}
-
-/**
- * v1.23 (limecore#136) — sign in again with the password, for a fresh
- * sign-in time on this session (the `amr` timestamp the function checks).
- * Always the signed-in account's own address: the dialog asks only for the
- * password, so this can never switch accounts. Throws the auth error (the
- * caller translates it); on success the session now holds the new tokens.
- */
-export async function reauthWithPassword(password: string): Promise<void> {
-  const u = (await supabase.auth.getSession()).data.session?.user;
-  if (!u?.email) throw new Error('Not signed in');
-  const { withCaptcha } = await import('./captcha');
-  const { data, error } = await withCaptcha((captchaToken) =>
-    supabase.auth.signInWithPassword({ email: u.email!, password, options: { captchaToken } }));
-  if (error) throw error;
-  if (data.user?.id !== u.id) throw new Error('Signed in as a different account');
-}

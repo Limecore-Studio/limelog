@@ -1,0 +1,22 @@
+/* PendingDeletionBanner (limecore#136) — the ref-card look, but at the top:
+   the consent cards use the bottom corner, and this one must not hide under
+   them or hide them. */
+
+.ref-card.pdl-card {
+  top: calc(12px + env(safe-area-inset-top, 0px));
+  bottom: auto;
+  z-index: 70;
+  border-color: var(--danger, #e5484d);
+}
+
+@media (min-width: 640px) {
+  .ref-card.pdl-card { top: calc(20px + env(safe-area-inset-top, 0px)); bottom: auto; }
+}
+
+.pdl-cancel { font-weight: 600; }
+
+.pdl-error {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--danger, #e5484d);
+}

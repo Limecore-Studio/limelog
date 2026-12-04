@@ -1,4 +1,4 @@
-import { useRef, useState, useSyncExternalStore } from 'react';
+import { useState, useSyncExternalStore } from 'react';
 import { useTranslation } from 'react-i18next';
 import { setErrorReportsEnabled, useErrorReportsEnabled } from '@/lib/errorReports';
 import { setLanguage, SUPPORTED_LANGS, LANGUAGE_NAMES, type Lang } from '@/i18n';
@@ -12,13 +12,13 @@ import { FeedbackCard } from '@/components/FeedbackCard';
 import { ThemeCard } from '@/components/ThemeCard';
 import { AiKeySettings } from '@/components/AiKeySettings';
 import { HealthConsentField } from '@/components/HealthConsentField';
-import { DeleteReauth, type ReauthChoice } from '@/components/DeleteReauth';
 import { ShieldAlert } from 'lucide-react';
 import { useConfirm } from '@/components/confirmContext';
 import { downloadExport, deleteAccount, wipeAllLocalData } from '@/lib/dataRights';
 // v1.21.1 (limecore#102): auth.deleteNeedsSignIn / auth.deleteGuestErased live
 // in the on-demand strings, not the startup en.json.
 import '@/i18n/passwordStrings';
+import { formatEraseDate } from '@/lib/pendingDeletion';
 import { supabase, isNexusConfigured } from '@/lib/supabase';
 import { Capacitor } from '@capacitor/core';
 import { setUpdateCheckEnabled, useFdroidUpdate } from '@/lib/fdroidUpdate';
@@ -97,10 +97,6 @@ export function ProfilePage() {
   const [showInjuryForm, setShowInjuryForm] = useState(false);
   const [nameVal, setNameVal] = useState(profile.name);
   const [deleting, setDeleting] = useState(false);
-  // v1.23 (limecore#136): the re-check before a delete, open while set.
-  const [reauthOpen, setReauthOpen] = useState(false);
-  const reauthResolve = useRef<((c: ReauthChoice) => void) | null>(null);
-  const signedIn = useNexusStore((s) => !!s.userId);
   const [dataMsg, setDataMsg] = useState<string | null>(null);
 
   // ── GDPR Art. 20 — portability ──────────────────────────────────────────
@@ -124,28 +120,17 @@ export function ProfilePage() {
   };
 
   // ── GDPR Art. 17 — erasure ──────────────────────────────────────────────
-  // Two confirmations, because this is irreversible and one account spans all
-  // three apps — which the second confirmation says explicitly.
-  // v1.23 (limecore#136): then, signed in, the password re-check
-  // (DeleteReauth). Without it the server schedules the deletion for 7 days
-  // and emails a cancel link. A guest has no account and skips it.
-  const askReauth = () => new Promise<ReauthChoice>((resolve) => {
-    reauthResolve.current = resolve;
-    setReauthOpen(true);
-  });
-  const onReauthDone = (choice: ReauthChoice) => {
-    setReauthOpen(false);
-    reauthResolve.current?.(choice);
-    reauthResolve.current = null;
-  };
+  // Two confirmations, because the erasure cannot be undone once it runs and
+  // one account spans all three apps — which the second confirmation says.
+  // v1.23 (limecore#136): an account is erased after 7 days, not at once;
+  // signing in within them offers Cancel (PendingDeletionBanner).
   const onDeleteAccount = async () => {
     if (!(await confirm({ message: t('settings.deleteAccountConfirm1') }))) return;
     if (!(await confirm({ message: t('settings.deleteAccountConfirm2') }))) return;
-    if (signedIn && isNexusConfigured && !(await askReauth())) return;
     setDataMsg(null);
     setDeleting(true);
     try {
-      const { deleted } = await deleteAccount({
+      const { deleted, eraseAfter } = await deleteAccount({
         clearLocal: async () => {
           wipeAllLocalData();
         },
@@ -160,8 +145,9 @@ export function ProfilePage() {
       if (deleted === 'scheduled') {
         // limecore#136: the server holds the deletion for 7 days. The device
         // is already cleared and signed out, as for an immediate delete.
+        const date = formatEraseDate(eraseAfter, i18n.language);
         await confirm({
-          message: t('auth.deleteScheduled'),
+          message: date ? t('auth.deleteScheduled', { date }) : t('auth.deleteScheduledSoon'),
           confirmLabel: t('common.continue'),
           destructive: false,
           notice: true,
@@ -347,7 +333,6 @@ export function ProfilePage() {
               {t('settings.deleteAccountNote')}
             </div>
             {dataMsg && <div className="settings-data-msg">{dataMsg}</div>}
-            {reauthOpen && <DeleteReauth onDone={onReauthDone} />}
           </Card>
 
           {/* Support — a link out, nothing more. It used to say "no
