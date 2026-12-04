@@ -134,6 +134,31 @@ describe('deleteAccount', () => {
     expect(clearLocal).toHaveBeenCalledTimes(1);
   });
 
+  // v1.23 (limecore#136) — every request is scheduled for 7 days now.
+  it('sends confirm with v: 2', async () => {
+    h.getSession.mockResolvedValue({ data: { session: SESSION }, error: null });
+    h.invoke.mockResolvedValue({ data: null, error: null });
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'account' });
+    expect(h.invoke).toHaveBeenCalledWith('delete-account', { body: { confirm: true, v: 2 } });
+  });
+
+  it('a scheduled answer clears the device, signs out and carries erase_after', async () => {
+    localStorage.setItem('limelog.dataOwner', 'user-1');
+    h.getSession.mockResolvedValue({ data: { session: SESSION }, error: null });
+    h.invoke.mockResolvedValue({ data: { scheduled: true, erase_after: '2026-12-11T08:00:00Z' }, error: null });
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'scheduled', eraseAfter: '2026-12-11T08:00:00Z' });
+    expect(h.signOut).toHaveBeenCalledWith({ scope: 'local' });
+    expect(h.clearStored).toHaveBeenCalled();
+    expect(clearLocal).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem('limelog.dataOwner')).toBeNull();
+  });
+
+  it('scheduled without a date still reads as scheduled', async () => {
+    h.getSession.mockResolvedValue({ data: { session: SESSION }, error: null });
+    h.invoke.mockResolvedValue({ data: { scheduled: true }, error: null });
+    expect(await deleteAccount({ clearLocal })).toEqual({ deleted: 'scheduled' });
+  });
+
   it('a failed function call throws and wipes nothing', async () => {
     h.getSession.mockResolvedValue({ data: { session: SESSION }, error: null });
     h.invoke.mockResolvedValue({ error: { message: 'boom' } });

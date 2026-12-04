@@ -18,6 +18,7 @@ import { downloadExport, deleteAccount, wipeAllLocalData } from '@/lib/dataRight
 // v1.21.1 (limecore#102): auth.deleteNeedsSignIn / auth.deleteGuestErased live
 // in the on-demand strings, not the startup en.json.
 import '@/i18n/passwordStrings';
+import { formatEraseDate } from '@/lib/pendingDeletion';
 import { supabase, isNexusConfigured } from '@/lib/supabase';
 import { Capacitor } from '@capacitor/core';
 import { setUpdateCheckEnabled, useFdroidUpdate } from '@/lib/fdroidUpdate';
@@ -119,16 +120,17 @@ export function ProfilePage() {
   };
 
   // ── GDPR Art. 17 — erasure ──────────────────────────────────────────────
-  // Two confirmations, because this is irreversible, there is no recovery
-  // window, and one account spans all three apps — which the second
-  // confirmation says explicitly.
+  // Two confirmations, because the erasure cannot be undone once it runs and
+  // one account spans all three apps — which the second confirmation says.
+  // v1.23 (limecore#136): an account is erased after 7 days, not at once;
+  // signing in within them offers Cancel (PendingDeletionBanner).
   const onDeleteAccount = async () => {
     if (!(await confirm({ message: t('settings.deleteAccountConfirm1') }))) return;
     if (!(await confirm({ message: t('settings.deleteAccountConfirm2') }))) return;
     setDataMsg(null);
     setDeleting(true);
     try {
-      const { deleted } = await deleteAccount({
+      const { deleted, eraseAfter } = await deleteAccount({
         clearLocal: async () => {
           wipeAllLocalData();
         },
@@ -139,6 +141,17 @@ export function ProfilePage() {
         setDataMsg(t('auth.deleteNeedsSignIn'));
         setDeleting(false);
         return;
+      }
+      if (deleted === 'scheduled') {
+        // limecore#136: the server holds the deletion for 7 days. The device
+        // is already cleared and signed out, as for an immediate delete.
+        const date = formatEraseDate(eraseAfter, i18n.language);
+        await confirm({
+          message: date ? t('auth.deleteScheduled', { date }) : t('auth.deleteScheduledSoon'),
+          confirmLabel: t('common.continue'),
+          destructive: false,
+          notice: true,
+        });
       }
       if (deleted === 'local') {
         // A guest: the device was erased, and there was no account.
