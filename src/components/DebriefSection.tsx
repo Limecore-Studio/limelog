@@ -77,7 +77,7 @@ export function DebriefSection({ logId }: { logId: string }) {
   return (
     <div className="debrief">
       <span className="debrief__label">
-        {t('debrief.title')} <span className="debrief__ai">AI</span>
+        {t('debrief.title')} <span className="debrief__ai">{t('debrief.aiBadge')}</span>
       </span>
       <textarea
         className="debrief__input"
@@ -102,16 +102,16 @@ export function DebriefSection({ logId }: { logId: string }) {
           onClick={analyse}
           disabled={!text.trim() || analysing}
         >
-          {analysing ? 'Analysing…' : '✦ Analyse'}
+          {analysing ? t('debrief.analysing') : `✦ ${t('debrief.analyse')}`}
         </button>
       )}
 
       {result && (
         <div className="debrief__result">
-          {result.rpe != null && <span className="debrief__chip debrief__chip--rpe">RPE {result.rpe}</span>}
+          {result.rpe != null && <span className="debrief__chip debrief__chip--rpe">{t('log.colRpe')} {result.rpe}</span>}
           {result.mood && (
             <span className="debrief__chip debrief__chip--mood">
-              {MOOD_EMOJI[result.mood]} {result.mood}
+              {MOOD_EMOJI[result.mood]} {t(`debrief.mood.${result.mood}`)}
             </span>
           )}
           {result.painFlags.map((p) => (

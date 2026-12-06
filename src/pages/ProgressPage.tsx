@@ -14,7 +14,17 @@ import { bestEstimateForExercise } from '@/utils/oneRepMax';
 import { strengthToBodyweight } from '@/lib/bodyMetricsAnalysis';
 import { sessionMoment } from '@/lib/sessionMoment';
 import { BarChart2, TrendingUp, Zap } from 'lucide-react';
+import { formatNumber } from '@/utils/numberFormat';
+import type { JumpCondition } from '@/types/logging';
 import './ProgressPage.css';
+
+// LimeLog#196: the stored condition is an identifier ('post_session'), not a
+// label. Same keys as the log form (JumpLogModal).
+const JUMP_CONDITION_KEY: Record<JumpCondition, string> = {
+  fresh: 'jump.condFresh',
+  morning: 'jump.condMorning',
+  post_session: 'jump.condPost',
+};
 
 // v1.3 — the Body tab was promoted to its own /body page (BUG-19); ProgressPage
 // keeps the training-analytics tabs only.
@@ -163,13 +173,13 @@ export function ProgressPage() {
                       <div key={row.ex.id} className="progress-orm-row">
                         <span className="progress-orm-row__name">{row.ex.name}</span>
                         <span className="progress-orm-row__value">
-                          {display} {unit}
+                          {formatNumber(display)} {unit}
                           {ratio != null && (
                             <span
                               className="progress-orm-row__ratio"
                               title={t('progress.strengthRatio')}
                             >
-                              {' '}· {ratio.toFixed(2)}× BW
+                              {' '}· {t('progress.bwRatio', { ratio: formatNumber(ratio, 2, true) })}
                             </span>
                           )}
                         </span>
@@ -190,7 +200,7 @@ export function ProgressPage() {
       <TabPanel tabKey="jump" activeKey={activeTab}>
         <>
           <div className="progress-jump-header">
-            <span className="progress-jump-header__count">{jumpLogs.length} entries</span>
+            <span className="progress-jump-header__count">{t('progress.jumpEntries', { count: jumpLogs.length })}</span>
             <Button size="sm" variant="primary" onClick={() => setShowJumpModal(true)}>
               <Zap size={13} aria-hidden="true" /> {t('progress.logJump')}
             </Button>
@@ -203,8 +213,8 @@ export function ProgressPage() {
               <Card key={j.id} padding="sm">
                 <div className="jump-entry">
                   <div>
-                    <span className="jump-entry__height">{j.heightCm} cm</span>
-                    <span className="jump-entry__condition">{j.condition.replace('_', ' ')}</span>
+                    <span className="jump-entry__height">{formatNumber(j.heightCm)} cm</span>
+                    <span className="jump-entry__condition">{t(JUMP_CONDITION_KEY[j.condition])}</span>
                   </div>
                   <span className="jump-entry__date">{formatDate(j.loggedAt)}</span>
                 </div>
@@ -251,10 +261,10 @@ export function ProgressPage() {
                           )}
                         </>
                       ) : (
-                        <span className="history-entry__sets">{totalSets} sets</span>
+                        <span className="history-entry__sets">{t('progress.setsCount', { count: totalSets })}</span>
                       )}
                       {l.perceivedFatigue !== null && (
-                        <span className="history-entry__fatigue">RPE {l.perceivedFatigue}</span>
+                        <span className="history-entry__fatigue">{t('log.colRpe')} {l.perceivedFatigue}</span>
                       )}
                     </div>
                   </div>

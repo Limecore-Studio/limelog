@@ -16,6 +16,8 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PHOTO_DATE_KEY } from '@/lib/restoredResult';
 import { useTranslation } from 'react-i18next';
+import { formatNumber } from '@/utils/numberFormat';
+import { formatDayKey } from '@/utils/helpers';
 import { Capacitor } from '@capacitor/core';
 import {
   Camera as CapacitorCamera,
@@ -402,7 +404,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
   const useNativeCapture = Capacitor.isNativePlatform();
 
   async function handlePhotoDelete(p: ProgressPhoto) {
-    if (!(await confirm({ message: t('body.deletePhotoConfirm', { date: p.date }) }))) return;
+    if (!(await confirm({ message: t('body.deletePhotoConfirm', { date: formatDayKey(p.date) }) }))) return;
     // v1.18.1 (LimeLog#82) — the delete rewrites the photo index, which can
     // throw (a PhotoError); it escaped the click handler unseen.
     try {
@@ -605,8 +607,8 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
             >
               {trend30.deltaKg > 0 ? '+' : ''}
               {isImperial
-                ? `${kgToLb(trend30.deltaKg).toFixed(1)} lb`
-                : `${trend30.deltaKg.toFixed(1)} kg`}{' '}
+                ? `${formatNumber(kgToLb(trend30.deltaKg), 1, true)} lb`
+                : `${formatNumber(trend30.deltaKg, 1, true)} kg`}{' '}
               {t('body.overDays', { days: trend30.days })}
             </span>
           )}
@@ -628,7 +630,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
           <div className="body-metrics-list">
             {sorted.slice(0, 10).map((row) => (
               <div key={row.id} className="body-metrics-list__row">
-                <div className="body-metrics-list__date">{row.date}</div>
+                <div className="body-metrics-list__date">{formatDayKey(row.date)}</div>
                 <div className="body-metrics-list__values">
                   {row.weightKg != null && (
                     <span>{formatWeight(row.weightKg, unit)}</span>
@@ -642,9 +644,9 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
                 <button
                   type="button"
                   className="body-metrics-list__delete"
-                  aria-label={t('body.deleteEntryConfirm', { date: row.date })}
+                  aria-label={t('body.deleteEntryConfirm', { date: formatDayKey(row.date) })}
                   onClick={async () => {
-                    if (await confirm({ message: t('body.deleteEntryConfirm', { date: row.date }) })) {
+                    if (await confirm({ message: t('body.deleteEntryConfirm', { date: formatDayKey(row.date) }) })) {
                       remove(row.id);
                     }
                   }}
@@ -674,7 +676,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
               className="body-metrics-photo-label"
               onClick={capturePhotoNative}
             >
-              <Camera size={14} aria-hidden /> {t('body.captureFor', { date: form.date })}
+              <Camera size={14} aria-hidden /> {t('body.captureFor', { date: formatDayKey(form.date) })}
             </button>
           ) : (
             <>
@@ -694,7 +696,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
                 className="body-metrics-photo-input"
               />
               <label htmlFor="body-metrics-photo-input" className="body-metrics-photo-label">
-                <Camera size={14} aria-hidden /> {t('body.captureFor', { date: form.date })}
+                <Camera size={14} aria-hidden /> {t('body.captureFor', { date: formatDayKey(form.date) })}
               </label>
             </>
           )}
@@ -717,14 +719,14 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
           <div className="body-metrics-photo-grid">
             {photos.map((p) => (
               <figure key={p.date} className="body-metrics-photo">
-                <img src={p.dataUrl} alt={t('body.photoAlt', { date: p.date })} loading="lazy" />
+                <img src={p.dataUrl} alt={t('body.photoAlt', { date: formatDayKey(p.date) })} loading="lazy" />
                 <figcaption className="body-metrics-photo__caption">
-                  {p.date}
+                  {formatDayKey(p.date)}
                   <button
                     type="button"
                     className="body-metrics-photo__delete"
-                    aria-label={t('body.savePhotoCopy', { date: p.date })}
-                    title={t('body.savePhotoCopy', { date: p.date })}
+                    aria-label={t('body.savePhotoCopy', { date: formatDayKey(p.date) })}
+                    title={t('body.savePhotoCopy', { date: formatDayKey(p.date) })}
                     onClick={() => void handleSaveCopy(p)}
                   >
                     <Download size={12} aria-hidden />
@@ -732,7 +734,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
                   <button
                     type="button"
                     className="body-metrics-photo__delete"
-                    aria-label={t('body.deletePhotoConfirm', { date: p.date })}
+                    aria-label={t('body.deletePhotoConfirm', { date: formatDayKey(p.date) })}
                     onClick={() => handlePhotoDelete(p)}
                   >
                     <Trash2 size={12} aria-hidden />
@@ -791,8 +793,8 @@ function WeightChart({ series, isImperial }: WeightChartProps) {
     .map((p, i) => `${i === 0 ? 'M' : 'L'}${scaleX(data.indexOf(p))},${scaleY(p.ma7!)}`)
     .join(' ');
 
-  const displayMin = isImperial ? kgToLb(minY).toFixed(0) : minY.toFixed(0);
-  const displayMax = isImperial ? kgToLb(maxY).toFixed(0) : maxY.toFixed(0);
+  const displayMin = formatNumber(isImperial ? kgToLb(minY) : minY, 0);
+  const displayMax = formatNumber(isImperial ? kgToLb(maxY) : maxY, 0);
 
   return (
     <svg

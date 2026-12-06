@@ -78,6 +78,28 @@ describe('i18n keys', () => {
     expect(missing).toEqual([]);
   });
 
+  // LimeLog#196: the strings the deep i18n pass moved out of the code, and
+  // the plate readout, are translated in every language, not only present in
+  // the English fallback.
+  it('the LimeLog#196 keys exist in every locale', () => {
+    const KEYS = [
+      'debrief.aiBadge', 'debrief.analyse', 'debrief.analysing',
+      'debrief.mood.great', 'debrief.mood.good', 'debrief.mood.neutral', 'debrief.mood.bad', 'debrief.mood.terrible',
+      'progress.fatigueHint.fresh', 'progress.fatigueHint.moderate', 'progress.fatigueHint.hard', 'progress.fatigueHint.veryHigh',
+      'progress.bwRatio', 'progress.jumpEntries_other', 'progress.setsCount_other', 'progress.ormPoint',
+      'auth.otpResendCountdown', 'body.daysShort', 'log.secondsShort',
+      'plate.barOnly', 'plate.stack', 'plate.unmade',
+      'plate.ariaEmptyKg', 'plate.ariaEmptyLb', 'plate.ariaLoadedKg', 'plate.ariaLoadedLb',
+    ];
+    const dir = join(__dirname, 'locales');
+    const missing: string[] = [];
+    for (const file of readdirSync(dir)) {
+      const strings = JSON.parse(readFileSync(join(dir, file), 'utf8'));
+      for (const key of KEYS) if (typeof lookup(key, strings) !== 'string') missing.push(`${file}: ${key}`);
+    }
+    expect(missing).toEqual([]);
+  });
+
   // v1.21.1 (limecore#87): the on-demand consent strings exist in all ten
   // languages, with the same keys as English.
   it('the consent strings exist in every language', () => {

@@ -76,7 +76,8 @@
     "otpBack": "दूसरा ईमेल इस्तेमाल करें",
     "errOtp": "वह कोड काम नहीं आया। जाँचें और फिर कोशिश करें।",
     "errOtpResend": "नया कोड नहीं भेजा जा सका। थोड़ी देर में कोशिश करें।",
-    "errOtpLength": "कोड अधूरा लग रहा है। ईमेल से पूरा कोड कॉपी करें।"
+    "errOtpLength": "कोड अधूरा लग रहा है। ईमेल से पूरा कोड कॉपी करें।",
+    "otpResendCountdown": "{{secs}} सेकंड में नया कोड भेजें"
   },
   "app": {
     "name": "LimeLog",
@@ -174,7 +175,19 @@
     "stallRpeCreep": "RPE बढ़ोतरी",
     "unknownSession": "अज्ञात सत्र",
     "loadCaption": "{{unit}} — हर सत्र का सबसे भारी सेट",
-    "ormCaption": "{{unit}} — अनुमानित 1RM, हर सत्र का सर्वोत्तम"
+    "ormCaption": "{{unit}} — अनुमानित 1RM, हर सत्र का सर्वोत्तम",
+    "fatigueHint": {
+      "fresh": "ताज़ा महसूस",
+      "moderate": "मध्यम मेहनत",
+      "hard": "कठिन सत्र",
+      "veryHigh": "बहुत ज़्यादा थकान"
+    },
+    "bwRatio": "{{ratio}}× शरीर-भार",
+    "jumpEntries_one": "{{count}} प्रविष्टि",
+    "jumpEntries_other": "{{count}} प्रविष्टियाँ",
+    "setsCount_one": "{{count}} सेट",
+    "setsCount_other": "{{count}} सेट",
+    "ormPoint": "अनुमानित {{weight}} {{unit}} ({{setWeight}} {{unit}} × {{reps}} से)"
   },
   "today": {
     "emptyWorkout": "खाली वर्कआउट शुरू करें",
@@ -358,7 +371,8 @@
       "chart": "समय के साथ ऊँचाई",
       "bmi": "BMI {{bmi}}",
       "bmiNote": "आपके नवीनतम वज़न और उस दिन या उससे पहले मापी गई ऊँचाई से।"
-    }
+    },
+    "daysShort": "{{days}} दिन"
   },
   "profile": {
     "title": "प्रोफ़ाइल",
@@ -457,7 +471,8 @@
     "lastSession": "पिछली बार · {{date}}",
     "restSeconds": "{{secs}} सेकंड आराम",
     "restrictionAvoid": "{{label}} — टालने के लिए चिह्नित",
-    "restrictionModify": "{{label}} — भार या रेंज बदलें"
+    "restrictionModify": "{{label}} — भार या रेंज बदलें",
+    "secondsShort": "{{secs}} से."
   },
   "program": {
     "defaultPhaseName": "आधार",
@@ -641,7 +656,17 @@
     "title": "समीक्षा",
     "placeholder": "कैसा लगा? ऊर्जा, फ़ॉर्म, कोई परेशानी नोट करें…",
     "saved": "सहेजा गया",
-    "failed": "विश्लेषण नहीं हो सका — आपका नोट जैसा था वैसा सहेजा गया।"
+    "failed": "विश्लेषण नहीं हो सका — आपका नोट जैसा था वैसा सहेजा गया।",
+    "aiBadge": "AI",
+    "analyse": "विश्लेषण करें",
+    "analysing": "विश्लेषण हो रहा है…",
+    "mood": {
+      "great": "बहुत बढ़िया",
+      "good": "अच्छा",
+      "neutral": "सामान्य",
+      "bad": "खराब",
+      "terrible": "बहुत खराब"
+    }
   },
   "chart": {
     "needMoreSessions": "1RM रुझान आँकने के लिए वज़न × दोहराव दर्ज किए हुए कम से कम 2 सत्र चाहिए।"
@@ -717,5 +742,14 @@
     "removeTitle": "अतिथि डेटा हटाएँ?",
     "removeBody": "अतिथि के रूप में दर्ज वर्कआउट, माप और फ़ोटो इस डिवाइस से हटा दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
     "removeFailed": "कुछ अतिथि डेटा हटाया नहीं जा सका। आपके खाते में कुछ नहीं जोड़ा गया। फिर से कोशिश करें।"
+  },
+  "plate": {
+    "barOnly": "केवल बार · {{weight}} {{unit}}",
+    "stack": "बार {{bar}} + हर तरफ़ {{plates}}",
+    "unmade": "(+{{weight}} प्लेटों से नहीं बनता)",
+    "ariaEmptyKg": "खाली बार, {{weight}} किलोग्राम",
+    "ariaEmptyLb": "खाली बार, {{weight}} पाउंड",
+    "ariaLoadedKg": "{{weight}} किलोग्राम लोड",
+    "ariaLoadedLb": "{{weight}} पाउंड लोड"
   }
 }

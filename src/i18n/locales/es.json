@@ -109,7 +109,8 @@
     "otpBack": "Usar otro correo",
     "errOtp": "Ese código no funcionó. Compruébalo e inténtalo de nuevo.",
     "errOtpResend": "No se pudo enviar un código nuevo. Inténtalo en un momento.",
-    "errOtpLength": "Ese código parece incompleto. Copia el código entero del correo."
+    "errOtpLength": "Ese código parece incompleto. Copia el código entero del correo.",
+    "otpResendCountdown": "Nuevo código en {{secs}} s"
   },
   "onboarding": {
     "welcomeTitle": "Bienvenido a LimeLog",
@@ -176,7 +177,21 @@
     "stallRpeCreep": "Aumento de RPE",
     "unknownSession": "Sesión desconocida",
     "loadCaption": "{{unit}} — serie más pesada por sesión",
-    "ormCaption": "{{unit}} — 1RM estimado, el mejor por sesión"
+    "ormCaption": "{{unit}} — 1RM estimado, el mejor por sesión",
+    "fatigueHint": {
+      "fresh": "Me siento fresco",
+      "moderate": "Esfuerzo moderado",
+      "hard": "Sesión dura",
+      "veryHigh": "Fatiga muy alta"
+    },
+    "bwRatio": "{{ratio}}× PC",
+    "jumpEntries_one": "{{count}} registro",
+    "jumpEntries_many": "{{count}} registros",
+    "jumpEntries_other": "{{count}} registros",
+    "setsCount_one": "{{count}} serie",
+    "setsCount_many": "{{count}} series",
+    "setsCount_other": "{{count}} series",
+    "ormPoint": "{{weight}} {{unit}} estimado (de {{setWeight}} {{unit}} × {{reps}})"
   },
   "today": {
     "emptyWorkout": "Empezar un entrenamiento vacío",
@@ -343,7 +358,8 @@
       "chart": "Altura en el tiempo",
       "bmi": "IMC {{bmi}}",
       "bmiNote": "Con tu último peso y la altura medida ese día o antes."
-    }
+    },
+    "daysShort": "{{days}} d"
   },
   "program": {
     "defaultPhaseName": "Base",
@@ -569,7 +585,8 @@
     "lastSession": "Última vez · {{date}}",
     "restSeconds": "{{secs}} s de descanso",
     "restrictionAvoid": "{{label}} — marcado para evitar",
-    "restrictionModify": "{{label}} — ajusta la carga o el recorrido"
+    "restrictionModify": "{{label}} — ajusta la carga o el recorrido",
+    "secondsShort": "{{secs}} s"
   },
   "notif": {
     "sessionTitle": "Sesión del {{day}}",
@@ -657,7 +674,17 @@
     "title": "Balance",
     "placeholder": "¿Cómo te sentiste? Anota energía, técnica, molestias…",
     "saved": "Guardado",
-    "failed": "No se pudo analizar — tu nota se guardó tal cual."
+    "failed": "No se pudo analizar — tu nota se guardó tal cual.",
+    "aiBadge": "IA",
+    "analyse": "Analizar",
+    "analysing": "Analizando…",
+    "mood": {
+      "great": "Genial",
+      "good": "Bien",
+      "neutral": "Neutral",
+      "bad": "Mal",
+      "terrible": "Fatal"
+    }
   },
   "chart": {
     "needMoreSessions": "Se necesitan al menos 2 sesiones con peso × repeticiones para estimar la tendencia de 1RM."
@@ -733,5 +760,14 @@
     "removeTitle": "¿Eliminar los datos de invitado?",
     "removeBody": "Los entrenamientos, medidas y fotos registrados como invitado se eliminarán de este dispositivo. No se puede deshacer.",
     "removeFailed": "No se pudo eliminar parte de los datos de invitado. No se ha añadido nada a tu cuenta. Inténtalo de nuevo."
+  },
+  "plate": {
+    "barOnly": "Solo barra · {{weight}} {{unit}}",
+    "stack": "Barra {{bar}} + {{plates}} por lado",
+    "unmade": "(+{{weight}} sin discos)",
+    "ariaEmptyKg": "Barra vacía, {{weight}} kilogramos",
+    "ariaEmptyLb": "Barra vacía, {{weight}} libras",
+    "ariaLoadedKg": "{{weight}} kilogramos cargados",
+    "ariaLoadedLb": "{{weight}} libras cargadas"
   }
 }

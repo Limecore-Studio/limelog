@@ -432,6 +432,7 @@ export function ProfilePage() {
           <Card padding="md">
             <span className="settings-field__label">{t('settings.about')}</span>
             <div className="settings-version-row">
+              {/* i18n-ignore: the product name */}
               <span className="settings-field__sublabel">LimeLog</span>
               <span className="settings-version">v{pkg.version}</span>
             </div>

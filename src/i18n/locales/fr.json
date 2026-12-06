@@ -109,7 +109,8 @@
     "otpBack": "Utiliser une autre adresse",
     "errOtp": "Ce code n’a pas fonctionné. Vérifiez-le et réessayez.",
     "errOtpResend": "Impossible d’envoyer un nouveau code. Réessayez sous peu.",
-    "errOtpLength": "Ce code semble incomplet. Copiez le code entier depuis l’e-mail."
+    "errOtpLength": "Ce code semble incomplet. Copiez le code entier depuis l’e-mail.",
+    "otpResendCountdown": "Nouveau code dans {{secs}} s"
   },
   "onboarding": {
     "welcomeTitle": "Bienvenue sur LimeLog",
@@ -176,7 +177,21 @@
     "stallRpeCreep": "Hausse du RPE",
     "unknownSession": "Séance inconnue",
     "loadCaption": "{{unit}} — série la plus lourde par séance",
-    "ormCaption": "{{unit}} — 1RM estimé, meilleur par séance"
+    "ormCaption": "{{unit}} — 1RM estimé, meilleur par séance",
+    "fatigueHint": {
+      "fresh": "En forme",
+      "moderate": "Effort modéré",
+      "hard": "Séance difficile",
+      "veryHigh": "Fatigue très élevée"
+    },
+    "bwRatio": "{{ratio}}× PdC",
+    "jumpEntries_one": "{{count}} entrée",
+    "jumpEntries_many": "{{count}} entrées",
+    "jumpEntries_other": "{{count}} entrées",
+    "setsCount_one": "{{count}} série",
+    "setsCount_many": "{{count}} séries",
+    "setsCount_other": "{{count}} séries",
+    "ormPoint": "{{weight}} {{unit}} estimé (d’après {{setWeight}} {{unit}} × {{reps}})"
   },
   "today": {
     "emptyWorkout": "Commencer une séance vide",
@@ -343,7 +358,8 @@
       "chart": "Taille dans le temps",
       "bmi": "IMC {{bmi}}",
       "bmiNote": "À partir de ton dernier poids et de la taille mesurée ce jour-là ou avant."
-    }
+    },
+    "daysShort": "{{days}} j"
   },
   "program": {
     "defaultPhaseName": "Base",
@@ -569,7 +585,8 @@
     "lastSession": "Dernière séance · {{date}}",
     "restSeconds": "{{secs}} s de repos",
     "restrictionAvoid": "{{label}} — à éviter",
-    "restrictionModify": "{{label}} — adapter la charge ou l’amplitude"
+    "restrictionModify": "{{label}} — adapter la charge ou l’amplitude",
+    "secondsShort": "{{secs}} s"
   },
   "notif": {
     "sessionTitle": "Séance du {{day}}",
@@ -657,7 +674,17 @@
     "title": "Débriefing",
     "placeholder": "Comment c'était ? Notez l'énergie, la technique, les gênes…",
     "saved": "Enregistré",
-    "failed": "Analyse impossible — votre note a été enregistrée telle quelle."
+    "failed": "Analyse impossible — votre note a été enregistrée telle quelle.",
+    "aiBadge": "IA",
+    "analyse": "Analyser",
+    "analysing": "Analyse…",
+    "mood": {
+      "great": "Excellent",
+      "good": "Bien",
+      "neutral": "Neutre",
+      "bad": "Mauvais",
+      "terrible": "Terrible"
+    }
   },
   "chart": {
     "needMoreSessions": "Il faut au moins 2 séances avec poids × répétitions pour estimer une tendance de 1RM."
@@ -733,5 +760,14 @@
     "removeTitle": "Supprimer les données invité ?",
     "removeBody": "Les séances, mesures et photos enregistrées en mode invité seront supprimées de cet appareil. Action irréversible.",
     "removeFailed": "Une partie des données invité n’a pas pu être supprimée. Rien n’a été ajouté à votre compte. Réessayez."
+  },
+  "plate": {
+    "barOnly": "Barre seule · {{weight}} {{unit}}",
+    "stack": "Barre {{bar}} + {{plates}} par côté",
+    "unmade": "(+{{weight}} non chargeable)",
+    "ariaEmptyKg": "Barre vide, {{weight}} kilogrammes",
+    "ariaEmptyLb": "Barre vide, {{weight}} livres",
+    "ariaLoadedKg": "{{weight}} kilogrammes chargés",
+    "ariaLoadedLb": "{{weight}} livres chargées"
   }
 }

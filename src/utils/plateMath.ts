@@ -1,7 +1,8 @@
 /**
  * Cast Iron theme — plate math.
  *
- * Pure module: no store access, no React, no side effects. Everything the
+ * Pure module: no store access, no React, no side effects (the two label
+ * functions read the i18n language, LimeLog#196). Everything the
  * plate bay draws comes from solvePlates().
  *
  * Rules:
@@ -20,6 +21,9 @@
  * point strands a ~1e-14 remainder, which would light the tape chip on a
  * perfectly clean load.
  */
+
+import i18n from '@/i18n';
+import { formatNumber } from '@/utils/numberFormat';
 
 export type Unit = 'kg' | 'lb';
 
@@ -112,8 +116,10 @@ export function solvePlates(
   };
 }
 
+// LimeLog#196: in the app's language, with its decimal mark. Up to two
+// decimals, so a 1.25 plate is not shown as 1.3.
 function trim(n: number): string {
-  return String(Math.round(n * 100) / 100);
+  return formatNumber(Math.round(n * 100) / 100, 2);
 }
 
 /** "BAR 20 + 20 + 20 + 2.5 PER SIDE" — real text under the bay, not an image. */
@@ -131,20 +137,26 @@ export function pairLoad(plateWeights: number[]): number {
   return plateWeights.reduce((n, w) => n + Math.round(w * 200), 0) / 100;
 }
 
+/** The readout under the bar. Sentence case in every catalogue: the CSS
+ *  (.plate-bar__stack) sets it in capitals, per the language's own rules. */
 export function stackLabel(stack: PlateStack): string {
-  const u = stack.unit.toUpperCase();
-  if (stack.barOnly) return `BAR ONLY · ${trim(stack.barWeight)} ${u}`;
-  const parts = stack.plates.map((p) => trim(p.weight));
-  const tail = stack.remainder > 0 ? ` (+${trim(stack.remainder)} UNMADE)` : '';
-  return `BAR ${trim(stack.barWeight)} + ${parts.join(' + ')} PER SIDE${tail}`;
+  const unit = stack.unit;
+  if (stack.barOnly) return i18n.t('plate.barOnly', { weight: trim(stack.barWeight), unit });
+  const label = i18n.t('plate.stack', {
+    bar: trim(stack.barWeight),
+    plates: stack.plates.map((p) => trim(p.weight)).join(' + '),
+  });
+  return stack.remainder > 0
+    ? `${label} ${i18n.t('plate.unmade', { weight: trim(stack.remainder) })}`
+    : label;
 }
 
 /** Screen-reader label. Never let the drawing be the only representation. */
 export function stackAriaLabel(stack: PlateStack): string {
-  const word = stack.unit === 'kg' ? 'kilograms' : 'pounds';
+  const kg = stack.unit === 'kg';
   return stack.barOnly
-    ? `Empty bar, ${trim(stack.barWeight)} ${word}`
-    : `${trim(stack.total)} ${word} loaded`;
+    ? i18n.t(kg ? 'plate.ariaEmptyKg' : 'plate.ariaEmptyLb', { weight: trim(stack.barWeight) })
+    : i18n.t(kg ? 'plate.ariaLoadedKg' : 'plate.ariaLoadedLb', { weight: trim(stack.total) });
 }
 
 const KG_PER_LB = 0.45359237;

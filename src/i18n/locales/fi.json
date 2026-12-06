@@ -109,7 +109,8 @@
     "otpBack": "Käytä toista sähköpostia",
     "errOtp": "Koodi ei kelvannut. Tarkista se ja yritä uudelleen.",
     "errOtpResend": "Uuden koodin lähetys epäonnistui. Yritä hetken kuluttua.",
-    "errOtpLength": "Koodi näyttää vajaalta. Kopioi koko koodi sähköpostista."
+    "errOtpLength": "Koodi näyttää vajaalta. Kopioi koko koodi sähköpostista.",
+    "otpResendCountdown": "Uusi koodi {{secs}} s kuluttua"
   },
   "onboarding": {
     "welcomeTitle": "Tervetuloa LimeLogiin",
@@ -174,7 +175,19 @@
     "stallRpeCreep": "RPE:n nousu",
     "unknownSession": "Tuntematon treeni",
     "loadCaption": "{{unit}} — treenin raskain sarja",
-    "ormCaption": "{{unit}} — arvioitu 1RM, treenin paras"
+    "ormCaption": "{{unit}} — arvioitu 1RM, treenin paras",
+    "fatigueHint": {
+      "fresh": "Virkeä olo",
+      "moderate": "Kohtalainen rasitus",
+      "hard": "Raskas treeni",
+      "veryHigh": "Erittäin kova väsymys"
+    },
+    "bwRatio": "{{ratio}}× kp",
+    "jumpEntries_one": "{{count}} merkintä",
+    "jumpEntries_other": "{{count}} merkintää",
+    "setsCount_one": "{{count}} sarja",
+    "setsCount_other": "{{count}} sarjaa",
+    "ormPoint": "Arvio {{weight}} {{unit}} (sarjasta {{setWeight}} {{unit}} × {{reps}})"
   },
   "today": {
     "emptyWorkout": "Aloita tyhjä treeni",
@@ -338,7 +351,8 @@
       "chart": "Pituus ajan myötä",
       "bmi": "BMI {{bmi}}",
       "bmiNote": "Viimeisimmästä painostasi ja sinä päivänä tai aiemmin mitatusta pituudesta."
-    }
+    },
+    "daysShort": "{{days}} pv"
   },
   "program": {
     "defaultPhaseName": "Pohja",
@@ -560,7 +574,8 @@
     "lastSession": "Viimeksi · {{date}}",
     "restSeconds": "{{secs}} s lepo",
     "restrictionAvoid": "{{label}} — merkitty vältettäväksi",
-    "restrictionModify": "{{label}} — muokkaa kuormaa tai liikerataa"
+    "restrictionModify": "{{label}} — muokkaa kuormaa tai liikerataa",
+    "secondsShort": "{{secs}} s"
   },
   "notif": {
     "sessionTitle": "{{day}}n treeni",
@@ -641,7 +656,17 @@
     "title": "Purku",
     "placeholder": "Miltä tuntui? Kirjaa energia, tekniikka, mahdolliset kivut…",
     "saved": "Tallennettu",
-    "failed": "Analyysi epäonnistui — muistiinpanosi tallennettiin sellaisenaan."
+    "failed": "Analyysi epäonnistui — muistiinpanosi tallennettiin sellaisenaan.",
+    "aiBadge": "AI",
+    "analyse": "Analysoi",
+    "analysing": "Analysoidaan…",
+    "mood": {
+      "great": "Mahtava",
+      "good": "Hyvä",
+      "neutral": "Neutraali",
+      "bad": "Huono",
+      "terrible": "Surkea"
+    }
   },
   "chart": {
     "needMoreSessions": "1RM-trendin arviointiin tarvitaan vähintään 2 treeniä, joissa on paino × toistot."
@@ -717,5 +742,14 @@
     "removeTitle": "Poistetaanko vierastilan tiedot?",
     "removeBody": "Vierastilassa kirjatut treenit, mittaukset ja kuvat poistetaan tältä laitteelta. Tätä ei voi perua.",
     "removeFailed": "Osaa vierastilan tiedoista ei voitu poistaa. Tilillesi ei lisätty mitään. Yritä uudelleen."
+  },
+  "plate": {
+    "barOnly": "Pelkkä tanko · {{weight}} {{unit}}",
+    "stack": "Tanko {{bar}} + {{plates}} per puoli",
+    "unmade": "(+{{weight}} ei levyillä)",
+    "ariaEmptyKg": "Tyhjä tanko, {{weight}} kilogrammaa",
+    "ariaEmptyLb": "Tyhjä tanko, {{weight}} paunaa",
+    "ariaLoadedKg": "{{weight}} kilogrammaa kuormattu",
+    "ariaLoadedLb": "{{weight}} paunaa kuormattu"
   }
 }

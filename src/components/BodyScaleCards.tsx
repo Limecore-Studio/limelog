@@ -4,6 +4,8 @@
 
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatNumber } from '@/utils/numberFormat';
+import { formatDayKey } from '@/utils/helpers';
 import { Button, Card } from '@/components/ui';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
 import {
@@ -51,11 +53,11 @@ export function HeightCard() {
     <Card padding="md">
       <div className="body-metrics-section__header">
         <h3 className="body-metrics-section__title">{t('body.height.title')}</h3>
-        {bmi && <span className="body-metrics-trend-pill is-flat" title={t('body.height.bmiNote')}>{t('body.height.bmi', { bmi: bmi.bmi.toFixed(1) })}</span>}
+        {bmi && <span className="body-metrics-trend-pill is-flat" title={t('body.height.bmiNote')}>{t('body.height.bmi', { bmi: formatNumber(bmi.bmi, 1, true) })}</span>}
       </div>
       <p className="body-height__now">
         {latest
-          ? t('body.height.current', { height: formatHeight(latest.value, sys), date: latest.date })
+          ? t('body.height.current', { height: formatHeight(latest.value, sys), date: formatDayKey(latest.date) })
           : t('body.height.none')}
       </p>
       <div className="body-height__form">
@@ -102,7 +104,7 @@ export function ScaleTrendsCard() {
           >{t(m.labelKey)}</button>
         ))}
       </div>
-      <p className="body-height__now">{t('body.scale.latest', { value: formatScale(spec, last.value, sys), date: last.date })}</p>
+      <p className="body-height__now">{t('body.scale.latest', { value: formatScale(spec, last.value, sys), date: formatDayKey(last.date) })}</p>
       {points.length >= 2
         ? <SeriesChart points={points} format={(v) => formatScale(spec, v, sys)} label={t(spec.labelKey)} />
         : <p className="body-metrics-empty">{t('body.scale.needTwo')}</p>}
