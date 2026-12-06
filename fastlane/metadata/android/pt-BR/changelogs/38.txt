@@ -1,0 +1,3 @@
+Exclusão de conta mais segura.
+
+Agora sua conta é excluída 7 dias depois do pedido, não na hora. Avisamos você do pedido por e-mail. Se não foi você, ou se mudar de ideia, entre em qualquer app Limecore nesses 7 dias e toque em Cancelar exclusão. Depois de 7 dias, a conta e todos os dados dela são apagados nos três apps. Os dados deste aparelho continuam sendo apagados na hora.
