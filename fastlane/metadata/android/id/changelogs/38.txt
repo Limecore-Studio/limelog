@@ -1,0 +1,3 @@
+Penghapusan akun yang lebih aman.
+
+Akun Anda kini dihapus 7 hari setelah Anda memintanya, bukan seketika. Kami mengirim email pemberitahuan tentang permintaan itu. Jika bukan Anda, atau Anda berubah pikiran, masuk ke aplikasi Limecore mana pun dalam 7 hari itu dan ketuk Batalkan penghapusan. Setelah 7 hari, akun dan seluruh datanya dihapus di ketiga aplikasi. Data di perangkat ini tetap langsung dihapus.

@@ -1,0 +1,3 @@
+Safer account deletion.
+
+Deleting your account now happens 7 days after you ask, not at once. We send you an email about the request. If it wasn't you, or you change your mind, sign in to any Limecore app within those 7 days and tap Cancel deletion. After 7 days your account and all its data are erased in all three apps. This device's data is still cleared right away.

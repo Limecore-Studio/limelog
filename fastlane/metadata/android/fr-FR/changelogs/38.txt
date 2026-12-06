@@ -1,0 +1,3 @@
+Suppression de compte plus sûre.
+
+La suppression de votre compte a désormais lieu 7 jours après la demande, et non immédiatement. Nous vous prévenons par e-mail. Si ce n'était pas vous, ou si vous changez d'avis, connectez-vous à une app Limecore dans les 7 jours et touchez Annuler la suppression. Ensuite, le compte et ses données sont effacés des trois apps. Les données de cet appareil sont effacées tout de suite.

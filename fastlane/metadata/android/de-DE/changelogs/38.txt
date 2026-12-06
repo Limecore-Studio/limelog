@@ -1,0 +1,3 @@
+Sicherere Kontolöschung.
+
+Dein Konto wird jetzt 7 Tage nach der Anfrage gelöscht, nicht sofort. Wir informieren dich per E-Mail über die Anfrage. Warst du es nicht oder überlegst du es dir anders, melde dich innerhalb der 7 Tage in einer Limecore-App an und tippe auf Löschung abbrechen. Danach werden dein Konto und alle Daten in allen drei Apps gelöscht. Die Daten auf diesem Gerät werden weiterhin sofort entfernt.

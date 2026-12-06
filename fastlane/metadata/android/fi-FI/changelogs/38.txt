@@ -1,0 +1,3 @@
+Turvallisempi tilin poisto.
+
+Tili poistetaan nyt 7 päivää pyynnön jälkeen, ei heti. Saat pyynnöstä ilmoituksen sähköpostiin. Jos et tehnyt sitä itse tai muutat mielesi, kirjaudu mihin tahansa Limecore-sovellukseen 7 päivän sisällä ja napauta Peru poisto. 7 päivän jälkeen tili ja kaikki sen tiedot poistetaan kaikista kolmesta sovelluksesta. Tämän laitteen tiedot tyhjennetään edelleen heti.
