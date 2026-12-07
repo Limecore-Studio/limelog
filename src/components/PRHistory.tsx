@@ -10,6 +10,7 @@ import { PlateBar } from '@/components/PlateBar';
 import { convertLoad, usesBarbell } from '@/utils/plateMath';
 import { useThemeStore } from '@/store/themeStore';
 import './PRHistory.css';
+import { exerciseLabel } from '@/i18n/names';
 
 interface Props {
   unit: 'kg' | 'lb';
@@ -56,7 +57,7 @@ export function PRHistory({ unit }: Props) {
       // Prefer the live exercise name; fall back to the denormalised name on
       // the PR row (survives a rename/delete).
       const live = exercises.find((e) => e.id === exerciseId);
-      const name = live?.name ?? sorted[0].exerciseName;
+      const name = exerciseLabel(live?.name ?? sorted[0].exerciseName);
       // A PR row survives its exercise being renamed or deleted, so the
       // equipment may be unknown. Unknown means no bay, which is the right
       // way round: draw nothing rather than draw a guess.

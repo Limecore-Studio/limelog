@@ -4,6 +4,7 @@ import { useLogStore } from '@/store/logStore';
 import { useConfirm } from '@/components/confirmContext';
 import { exerciseInUse } from '@/lib/exerciseRefs';
 import type { Exercise } from '@/types/program';
+import { exerciseLabel } from '@/i18n/names';
 
 // v1.22 (limelog#122) — removing an exercise from the library asks first. One
 // that a program or a logged workout still refers to is archived, not removed:
@@ -15,7 +16,7 @@ export function useDeleteExercise(): (ex: Pick<Exercise, 'id' | 'name'>) => Prom
   return async (ex) => {
     const { programs, deleteExercise } = useProgramStore.getState();
     const inUse = exerciseInUse(ex.id, programs, useLogStore.getState().sessionLogs);
-    const message = t(inUse ? 'library.deleteInUseConfirm' : 'library.deleteConfirm', { name: ex.name });
+    const message = t(inUse ? 'library.deleteInUseConfirm' : 'library.deleteConfirm', { name: exerciseLabel(ex.name) });
     if (!(await confirm({ message, confirmLabel: t('common.delete') }))) return;
     deleteExercise(ex.id, inUse);
   };

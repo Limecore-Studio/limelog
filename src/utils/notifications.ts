@@ -43,6 +43,7 @@ const SLOT_COUNT = 7 * WEEKS_AHEAD;
  */
 const ACTION_TYPE_ID = 'workout-reminder';
 import { WORKOUT_ACTION_START } from './notificationActions';
+import { exerciseLabel, shownName } from '@/i18n/names';
 export { WORKOUT_ACTION_START };
 
 /**
@@ -206,10 +207,11 @@ function buildSessionBody(
   const names = session.exercises
     .slice(0, 3)
     .map((se) => byId.get(se.exerciseId)?.name)
-    .filter((n): n is string => !!n);
-  if (names.length === 0) return session.name;
+    .filter((n): n is string => !!n)
+    .map(exerciseLabel);
+  if (names.length === 0) return shownName(session);
   const preview = names.join(' → '); // "Bench → OHP → Pushdowns"
-  const full = `${session.name} · ${preview}`; // "Push Day A · ..."
+  const full = `${shownName(session)} · ${preview}`; // "Push Day A · ..."
   return full.length > 80 ? full.slice(0, 77) + '…' : full;
 }
 

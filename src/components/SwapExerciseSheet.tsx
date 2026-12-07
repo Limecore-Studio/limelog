@@ -5,6 +5,7 @@ import type { Exercise } from '@/types/program';
 import type { InjuryRestriction } from '@/types/user';
 import { avoidRestriction, rankSubstitutes, searchExercises } from '@/lib/exerciseSwap';
 import './SwapExerciseSheet.css';
+import { exerciseLabel } from '@/i18n/names';
 
 interface Props {
   current: Exercise;
@@ -47,7 +48,7 @@ export function SwapExerciseSheet({ current, programmed, exercises, restrictions
         <div className="swap-sheet__header">
           <div className="swap-sheet__heading">
             <span className="swap-sheet__title">{t('log.swapTitle')}</span>
-            <span className="swap-sheet__current">{current.name}</span>
+            <span className="swap-sheet__current">{exerciseLabel(current.name)}</span>
           </div>
           <button className="swap-sheet__close" onClick={onClose} aria-label={t('common.cancel')}>
             <X size={18} />
@@ -59,7 +60,7 @@ export function SwapExerciseSheet({ current, programmed, exercises, restrictions
         {programmed && (
           <button type="button" className="swap-sheet__back" onClick={() => onPick(programmed.id)}>
             <Undo2 size={14} aria-hidden="true" />
-            <span>{t('log.swapBack', { name: programmed.name })}</span>
+            <span>{t('log.swapBack', { name: exerciseLabel(programmed.name) })}</span>
           </button>
         )}
 
@@ -84,7 +85,7 @@ export function SwapExerciseSheet({ current, programmed, exercises, restrictions
             return (
               <li key={ex.id}>
                 <button type="button" className="swap-sheet__item" onClick={() => onPick(ex.id)}>
-                  <span className="swap-sheet__item-name">{ex.name}</span>
+                  <span className="swap-sheet__item-name">{exerciseLabel(ex.name)}</span>
                   <span className="swap-sheet__item-meta">
                     {t(`library.pattern.${ex.movementPattern}`)} · {ex.primaryMuscle} · {t(`library.equip.${ex.equipment}`)}
                   </span>

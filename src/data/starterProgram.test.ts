@@ -55,4 +55,21 @@ describe('createStarterProgram', () => {
     expect(p.sessions[0].exercises.some((se) => se.exerciseId === bench.id)).toBe(true);
     expect(useProgramStore.getState().exercises.filter((e) => e.name === 'Barbell Bench Press')).toHaveLength(1);
   });
+
+  // v1.24 (limelog#197): the names are stored in today's language (a session's
+  // name is what its workouts push as session_type), with the key they came
+  // from, so they show in whatever language the app is in later.
+  it('stores the i18n key of every name it makes', async () => {
+    const p = await createStarterProgram(t, thursday);
+    expect([p.nameKey, p.descKey, p.phases[0].nameKey]).toEqual([
+      'today.starterProgramName',
+      'today.starterProgramDesc',
+      'today.starterPhaseName',
+    ]);
+    expect(p.sessions.map((x) => [x.name, x.nameKey])).toEqual([
+      ['today.starterDayA', 'today.starterDayA'],
+      ['today.starterDayB', 'today.starterDayB'],
+      ['today.starterDayC', 'today.starterDayC'],
+    ]);
+  });
 });

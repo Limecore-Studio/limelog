@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { Search, X } from 'lucide-react';
 import type { Exercise } from '@/types/program';
 import './SwapExerciseSheet.css';
+import { exerciseLabel } from '@/i18n/names';
+import { byExerciseLabel, exerciseMatches } from '@/i18n/nameSearch';
 
 // v1.22 (limelog#149, M part) — add an exercise to the workout in progress
 // (an empty workout starts with none). The swap sheet's look and layout; the
@@ -17,8 +19,8 @@ export function AddExerciseSheet({ exercises, onPick, onClose }: {
   const list = useMemo(() => {
     const q = query.trim().toLowerCase();
     return exercises
-      .filter((e) => !e.archived && (!q || e.name.toLowerCase().includes(q) || e.primaryMuscle.toLowerCase().includes(q)))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .filter((e) => !e.archived && (!q || exerciseMatches(e.name, q) || e.primaryMuscle.toLowerCase().includes(q)))
+      .sort(byExerciseLabel);
   }, [exercises, query]);
 
   return (
@@ -52,7 +54,7 @@ export function AddExerciseSheet({ exercises, onPick, onClose }: {
           {list.map((ex) => (
             <li key={ex.id}>
               <button type="button" className="swap-sheet__item" onClick={() => onPick(ex.id)}>
-                <span className="swap-sheet__item-name">{ex.name}</span>
+                <span className="swap-sheet__item-name">{exerciseLabel(ex.name)}</span>
                 <span className="swap-sheet__item-meta">{ex.primaryMuscle}</span>
               </button>
             </li>

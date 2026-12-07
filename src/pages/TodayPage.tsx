@@ -13,6 +13,7 @@ import { Dumbbell, AlertTriangle, CheckCircle2, TrendingUp, ChevronRight, Footpr
 import { useConfirm } from '@/components/confirmContext';
 import './TodayPage.css';
 import { OptionalChunk } from '@/components/OptionalChunk';
+import { exerciseLabel, shownName } from '@/i18n/names';
 
 // v1.18.1 (LimeLog#70) — out of the startup chunk. The cardio form opens only
 // on a tap. The Health Connect strip renders nothing until its async
@@ -235,7 +236,7 @@ export function TodayPage() {
         </div>
         {phase && (
           <Badge
-            label={phase.name}
+            label={shownName(phase)}
             variant={
               phase.type === 'deload' ? 'info'
               : phase.type === 'peaking' ? 'accent'
@@ -307,7 +308,7 @@ export function TodayPage() {
         <div className="today-phase-advance">
           <div className="today-phase-advance__copy">
             <span className="today-phase-advance__label">{t('today.nextPhase')}</span>
-            <span className="today-phase-advance__name">{nextPhase.name}</span>
+            <span className="today-phase-advance__name">{shownName(nextPhase)}</span>
           </div>
           <Button variant="primary" size="md" onClick={handleAdvancePhase}>
             {t('today.advance')} <ChevronRight size={14} aria-hidden="true" />
@@ -342,14 +343,14 @@ export function TodayPage() {
             <div key={session.id} className="today-session">
               <div className="today-session__header">
                 <div className="today-session__title-block">
-                  <span className="today-session__name">{session.name}</span>
+                  <span className="today-session__name">{shownName(session)}</span>
                   <span className="today-session__sub">
                     {t('today.exercises', { count: session.exercises.length, sets: plannedCount })}
                   </span>
                   {firstExBest != null && firstExName && (
                     <span className="today-session__orm" title={t('today.e1rmTitle')}>
                       <TrendingUp size={11} aria-hidden="true" />
-                      {' '}{t('today.topE1rm')} · {firstExName}: {formatWeight(firstExBest, unit)}
+                      {' '}{t('today.topE1rm')} · {exerciseLabel(firstExName)}: {formatWeight(firstExBest, unit)}
                     </span>
                   )}
                 </div>

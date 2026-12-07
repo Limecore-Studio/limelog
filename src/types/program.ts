@@ -53,7 +53,14 @@ export interface Exercise {
 
 export type PhaseType = 'accumulation' | 'intensification' | 'peaking' | 'deload';
 
-export interface Phase {
+/** v1.24 (limelog#197) — the i18n key a starter program, phase or session was
+ *  named from. While set, the name shows in the app's language (i18n/names.ts);
+ *  a rename must drop it (SessionEditor does; programs and phases have no
+ *  rename yet). `name` keeps the text it was created with, which is what
+ *  a session pushes as `session_type`. */
+type NameKey = { nameKey?: string };
+
+export interface Phase extends NameKey {
   id: string;
   programId: string;
   name: string;
@@ -66,7 +73,7 @@ export interface Phase {
 
 export type DayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-export interface SessionTemplate {
+export interface SessionTemplate extends NameKey {
   id: string;
   phaseId: string;
   name: string;
@@ -111,11 +118,13 @@ export interface WorkoutTemplate {
   }>;
 }
 
-export interface Program {
+export interface Program extends NameKey {
   id: string;
   userId: string;
   name: string;
   description?: string;
+  /** v1.24 (limelog#197) — as `nameKey`, for the description. */
+  descKey?: string;
   status: 'active' | 'archived';
   createdAt: string;
   phases: Phase[];

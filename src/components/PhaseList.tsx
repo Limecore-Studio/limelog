@@ -8,6 +8,7 @@ import { Button, Badge } from '@/components/ui';
 import { SessionEditor } from '@/components/SessionEditor';
 import { ChevronDown, ChevronUp, Plus, Trash2 } from 'lucide-react';
 import './PhaseList.css';
+import { shownName } from '@/i18n/names';
 
 const PHASE_TYPES: PhaseType[] = ['accumulation', 'intensification', 'peaking', 'deload'];
 const PHASE_VARIANT: Record<PhaseType, 'muted' | 'warning' | 'accent' | 'info'> = {
@@ -68,14 +69,14 @@ export function PhaseList({ program }: Props) {
             >
               <span className="phase-list__header-left">
                 <Badge label={t(`program.phaseType.${phase.type}`)} variant={PHASE_VARIANT[phase.type]} />
-                <span className="phase-list__name">{phase.name}</span>
+                <span className="phase-list__name">{shownName(phase)}</span>
               </span>
               <span className="phase-list__header-right">
                 <span className="phase-list__weeks">{t('program.weekRange', { start: phase.weekStart, end: phase.weekEnd })}</span>
                 {openPhase === phase.id ? <ChevronUp size={15} /> : <ChevronDown size={15} />}
               </span>
             </button>
-            <button type="button" className="phase-list__del" aria-label={t('common.delete')} onClick={() => void handleDeletePhase(phase.id, phase.name)}>
+            <button type="button" className="phase-list__del" aria-label={t('common.delete')} onClick={() => void handleDeletePhase(phase.id, shownName(phase))}>
               <Trash2 size={13} />
             </button>
           </div>

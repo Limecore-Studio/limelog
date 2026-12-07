@@ -5,6 +5,7 @@ import { useProgramStore } from '@/store/programStore';
 import type { MovementPattern, InjurySeverity } from '@/types';
 import { Button } from '@/components/ui';
 import './InjuryForm.css';
+import { exerciseLabel } from '@/i18n/names';
 
 const ALL_PATTERNS: MovementPattern[] = ['push','pull','hinge','squat','carry','jump','accessory','core'];
 const SEVERITIES: InjurySeverity[] = ['avoid', 'modify', 'monitor'];
@@ -80,7 +81,7 @@ export function InjuryForm({ onClose }: Props) {
               <button key={e.id}
                 className={`injury-form__chip${exIds.includes(e.id) ? ' injury-form__chip--active injury-form__chip--avoid' : ''}`}
                 onClick={() => toggleEx(e.id)}>
-                {e.name}
+                {exerciseLabel(e.name)}
               </button>
             ))}
           </div>
