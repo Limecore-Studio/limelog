@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatNumber } from '@/utils/numberFormat';
 import { useLogStore } from '@/store/logStore';
 import { useProgramStore } from '@/store/programStore';
 import type { ExercisePR } from '@/types/logging';
 import { Trophy, ChevronDown } from 'lucide-react';
-import { toDisplayWeight } from '@/utils/helpers';
+import { toDisplayWeight, formatDayKey } from '@/utils/helpers';
 import { PlateBar } from '@/components/PlateBar';
 import { convertLoad, usesBarbell } from '@/utils/plateMath';
 import { useThemeStore } from '@/store/themeStore';
@@ -86,7 +87,7 @@ export function PRHistory({ unit }: Props) {
               <div className="pr-history__row-main">
                 <span className="pr-history__name">{g.name}</span>
                 <span className="pr-history__best">
-                  {bestDisplay} {unit}
+                  {formatNumber(bestDisplay)} {unit}
                   <span className="pr-history__best-label"> · {t('progress.currentPr')}</span>
                 </span>
               </div>
@@ -112,14 +113,14 @@ export function PRHistory({ unit }: Props) {
                 )}
                 {[...g.prs].reverse().map((p) => (
                   <div key={p.id} className="pr-history__detail-row">
-                    <span className="pr-history__detail-date">{p.date}</span>
+                    <span className="pr-history__detail-date">{formatDayKey(p.date)}</span>
                     <span className="pr-history__detail-set">
                       {p.weightKg > 0
-                        ? `${toDisplayWeight(p.weightKg, unit)} ${unit} × ${p.reps}`
+                        ? `${formatNumber(toDisplayWeight(p.weightKg, unit))} ${unit} × ${p.reps}`
                         : t('progress.bodyweight')}
                     </span>
                     <span className="pr-history__detail-orm">
-                      {toDisplayWeight(p.oneRepMaxKg, unit)} {unit}
+                      {formatNumber(toDisplayWeight(p.oneRepMaxKg, unit))} {unit}
                     </span>
                   </div>
                 ))}

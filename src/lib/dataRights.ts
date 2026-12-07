@@ -413,8 +413,17 @@ export function wipeAllLocalData(): void {
  *   - 'local': a real guest; the device was the whole of it, cleared;
  *   - 'none': an account exists but there is no usable session. Nothing was
  *     deleted, here or on the server; the caller says so.
+ *
+ * v1.23 (limecore#136, CTO design of 2026-12-04) — no request erases at
+ * once any more. The function records a `pending_deletions` row, emails the
+ * account address a notice (no link), and answers
+ * `{ scheduled: true, erase_after }`. Signing in to any of the three apps
+ * within those 7 days shows a Cancel banner (pendingDeletion.ts). So a stolen
+ * token can no longer erase an account outright. The body still says `v: 2`.
+ *   - 'scheduled': the account goes at `eraseAfter`. The device is cleared
+ *     and the session removed exactly as for 'account'; the caller says when.
  */
-export type DeleteResult = { deleted: 'local' | 'account' | 'none' };
+export type DeleteResult = { deleted: 'local' | 'account' | 'scheduled' | 'none'; eraseAfter?: string };
 
 /** limecore#124: how long the delete waits for the session before refusing. */
 export const SESSION_TIMEOUT_MS = 8000;
@@ -487,10 +496,15 @@ export async function deleteAccount({
     return { deleted: 'local' };
   }
 
-  const { error } = await supabase.functions.invoke('delete-account', {
-    body: { confirm: true },
+  const { data, error } = await supabase.functions.invoke('delete-account', {
+    body: { confirm: true, v: 2 },
   });
   if (error) throw new Error(error.message || 'Account deletion failed');
+  // A function from before limecore#136 erases at once and never says
+  // `scheduled`, so that still reads as 'account'.
+  const answer = (data && typeof data === 'object' ? data : {}) as { scheduled?: unknown; erase_after?: unknown };
+  const scheduled = answer.scheduled === true;
+  const eraseAfter = typeof answer.erase_after === 'string' ? answer.erase_after : undefined;
 
   // Local scope: the user is gone on the server, so there is nothing to ask it,
   // and a global sign-out that fails there leaves the session in storage.
@@ -501,5 +515,6 @@ export async function deleteAccount({
   }
   await clearStoredSession();
   await clearAll(session.user.id);
-  return { deleted: 'account' };
+  return scheduled ? { deleted: 'scheduled', ...(eraseAfter ? { eraseAfter } : {}) } : { deleted: 'account' };
 }
+

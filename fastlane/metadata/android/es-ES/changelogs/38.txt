@@ -1,0 +1,3 @@
+Eliminación de cuenta más segura.
+
+Tu cuenta ahora se elimina 7 días después de pedirlo, no al instante. Te avisamos de la solicitud por correo. Si no fuiste tú o cambias de opinión, inicia sesión en cualquier app de Limecore en esos 7 días y toca Cancelar eliminación. Pasados los 7 días, la cuenta y todos sus datos se borran en las tres apps. Los datos de este dispositivo se borran al momento.

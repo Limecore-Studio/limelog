@@ -109,7 +109,8 @@
     "otpBack": "Use a different email",
     "errOtp": "That code did not work. Check it and try again.",
     "errOtpResend": "Could not send a new code. Try again shortly.",
-    "errOtpLength": "That code looks incomplete. Copy the whole code from the email."
+    "errOtpLength": "That code looks incomplete. Copy the whole code from the email.",
+    "otpResendCountdown": "Send a new code in {{secs}} s"
   },
   "onboarding": {
     "welcomeTitle": "Welcome to LimeLog",
@@ -174,7 +175,19 @@
     "stallRpeCreep": "RPE creep",
     "unknownSession": "Unknown session",
     "loadCaption": "{{unit}} — top set per session",
-    "ormCaption": "{{unit}} — estimated 1RM, best per session"
+    "ormCaption": "{{unit}} — estimated 1RM, best per session",
+    "fatigueHint": {
+      "fresh": "Feeling fresh",
+      "moderate": "Moderate effort",
+      "hard": "Hard session",
+      "veryHigh": "Very high fatigue"
+    },
+    "bwRatio": "{{ratio}}× BW",
+    "jumpEntries_one": "{{count}} entry",
+    "jumpEntries_other": "{{count}} entries",
+    "setsCount_one": "{{count}} set",
+    "setsCount_other": "{{count}} sets",
+    "ormPoint": "{{weight}} {{unit}} estimated (from {{setWeight}} {{unit}} × {{reps}})"
   },
   "today": {
     "emptyWorkout": "Start an empty workout",
@@ -241,8 +254,8 @@
     "exportFailed": "Export failed: {{msg}}",
     "deleteAccount": "Delete my account",
     "deletingAccount": "Deleting…",
-    "deleteAccountNote": "Erases your account and all its data, in all three apps, immediately and irreversibly. There is no recovery window.",
-    "deleteAccountConfirm1": "Delete your account and everything in it? This cannot be undone.",
+    "deleteAccountNote": "Schedules your account and all its data, in all three apps, for erasure after 7 days. Sign in within that time to cancel; after it, nothing can be recovered.",
+    "deleteAccountConfirm1": "Delete your account and everything in it, in all three apps? It is erased after 7 days unless you sign in and cancel.",
     "deleteAccountConfirm2": "Last check — this also erases your Nexus Command Center and StudyDesk data. Continue?",
     "deleteAccountFailed": "Deletion failed: {{msg}}",
     "support": "Support",
@@ -338,7 +351,8 @@
       "chart": "Height over time",
       "bmi": "BMI {{bmi}}",
       "bmiNote": "From your latest weight and the height measured on or before that day."
-    }
+    },
+    "daysShort": "{{days}} d"
   },
   "program": {
     "defaultPhaseName": "Base",
@@ -560,7 +574,8 @@
     "lastSession": "Last · {{date}}",
     "restSeconds": "{{secs}}s rest",
     "restrictionAvoid": "{{label}} — flagged as avoid",
-    "restrictionModify": "{{label}} — modify load/range"
+    "restrictionModify": "{{label}} — modify load/range",
+    "secondsShort": "{{secs}}s"
   },
   "notif": {
     "sessionTitle": "{{day}} session",
@@ -641,7 +656,17 @@
     "title": "Debrief",
     "placeholder": "How did it feel? Note energy, form, any discomfort…",
     "saved": "Saved",
-    "failed": "Couldn't analyse — your note was saved as-is."
+    "failed": "Couldn't analyse — your note was saved as-is.",
+    "aiBadge": "AI",
+    "analyse": "Analyse",
+    "analysing": "Analysing…",
+    "mood": {
+      "great": "Great",
+      "good": "Good",
+      "neutral": "Neutral",
+      "bad": "Bad",
+      "terrible": "Terrible"
+    }
   },
   "chart": {
     "needMoreSessions": "Need at least 2 sessions with logged weight × reps to estimate a 1RM trend."
@@ -717,5 +742,14 @@
     "removeTitle": "Delete the guest data?",
     "removeBody": "The workouts, measurements and photos logged as a guest will be deleted from this device. This can’t be undone.",
     "removeFailed": "Some of the guest data could not be deleted. Nothing has been added to your account. Try again."
+  },
+  "plate": {
+    "barOnly": "Bar only · {{weight}} {{unit}}",
+    "stack": "Bar {{bar}} + {{plates}} per side",
+    "unmade": "(+{{weight}} not loadable)",
+    "ariaEmptyKg": "Empty bar, {{weight}} kilograms",
+    "ariaEmptyLb": "Empty bar, {{weight}} pounds",
+    "ariaLoadedKg": "{{weight}} kilograms loaded",
+    "ariaLoadedLb": "{{weight}} pounds loaded"
   }
 }

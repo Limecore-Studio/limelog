@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { SessionLog } from '@/types/logging';
 import { oneRMHistoryForExercise } from '@/utils/oneRepMax';
 import { toDisplayWeight } from '@/utils/helpers';
+import { formatNumber } from '@/utils/numberFormat';
 import './LoadChart.css';
 
 interface Props {
@@ -94,7 +95,7 @@ export function OneRMChart({ exerciseId, sessionLogs, unit }: Props) {
           <g key={i}>
             <circle cx={p.x} cy={p.y} r="3" fill="#c8f135">
               <title>
-                {p.d.weight.toFixed(1)} {unit} estimated (from {p.d.setWeight.toFixed(1)} {unit} × {p.d.setReps})
+                {t('progress.ormPoint', { weight: formatNumber(p.d.weight, 1, true), setWeight: formatNumber(p.d.setWeight, 1, true), unit, reps: p.d.setReps })}
               </title>
             </circle>
             <text x={p.x} y={H - 6} textAnchor="middle" fontSize="9" fill="#545c66">
@@ -103,10 +104,10 @@ export function OneRMChart({ exerciseId, sessionLogs, unit }: Props) {
           </g>
         ))}
         <text x={padLeft - 4} y={padTop + 4} textAnchor="end" fontSize="9" fill="#545c66">
-          {max.toFixed(1)}
+          {formatNumber(max, 1, true)}
         </text>
         <text x={padLeft - 4} y={padTop + chartH} textAnchor="end" fontSize="9" fill="#545c66">
-          {min.toFixed(1)}
+          {formatNumber(min, 1, true)}
         </text>
       </svg>
       <p className="load-chart__unit">{t('progress.ormCaption', { unit })}</p>

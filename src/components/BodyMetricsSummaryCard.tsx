@@ -13,6 +13,7 @@
 
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatNumber } from '@/utils/numberFormat';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
 import { weightSeries, weightTrendOverDays } from '@/lib/bodyMetricsAnalysis';
 import { formatWeight, formatLength, kgToLb } from '@/types/bodyMetrics';
@@ -91,8 +92,8 @@ export function BodyMetricsSummaryCard() {
         {trend30 && (
           <span className={`bm-summary__pill is-${trendDir}`}>
             {trendDir === 'down' ? '↓' : trendDir === 'up' ? '↑' : '→'}{' '}
-            {Math.abs(isImperial ? kgToLb(trend30.deltaKg) : trend30.deltaKg).toFixed(1)}{' '}
-            {isImperial ? 'lb' : 'kg'} · {trend30.days}d
+            {formatNumber(Math.abs(isImperial ? kgToLb(trend30.deltaKg) : trend30.deltaKg), 1, true)}{' '}
+            {isImperial ? 'lb' : 'kg'} · {t('body.daysShort', { days: trend30.days })}
           </span>
         )}
       </div>
@@ -104,7 +105,7 @@ export function BodyMetricsSummaryCard() {
         <span><i className="bm-summary__swatch bm-summary__swatch--ma" aria-hidden /> {t('body.sevenDayAvg')}</span>
         {journey && (
           <span className="bm-summary__journey">
-            {t('body.fromWeight')} {formatWeight(journey.start.weightKg, unit)} · {journey.days}d
+            {t('body.fromWeight')} {formatWeight(journey.start.weightKg, unit)} · {t('body.daysShort', { days: journey.days })}
           </span>
         )}
       </div>

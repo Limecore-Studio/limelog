@@ -21,6 +21,7 @@ import { createLiveSync } from '@/lib/liveSync';
 import { onPushed } from '@/lib/outbox';
 import { readOwner } from '@/lib/accountOwner';
 import { WORKOUT_ACTION_START } from '@/utils/notificationActions';
+import { formatDayKey } from '@/utils/helpers';
 // v1.21 (LimeLog#116): channel setup, labels and reminder scheduling all run
 // from effects after the first frame, so the module loads on first use.
 const notifications = () => import('@/utils/notifications');
@@ -56,6 +57,9 @@ const HealthConsentPrompt = lazy(() => import('@/components/HealthConsentPrompt'
 const ConsentPrompt = lazy(() => import('@/components/ConsentPrompt').then((m) => ({ default: m.ConsentPrompt })));
 // v1.22 (limecore#95): the guest-data question, loaded only when it is asked.
 const GuestDataPrompt = lazy(() => import('@/components/GuestDataPrompt').then((m) => ({ default: m.GuestDataPrompt })));
+// v1.23 (limecore#136): the Cancel banner for an account deletion that is
+// waiting out its 7 days. Renders nothing unless one is pending.
+const PendingDeletionBanner = lazy(() => import('@/components/PendingDeletionBanner').then((m) => ({ default: m.PendingDeletionBanner })));
 
 // v1.20 — the workout pull loads on demand: it runs after sign-in, never on the
 // way to the first screen, and the startup bundle needed the room (LimeLog#110).
@@ -347,7 +351,7 @@ export default function App() {
         const out = await m.handleRestoredResult(e);
         if (!out) return;
         const message =
-          out.kind === 'photoSaved' ? t('body.photoRestored', { date: out.date })
+          out.kind === 'photoSaved' ? t('body.photoRestored', { date: formatDayKey(out.date) })
             : out.kind === 'photoFailed' ? t('body.photoRestoreFailed')
               : t('settings.exportInterrupted');
         await confirm({ message, notice: true, destructive: false, confirmLabel: t('common.close') });
@@ -471,6 +475,9 @@ export default function App() {
       {/* v1.22 (limecore#91) — the health-data consent, asked once. */}
       <OptionalChunk>
         <HealthConsentPrompt />
+      </OptionalChunk>
+      <OptionalChunk>
+        <PendingDeletionBanner />
       </OptionalChunk>
       {guestAsking && (
         <OptionalChunk>

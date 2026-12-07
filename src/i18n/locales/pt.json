@@ -76,7 +76,8 @@
     "otpBack": "Usar outro e-mail",
     "errOtp": "Esse código não funcionou. Verifique e tente novamente.",
     "errOtpResend": "Não foi possível enviar um novo código. Tente daqui a pouco.",
-    "errOtpLength": "Esse código parece incompleto. Copie o código completo do e-mail."
+    "errOtpLength": "Esse código parece incompleto. Copie o código completo do e-mail.",
+    "otpResendCountdown": "Novo código em {{secs}} s"
   },
   "app": {
     "name": "LimeLog",
@@ -176,7 +177,21 @@
     "stallRpeCreep": "Aumento de RPE",
     "unknownSession": "Sessão desconhecida",
     "loadCaption": "{{unit}} — série mais pesada por sessão",
-    "ormCaption": "{{unit}} — 1RM estimado, o melhor por sessão"
+    "ormCaption": "{{unit}} — 1RM estimado, o melhor por sessão",
+    "fatigueHint": {
+      "fresh": "Sentindo-se descansado",
+      "moderate": "Esforço moderado",
+      "hard": "Treino pesado",
+      "veryHigh": "Fadiga muito alta"
+    },
+    "bwRatio": "{{ratio}}× PC",
+    "jumpEntries_one": "{{count}} registro",
+    "jumpEntries_many": "{{count}} registros",
+    "jumpEntries_other": "{{count}} registros",
+    "setsCount_one": "{{count}} série",
+    "setsCount_many": "{{count}} séries",
+    "setsCount_other": "{{count}} séries",
+    "ormPoint": "{{weight}} {{unit}} estimado (de {{setWeight}} {{unit}} × {{reps}})"
   },
   "today": {
     "emptyWorkout": "Começar um treino vazio",
@@ -245,8 +260,8 @@
     "exportFailed": "Falha na exportação: {{msg}}",
     "deleteAccount": "Excluir minha conta",
     "deletingAccount": "Excluindo…",
-    "deleteAccountNote": "Apaga sua conta e todos os dados dela, nos três aplicativos, de forma imediata e irreversível. Não há período de recuperação.",
-    "deleteAccountConfirm1": "Excluir sua conta e tudo o que há nela? Isso não pode ser desfeito.",
+    "deleteAccountNote": "Agenda a exclusão da sua conta e de todos os dados dela, nos três aplicativos, após 7 dias. Entre nesse prazo para cancelar; depois disso, nada pode ser recuperado.",
+    "deleteAccountConfirm1": "Excluir sua conta e tudo nela, nos três aplicativos? Ela será apagada após 7 dias, a menos que você entre e cancele.",
     "deleteAccountConfirm2": "Última verificação — isso também apaga seus dados do Nexus Command Center e do StudyDesk. Continuar?",
     "deleteAccountFailed": "Falha na exclusão: {{msg}}",
     "support": "Apoio",
@@ -363,7 +378,8 @@
       "chart": "Altura ao longo do tempo",
       "bmi": "IMC {{bmi}}",
       "bmiNote": "A partir do seu último peso e da altura medida nesse dia ou antes."
-    }
+    },
+    "daysShort": "{{days}} d"
   },
   "profile": {
     "title": "Perfil",
@@ -462,7 +478,8 @@
     "lastSession": "Última vez · {{date}}",
     "restSeconds": "{{secs}} s de descanso",
     "restrictionAvoid": "{{label}} — marcado para evitar",
-    "restrictionModify": "{{label}} — ajuste a carga ou a amplitude"
+    "restrictionModify": "{{label}} — ajuste a carga ou a amplitude",
+    "secondsShort": "{{secs}} s"
   },
   "program": {
     "defaultPhaseName": "Base",
@@ -657,7 +674,17 @@
     "title": "Balanço",
     "placeholder": "Como foi? Anote energia, técnica, qualquer desconforto…",
     "saved": "Salvo",
-    "failed": "Não foi possível analisar — sua anotação foi salva como está."
+    "failed": "Não foi possível analisar — sua anotação foi salva como está.",
+    "aiBadge": "IA",
+    "analyse": "Analisar",
+    "analysing": "Analisando…",
+    "mood": {
+      "great": "Ótimo",
+      "good": "Bom",
+      "neutral": "Neutro",
+      "bad": "Ruim",
+      "terrible": "Péssimo"
+    }
   },
   "chart": {
     "needMoreSessions": "São necessárias pelo menos 2 sessões com peso × repetições para estimar a tendência de 1RM."
@@ -733,5 +760,14 @@
     "removeTitle": "Eliminar os dados de convidado?",
     "removeBody": "Os treinos, medidas e fotos registados como convidado serão eliminados deste dispositivo. Não é possível anular.",
     "removeFailed": "Não foi possível eliminar parte dos dados de convidado. Nada foi adicionado à sua conta. Tente novamente."
+  },
+  "plate": {
+    "barOnly": "Só a barra · {{weight}} {{unit}}",
+    "stack": "Barra {{bar}} + {{plates}} por lado",
+    "unmade": "(+{{weight}} sem anilhas)",
+    "ariaEmptyKg": "Barra vazia, {{weight}} quilogramas",
+    "ariaEmptyLb": "Barra vazia, {{weight}} libras",
+    "ariaLoadedKg": "{{weight}} quilogramas carregados",
+    "ariaLoadedLb": "{{weight}} libras carregadas"
   }
 }

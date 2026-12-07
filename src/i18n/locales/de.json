@@ -109,7 +109,8 @@
     "otpBack": "Andere E-Mail verwenden",
     "errOtp": "Dieser Code hat nicht funktioniert. Bitte prüfen und erneut versuchen.",
     "errOtpResend": "Neuer Code konnte nicht gesendet werden. Bitte kurz warten.",
-    "errOtpLength": "Der Code scheint unvollständig. Kopiere den ganzen Code aus der E-Mail."
+    "errOtpLength": "Der Code scheint unvollständig. Kopiere den ganzen Code aus der E-Mail.",
+    "otpResendCountdown": "Neuer Code in {{secs}} s"
   },
   "onboarding": {
     "welcomeTitle": "Willkommen bei LimeLog",
@@ -174,7 +175,19 @@
     "stallRpeCreep": "RPE-Anstieg",
     "unknownSession": "Unbekanntes Training",
     "loadCaption": "{{unit}} — schwerster Satz pro Training",
-    "ormCaption": "{{unit}} — geschätztes 1RM, bester Wert pro Training"
+    "ormCaption": "{{unit}} — geschätztes 1RM, bester Wert pro Training",
+    "fatigueHint": {
+      "fresh": "Fühlt sich frisch an",
+      "moderate": "Mittlere Anstrengung",
+      "hard": "Hartes Training",
+      "veryHigh": "Sehr hohe Ermüdung"
+    },
+    "bwRatio": "{{ratio}}× KG",
+    "jumpEntries_one": "{{count}} Eintrag",
+    "jumpEntries_other": "{{count}} Einträge",
+    "setsCount_one": "{{count}} Satz",
+    "setsCount_other": "{{count}} Sätze",
+    "ormPoint": "{{weight}} {{unit}} geschätzt (aus {{setWeight}} {{unit}} × {{reps}})"
   },
   "today": {
     "emptyWorkout": "Leeres Training starten",
@@ -241,8 +254,8 @@
     "exportFailed": "Export fehlgeschlagen: {{msg}}",
     "deleteAccount": "Konto löschen",
     "deletingAccount": "Wird gelöscht…",
-    "deleteAccountNote": "Löscht dein Konto und alle Daten in allen drei Apps, sofort und unwiderruflich. Es gibt keine Wiederherstellungsfrist.",
-    "deleteAccountConfirm1": "Konto und alle Inhalte löschen? Das lässt sich nicht rückgängig machen.",
+    "deleteAccountNote": "Plant die Löschung deines Kontos und aller Daten in allen drei Apps nach 7 Tagen. Melde dich in dieser Zeit an, um abzubrechen; danach lässt sich nichts wiederherstellen.",
+    "deleteAccountConfirm1": "Dein Konto und alles darin in allen drei Apps löschen? Es wird nach 7 Tagen gelöscht, außer du meldest dich an und brichst ab.",
     "deleteAccountConfirm2": "Letzte Prüfung — dies löscht auch deine Nexus Command Center- und StudyDesk-Daten. Fortfahren?",
     "deleteAccountFailed": "Löschen fehlgeschlagen: {{msg}}",
     "support": "Unterstützen",
@@ -338,7 +351,8 @@
       "chart": "Größe im Verlauf",
       "bmi": "BMI {{bmi}}",
       "bmiNote": "Aus deinem letzten Gewicht und der Größe, die an diesem Tag oder davor gemessen wurde."
-    }
+    },
+    "daysShort": "{{days}} T"
   },
   "program": {
     "defaultPhaseName": "Basis",
@@ -560,7 +574,8 @@
     "lastSession": "Zuletzt · {{date}}",
     "restSeconds": "{{secs}} s Pause",
     "restrictionAvoid": "{{label}} — als „vermeiden“ markiert",
-    "restrictionModify": "{{label}} — Last oder Bewegungsumfang anpassen"
+    "restrictionModify": "{{label}} — Last oder Bewegungsumfang anpassen",
+    "secondsShort": "{{secs}} s"
   },
   "notif": {
     "sessionTitle": "Training am {{day}}",
@@ -641,7 +656,17 @@
     "title": "Nachbesprechung",
     "placeholder": "Wie war es? Notiere Energie, Technik, Beschwerden…",
     "saved": "Gespeichert",
-    "failed": "Analyse fehlgeschlagen — deine Notiz wurde unverändert gespeichert."
+    "failed": "Analyse fehlgeschlagen — deine Notiz wurde unverändert gespeichert.",
+    "aiBadge": "KI",
+    "analyse": "Analysieren",
+    "analysing": "Wird analysiert…",
+    "mood": {
+      "great": "Super",
+      "good": "Gut",
+      "neutral": "Neutral",
+      "bad": "Schlecht",
+      "terrible": "Furchtbar"
+    }
   },
   "chart": {
     "needMoreSessions": "Für einen 1RM-Trend braucht es mindestens 2 Einheiten mit Gewicht × Wiederholungen."
@@ -717,5 +742,14 @@
     "removeTitle": "Gastdaten löschen?",
     "removeBody": "Die als Gast erfassten Trainings, Messungen und Fotos werden von diesem Gerät gelöscht. Das kann nicht rückgängig gemacht werden.",
     "removeFailed": "Ein Teil der Gastdaten konnte nicht gelöscht werden. Deinem Konto wurde nichts hinzugefügt. Versuche es erneut."
+  },
+  "plate": {
+    "barOnly": "Nur Stange · {{weight}} {{unit}}",
+    "stack": "Stange {{bar}} + {{plates}} pro Seite",
+    "unmade": "(+{{weight}} nicht steckbar)",
+    "ariaEmptyKg": "Leere Stange, {{weight}} Kilogramm",
+    "ariaEmptyLb": "Leere Stange, {{weight}} Pfund",
+    "ariaLoadedKg": "{{weight}} Kilogramm geladen",
+    "ariaLoadedLb": "{{weight}} Pfund geladen"
   }
 }

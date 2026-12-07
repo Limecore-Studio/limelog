@@ -20,7 +20,7 @@
       transparent 1px,
       transparent 8px
     );
-  scroll-padding-top: 140px;
+  scroll-padding-top: calc(140px + var(--pdl-reserve, 0px));
 }
 
 .workout-page--missing {
@@ -52,6 +52,9 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding-bottom: 6px;
+  /* LimeLog#207: below the pending-deletion card while it shows (see
+     Layout.css .app-topbar). 0 otherwise, as before. */
+  padding-top: var(--pdl-reserve, 0px);
 }
 
 .workout-top__bar {

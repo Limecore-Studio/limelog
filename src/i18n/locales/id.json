@@ -76,7 +76,8 @@
     "otpBack": "Gunakan email lain",
     "errOtp": "Kode itu tidak berhasil. Periksa dan coba lagi.",
     "errOtpResend": "Tidak dapat mengirim kode baru. Coba sebentar lagi.",
-    "errOtpLength": "Kode itu tampak belum lengkap. Salin seluruh kode dari email."
+    "errOtpLength": "Kode itu tampak belum lengkap. Salin seluruh kode dari email.",
+    "otpResendCountdown": "Kirim kode baru dalam {{secs}} dtk"
   },
   "app": {
     "name": "LimeLog",
@@ -172,7 +173,17 @@
     "stallRpeCreep": "Kenaikan RPE",
     "unknownSession": "Sesi tidak dikenal",
     "loadCaption": "{{unit}} — set terberat per sesi",
-    "ormCaption": "{{unit}} — estimasi 1RM, terbaik per sesi"
+    "ormCaption": "{{unit}} — estimasi 1RM, terbaik per sesi",
+    "fatigueHint": {
+      "fresh": "Terasa segar",
+      "moderate": "Usaha sedang",
+      "hard": "Sesi berat",
+      "veryHigh": "Kelelahan sangat tinggi"
+    },
+    "bwRatio": "{{ratio}}× BB",
+    "jumpEntries_other": "{{count}} catatan",
+    "setsCount_other": "{{count}} set",
+    "ormPoint": "Perkiraan {{weight}} {{unit}} (dari {{setWeight}} {{unit}} × {{reps}})"
   },
   "today": {
     "emptyWorkout": "Mulai latihan kosong",
@@ -237,8 +248,8 @@
     "exportFailed": "Ekspor gagal: {{msg}}",
     "deleteAccount": "Hapus akun saya",
     "deletingAccount": "Menghapus…",
-    "deleteAccountNote": "Menghapus akun Anda dan seluruh datanya, di ketiga aplikasi, secara langsung dan permanen. Tidak ada masa pemulihan.",
-    "deleteAccountConfirm1": "Hapus akun Anda beserta seluruh isinya? Tindakan ini tidak dapat dibatalkan.",
+    "deleteAccountNote": "Menjadwalkan penghapusan akun Anda dan seluruh datanya, di ketiga aplikasi, setelah 7 hari. Masuk dalam waktu itu untuk membatalkan; setelahnya tidak ada yang bisa dipulihkan.",
+    "deleteAccountConfirm1": "Hapus akun Anda dan semua isinya, di ketiga aplikasi? Akun dihapus setelah 7 hari kecuali Anda masuk dan membatalkannya.",
     "deleteAccountConfirm2": "Pemeriksaan terakhir — ini juga menghapus data Nexus Command Center dan StudyDesk Anda. Lanjutkan?",
     "deleteAccountFailed": "Penghapusan gagal: {{msg}}",
     "support": "Dukungan",
@@ -353,7 +364,8 @@
       "chart": "Tinggi dari waktu ke waktu",
       "bmi": "BMI {{bmi}}",
       "bmiNote": "Dari berat terakhirmu dan tinggi yang diukur pada hari itu atau sebelumnya."
-    }
+    },
+    "daysShort": "{{days}} hr"
   },
   "profile": {
     "title": "Profil",
@@ -452,7 +464,8 @@
     "lastSession": "Terakhir · {{date}}",
     "restSeconds": "Istirahat {{secs}} dtk",
     "restrictionAvoid": "{{label}} — ditandai untuk dihindari",
-    "restrictionModify": "{{label}} — sesuaikan beban atau rentang gerak"
+    "restrictionModify": "{{label}} — sesuaikan beban atau rentang gerak",
+    "secondsShort": "{{secs}} dtk"
   },
   "program": {
     "defaultPhaseName": "Dasar",
@@ -625,7 +638,17 @@
     "title": "Evaluasi",
     "placeholder": "Bagaimana rasanya? Catat energi, teknik, keluhan…",
     "saved": "Tersimpan",
-    "failed": "Tidak dapat menganalisis — catatanmu tersimpan apa adanya."
+    "failed": "Tidak dapat menganalisis — catatanmu tersimpan apa adanya.",
+    "aiBadge": "AI",
+    "analyse": "Analisis",
+    "analysing": "Menganalisis…",
+    "mood": {
+      "great": "Hebat",
+      "good": "Baik",
+      "neutral": "Biasa",
+      "bad": "Buruk",
+      "terrible": "Sangat buruk"
+    }
   },
   "chart": {
     "needMoreSessions": "Perlu setidaknya 2 sesi dengan beban × repetisi untuk memperkirakan tren 1RM."
@@ -701,5 +724,14 @@
     "removeTitle": "Hapus data tamu?",
     "removeBody": "Latihan, pengukuran, dan foto yang dicatat sebagai tamu akan dihapus dari perangkat ini. Tindakan ini tidak dapat dibatalkan.",
     "removeFailed": "Sebagian data tamu tidak dapat dihapus. Tidak ada yang ditambahkan ke akun Anda. Coba lagi."
+  },
+  "plate": {
+    "barOnly": "Hanya barbel · {{weight}} {{unit}}",
+    "stack": "Barbel {{bar}} + {{plates}} per sisi",
+    "unmade": "(+{{weight}} tak bisa dipasang)",
+    "ariaEmptyKg": "Barbel kosong, {{weight}} kilogram",
+    "ariaEmptyLb": "Barbel kosong, {{weight}} pon",
+    "ariaLoadedKg": "{{weight}} kilogram terpasang",
+    "ariaLoadedLb": "{{weight}} pon terpasang"
   }
 }

@@ -1,12 +1,13 @@
 {
   "name": "workout-tracker",
-  "version": "1.22.0",
+  "version": "1.23.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "prepare": "git config core.hooksPath .githooks || true",
     "check:ime": "node scripts/check-ime.mjs",
+    "check:i18n": "node scripts/check-jsx-strings.mjs",
     "check:bundle-size": "node scripts/check-bundle-size.mjs",
     "check:secrets": "node scripts/check-secrets.mjs --all",
     "check:assets": "node scripts/check-assets.mjs",
@@ -14,7 +15,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "preview": "vite preview",
-    "lint": "node scripts/check-ime.mjs && eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
+    "lint": "node scripts/check-ime.mjs && node scripts/check-jsx-strings.mjs && eslint src --ext ts,tsx --report-unused-disable-directives --max-warnings 0",
     "cap:sync": "npm run build && cap sync android"
   },
   "dependencies": {

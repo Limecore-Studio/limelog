@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import './LoadChart.css';
 import type { SessionLog } from '@/types/logging';
 import { toDisplayWeight } from '@/utils/helpers';
+import { formatNumber } from '@/utils/numberFormat';
 
 interface Props {
   exerciseId: string;
@@ -117,7 +118,7 @@ export function LoadChart({ exerciseId, sessionLogs, unit }: Props) {
           fontSize="9"
           fill="#545c66"
         >
-          {max.toFixed(1)}
+          {formatNumber(max, 1, true)}
         </text>
         <text
           x={padLeft - 4}
@@ -126,7 +127,7 @@ export function LoadChart({ exerciseId, sessionLogs, unit }: Props) {
           fontSize="9"
           fill="#545c66"
         >
-          {min.toFixed(1)}
+          {formatNumber(min, 1, true)}
         </text>
       </svg>
       <p className="load-chart__unit">{t('progress.loadCaption', { unit })}</p>

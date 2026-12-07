@@ -1,5 +1,5 @@
 import { kgToLb, lbToKg } from '@/types/bodyMetrics';
-import i18n from '@/i18n';
+import { formatLocale, formatNumber } from '@/utils/numberFormat';
 
 export function generateId(): string {
   return crypto.randomUUID();
@@ -44,7 +44,7 @@ export function weightFieldValue(kg: number | null | undefined, unit: 'kg' | 'lb
 
 /** A lift weight in the user's chosen unit, with the unit label. */
 export function formatWeight(kg: number, unit: 'kg' | 'lb'): string {
-  return `${toDisplayWeight(kg, unit)} ${unit}`;
+  return `${formatNumber(toDisplayWeight(kg, unit))} ${unit}`;
 }
 
 // ── Cardio (v1.9 Item 4) ───────────────────────────────────────────────────
@@ -73,28 +73,28 @@ export function formatDuration(seconds: number): string {
  * setting nobody wants to own.
  */
 export function formatDistance(meters: number, unit: 'kg' | 'lb'): string {
-  if (unit === 'lb') return `${Math.round((meters / 1609.344) * 100) / 100} mi`;
-  return `${Math.round((meters / 1000) * 100) / 100} km`;
+  if (unit === 'lb') return `${formatNumber(meters / 1609.344, 2)} mi`;
+  return `${formatNumber(meters / 1000, 2)} km`;
 }
 
 // ── Locale-aware dates ─────────────────────────────────────────────────────
 
-/** The formatting locale, deliberately not the same value as the i18n resource
- *  language. i18n resolves to a bare code ('en'); the device reports a region
- *  ('en-GB', 'en-IN', 'pt-BR'). When the two agree on language, prefer the
- *  device's regional tag so a UK user keeps "26 Jul" and a US user gets
- *  "Jul 26" — both reading the same English strings. When the user has picked a
- *  language that differs from the device, the region no longer applies. */
-function formatLocale(): string {
-  const lang = (i18n.language || 'en').split('-')[0];
-  const nav = (typeof navigator !== 'undefined'
-    && (navigator.languages?.[0] || navigator.language)) || '';
-  return nav.split('-')[0] === lang ? nav : lang;
-}
-
 export function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString(formatLocale(), {
     weekday: 'short', day: 'numeric', month: 'short',
+  });
+}
+
+/** A calendar day stored as 'YYYY-MM-DD' (a PR, a body-metrics row, a
+ *  photo), in the app's language: "6. Dez. 2026", "6 Dec 2026". Built from
+ *  the parts in local time, because new Date('2026-12-06') is UTC midnight
+ *  and reads as the 5th west of UTC (LimeLog#196). Anything else is returned
+ *  as it is. */
+export function formatDayKey(key: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
+  if (!m) return key;
+  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).toLocaleDateString(formatLocale(), {
+    day: 'numeric', month: 'short', year: 'numeric',
   });
 }
 

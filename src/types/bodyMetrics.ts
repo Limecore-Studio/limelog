@@ -12,6 +12,8 @@
 // in localStorage. Mixing them in here would force them into Supabase,
 // which we're not doing for privacy reasons.
 
+import { formatNumber } from '@/utils/numberFormat';
+
 type UnitSystem = 'metric' | 'imperial';
 
 export interface BodyMetric {
@@ -82,12 +84,12 @@ export function inToCm(inch: number): number {
 
 export function formatWeight(kg: number | undefined, sys: UnitSystem): string {
   if (kg == null) return '—';
-  if (sys === 'imperial') return `${kgToLb(kg).toFixed(1)} lb`;
-  return `${kg.toFixed(1)} kg`;
+  if (sys === 'imperial') return `${formatNumber(kgToLb(kg), 1, true)} lb`;
+  return `${formatNumber(kg, 1, true)} kg`;
 }
 
 export function formatLength(cm: number | undefined, sys: UnitSystem): string {
   if (cm == null) return '—';
-  if (sys === 'imperial') return `${cmToIn(cm).toFixed(1)}"`;
-  return `${cm.toFixed(1)} cm`;
+  if (sys === 'imperial') return `${formatNumber(cmToIn(cm), 1, true)}"`;
+  return `${formatNumber(cm, 1, true)} cm`;
 }

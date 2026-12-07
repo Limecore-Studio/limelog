@@ -109,7 +109,8 @@
     "otpBack": "使用其他邮箱",
     "errOtp": "验证码无效。请检查后重试。",
     "errOtpResend": "无法发送新验证码。请稍后再试。",
-    "errOtpLength": "验证码似乎不完整。请从邮件中复制完整的验证码。"
+    "errOtpLength": "验证码似乎不完整。请从邮件中复制完整的验证码。",
+    "otpResendCountdown": "{{secs}} 秒后可重新发送"
   },
   "onboarding": {
     "welcomeTitle": "欢迎使用 LimeLog",
@@ -172,7 +173,17 @@
     "stallRpeCreep": "RPE 上升",
     "unknownSession": "未知训练",
     "loadCaption": "{{unit}} —— 每次训练的最重组",
-    "ormCaption": "{{unit}} —— 估算 1RM，每次训练取最佳"
+    "ormCaption": "{{unit}} —— 估算 1RM，每次训练取最佳",
+    "fatigueHint": {
+      "fresh": "状态很好",
+      "moderate": "中等强度",
+      "hard": "高强度训练",
+      "veryHigh": "非常疲劳"
+    },
+    "bwRatio": "{{ratio}}× 体重",
+    "jumpEntries_other": "{{count}} 条记录",
+    "setsCount_other": "{{count}} 组",
+    "ormPoint": "估算 {{weight}} {{unit}}（基于 {{setWeight}} {{unit}} × {{reps}}）"
   },
   "today": {
     "emptyWorkout": "开始空白训练",
@@ -238,8 +249,8 @@
     "exportFailed": "导出失败：{{msg}}",
     "deleteAccount": "删除我的账户",
     "deletingAccount": "正在删除…",
-    "deleteAccountNote": "立即且不可逆地抹除你的账户及其全部数据，涵盖三款应用。没有恢复期。",
-    "deleteAccountConfirm1": "删除你的账户及其中所有内容？此操作无法撤销。",
+    "deleteAccountNote": "计划在 7 天后抹除你在三款应用中的账户及其全部数据。在此期间登录即可取消；之后将无法恢复任何内容。",
+    "deleteAccountConfirm1": "删除你在三款应用中的账户及其全部内容？除非你登录并取消，否则将在 7 天后抹除。",
     "deleteAccountConfirm2": "最后确认 — 这同时会抹除你的 Nexus Command Center 和 StudyDesk 数据。继续吗？",
     "deleteAccountFailed": "删除失败：{{msg}}",
     "support": "支持",
@@ -334,7 +345,8 @@
       "chart": "身高变化",
       "bmi": "BMI {{bmi}}",
       "bmiNote": "根据你最近的体重和当天或之前测量的身高计算。"
-    }
+    },
+    "daysShort": "{{days}} 天"
   },
   "program": {
     "defaultPhaseName": "基础",
@@ -556,7 +568,8 @@
     "lastSession": "上次 · {{date}}",
     "restSeconds": "休息 {{secs}} 秒",
     "restrictionAvoid": "{{label}} —— 标记为避免",
-    "restrictionModify": "{{label}} —— 调整负荷或动作幅度"
+    "restrictionModify": "{{label}} —— 调整负荷或动作幅度",
+    "secondsShort": "{{secs}} 秒"
   },
   "notif": {
     "sessionTitle": "{{day}}的训练",
@@ -630,7 +643,17 @@
     "title": "复盘",
     "placeholder": "感觉如何？记录状态、动作、任何不适……",
     "saved": "已保存",
-    "failed": "无法分析 —— 你的记录已按原样保存。"
+    "failed": "无法分析 —— 你的记录已按原样保存。",
+    "aiBadge": "AI",
+    "analyse": "分析",
+    "analysing": "正在分析…",
+    "mood": {
+      "great": "很棒",
+      "good": "不错",
+      "neutral": "一般",
+      "bad": "不好",
+      "terrible": "很差"
+    }
   },
   "chart": {
     "needMoreSessions": "至少需要 2 次记录了重量 × 次数的训练，才能估算 1RM 趋势。"
@@ -706,5 +729,14 @@
     "removeTitle": "删除访客数据？",
     "removeBody": "以访客身份记录的训练、测量和照片将从此设备删除。此操作无法撤销。",
     "removeFailed": "部分访客数据无法删除。没有向你的账户添加任何内容。请重试。"
+  },
+  "plate": {
+    "barOnly": "空杆 · {{weight}} {{unit}}",
+    "stack": "杠铃 {{bar}} + 每侧 {{plates}}",
+    "unmade": "（+{{weight}} 无法配片）",
+    "ariaEmptyKg": "空杆，{{weight}} 千克",
+    "ariaEmptyLb": "空杆，{{weight}} 磅",
+    "ariaLoadedKg": "已加载 {{weight}} 千克",
+    "ariaLoadedLb": "已加载 {{weight}} 磅"
   }
 }
