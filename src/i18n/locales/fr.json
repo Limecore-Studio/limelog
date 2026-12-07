@@ -260,7 +260,7 @@
     "exportFailed": "Échec de l'export : {{msg}}",
     "deleteAccount": "Supprimer mon compte",
     "deletingAccount": "Suppression…",
-    "deleteAccountNote": "Programme l’effacement de votre compte et de toutes ses données, dans les trois applications, après 7 jours. Connectez-vous pendant ce délai pour annuler ; ensuite, rien ne peut être récupéré.",
+    "deleteAccountNote": "Programme l’effacement de votre compte et de toutes ses données, dans les trois applications, après 7 jours. Connectez-vous pendant ce délai pour annuler ; ensuite, rien ne peut être récupéré. Cet appareil est vidé tout de suite. Les photos de progression, les programmes et les modèles ne sont enregistrés que sur cet appareil : annuler ne les fait pas revenir.",
     "deleteAccountConfirm1": "Supprimer votre compte et tout son contenu, dans les trois applications ? Il sera effacé après 7 jours, sauf si vous vous connectez pour annuler.",
     "deleteAccountConfirm2": "Dernière vérification — cela efface aussi vos données Nexus Command Center et StudyDesk. Continuer ?",
     "deleteAccountFailed": "Échec de la suppression : {{msg}}",
