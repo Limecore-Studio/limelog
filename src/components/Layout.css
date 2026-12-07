@@ -28,6 +28,10 @@
   min-height: 48px;
   padding: 8px 16px calc(8px) 16px;
   padding-top: calc(env(safe-area-inset-top, 0px) + 8px);
+  /* LimeLog#207: below the pending-deletion card while it shows. The card
+     sets --pdl-reserve (its bottom edge plus a gap, safe area included);
+     unset, this is the line above. */
+  padding-top: max(calc(env(safe-area-inset-top, 0px) + 8px), var(--pdl-reserve, 0px));
   flex-shrink: 0;
 }
 
