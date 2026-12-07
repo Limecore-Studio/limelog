@@ -22,6 +22,7 @@
 
 import type { BodyMetric } from '@/types/bodyMetrics';
 import { kgToLb, lbToKg } from '@/types/bodyMetrics';
+import { formatNumber } from '@/utils/numberFormat';
 
 export type ScaleKind = 'pct' | 'kcal' | 'level' | 'mass' | 'years';
 
@@ -89,7 +90,8 @@ export function scaleToInput(spec: ScaleSpec, v: number | undefined, sys: UnitSy
 export function formatScale(spec: ScaleSpec, v: number | undefined, sys: UnitSystem): string {
   if (v == null) return '—';
   const unit = scaleUnit(spec, sys);
-  const text = scaleToInput(spec, v, sys);
+  // Display, so the locale's decimal mark (LimeLog#196); the input keeps a full stop.
+  const text = formatNumber(Number(scaleToInput(spec, v, sys)), 1);
   return unit === '%' ? `${text}%` : unit ? `${text} ${unit}` : text;
 }
 
@@ -116,7 +118,7 @@ export function parseHeight(sys: UnitSystem, a: string, b = ''): number | undefi
 /** "178 cm" or "5′10″". */
 export function formatHeight(cm: number | undefined, sys: UnitSystem): string {
   if (cm == null) return '—';
-  if (sys === 'metric') return `${Math.round(cm * 10) / 10} cm`;
+  if (sys === 'metric') return `${formatNumber(cm, 1)} cm`;
   const totalIn = Math.round(cm / 2.54);
   return `${Math.floor(totalIn / 12)}′${totalIn % 12}″`;
 }

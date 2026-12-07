@@ -178,7 +178,7 @@ export function NexusSyncCard() {
         </div>
         {/* Developer diagnostic: only reachable in a build without Supabase env
             vars, which a released build never is. Left in English deliberately —
-            every meaningful token in it is an identifier. */}
+            every meaningful token in it is an identifier. i18n-ignore */}
         <p className="nexus-card__hint">
           Set <code>VITE_SUPABASE_URL</code> and <code>VITE_SUPABASE_ANON_KEY</code> in <code>.env</code>,
           then rebuild to enable.

@@ -25,7 +25,7 @@ export function FatigueRating({ value, onChange }: Props) {
       </div>
       {value !== null && (
         <span className="fatigue__hint">
-          {value <= 4 ? 'Feeling fresh' : value <= 6 ? 'Moderate effort' : value <= 8 ? 'Hard session' : 'Very high fatigue'}
+          {t(value <= 4 ? 'progress.fatigueHint.fresh' : value <= 6 ? 'progress.fatigueHint.moderate' : value <= 8 ? 'progress.fatigueHint.hard' : 'progress.fatigueHint.veryHigh')}
         </span>
       )}
     </div>

@@ -76,7 +76,8 @@
     "otpBack": "استخدام بريد آخر",
     "errOtp": "لم ينجح هذا الرمز. تحقق منه وحاول مرة أخرى.",
     "errOtpResend": "تعذّر إرسال رمز جديد. حاول بعد قليل.",
-    "errOtpLength": "يبدو الرمز غير مكتمل. انسخ الرمز كاملًا من البريد."
+    "errOtpLength": "يبدو الرمز غير مكتمل. انسخ الرمز كاملًا من البريد.",
+    "otpResendCountdown": "رمز جديد خلال {{secs}} ث"
   },
   "app": {
     "name": "LimeLog",
@@ -182,7 +183,27 @@
     "stallRpeCreep": "ارتفاع RPE",
     "unknownSession": "جلسة غير معروفة",
     "loadCaption": "{{unit}} — أثقل مجموعة في كل جلسة",
-    "ormCaption": "{{unit}} — 1RM المقدّر، الأفضل في كل جلسة"
+    "ormCaption": "{{unit}} — 1RM المقدّر، الأفضل في كل جلسة",
+    "fatigueHint": {
+      "fresh": "نشيط",
+      "moderate": "مجهود متوسط",
+      "hard": "حصة صعبة",
+      "veryHigh": "إرهاق شديد جدًا"
+    },
+    "bwRatio": "{{ratio}}× وزن الجسم",
+    "jumpEntries_zero": "{{count}} إدخال",
+    "jumpEntries_one": "إدخال واحد",
+    "jumpEntries_two": "إدخالان",
+    "jumpEntries_few": "{{count}} إدخالات",
+    "jumpEntries_many": "{{count}} إدخالًا",
+    "jumpEntries_other": "{{count}} إدخال",
+    "setsCount_zero": "{{count}} مجموعة",
+    "setsCount_one": "مجموعة واحدة",
+    "setsCount_two": "مجموعتان",
+    "setsCount_few": "{{count}} مجموعات",
+    "setsCount_many": "{{count}} مجموعة",
+    "setsCount_other": "{{count}} مجموعة",
+    "ormPoint": "تقدير {{weight}} {{unit}} (من {{setWeight}} {{unit}} × {{reps}})"
   },
   "today": {
     "emptyWorkout": "ابدأ تمرينًا فارغًا",
@@ -378,7 +399,8 @@
       "chart": "الطول عبر الزمن",
       "bmi": "مؤشر كتلة الجسم {{bmi}}",
       "bmiNote": "من وزنك الأخير والطول المقيس في ذلك اليوم أو قبله."
-    }
+    },
+    "daysShort": "{{days}} يوم"
   },
   "profile": {
     "title": "الملف الشخصي",
@@ -477,7 +499,8 @@
     "lastSession": "آخر مرة · {{date}}",
     "restSeconds": "راحة {{secs}} ث",
     "restrictionAvoid": "{{label}} — مُعلَّم للتجنّب",
-    "restrictionModify": "{{label}} — عدّل الحمل أو المدى"
+    "restrictionModify": "{{label}} — عدّل الحمل أو المدى",
+    "secondsShort": "{{secs}} ث"
   },
   "program": {
     "defaultPhaseName": "الأساس",
@@ -705,7 +728,17 @@
     "title": "مراجعة",
     "placeholder": "كيف كان الشعور؟ دوّن الطاقة والأداء وأي انزعاج…",
     "saved": "تم الحفظ",
-    "failed": "تعذّر التحليل — تم حفظ ملاحظتك كما هي."
+    "failed": "تعذّر التحليل — تم حفظ ملاحظتك كما هي.",
+    "aiBadge": "ذكاء اصطناعي",
+    "analyse": "تحليل",
+    "analysing": "جارٍ التحليل…",
+    "mood": {
+      "great": "رائع",
+      "good": "جيد",
+      "neutral": "عادي",
+      "bad": "سيئ",
+      "terrible": "سيئ جدًا"
+    }
   },
   "chart": {
     "needMoreSessions": "يلزم ما لا يقل عن جلستين مسجَّل فيهما الوزن × التكرارات لتقدير اتجاه 1RM."
@@ -781,5 +814,14 @@
     "removeTitle": "حذف بيانات الضيف؟",
     "removeBody": "ستُحذف التمارين والقياسات والصور المسجلة كضيف من هذا الجهاز. لا يمكن التراجع عن ذلك.",
     "removeFailed": "تعذّر حذف جزء من بيانات الضيف. لم تُضَف أي بيانات إلى حسابك. حاول مرة أخرى."
+  },
+  "plate": {
+    "barOnly": "البار فقط · {{weight}} {{unit}}",
+    "stack": "البار {{bar}} + {{plates}} لكل جانب",
+    "unmade": "(+{{weight}} لا يمكن تحميله)",
+    "ariaEmptyKg": "بار فارغ، {{weight}} كيلوغرام",
+    "ariaEmptyLb": "بار فارغ، {{weight}} رطل",
+    "ariaLoadedKg": "{{weight}} كيلوغرام محمّل",
+    "ariaLoadedLb": "{{weight}} رطل محمّل"
   }
 }

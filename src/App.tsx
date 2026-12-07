@@ -21,6 +21,7 @@ import { createLiveSync } from '@/lib/liveSync';
 import { onPushed } from '@/lib/outbox';
 import { readOwner } from '@/lib/accountOwner';
 import { WORKOUT_ACTION_START } from '@/utils/notificationActions';
+import { formatDayKey } from '@/utils/helpers';
 // v1.21 (LimeLog#116): channel setup, labels and reminder scheduling all run
 // from effects after the first frame, so the module loads on first use.
 const notifications = () => import('@/utils/notifications');
@@ -350,7 +351,7 @@ export default function App() {
         const out = await m.handleRestoredResult(e);
         if (!out) return;
         const message =
-          out.kind === 'photoSaved' ? t('body.photoRestored', { date: out.date })
+          out.kind === 'photoSaved' ? t('body.photoRestored', { date: formatDayKey(out.date) })
             : out.kind === 'photoFailed' ? t('body.photoRestoreFailed')
               : t('settings.exportInterrupted');
         await confirm({ message, notice: true, destructive: false, confirmLabel: t('common.close') });

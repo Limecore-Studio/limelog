@@ -11,6 +11,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatNumber } from '@/utils/numberFormat';
 import { Footprints, Flame } from 'lucide-react';
 import { Card, Button } from '@/components/ui';
 import {
@@ -144,7 +145,7 @@ function Metric({
   return (
     <div className="hc-metric">
       <span className="hc-metric__icon">{icon}</span>
-      <span className="hc-metric__value">{(value ?? 0).toLocaleString()}</span>
+      <span className="hc-metric__value">{formatNumber(value ?? 0, 0)}</span>
       <span className="hc-metric__label">{label}</span>
     </div>
   );

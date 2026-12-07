@@ -275,7 +275,7 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
       <div className="fla-wrap">
         <div className="fla-stack">
           <div className="fla-header">
-            {/* "LimeLog" is the product name — deliberately not a key. */}
+            {/* "LimeLog" is the product name — deliberately not a key. i18n-ignore */}
             <div className="fla-wordmark">LimeLog</div>
             <div className="fla-tagline">{t('auth.tagline')}</div>
           </div>
@@ -321,7 +321,7 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
               disabled={resendIn > 0 || disabled}
               onClick={handleResend}
             >
-              {resendIn > 0 ? `${t('auth.otpResendIn')} ${resendIn}s` : t('auth.otpResend')}
+              {resendIn > 0 ? t('auth.otpResendCountdown', { secs: resendIn }) : t('auth.otpResend')}
             </Button>
 
             <Button
@@ -347,7 +347,7 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
     <div className="fla-wrap">
       <div className="fla-stack">
         <div className="fla-header">
-          {/* "LimeLog" is the product name — deliberately not a key. */}
+          {/* "LimeLog" is the product name — deliberately not a key. i18n-ignore */}
           <div className="fla-wordmark">LimeLog</div>
           <div className="fla-tagline">{t('auth.tagline')}</div>
         </div>

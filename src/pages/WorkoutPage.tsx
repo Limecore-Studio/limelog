@@ -328,7 +328,7 @@ export function WorkoutPage() {
               <>
                 <div className="rest-bar__label">
                   <span className="rest-bar__label-eyebrow"><Timer size={11} /> {t('log.restTimer')}</span>
-                  <span className="rest-bar__label-ex">{idleRestLabel} · {idleRestSecs}s</span>
+                  <span className="rest-bar__label-ex">{idleRestLabel} · {t('log.secondsShort', { secs: idleRestSecs })}</span>
                 </div>
                 <button
                   className="rest-bar__start"
@@ -640,7 +640,7 @@ function ExerciseSection({
             {restSeconds !== undefined && <span>{t('log.restSeconds', { secs: restSeconds })}</span>}
             {pr && (
               <span className="ex-section__pr" title={t('log.currentPr')}>
-                PR {formatWeight(pr.weightKg, unit)}×{pr.reps}
+                {t('log.prBadge')} {formatWeight(pr.weightKg, unit)}×{pr.reps}
               </span>
             )}
           </div>
