@@ -49,6 +49,6 @@
     "eslint-plugin-react-refresh": "^0.4.7",
     "typescript": "^5.5.3",
     "vite": "^6.3.3",
-    "vitest": "^3.2.7"
+    "vitest": "^5.1.2"
   }
 }
