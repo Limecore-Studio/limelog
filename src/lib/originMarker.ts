@@ -29,7 +29,7 @@
 import { Capacitor } from '@capacitor/core';
 import type { User } from '@supabase/supabase-js';
 import { supabase } from './supabase';
-import pkg from '../../package.json';
+import { version as appVersion } from '../../package.json';
 
 const ORIGIN_KEY = 'limecore_origin';
 
@@ -49,7 +49,7 @@ export function hasOriginMarker(user: User | null): boolean {
 function buildMarker(): OriginMarker {
   return {
     app: 'limelog',
-    app_version: pkg.version,
+    app_version: appVersion,
     platform: Capacitor.getPlatform(),
     native: Capacitor.isNativePlatform(),
     // Capacitor serves the native build from http(s)://localhost with no
