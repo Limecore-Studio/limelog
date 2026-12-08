@@ -277,7 +277,7 @@
     "exportFailed": "导出失败：{{msg}}",
     "deleteAccount": "删除我的账户",
     "deletingAccount": "正在删除…",
-    "deleteAccountNote": "计划在 7 天后抹除你在三款应用中的账户及其全部数据。在此期间登录即可取消；之后将无法恢复任何内容。",
+    "deleteAccountNote": "计划在 7 天后抹除你在三款应用中的账户及其全部数据。在此期间登录即可取消；之后将无法恢复任何内容。此设备会立即清空。进度照片、训练计划和模板只保存在此设备上，因此取消删除也无法找回。",
     "deleteAccountConfirm1": "删除你在三款应用中的账户及其全部内容？除非你登录并取消，否则将在 7 天后抹除。",
     "deleteAccountConfirm2": "最后确认 — 这同时会抹除你的 Nexus Command Center 和 StudyDesk 数据。继续吗？",
     "deleteAccountFailed": "删除失败：{{msg}}",

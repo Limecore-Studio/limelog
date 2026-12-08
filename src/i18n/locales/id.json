@@ -276,7 +276,7 @@
     "exportFailed": "Ekspor gagal: {{msg}}",
     "deleteAccount": "Hapus akun saya",
     "deletingAccount": "Menghapus…",
-    "deleteAccountNote": "Menjadwalkan penghapusan akun Anda dan seluruh datanya, di ketiga aplikasi, setelah 7 hari. Masuk dalam waktu itu untuk membatalkan; setelahnya tidak ada yang bisa dipulihkan.",
+    "deleteAccountNote": "Menjadwalkan penghapusan akun Anda dan seluruh datanya, di ketiga aplikasi, setelah 7 hari. Masuk dalam waktu itu untuk membatalkan; setelahnya tidak ada yang bisa dipulihkan. Perangkat ini langsung dikosongkan. Foto progres, program, dan templat hanya tersimpan di perangkat ini, jadi membatalkan tidak akan mengembalikannya.",
     "deleteAccountConfirm1": "Hapus akun Anda dan semua isinya, di ketiga aplikasi? Akun dihapus setelah 7 hari kecuali Anda masuk dan membatalkannya.",
     "deleteAccountConfirm2": "Pemeriksaan terakhir — ini juga menghapus data Nexus Command Center dan StudyDesk Anda. Lanjutkan?",
     "deleteAccountFailed": "Penghapusan gagal: {{msg}}",

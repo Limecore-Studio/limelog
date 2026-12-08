@@ -22,7 +22,7 @@ import { formatEraseDate } from '@/lib/pendingDeletion';
 import { supabase, isNexusConfigured } from '@/lib/supabase';
 import { Capacitor } from '@capacitor/core';
 import { setUpdateCheckEnabled, useFdroidUpdate } from '@/lib/fdroidUpdate';
-import pkg from '../../package.json';
+import { version as appVersion } from '../../package.json';
 import { hasConsent, setConsent, subscribeConsent } from '@/lib/consent';
 import { useNexusStore } from '@/store/nexusStore';
 import '@/i18n/consentStrings'; // consent.* (loaded on demand)
@@ -434,7 +434,7 @@ export function ProfilePage() {
             <div className="settings-version-row">
               {/* i18n-ignore: the product name */}
               <span className="settings-field__sublabel">LimeLog</span>
-              <span className="settings-version">v{pkg.version}</span>
+              <span className="settings-version">v{appVersion}</span>
             </div>
             {Capacitor.getPlatform() === 'android' && <FdroidUpdateToggle />}
           </Card>

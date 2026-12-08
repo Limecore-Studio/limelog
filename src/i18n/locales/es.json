@@ -288,7 +288,7 @@
     "exportFailed": "Error al exportar: {{msg}}",
     "deleteAccount": "Eliminar mi cuenta",
     "deletingAccount": "Eliminando…",
-    "deleteAccountNote": "Programa el borrado de tu cuenta y todos sus datos, en las tres apps, a los 7 días. Inicia sesión en ese plazo para cancelarlo; después no se puede recuperar nada.",
+    "deleteAccountNote": "Programa el borrado de tu cuenta y todos sus datos, en las tres apps, a los 7 días. Inicia sesión en ese plazo para cancelarlo; después no se puede recuperar nada. Este dispositivo se vacía al momento. Las fotos de progreso, los programas y las plantillas solo están en este dispositivo, así que cancelar no los recupera.",
     "deleteAccountConfirm1": "¿Eliminar tu cuenta y todo su contenido, en las tres apps? Se borrará a los 7 días, salvo que inicies sesión y lo canceles.",
     "deleteAccountConfirm2": "Última comprobación: esto también borra tus datos de Nexus Command Center y StudyDesk. ¿Continuar?",
     "deleteAccountFailed": "Error al eliminar: {{msg}}",

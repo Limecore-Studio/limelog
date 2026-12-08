@@ -15,7 +15,7 @@ import { Capacitor } from '@capacitor/core';
 import { Button, Card } from '@/components/ui';
 import { enqueue } from '@/lib/outbox';
 import { useNexusStore } from '@/store/nexusStore';
-import pkg from '../../package.json';
+import { version as appVersion } from '../../package.json';
 import './FeedbackCard.css';
 
 const CATEGORIES = ['bug', 'idea', 'praise', 'other'] as const;
@@ -58,7 +58,7 @@ export function FeedbackCard() {
       category,
       rating: rating || null,
       message: body,
-      appVersion: pkg.version,
+      appVersion,
       platform: Capacitor.getPlatform(),
     });
     setMessage('');
@@ -123,7 +123,7 @@ export function FeedbackCard() {
 
       {notice && <p className="fb-card__notice">{notice}</p>}
       <p className="fb-card__meta">
-        {t('profile.feedbackMeta', { app: 'LimeLog', version: pkg.version })}
+        {t('profile.feedbackMeta', { app: 'LimeLog', version: appVersion })}
       </p>
     </Card>
   );

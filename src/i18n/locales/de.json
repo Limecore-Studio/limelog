@@ -282,7 +282,7 @@
     "exportFailed": "Export fehlgeschlagen: {{msg}}",
     "deleteAccount": "Konto löschen",
     "deletingAccount": "Wird gelöscht…",
-    "deleteAccountNote": "Plant die Löschung deines Kontos und aller Daten in allen drei Apps nach 7 Tagen. Melde dich in dieser Zeit an, um abzubrechen; danach lässt sich nichts wiederherstellen.",
+    "deleteAccountNote": "Plant die Löschung deines Kontos und aller Daten in allen drei Apps nach 7 Tagen. Melde dich in dieser Zeit an, um abzubrechen; danach lässt sich nichts wiederherstellen. Dieses Gerät wird sofort geleert. Fortschrittsfotos, Programme und Vorlagen liegen nur auf diesem Gerät, ein Abbruch bringt sie also nicht zurück.",
     "deleteAccountConfirm1": "Dein Konto und alles darin in allen drei Apps löschen? Es wird nach 7 Tagen gelöscht, außer du meldest dich an und brichst ab.",
     "deleteAccountConfirm2": "Letzte Prüfung — dies löscht auch deine Nexus Command Center- und StudyDesk-Daten. Fortfahren?",
     "deleteAccountFailed": "Löschen fehlgeschlagen: {{msg}}",
