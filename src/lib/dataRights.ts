@@ -78,6 +78,9 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'audit_log', owner: 'none' },
   { table: 'feedback', columns: FEEDBACK_EXPORT_COLUMNS, owner: 'none' },
   { table: 'client_errors' },
+  // v1.24 (limecore#133): a scheduled deletion (v1.23, limecore#136). The
+  // owner can read it (the banner does); it has no `id` column.
+  { table: 'pending_deletions', orderBy: ['user_id'] },
   // Nexus Command Center
   { table: 'transactions' },
   { table: 'budget_categories' },

@@ -42,6 +42,16 @@ jobs:
       - name: IME guard
         run: node scripts/check-ime.mjs
 
+      # v1.24 (limecore#133). "Export my data" must read every table that holds
+      # the user's rows. supabase/user-tables.json is vendored from StudyDesk
+      # (scripts/gen-user-tables.mjs builds it from the migrations), and so is
+      # the check. When a table is added anywhere in the suite, refresh the
+      # JSON from StudyDesk's develop and this step names what the export lacks.
+      - name: Export table coverage
+        # Called directly, not as an npm script: package.json is bundled whole
+        # into the startup chunk (limelog#221).
+        run: node scripts/check-export-tables.mjs --export src/lib/dataRights.ts --tables supabase/user-tables.json
+
       - name: Build gate
         run: npm run build
 
