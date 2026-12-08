@@ -6,6 +6,8 @@ import { ProgramEditor } from '@/components/ProgramEditor';
 import { PhaseList } from '@/components/PhaseList';
 import { Plus, Layers } from 'lucide-react';
 import './ProgramPage.css';
+import { shownName } from '@/i18n/names';
+import { shownDesc } from '@/i18n/nameSearch';
 
 export function ProgramPage() {
   const { t } = useTranslation();
@@ -61,9 +63,9 @@ export function ProgramPage() {
           </div>
         </div>
         <div className="program-page__title-row">
-          <h1 className="program-page__title">{viewingProgram.name}</h1>
+          <h1 className="program-page__title">{shownName(viewingProgram)}</h1>
           {viewingProgram.description && (
-            <p className="program-page__desc">{viewingProgram.description}</p>
+            <p className="program-page__desc">{shownDesc(viewingProgram)}</p>
           )}
         </div>
         <PhaseList program={viewingProgram} />
@@ -96,12 +98,12 @@ export function ProgramPage() {
       {programs.map((p) => (
         <Card key={p.id} onClick={() => setViewingProgramId(p.id)} className="program-card">
           <div className="program-card__row">
-            <span className="program-card__name">{p.name}</span>
+            <span className="program-card__name">{shownName(p)}</span>
             {p.status === 'active'
               ? <Badge label={t('program.active')} variant="accent" />
               : <Badge label={t('program.archived')} variant="muted" />}
           </div>
-          {p.description && <p className="program-card__desc">{p.description}</p>}
+          {p.description && <p className="program-card__desc">{shownDesc(p)}</p>}
           <p className="program-card__meta">
             {t('program.phases', { count: p.phases.length })} · {t('program.sessions', { count: p.sessions.length })}
           </p>

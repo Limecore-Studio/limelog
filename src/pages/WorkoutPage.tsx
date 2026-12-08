@@ -27,6 +27,7 @@ import { prSetId } from '@/lib/prDetection';
 import './WorkoutPage.css';
 import { haptic } from '@/lib/haptic';
 import { loadActiveRest, saveActiveRest, clearActiveRest, type RestState } from '@/lib/activeRest';
+import { exerciseLabel, shownName } from '@/i18n/names';
 
 const DEFAULT_REST_SECONDS = 90;
 
@@ -182,7 +183,7 @@ export function WorkoutPage() {
     : undefined;
   const idleRestSecs = currentExercise?.restSeconds ?? DEFAULT_REST_SECONDS;
   // v1.18.1 (LimeLog#77) — shown in the rest bar, so it is translated.
-  const idleRestLabel = currentExerciseObj?.name ?? t('workout.workout');
+  const idleRestLabel = currentExerciseObj ? exerciseLabel(currentExerciseObj.name) : t('workout.workout');
 
   function computeQualifying(): QualifyingExercise[] {
     if (!log || !session) return [];
@@ -283,7 +284,7 @@ export function WorkoutPage() {
             <ChevronLeft size={20} />
           </button>
           <div className="workout-top__title">
-            <span className="workout-top__session">{session.name}</span>
+            <span className="workout-top__session">{shownName(session)}</span>
             <span className="workout-top__progress-text">
               {t('log.setsProgress', { done: completedCount, total: plannedCount })}
             </span>
@@ -364,7 +365,7 @@ export function WorkoutPage() {
             <ExerciseSection
               key={se.id}
               index={idx + 1}
-              exerciseName={exercise.name}
+              exerciseName={exerciseLabel(exercise.name)}
               exerciseId={exercise.id}
               equipment={exercise.equipment}
               lastSession={lastSession}
@@ -378,7 +379,7 @@ export function WorkoutPage() {
               // a wrong placeholder and plate bay for its substitute.
               targetWeight={programmed ? undefined : se.targetWeight}
               restSeconds={se.restSeconds}
-              swappedFrom={programmed?.name}
+              swappedFrom={programmed && exerciseLabel(programmed.name)}
               // Offered until the first set is done, then withdrawn: a finished
               // set is a lift that happened and a swap must not orphan it.
               onSwap={doneSets === 0 ? () => setSwapSeId(se.id) : undefined}
@@ -401,7 +402,7 @@ export function WorkoutPage() {
                 // every tick against the workout still in progress, so the first
                 // set of a session flagged a plateau the rest of it then broke.
                 // finalizeSession runs it once, on completed sets.
-                if (completed) startRest(restSecs ?? DEFAULT_REST_SECONDS, exercise.name);
+                if (completed) startRest(restSecs ?? DEFAULT_REST_SECONDS, exerciseLabel(exercise.name));
               }}
             />
           );

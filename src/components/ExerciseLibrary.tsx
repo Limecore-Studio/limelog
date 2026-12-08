@@ -7,6 +7,8 @@ import type { MovementPattern, Equipment } from '@/types';
 import { Button } from '@/components/ui';
 import { Plus, Trash2, Search, ChevronDown, ChevronUp, Dumbbell } from 'lucide-react';
 import './ExerciseLibrary.css';
+import { exerciseLabel } from '@/i18n/names';
+import { exerciseMatches } from '@/i18n/nameSearch';
 
 const PATTERNS: MovementPattern[] = ['push','pull','hinge','squat','carry','jump','core','accessory'];
 const EQUIPMENT: Equipment[] = ['barbell','dumbbell','machine','cable','bodyweight','band','kettlebell','other'];
@@ -42,7 +44,7 @@ export function ExerciseLibrary() {
   // Filter logic for library tab (shows built-ins, can add them if not already in store)
   const filteredBuiltin = useMemo(() => {
     return BUILTIN_EXERCISES.filter((e) => {
-      const matchSearch = !search || e.name.toLowerCase().includes(search.toLowerCase()) ||
+      const matchSearch = !search || exerciseMatches(e.name, search.toLowerCase()) ||
         e.primaryMuscle.toLowerCase().includes(search.toLowerCase());
       const matchPattern = filterPattern === 'all' || e.movementPattern === filterPattern;
       const matchEquip = filterEquip === 'all' || e.equipment === filterEquip;
@@ -53,7 +55,7 @@ export function ExerciseLibrary() {
   // Filter logic for custom tab
   const filteredCustom = useMemo(() => {
     return customExercises.filter((e) => {
-      const matchSearch = !search || e.name.toLowerCase().includes(search.toLowerCase()) ||
+      const matchSearch = !search || exerciseMatches(e.name, search.toLowerCase()) ||
         e.primaryMuscle.toLowerCase().includes(search.toLowerCase());
       const matchPattern = filterPattern === 'all' || e.movementPattern === filterPattern;
       const matchEquip = filterEquip === 'all' || e.equipment === filterEquip;
@@ -130,7 +132,7 @@ export function ExerciseLibrary() {
             return (
               <div key={ex.name} className="ex-lib__item">
                 <div className="ex-lib__item-left">
-                  <span className="ex-lib__item-name">{ex.name}</span>
+                  <span className="ex-lib__item-name">{exerciseLabel(ex.name)}</span>
                   <span className="ex-lib__item-meta">
                     {patternLabel(ex.movementPattern)} · {equipLabel(ex.equipment)} · {ex.primaryMuscle}
                   </span>
@@ -204,7 +206,7 @@ export function ExerciseLibrary() {
           {filteredCustom.map((ex) => (
             <div key={ex.id} className="ex-lib__item">
               <div className="ex-lib__item-left">
-                <span className="ex-lib__item-name">{ex.name}</span>
+                <span className="ex-lib__item-name">{exerciseLabel(ex.name)}</span>
                 <span className="ex-lib__item-meta">
                   {patternLabel(ex.movementPattern as MovementPattern)} · {equipLabel(ex.equipment as Equipment)} · {ex.primaryMuscle}
                 </span>

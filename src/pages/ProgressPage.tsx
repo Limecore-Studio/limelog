@@ -17,6 +17,7 @@ import { BarChart2, TrendingUp, Zap } from 'lucide-react';
 import { formatNumber } from '@/utils/numberFormat';
 import type { JumpCondition } from '@/types/logging';
 import './ProgressPage.css';
+import { exerciseLabel, shownName } from '@/i18n/names';
 
 // LimeLog#196: the stored condition is an identifier ('post_session'), not a
 // label. Same keys as the log form (JumpLogModal).
@@ -60,7 +61,7 @@ export function ProgressPage() {
   function getSessionName(sessionTemplateId: string): string {
     for (const prog of programs) {
       const session = prog.sessions.find((s) => s.id === sessionTemplateId);
-      if (session) return session.name;
+      if (session) return shownName(session);
     }
     return t('progress.unknownSession');
   }
@@ -91,7 +92,7 @@ export function ProgressPage() {
                   <div key={f.id} className="progress-stall-item">
                     {/* Was English-only in a box that is otherwise translated —
                         found while fixing this box's spacing. */}
-                    <span>{ex?.name ?? t('progress.unknownExercise')}</span>
+                    <span>{ex ? exerciseLabel(ex.name) : t('progress.unknownExercise')}</span>
                     <span className="progress-stall-item__type">
                       {f.flagType === 'weight_plateau'
                         ? t('progress.stallWeightPlateau')
@@ -114,7 +115,7 @@ export function ProgressPage() {
                 onChange={(e) => setSelectedExId(e.target.value)}
               >
                 {exercisedLogged.map((e) => (
-                  <option key={e.id} value={e.id}>{e.name}</option>
+                  <option key={e.id} value={e.id}>{exerciseLabel(e.name)}</option>
                 ))}
               </select>
               {selectedExId && <LoadChart exerciseId={selectedExId} sessionLogs={sessionLogs} unit={unit} />}
@@ -146,7 +147,7 @@ export function ProgressPage() {
                 onChange={(e) => setSelectedExId(e.target.value)}
               >
                 {exercisedLogged.map((e) => (
-                  <option key={e.id} value={e.id}>{e.name}</option>
+                  <option key={e.id} value={e.id}>{exerciseLabel(e.name)}</option>
                 ))}
               </select>
               {selectedExId && (
@@ -171,7 +172,7 @@ export function ProgressPage() {
                     const ratio = strengthToBodyweight(row.best, latestBodyweightKg);
                     return (
                       <div key={row.ex.id} className="progress-orm-row">
-                        <span className="progress-orm-row__name">{row.ex.name}</span>
+                        <span className="progress-orm-row__name">{exerciseLabel(row.ex.name)}</span>
                         <span className="progress-orm-row__value">
                           {formatNumber(display)} {unit}
                           {ratio != null && (

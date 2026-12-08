@@ -7,6 +7,8 @@ import type { MovementPattern, BuiltinMovementPattern, Equipment, BuiltinEquipme
 import { Button, Tabs, TabPanel } from '@/components/ui';
 import { Plus, Trash2, Search, Dumbbell } from 'lucide-react';
 import './LibraryPage.css';
+import { exerciseLabel } from '@/i18n/names';
+import { exerciseMatches } from '@/i18n/nameSearch';
 
 const PATTERNS: BuiltinMovementPattern[] = ['push', 'pull', 'hinge', 'squat', 'carry', 'jump', 'core', 'accessory'];
 const EQUIPMENT: BuiltinEquipment[] = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight', 'band', 'kettlebell', 'other'];
@@ -27,7 +29,7 @@ function matchesFilter(
   filterEquip: Equipment | 'all',
 ) {
   const matchSearch = !search
-    || name.toLowerCase().includes(search.toLowerCase())
+    || exerciseMatches(name, search.toLowerCase())
     || muscle.toLowerCase().includes(search.toLowerCase());
   const matchPattern = filterPattern === 'all' || pattern === filterPattern;
   const matchEquip = filterEquip === 'all' || equip === filterEquip;
@@ -266,7 +268,7 @@ export function LibraryPage() {
               <div key={ex.id} className="lib-page__item">
                 <div className="lib-page__item-left">
                   <div className="lib-page__item-name-row">
-                    <span className="lib-page__item-name">{ex.name}</span>
+                    <span className="lib-page__item-name">{exerciseLabel(ex.name)}</span>
                     {isCustom && <span className="lib-page__item-badge">{t('library.custom')}</span>}
                   </div>
                   <span className="lib-page__item-meta">
@@ -277,7 +279,7 @@ export function LibraryPage() {
                 <button
                   className="lib-page__item-del"
                   onClick={() => void deleteExercise(ex)}
-                  aria-label={t('library.removeAria', { name: ex.name })}
+                  aria-label={t('library.removeAria', { name: exerciseLabel(ex.name) })}
                 >
                   <Trash2 size={14} aria-hidden="true" />
                 </button>
@@ -300,7 +302,7 @@ export function LibraryPage() {
           {browseExercises.map((ex) => (
             <div key={ex.name} className="lib-page__item">
               <div className="lib-page__item-left">
-                <span className="lib-page__item-name">{ex.name}</span>
+                <span className="lib-page__item-name">{exerciseLabel(ex.name)}</span>
                 <span className="lib-page__item-meta">
                   {patternLabel(ex.movementPattern)} · {equipLabel(ex.equipment)}
                   {ex.primaryMuscle && ` · ${ex.primaryMuscle}`}
@@ -309,7 +311,7 @@ export function LibraryPage() {
               <button
                 className="lib-page__item-add"
                 onClick={() => handleAddBuiltin(ex)}
-                aria-label={t('library.addAria', { name: ex.name })}
+                aria-label={t('library.addAria', { name: exerciseLabel(ex.name) })}
               >
                 <Plus size={14} aria-hidden="true" />
               </button>

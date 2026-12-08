@@ -6,6 +6,7 @@ import { TrendingUp } from 'lucide-react';
 import { PlateBar } from '@/components/PlateBar';
 import { convertLoad, usesBarbell, type Unit } from '@/utils/plateMath';
 import './WeightUpModal.css';
+import { exerciseLabel } from '@/i18n/names';
 
 export interface QualifyingExercise {
   se: SessionExercise;
@@ -64,7 +65,7 @@ export function WeightUpModal({ qualifying, unit, showBay = false, onConfirm, on
                   onChange={() => toggle(q.se.id)}
                 />
                 <div className="weight-up-modal__item-info">
-                  <span className="weight-up-modal__item-name">{q.exercise.name}</span>
+                  <span className="weight-up-modal__item-name">{exerciseLabel(q.exercise.name)}</span>
                   <span className="weight-up-modal__item-increment">
                     +{convertLoad(q.increment, 'kg', unit)} {unit}
                   </span>
