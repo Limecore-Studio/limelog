@@ -172,7 +172,14 @@ export async function labelNotifications(): Promise<void> {
  */
 let channelSetup: Promise<void> | undefined;
 export function setupNotificationChannel(): Promise<void> {
-  return (channelSetup ??= createChannelAndSweep());
+  if (!channelSetup) {
+    // v1.24 (limelog#218): starts the one-time tagging of pre-v1.24 starter
+    // programs. Reminders show those session names, and this module already
+    // loads on every launch, so the tagger costs the startup chunk nothing.
+    import('@/lib/starterNameKeys').then((m) => m.tagStarterNames()).catch(() => { /* best-effort; retried next launch */ });
+    channelSetup = createChannelAndSweep();
+  }
+  return channelSetup;
 }
 
 async function createChannelAndSweep(): Promise<void> {

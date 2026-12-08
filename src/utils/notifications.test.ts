@@ -19,6 +19,9 @@ vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => true } 
 vi.mock('@capacitor/local-notifications', () => ({ LocalNotifications: LN }));
 vi.mock('@/i18n', () => ({ default: { t: (k: string) => k } }));
 vi.mock('@/utils/helpers', () => ({ weekdayNames: () => ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] }));
+// v1.24 (limelog#218): setupNotificationChannel starts the starter tagger,
+// which needs the real program store; it has tests of its own.
+vi.mock('@/lib/starterNameKeys', () => ({ tagStarterNames: async () => {} }));
 
 const NOW = new Date(2026, 9, 10, 12, 0, 0); // local noon
 const session = (dayOfWeek: number) =>
