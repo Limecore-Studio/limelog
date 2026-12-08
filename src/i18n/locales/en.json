@@ -254,7 +254,7 @@
     "exportFailed": "Export failed: {{msg}}",
     "deleteAccount": "Delete my account",
     "deletingAccount": "Deleting…",
-    "deleteAccountNote": "Schedules your account and all its data, in all three apps, for erasure after 7 days. Sign in within that time to cancel; after it, nothing can be recovered.",
+    "deleteAccountNote": "Schedules your account and all its data, in all three apps, for erasure after 7 days. Sign in within that time to cancel; after it, nothing can be recovered. This device is cleared at once. Progress photos, programs and templates are kept only on this device, so cancelling does not bring them back.",
     "deleteAccountConfirm1": "Delete your account and everything in it, in all three apps? It is erased after 7 days unless you sign in and cancel.",
     "deleteAccountConfirm2": "Last check — this also erases your Nexus Command Center and StudyDesk data. Continue?",
     "deleteAccountFailed": "Deletion failed: {{msg}}",

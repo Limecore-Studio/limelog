@@ -260,7 +260,7 @@
     "exportFailed": "Falha na exportação: {{msg}}",
     "deleteAccount": "Excluir minha conta",
     "deletingAccount": "Excluindo…",
-    "deleteAccountNote": "Agenda a exclusão da sua conta e de todos os dados dela, nos três aplicativos, após 7 dias. Entre nesse prazo para cancelar; depois disso, nada pode ser recuperado.",
+    "deleteAccountNote": "Agenda a exclusão da sua conta e de todos os dados dela, nos três aplicativos, após 7 dias. Entre nesse prazo para cancelar; depois disso, nada pode ser recuperado. Este aparelho é limpo na hora. Fotos de progresso, programas e modelos ficam só neste aparelho, então cancelar não os traz de volta.",
     "deleteAccountConfirm1": "Excluir sua conta e tudo nela, nos três aplicativos? Ela será apagada após 7 dias, a menos que você entre e cancele.",
     "deleteAccountConfirm2": "Última verificação — isso também apaga seus dados do Nexus Command Center e do StudyDesk. Continuar?",
     "deleteAccountFailed": "Falha na exclusão: {{msg}}",

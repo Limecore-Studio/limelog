@@ -254,7 +254,7 @@
     "exportFailed": "Vienti epäonnistui: {{msg}}",
     "deleteAccount": "Poista tilini",
     "deletingAccount": "Poistetaan…",
-    "deleteAccountNote": "Ajastaa tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta poistettaviksi 7 päivän päästä. Peru kirjautumalla sisään sinä aikana; sen jälkeen mitään ei voi palauttaa.",
+    "deleteAccountNote": "Ajastaa tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta poistettaviksi 7 päivän päästä. Peru kirjautumalla sisään sinä aikana; sen jälkeen mitään ei voi palauttaa. Tämä laite tyhjennetään heti. Edistymiskuvat, ohjelmat ja pohjat ovat vain tällä laitteella, joten peruminen ei palauta niitä.",
     "deleteAccountConfirm1": "Poistetaanko tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta? Ne poistetaan 7 päivän päästä, ellet kirjaudu sisään ja peru poistoa.",
     "deleteAccountConfirm2": "Viimeinen varmistus — tämä poistaa myös Nexus Command Center- ja StudyDesk-tietosi. Jatketaanko?",
     "deleteAccountFailed": "Poisto epäonnistui: {{msg}}",
