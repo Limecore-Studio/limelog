@@ -14,7 +14,7 @@
 import type { Exercise, SessionExercise } from '@/types/program';
 import type { SessionLog } from '@/types/logging';
 import type { InjuryRestriction } from '@/types/user';
-import { byExerciseLabel, exerciseMatches } from '@/i18n/nameSearch';
+import { byExerciseLabel, exerciseMatches, muscleMatches } from '@/i18n/nameSearch';
 
 /** The exercise this workout actually uses for a programmed slot. */
 export function effectiveExerciseId(log: Pick<SessionLog, 'exerciseSwaps'> | null, se: SessionExercise): string {
@@ -78,7 +78,7 @@ export function searchExercises(query: string, current: Exercise, all: Exercise[
   const q = norm(query);
   if (!q) return [];
   return all
-    .filter((ex) => ex.id !== current.id && (exerciseMatches(ex.name, q) || norm(ex.primaryMuscle).includes(q)))
+    .filter((ex) => ex.id !== current.id && (exerciseMatches(ex.name, q) || muscleMatches(ex.primaryMuscle, q)))
     .sort(byExerciseLabel)
     .slice(0, limit);
 }

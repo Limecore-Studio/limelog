@@ -8,7 +8,7 @@ import { Button } from '@/components/ui';
 import { Plus, Trash2, Search, ChevronDown, ChevronUp, Dumbbell } from 'lucide-react';
 import './ExerciseLibrary.css';
 import { exerciseLabel } from '@/i18n/names';
-import { exerciseMatches } from '@/i18n/nameSearch';
+import { exerciseMatches, muscleLabel, muscleMatches } from '@/i18n/nameSearch';
 
 const PATTERNS: MovementPattern[] = ['push','pull','hinge','squat','carry','jump','core','accessory'];
 const EQUIPMENT: Equipment[] = ['barbell','dumbbell','machine','cable','bodyweight','band','kettlebell','other'];
@@ -45,7 +45,7 @@ export function ExerciseLibrary() {
   const filteredBuiltin = useMemo(() => {
     return BUILTIN_EXERCISES.filter((e) => {
       const matchSearch = !search || exerciseMatches(e.name, search.toLowerCase()) ||
-        e.primaryMuscle.toLowerCase().includes(search.toLowerCase());
+        muscleMatches(e.primaryMuscle, search.toLowerCase());
       const matchPattern = filterPattern === 'all' || e.movementPattern === filterPattern;
       const matchEquip = filterEquip === 'all' || e.equipment === filterEquip;
       return matchSearch && matchPattern && matchEquip;
@@ -56,7 +56,7 @@ export function ExerciseLibrary() {
   const filteredCustom = useMemo(() => {
     return customExercises.filter((e) => {
       const matchSearch = !search || exerciseMatches(e.name, search.toLowerCase()) ||
-        e.primaryMuscle.toLowerCase().includes(search.toLowerCase());
+        muscleMatches(e.primaryMuscle, search.toLowerCase());
       const matchPattern = filterPattern === 'all' || e.movementPattern === filterPattern;
       const matchEquip = filterEquip === 'all' || e.equipment === filterEquip;
       return matchSearch && matchPattern && matchEquip;
@@ -134,7 +134,7 @@ export function ExerciseLibrary() {
                 <div className="ex-lib__item-left">
                   <span className="ex-lib__item-name">{exerciseLabel(ex.name)}</span>
                   <span className="ex-lib__item-meta">
-                    {patternLabel(ex.movementPattern)} · {equipLabel(ex.equipment)} · {ex.primaryMuscle}
+                    {patternLabel(ex.movementPattern)} · {equipLabel(ex.equipment)} · {muscleLabel(ex.primaryMuscle)}
                   </span>
                 </div>
                 {inStore && storeEntry ? (
@@ -208,7 +208,7 @@ export function ExerciseLibrary() {
               <div className="ex-lib__item-left">
                 <span className="ex-lib__item-name">{exerciseLabel(ex.name)}</span>
                 <span className="ex-lib__item-meta">
-                  {patternLabel(ex.movementPattern as MovementPattern)} · {equipLabel(ex.equipment as Equipment)} · {ex.primaryMuscle}
+                  {patternLabel(ex.movementPattern as MovementPattern)} · {equipLabel(ex.equipment as Equipment)} · {muscleLabel(ex.primaryMuscle)}
                 </span>
               </div>
               <button className="ex-lib__item-del" onClick={() => void deleteExercise(ex)} title={t('common.delete')}>
