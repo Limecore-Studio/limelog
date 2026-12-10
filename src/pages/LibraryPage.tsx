@@ -8,7 +8,7 @@ import { Button, Tabs, TabPanel } from '@/components/ui';
 import { Plus, Trash2, Search, Dumbbell } from 'lucide-react';
 import './LibraryPage.css';
 import { exerciseLabel } from '@/i18n/names';
-import { exerciseMatches } from '@/i18n/nameSearch';
+import { exerciseMatches, muscleLabel, muscleMatches } from '@/i18n/nameSearch';
 
 const PATTERNS: BuiltinMovementPattern[] = ['push', 'pull', 'hinge', 'squat', 'carry', 'jump', 'core', 'accessory'];
 const EQUIPMENT: BuiltinEquipment[] = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight', 'band', 'kettlebell', 'other'];
@@ -30,7 +30,7 @@ function matchesFilter(
 ) {
   const matchSearch = !search
     || exerciseMatches(name, search.toLowerCase())
-    || muscle.toLowerCase().includes(search.toLowerCase());
+    || muscleMatches(muscle, search.toLowerCase());
   const matchPattern = filterPattern === 'all' || pattern === filterPattern;
   const matchEquip = filterEquip === 'all' || equip === filterEquip;
   return matchSearch && matchPattern && matchEquip;
@@ -273,7 +273,7 @@ export function LibraryPage() {
                   </div>
                   <span className="lib-page__item-meta">
                     {patternLabel(ex.movementPattern as MovementPattern)} · {equipLabel(ex.equipment as Equipment)}
-                    {ex.primaryMuscle && ` · ${ex.primaryMuscle}`}
+                    {ex.primaryMuscle && ` · ${muscleLabel(ex.primaryMuscle)}`}
                   </span>
                 </div>
                 <button
@@ -305,7 +305,7 @@ export function LibraryPage() {
                 <span className="lib-page__item-name">{exerciseLabel(ex.name)}</span>
                 <span className="lib-page__item-meta">
                   {patternLabel(ex.movementPattern)} · {equipLabel(ex.equipment)}
-                  {ex.primaryMuscle && ` · ${ex.primaryMuscle}`}
+                  {ex.primaryMuscle && ` · ${muscleLabel(ex.primaryMuscle)}`}
                 </span>
               </div>
               <button

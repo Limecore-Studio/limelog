@@ -6,6 +6,7 @@ import type { InjuryRestriction } from '@/types/user';
 import { avoidRestriction, rankSubstitutes, searchExercises } from '@/lib/exerciseSwap';
 import './SwapExerciseSheet.css';
 import { exerciseLabel } from '@/i18n/names';
+import { muscleLabel } from '@/i18n/nameSearch';
 
 interface Props {
   current: Exercise;
@@ -87,7 +88,7 @@ export function SwapExerciseSheet({ current, programmed, exercises, restrictions
                 <button type="button" className="swap-sheet__item" onClick={() => onPick(ex.id)}>
                   <span className="swap-sheet__item-name">{exerciseLabel(ex.name)}</span>
                   <span className="swap-sheet__item-meta">
-                    {t(`library.pattern.${ex.movementPattern}`)} · {ex.primaryMuscle} · {t(`library.equip.${ex.equipment}`)}
+                    {t(`library.pattern.${ex.movementPattern}`)} · {muscleLabel(ex.primaryMuscle)} · {t(`library.equip.${ex.equipment}`)}
                   </span>
                   {/* Only search can surface one of these. Shown rather than
                       hidden: the user may know better than the flag today. */}
