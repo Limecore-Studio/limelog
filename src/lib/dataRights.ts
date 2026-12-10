@@ -118,6 +118,9 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'progress_counter_days' },
   { table: 'commitments' },
   { table: 'focus_timers', orderBy: ['user_id'] },
+  // v1.24 (StudyDesk#369, #367): holidays and breaks; official report-card GPA.
+  { table: 'study_breaks' },
+  { table: 'gpa_official' },
   // LimeLog
   { table: 'workout_sessions' },
   { table: 'workout_sets' },
