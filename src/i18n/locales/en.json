@@ -300,7 +300,29 @@
     "themeSupporterNote": "Cast Iron is a supporter theme. Every workout feature stays free — this is a palette, not a paywall.",
     "about": "About",
     "fdroidCheck": "Check F-Droid for updates",
-    "fdroidCheckNote": "Once a day, LimeLog asks f-droid.org for its newest version. Nothing about you is sent. Turning this off stops the request entirely."
+    "fdroidCheckNote": "Once a day, LimeLog asks f-droid.org for its newest version. Nothing about you is sent. Turning this off stops the request entirely.",
+    "title": "Settings",
+    "groupAccount": "Account",
+    "groupTraining": "Training",
+    "groupPrivacy": "Privacy & data",
+    "groupSupport": "Support & feedback",
+    "displayName": "Display name",
+    "stallCount": "Stall count",
+    "stallCountHelp": "Stalled sessions before a deload",
+    "fatigueTrigger": "Fatigue trigger",
+    "fatigueTriggerHelp": "Average fatigue, 1–10",
+    "bodyAndExercises": "Your body and exercises",
+    "injuryRestrictions": "Injury restrictions",
+    "activeCount_one": "{{count}} active",
+    "activeCount_other": "{{count}} active",
+    "myExercises": "My exercises",
+    "inLibrary_one": "{{count}} in Library",
+    "inLibrary_other": "{{count}} in Library",
+    "aiDebrief": "AI debrief",
+    "moreInfo": "About {{label}}",
+    "deleteTitle": "Delete your account?",
+    "deleteVerb": "Delete account",
+    "kofi": "Ko-fi"
   },
   "body": {
     "savePhotoCopy": "Save a copy of the photo from {{date}}",
@@ -938,6 +960,8 @@
       "nextWeek": "Next week"
     },
     "deleteTitle": "{{label}}?",
-    "deleteBody": "This can't be undone."
+    "deleteBody": "This can't be undone.",
+    "atMin": "Lowest is {{n}}",
+    "atMax": "Highest is {{n}}"
   }
 }

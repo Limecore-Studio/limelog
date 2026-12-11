@@ -300,7 +300,29 @@
     "themeSupporterNote": "Cast Iron ist ein Unterstützer-Theme. Alle Trainingsfunktionen bleiben kostenlos — es geht um Farben, nicht um eine Bezahlschranke.",
     "about": "Über",
     "fdroidCheck": "Auf F-Droid nach Updates suchen",
-    "fdroidCheckNote": "Einmal am Tag fragt LimeLog bei f-droid.org nach der neuesten Version. Über dich wird nichts gesendet. Ausgeschaltet unterbleibt die Anfrage ganz."
+    "fdroidCheckNote": "Einmal am Tag fragt LimeLog bei f-droid.org nach der neuesten Version. Über dich wird nichts gesendet. Ausgeschaltet unterbleibt die Anfrage ganz.",
+    "title": "Einstellungen",
+    "groupAccount": "Konto",
+    "groupTraining": "Training",
+    "groupPrivacy": "Datenschutz & Daten",
+    "groupSupport": "Support & Feedback",
+    "displayName": "Anzeigename",
+    "stallCount": "Stagnationen",
+    "stallCountHelp": "Stagnierende Einheiten vor einem Deload",
+    "fatigueTrigger": "Ermüdungsgrenze",
+    "fatigueTriggerHelp": "Durchschnittliche Ermüdung, 1–10",
+    "bodyAndExercises": "Dein Körper und deine Übungen",
+    "injuryRestrictions": "Verletzungseinschränkungen",
+    "activeCount_one": "{{count}} aktiv",
+    "activeCount_other": "{{count}} aktiv",
+    "myExercises": "Meine Übungen",
+    "inLibrary_one": "{{count}} in der Bibliothek",
+    "inLibrary_other": "{{count}} in der Bibliothek",
+    "aiDebrief": "KI-Auswertung",
+    "moreInfo": "Mehr zu {{label}}",
+    "deleteTitle": "Konto löschen?",
+    "deleteVerb": "Konto löschen",
+    "kofi": "Ko-fi"
   },
   "body": {
     "savePhotoCopy": "Kopie des Fotos vom {{date}} speichern",
@@ -938,6 +960,8 @@
       "nextWeek": "Nächste Woche"
     },
     "deleteTitle": "{{label}}?",
-    "deleteBody": "Das lässt sich nicht rückgängig machen."
+    "deleteBody": "Das lässt sich nicht rückgängig machen.",
+    "atMin": "Minimum ist {{n}}",
+    "atMax": "Maximum ist {{n}}"
   }
 }

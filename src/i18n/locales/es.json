@@ -306,7 +306,31 @@
     "themeSupporterNote": "Cast Iron es un tema para quienes apoyan el proyecto. Todas las funciones de entrenamiento siguen siendo gratuitas: esto es una paleta, no un muro de pago.",
     "about": "Acerca de",
     "fdroidCheck": "Buscar actualizaciones en F-Droid",
-    "fdroidCheckNote": "Una vez al día, LimeLog consulta en f-droid.org cuál es la versión más reciente. No se envía nada sobre ti. Si lo desactivas, la consulta no se hace en absoluto."
+    "fdroidCheckNote": "Una vez al día, LimeLog consulta en f-droid.org cuál es la versión más reciente. No se envía nada sobre ti. Si lo desactivas, la consulta no se hace en absoluto.",
+    "title": "Ajustes",
+    "groupAccount": "Cuenta",
+    "groupTraining": "Entrenamiento",
+    "groupPrivacy": "Privacidad y datos",
+    "groupSupport": "Apoyo y comentarios",
+    "displayName": "Nombre visible",
+    "stallCount": "Estancamientos",
+    "stallCountHelp": "Sesiones estancadas antes de una descarga",
+    "fatigueTrigger": "Umbral de fatiga",
+    "fatigueTriggerHelp": "Fatiga media, 1–10",
+    "bodyAndExercises": "Tu cuerpo y tus ejercicios",
+    "injuryRestrictions": "Restricciones por lesión",
+    "activeCount_one": "{{count}} activa",
+    "activeCount_other": "{{count}} activas",
+    "myExercises": "Mis ejercicios",
+    "inLibrary_one": "{{count}} en la biblioteca",
+    "inLibrary_other": "{{count}} en la biblioteca",
+    "aiDebrief": "Resumen con IA",
+    "moreInfo": "Acerca de {{label}}",
+    "deleteTitle": "¿Eliminar tu cuenta?",
+    "deleteVerb": "Eliminar cuenta",
+    "kofi": "Ko-fi",
+    "activeCount_many": "{{count}} activas",
+    "inLibrary_many": "{{count}} en la biblioteca"
   },
   "body": {
     "savePhotoCopy": "Guardar una copia de la foto del {{date}}",
@@ -956,6 +980,8 @@
       "nextWeek": "La semana que viene"
     },
     "deleteTitle": "¿{{label}}?",
-    "deleteBody": "No se puede deshacer."
+    "deleteBody": "No se puede deshacer.",
+    "atMin": "El mínimo es {{n}}",
+    "atMax": "El máximo es {{n}}"
   }
 }

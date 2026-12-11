@@ -488,7 +488,14 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
   border-start-end-radius: var(--radius-dialog, 18px);
   padding-block-end: env(safe-area-inset-bottom, 0px);
 }
-.kit-sheet--tall { block-size: 85dvh; }
+.kit-sheet--tall {
+  /* 'full': the whole screen (language list, long pickers). */
+  block-size: 100dvh;
+  max-block-size: 100dvh;
+  border: 0;
+  border-radius: 0;
+  padding-block-start: env(safe-area-inset-top, 0px);
+}
 .kit-sheet__head { display: flex; align-items: center; gap: 8px; padding: 8px 8px 0 20px; }
 .kit-sheet__title {
   flex: 1;

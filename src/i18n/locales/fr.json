@@ -306,7 +306,31 @@
     "themeSupporterNote": "Cast Iron est un thème réservé aux soutiens. Toutes les fonctions d'entraînement restent gratuites — c'est une palette, pas un péage.",
     "about": "À propos",
     "fdroidCheck": "Rechercher les mises à jour sur F-Droid",
-    "fdroidCheckNote": "Une fois par jour, LimeLog demande à f-droid.org quelle est la version la plus récente. Rien vous concernant n’est envoyé. Désactivée, la requête n’est plus envoyée du tout."
+    "fdroidCheckNote": "Une fois par jour, LimeLog demande à f-droid.org quelle est la version la plus récente. Rien vous concernant n’est envoyé. Désactivée, la requête n’est plus envoyée du tout.",
+    "title": "Réglages",
+    "groupAccount": "Compte",
+    "groupTraining": "Entraînement",
+    "groupPrivacy": "Confidentialité et données",
+    "groupSupport": "Soutien et avis",
+    "displayName": "Nom affiché",
+    "stallCount": "Stagnations",
+    "stallCountHelp": "Séances stagnantes avant une décharge",
+    "fatigueTrigger": "Seuil de fatigue",
+    "fatigueTriggerHelp": "Fatigue moyenne, 1–10",
+    "bodyAndExercises": "Votre corps et vos exercices",
+    "injuryRestrictions": "Restrictions de blessure",
+    "activeCount_one": "{{count}} active",
+    "activeCount_other": "{{count}} actives",
+    "myExercises": "Mes exercices",
+    "inLibrary_one": "{{count}} dans la bibliothèque",
+    "inLibrary_other": "{{count}} dans la bibliothèque",
+    "aiDebrief": "Bilan IA",
+    "moreInfo": "À propos : {{label}}",
+    "deleteTitle": "Supprimer votre compte ?",
+    "deleteVerb": "Supprimer le compte",
+    "kofi": "Ko-fi",
+    "activeCount_many": "{{count}} actives",
+    "inLibrary_many": "{{count}} dans la bibliothèque"
   },
   "body": {
     "savePhotoCopy": "Enregistrer une copie de la photo du {{date}}",
@@ -956,6 +980,8 @@
       "nextWeek": "Semaine prochaine"
     },
     "deleteTitle": "{{label}} ?",
-    "deleteBody": "Cette action est irréversible."
+    "deleteBody": "Cette action est irréversible.",
+    "atMin": "Minimum : {{n}}",
+    "atMax": "Maximum : {{n}}"
   }
 }

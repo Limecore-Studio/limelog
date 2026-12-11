@@ -300,7 +300,29 @@
     "themeSupporterNote": "Cast Iron on tukijoiden teema. Kaikki treeniominaisuudet pysyvät ilmaisina — kyse on väreistä, ei maksumuurista.",
     "about": "Tietoja",
     "fdroidCheck": "Tarkista päivitykset F-Droidista",
-    "fdroidCheckNote": "LimeLog kysyy kerran päivässä f-droid.orgilta uusinta versiota. Sinusta ei lähetetä mitään. Kun tämä on pois päältä, kyselyä ei tehdä lainkaan."
+    "fdroidCheckNote": "LimeLog kysyy kerran päivässä f-droid.orgilta uusinta versiota. Sinusta ei lähetetä mitään. Kun tämä on pois päältä, kyselyä ei tehdä lainkaan.",
+    "title": "Asetukset",
+    "groupAccount": "Tili",
+    "groupTraining": "Harjoittelu",
+    "groupPrivacy": "Yksityisyys ja tiedot",
+    "groupSupport": "Tuki ja palaute",
+    "displayName": "Näyttönimi",
+    "stallCount": "Jumikerrat",
+    "stallCountHelp": "Jumittuneet treenit ennen kevennystä",
+    "fatigueTrigger": "Väsymysraja",
+    "fatigueTriggerHelp": "Keskimääräinen väsymys, 1–10",
+    "bodyAndExercises": "Kehosi ja liikkeet",
+    "injuryRestrictions": "Vammarajoitukset",
+    "activeCount_one": "{{count}} aktiivinen",
+    "activeCount_other": "{{count}} aktiivista",
+    "myExercises": "Omat liikkeet",
+    "inLibrary_one": "{{count}} kirjastossa",
+    "inLibrary_other": "{{count}} kirjastossa",
+    "aiDebrief": "AI-yhteenveto",
+    "moreInfo": "Tietoa: {{label}}",
+    "deleteTitle": "Poistetaanko tilisi?",
+    "deleteVerb": "Poista tili",
+    "kofi": "Ko-fi"
   },
   "body": {
     "savePhotoCopy": "Tallenna kopio kuvasta {{date}}",
@@ -938,6 +960,8 @@
       "nextWeek": "Ensi viikolla"
     },
     "deleteTitle": "{{label}}?",
-    "deleteBody": "Tätä ei voi perua."
+    "deleteBody": "Tätä ei voi perua.",
+    "atMin": "Pienin on {{n}}",
+    "atMax": "Suurin on {{n}}"
   }
 }

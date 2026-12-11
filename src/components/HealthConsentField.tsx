@@ -4,6 +4,7 @@ import { useConfirm } from '@/components/confirmContext';
 import { readHealthConsent, subscribeHealthConsent } from '@/lib/healthConsent';
 import { grantHealthConsent, withdrawHealthConsent } from '@/lib/healthConsentActions';
 import '@/i18n/healthStrings';
+import { Switch } from '@/components/kit/Form';
 
 // v1.22 (limecore#91) — the health-data consent in Settings: given (with its
 // date) or not, and the way to change it. Withdrawing is confirmed, as it
@@ -22,31 +23,14 @@ export function HealthConsentField() {
     if (await confirm({ message: t('healthConsent.withdrawConfirm'), confirmLabel: t('healthConsent.withdraw') })) withdrawHealthConsent();
   };
 
+  // v1.24 polish (limelog#230): a switch; the status line is its helper.
+  // "Declined" and "not asked yet" still read differently (v1.22 device pass).
   return (
-    <div className="settings-field settings-field--mt">
-      <span className="settings-field__sublabel">{t('healthConsent.setting')}</span>
-      <div className="settings-toggle">
-        {([false, true] as const).map((v) => (
-          <button
-            key={String(v)}
-            className={`settings-toggle__btn${on === v ? ' settings-toggle__btn--active' : ''}`}
-            aria-pressed={on === v}
-            onClick={() => void choose(v)}
-          >
-            {v ? t('healthConsent.allow') : t('healthConsent.withdraw')}
-          </button>
-        ))}
-      </div>
-      <div className="settings-field__sublabel settings-ai-note">
-        {/* v1.22 (device pass): "declined" and "not asked yet" used to read the
-            same ("Off"), which hid whether the one-time question had been
-            answered. */}
-        {on
-          ? t('healthConsent.settingOn', { date })
-          : r
-            ? t('healthConsent.settingDeclined', { date })
-            : t('healthConsent.settingUnasked')}
-      </div>
-    </div>
+    <Switch
+      label={t('healthConsent.setting')}
+      helper={on ? t('healthConsent.settingOn', { date }) : r ? t('healthConsent.settingDeclined', { date }) : t('healthConsent.settingUnasked')}
+      checked={on}
+      onChange={(v) => void choose(v)}
+    />
   );
 }

@@ -295,7 +295,29 @@
     "themeSupporterNote": "Cast Iron 是支持者主题。所有训练功能依然免费——这只是配色，不是付费墙。",
     "about": "关于",
     "fdroidCheck": "在 F-Droid 上检查更新",
-    "fdroidCheckNote": "LimeLog 每天向 f-droid.org 查询一次最新版本，不会发送任何关于你的信息。关闭后将不再发送该请求。"
+    "fdroidCheckNote": "LimeLog 每天向 f-droid.org 查询一次最新版本，不会发送任何关于你的信息。关闭后将不再发送该请求。",
+    "title": "设置",
+    "groupAccount": "账户",
+    "groupTraining": "训练",
+    "groupPrivacy": "隐私与数据",
+    "groupSupport": "支持与反馈",
+    "displayName": "显示名称",
+    "stallCount": "停滞次数",
+    "stallCountHelp": "减量前的停滞训练次数",
+    "fatigueTrigger": "疲劳阈值",
+    "fatigueTriggerHelp": "平均疲劳度，1–10",
+    "bodyAndExercises": "你的身体与动作",
+    "injuryRestrictions": "伤病限制",
+    "activeCount_one": "{{count}} 项生效",
+    "activeCount_other": "{{count}} 项生效",
+    "myExercises": "我的动作",
+    "inLibrary_one": "动作库中 {{count}} 个",
+    "inLibrary_other": "动作库中 {{count}} 个",
+    "aiDebrief": "AI 复盘",
+    "moreInfo": "关于{{label}}",
+    "deleteTitle": "删除你的账户？",
+    "deleteVerb": "删除账户",
+    "kofi": "Ko-fi"
   },
   "body": {
     "savePhotoCopy": "保存 {{date}} 照片的副本",
@@ -925,6 +947,8 @@
       "nextWeek": "下周"
     },
     "deleteTitle": "{{label}}？",
-    "deleteBody": "此操作无法撤销。"
+    "deleteBody": "此操作无法撤销。",
+    "atMin": "最小为 {{n}}",
+    "atMax": "最大为 {{n}}"
   }
 }
