@@ -268,18 +268,25 @@ export function ProfilePage() {
           </Card>
 
           <Card padding="md">
-            <span className="settings-field__label">{t('profile.weightUnit')}</span>
-            <div className="settings-toggle">
+            {/* v1.24 (limelog#229): the one Units setting. It drives loads,
+                body weight, measurements and cardio distance; Body no longer
+                has a toggle of its own. */}
+            <span className="settings-field__label" id="units-label">{t('profile.units')}</span>
+            <div className="settings-toggle" role="radiogroup" aria-labelledby="units-label">
               {(['kg', 'lb'] as const).map((u) => (
                 <button
                   key={u}
+                  type="button"
+                  role="radio"
+                  aria-checked={profile.unitPreference === u}
                   className={`settings-toggle__btn${profile.unitPreference === u ? ' settings-toggle__btn--active' : ''}`}
                   onClick={() => setUnit(u)}
                 >
-                  {u}
+                  {t(u === 'kg' ? 'profile.unitsMetric' : 'profile.unitsImperial')}
                 </button>
               ))}
             </div>
+            <p className="settings-field__sublabel settings-field--mt">{t('profile.unitsHint')}</p>
           </Card>
 
           <NexusSyncCard />

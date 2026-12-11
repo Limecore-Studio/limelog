@@ -28,6 +28,7 @@ import { Button, Card } from '@/components/ui';
 import { Camera, Download, Trash2 } from 'lucide-react';
 import { useConfirm } from '@/components/confirmContext';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
+import { useUnitSystem } from '@/store/unitSystem';
 import type { BodyMetric } from '@/types/bodyMetrics';
 import {
   formatLength,
@@ -144,7 +145,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
     return () => window.removeEventListener('limelog:photos-changed', bump);
   }, []);
 
-  const unit = prefs.unitSystem;
+  const unit = useUnitSystem();
   const isImperial = unit === 'imperial';
 
   // ── Derived ────────────────────────────────────────────────────────────
@@ -418,31 +419,8 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
   // ── Render ─────────────────────────────────────────────────────────────
   return (
     <div className="body-metrics-panel">
-      {/* Unit + tracked-fields prefs */}
+      {/* Tracked-fields prefs. Units moved to Settings → Training (v1.24, limelog#229). */}
       <Card padding="md" className="body-metrics-prefs">
-        <div className="body-metrics-prefs__row">
-          <span className="body-metrics-prefs__label">{t('body.units')}</span>
-          <div className="body-metrics-prefs__unit-toggle" role="radiogroup" aria-label={t('body.unitSystem')}>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={unit === 'metric'}
-              className={unit === 'metric' ? 'is-on' : ''}
-              onClick={() => updatePrefs({ unitSystem: 'metric' })}
-            >
-              kg / cm
-            </button>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={unit === 'imperial'}
-              className={unit === 'imperial' ? 'is-on' : ''}
-              onClick={() => updatePrefs({ unitSystem: 'imperial' })}
-            >
-              lb / in
-            </button>
-          </div>
-        </div>
         <div className="body-metrics-prefs__row">
           <span className="body-metrics-prefs__label">{t('body.track')}</span>
           <div className="body-metrics-prefs__chips">

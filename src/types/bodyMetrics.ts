@@ -5,7 +5,8 @@
 // Supabase `body_metrics` table shape.
 //
 // Units stored in SI (kg / cm) — display conversion (lbs / inches) is a
-// client-side concern driven by `BodyMetricsPrefs.unitSystem`.
+// client-side concern driven by the one Units setting (`profile.unitPreference`,
+// v1.24 limelog#229; see `unitSystemFor`).
 //
 // Progress photos are deliberately NOT in this type — they're local-only
 // (Capacitor Filesystem), keyed by date in a separate `body-photos` index
@@ -14,7 +15,15 @@
 
 import { formatNumber } from '@/utils/numberFormat';
 
-type UnitSystem = 'metric' | 'imperial';
+export type UnitSystem = 'metric' | 'imperial';
+
+/** v1.24 (limelog#229): Body follows the one Units setting in Settings →
+ *  Training. It had its own toggle, so a user could see lb on a set and kg on
+ *  the scale. The training unit is the source because that is the one set in
+ *  Settings; stored values are kg and cm either way, so no number changes. */
+export function unitSystemFor(unitPreference: 'kg' | 'lb'): UnitSystem {
+  return unitPreference === 'lb' ? 'imperial' : 'metric';
+}
 
 export interface BodyMetric {
   /** UUID. Generated client-side; stable across sync. */
@@ -47,6 +56,8 @@ export interface BodyMetric {
  *  is always shown — it's the primary metric. The rest are opt-in to keep
  *  the form short for users who only care about bodyweight. */
 export interface BodyMetricsPrefs {
+  /** @deprecated v1.24 (limelog#229): ignored. Kept so a stored value still
+   *  parses; the unit comes from `unitSystemFor(profile.unitPreference)`. */
   unitSystem: UnitSystem;
   trackChest: boolean;
   trackWaist: boolean;
