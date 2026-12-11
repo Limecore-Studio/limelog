@@ -18,7 +18,14 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
       onClick={() => settle(false)}
       // B4: Esc cancels; Tab stays on the two buttons.
       onKeyDown={(e) => {
-        if (e.key === 'Escape') settle(false);
+        if (e.key === 'Escape') {
+          // Stop here: React has already removed the dialog by the time a
+          // document listener runs, so a form or sheet underneath would
+          // otherwise take the same Esc and close (or re-ask) too.
+          e.stopPropagation();
+          settle(false);
+          return;
+        }
         if (e.key !== 'Tab') return;
         const b = e.currentTarget.querySelectorAll('button');
         const end = e.shiftKey ? b[0] : b[b.length - 1];
