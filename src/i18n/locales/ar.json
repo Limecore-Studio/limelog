@@ -466,9 +466,17 @@
       "outOfRange": "يجب أن يكون الطول بين {{min}} و{{max}}.",
       "chart": "الطول عبر الزمن",
       "bmi": "مؤشر كتلة الجسم {{bmi}}",
-      "bmiNote": "من وزنك الأخير والطول المقيس في ذلك اليوم أو قبله."
+      "bmiNote": "من وزنك الأخير والطول المقيس في ذلك اليوم أو قبله.",
+      "currentLine": "{{height}} · قيس في {{date}}"
     },
-    "daysShort": "{{days}} يوم"
+    "daysShort": "{{days}} يوم",
+    "log": "تسجيل",
+    "usually": "عادةً {{range}}",
+    "optional": "اختياري",
+    "optionalRange": "اختياري · {{range}}",
+    "entryEmpty": "أدخل قيمة واحدة على الأقل.",
+    "fieldsToTrack": "الحقول المتتبَّعة",
+    "fieldsToTrackHelp": "اختر القياسات التي يطلبها هذا النموذج."
   },
   "profile": {
     "title": "الملف الشخصي",

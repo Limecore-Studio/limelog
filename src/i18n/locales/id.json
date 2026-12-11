@@ -423,9 +423,17 @@
       "outOfRange": "Tinggi harus antara {{min}} dan {{max}}.",
       "chart": "Tinggi dari waktu ke waktu",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "Dari berat terakhirmu dan tinggi yang diukur pada hari itu atau sebelumnya."
+      "bmiNote": "Dari berat terakhirmu dan tinggi yang diukur pada hari itu atau sebelumnya.",
+      "currentLine": "{{height}} · diukur {{date}}"
     },
-    "daysShort": "{{days}} hr"
+    "daysShort": "{{days}} hr",
+    "log": "Catat",
+    "usually": "Biasanya {{range}}",
+    "optional": "Opsional",
+    "optionalRange": "Opsional · {{range}}",
+    "entryEmpty": "Isi setidaknya satu nilai.",
+    "fieldsToTrack": "Kolom yang dilacak",
+    "fieldsToTrackHelp": "Pilih ukuran yang diminta formulir ini."
   },
   "profile": {
     "title": "Profil",

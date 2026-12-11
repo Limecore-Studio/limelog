@@ -430,9 +430,17 @@
       "outOfRange": "ऊँचाई {{min}} और {{max}} के बीच होनी चाहिए।",
       "chart": "समय के साथ ऊँचाई",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "आपके नवीनतम वज़न और उस दिन या उससे पहले मापी गई ऊँचाई से।"
+      "bmiNote": "आपके नवीनतम वज़न और उस दिन या उससे पहले मापी गई ऊँचाई से।",
+      "currentLine": "{{height}} · {{date}} को मापी गई"
     },
-    "daysShort": "{{days}} दिन"
+    "daysShort": "{{days}} दिन",
+    "log": "दर्ज करें",
+    "usually": "आमतौर पर {{range}}",
+    "optional": "वैकल्पिक",
+    "optionalRange": "वैकल्पिक · {{range}}",
+    "entryEmpty": "कम से कम एक मान भरें।",
+    "fieldsToTrack": "ट्रैक करने वाले फ़ील्ड",
+    "fieldsToTrackHelp": "चुनें कि यह फ़ॉर्म कौन-से माप पूछे।"
   },
   "profile": {
     "title": "प्रोफ़ाइल",

@@ -398,9 +398,17 @@
       "outOfRange": "Pituuden on oltava välillä {{min}}–{{max}}.",
       "chart": "Pituus ajan myötä",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "Viimeisimmästä painostasi ja sinä päivänä tai aiemmin mitatusta pituudesta."
+      "bmiNote": "Viimeisimmästä painostasi ja sinä päivänä tai aiemmin mitatusta pituudesta.",
+      "currentLine": "{{height}} · mitattu {{date}}"
     },
-    "daysShort": "{{days}} pv"
+    "daysShort": "{{days}} pv",
+    "log": "Kirjaa",
+    "usually": "Yleensä {{range}}",
+    "optional": "Valinnainen",
+    "optionalRange": "Valinnainen · {{range}}",
+    "entryEmpty": "Täytä vähintään yksi arvo.",
+    "fieldsToTrack": "Seurattavat kentät",
+    "fieldsToTrackHelp": "Valitse, mitä mittoja tämä lomake kysyy."
   },
   "program": {
     "defaultPhaseName": "Pohja",

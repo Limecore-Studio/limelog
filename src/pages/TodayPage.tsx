@@ -229,8 +229,14 @@ export function TodayPage() {
     <>
     <PageHeader title={dayName} date={dateStr} />
     <div className="today-page">
-      {phase && (
-      <div className="today-header">
+      {/* v1.24 polish (E3): the phase tag sits in the steps strip, at its
+          end. The row wraps instead of clipping a long phase name, and with
+          no Health Connect (web, F-Droid) the tag stands on its own. */}
+      <div className="today-strip">
+        <OptionalChunk>
+          <HealthTodayStrip />
+        </OptionalChunk>
+        {phase && (
           <Badge
             label={shownName(phase)}
             variant={
@@ -241,14 +247,8 @@ export function TodayPage() {
             }
             size="md"
           />
+        )}
       </div>
-      )}
-
-      {/* v1.3 BUG-20 — Health Connect daily activity strip. Renders nothing
-          when Health Connect is unavailable (web / F-Droid / no HC app). */}
-      <OptionalChunk>
-        <HealthTodayStrip />
-      </OptionalChunk>
 
       {resumeCards}
 

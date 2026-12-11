@@ -392,9 +392,17 @@
       "outOfRange": "身高必须在 {{min}} 到 {{max}} 之间。",
       "chart": "身高变化",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "根据你最近的体重和当天或之前测量的身高计算。"
+      "bmiNote": "根据你最近的体重和当天或之前测量的身高计算。",
+      "currentLine": "{{height}} · 测量于 {{date}}"
     },
-    "daysShort": "{{days}} 天"
+    "daysShort": "{{days}} 天",
+    "log": "记录",
+    "usually": "通常为 {{range}}",
+    "optional": "选填",
+    "optionalRange": "选填 · {{range}}",
+    "entryEmpty": "请至少填写一项。",
+    "fieldsToTrack": "要记录的字段",
+    "fieldsToTrackHelp": "选择此表单要填写哪些测量项。"
   },
   "program": {
     "defaultPhaseName": "基础",

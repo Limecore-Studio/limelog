@@ -407,9 +407,17 @@
       "outOfRange": "La taille doit être entre {{min}} et {{max}}.",
       "chart": "Taille dans le temps",
       "bmi": "IMC {{bmi}}",
-      "bmiNote": "À partir de ton dernier poids et de la taille mesurée ce jour-là ou avant."
+      "bmiNote": "À partir de ton dernier poids et de la taille mesurée ce jour-là ou avant.",
+      "currentLine": "{{height}} · mesurée le {{date}}"
     },
-    "daysShort": "{{days}} j"
+    "daysShort": "{{days}} j",
+    "log": "Saisir",
+    "usually": "Généralement {{range}}",
+    "optional": "Facultatif",
+    "optionalRange": "Facultatif · {{range}}",
+    "entryEmpty": "Renseignez au moins une valeur.",
+    "fieldsToTrack": "Champs à suivre",
+    "fieldsToTrackHelp": "Choisissez les mesures demandées par ce formulaire."
   },
   "program": {
     "defaultPhaseName": "Base",

@@ -398,9 +398,17 @@
       "outOfRange": "Die Größe muss zwischen {{min}} und {{max}} liegen.",
       "chart": "Größe im Verlauf",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "Aus deinem letzten Gewicht und der Größe, die an diesem Tag oder davor gemessen wurde."
+      "bmiNote": "Aus deinem letzten Gewicht und der Größe, die an diesem Tag oder davor gemessen wurde.",
+      "currentLine": "{{height}} · gemessen {{date}}"
     },
-    "daysShort": "{{days}} T"
+    "daysShort": "{{days}} T",
+    "log": "Erfassen",
+    "usually": "Meist {{range}}",
+    "optional": "Optional",
+    "optionalRange": "Optional · {{range}}",
+    "entryEmpty": "Gib mindestens einen Wert ein.",
+    "fieldsToTrack": "Erfasste Felder",
+    "fieldsToTrackHelp": "Wähle, welche Maße dieses Formular abfragt."
   },
   "program": {
     "defaultPhaseName": "Basis",

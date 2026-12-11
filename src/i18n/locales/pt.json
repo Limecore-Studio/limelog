@@ -439,9 +439,17 @@
       "outOfRange": "A altura deve estar entre {{min}} e {{max}}.",
       "chart": "Altura ao longo do tempo",
       "bmi": "IMC {{bmi}}",
-      "bmiNote": "A partir do seu último peso e da altura medida nesse dia ou antes."
+      "bmiNote": "A partir do seu último peso e da altura medida nesse dia ou antes.",
+      "currentLine": "{{height}} · medida em {{date}}"
     },
-    "daysShort": "{{days}} d"
+    "daysShort": "{{days}} d",
+    "log": "Registrar",
+    "usually": "Normalmente {{range}}",
+    "optional": "Opcional",
+    "optionalRange": "Opcional · {{range}}",
+    "entryEmpty": "Preencha pelo menos um valor.",
+    "fieldsToTrack": "Campos a acompanhar",
+    "fieldsToTrackHelp": "Escolha quais medidas este formulário pede."
   },
   "profile": {
     "title": "Perfil",

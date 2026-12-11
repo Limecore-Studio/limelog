@@ -398,9 +398,17 @@
       "outOfRange": "Height must be between {{min}} and {{max}}.",
       "chart": "Height over time",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "From your latest weight and the height measured on or before that day."
+      "bmiNote": "From your latest weight and the height measured on or before that day.",
+      "currentLine": "{{height}} · measured {{date}}"
     },
-    "daysShort": "{{days}} d"
+    "daysShort": "{{days}} d",
+    "log": "Log",
+    "usually": "Usually {{range}}",
+    "optional": "Optional",
+    "optionalRange": "Optional · {{range}}",
+    "entryEmpty": "Fill in at least one value.",
+    "fieldsToTrack": "Fields to track",
+    "fieldsToTrackHelp": "Choose which measurements this form asks for."
   },
   "program": {
     "defaultPhaseName": "Base",
