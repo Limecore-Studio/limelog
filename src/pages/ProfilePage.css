@@ -208,7 +208,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-default);
   border-radius: var(--radius-field, 10px);
-  overflow: hidden;
+  /* No overflow: hidden here: it would clip the rows' ⋯ menus. */
 }
 .profile-rows .kit-row:last-child { border-block-end: 0; }
 .profile-rows--resolved .kit-row__title { color: var(--text-secondary); }
