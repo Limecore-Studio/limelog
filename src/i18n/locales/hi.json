@@ -215,7 +215,11 @@
     "jumpEntries_other": "{{count}} प्रविष्टियाँ",
     "setsCount_one": "{{count}} सेट",
     "setsCount_other": "{{count}} सेट",
-    "ormPoint": "अनुमानित {{weight}} {{unit}} ({{setWeight}} {{unit}} × {{reps}} से)"
+    "ormPoint": "अनुमानित {{weight}} {{unit}} ({{setWeight}} {{unit}} × {{reps}} से)",
+    "needTwoWith_one": "ट्रेंड देखने के लिए {{name}} के साथ कम से कम 2 सेशन दर्ज करें। अभी {{count}} है।",
+    "needTwoWith_other": "ट्रेंड देखने के लिए {{name}} के साथ कम से कम 2 सेशन दर्ज करें। अभी {{count}} है।",
+    "goToToday": "आज पर जाएँ",
+    "exercise": "एक्सरसाइज़"
   },
   "today": {
     "emptyWorkout": "खाली वर्कआउट शुरू करें",

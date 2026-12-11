@@ -215,7 +215,11 @@
     "jumpEntries_other": "{{count}} entries",
     "setsCount_one": "{{count}} set",
     "setsCount_other": "{{count}} sets",
-    "ormPoint": "{{weight}} {{unit}} estimated (from {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "{{weight}} {{unit}} estimated (from {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_one": "Log at least 2 sessions with {{name}} to see a trend. You have {{count}}.",
+    "needTwoWith_other": "Log at least 2 sessions with {{name}} to see a trend. You have {{count}}.",
+    "goToToday": "Go to Today",
+    "exercise": "Exercise"
   },
   "today": {
     "emptyWorkout": "Start an empty workout",

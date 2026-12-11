@@ -211,7 +211,10 @@
     "bwRatio": "{{ratio}}× BB",
     "jumpEntries_other": "{{count}} catatan",
     "setsCount_other": "{{count}} set",
-    "ormPoint": "Perkiraan {{weight}} {{unit}} (dari {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "Perkiraan {{weight}} {{unit}} (dari {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_other": "Catat minimal 2 sesi dengan {{name}} untuk melihat tren. Anda punya {{count}}.",
+    "goToToday": "Ke Hari Ini",
+    "exercise": "Latihan"
   },
   "today": {
     "emptyWorkout": "Mulai latihan kosong",

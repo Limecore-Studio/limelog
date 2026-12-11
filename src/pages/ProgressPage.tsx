@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
@@ -20,6 +20,8 @@ import type { JumpCondition } from '@/types/logging';
 import './ProgressPage.css';
 import { exerciseLabel, shownName } from '@/i18n/names';
 import { PageHeader } from '@/components/kit/PageHeader';
+import { PickerField } from '@/components/kit/PickerField';
+import { EmptyState as KitEmptyState } from '@/components/kit/Rows';
 
 // LimeLog#196: the stored condition is an identifier ('post_session'), not a
 // label. Same keys as the log form (JumpLogModal).
@@ -43,6 +45,7 @@ export function ProgressPage() {
   const latestBodyweightKg = useBodyMetricsStore((s) => s.latestWeight());
   // v1.24 polish (limelog#231): Library's "View history" opens with that
   // exercise selected (?exercise=<id>).
+  const navigate = useNavigate();
   const [params] = useSearchParams();
   const asked = params.get('exercise');
   const [selectedExId, setSelectedExId] = useState<string>(
@@ -55,6 +58,20 @@ export function ProgressPage() {
   const activeStalls = stallFlags.filter((f) => !f.resolved);
 
   const exercisedLogged = exercises.filter((e) => getSetsForExercise(e.id).length > 0);
+  // v1.24 polish (E5): a searchable picker field instead of a native select.
+  // The shown exercise is always one with logged sets (the first, unless one
+  // was picked or asked for), so the field never reads blank.
+  const shownExId = exercisedLogged.some((e) => e.id === selectedExId) ? selectedExId : (exercisedLogged[0]?.id ?? '');
+  const shownEx = exercisedLogged.find((e) => e.id === shownExId);
+  const exerciseOptions = exercisedLogged.map((e) => ({ value: e.id, label: exerciseLabel(e.name) }));
+  const needMore = (count: number) => (
+    <KitEmptyState
+      icon={<BarChart2 size={28} aria-hidden="true" />}
+      text={t('progress.needTwoWith', { count, name: shownEx ? exerciseLabel(shownEx.name) : '' })}
+      actionLabel={t('progress.goToToday')}
+      onAction={() => navigate('/today')}
+    />
+  );
 
   const recentJumps = [...jumpLogs]
     .sort((a, b) => new Date(b.loggedAt).getTime() - new Date(a.loggedAt).getTime())
@@ -117,17 +134,14 @@ export function ProgressPage() {
             <EmptyState icon={<BarChart2 size={36} />} title={t('progress.noLoadTitle')} description={t('progress.noLoadBody')} />
           ) : (
             <>
-              <select
-                aria-label={t('progress.selectExercise')}
-                className="progress-exercise-select"
-                value={selectedExId}
-                onChange={(e) => setSelectedExId(e.target.value)}
-              >
-                {exercisedLogged.map((e) => (
-                  <option key={e.id} value={e.id}>{exerciseLabel(e.name)}</option>
-                ))}
-              </select>
-              {selectedExId && <LoadChart exerciseId={selectedExId} sessionLogs={sessionLogs} unit={unit} />}
+              <PickerField
+                label={t('progress.exercise')}
+                sheetTitle={t('progress.selectExercise')}
+                value={shownExId}
+                options={exerciseOptions}
+                onChange={setSelectedExId}
+              />
+              {shownExId && <LoadChart exerciseId={shownExId} sessionLogs={sessionLogs} unit={unit} empty={needMore} />}
             </>
           )}
         </>
@@ -149,18 +163,15 @@ export function ProgressPage() {
             />
           ) : (
             <>
-              <select
-                aria-label={t('progress.selectExerciseOrm')}
-                className="progress-exercise-select"
-                value={selectedExId}
-                onChange={(e) => setSelectedExId(e.target.value)}
-              >
-                {exercisedLogged.map((e) => (
-                  <option key={e.id} value={e.id}>{exerciseLabel(e.name)}</option>
-                ))}
-              </select>
-              {selectedExId && (
-                <OneRMChart exerciseId={selectedExId} sessionLogs={sessionLogs} unit={unit} />
+              <PickerField
+                label={t('progress.exercise')}
+                sheetTitle={t('progress.selectExerciseOrm')}
+                value={shownExId}
+                options={exerciseOptions}
+                onChange={setSelectedExId}
+              />
+              {shownExId && (
+                <OneRMChart exerciseId={shownExId} sessionLogs={sessionLogs} unit={unit} empty={needMore} />
               )}
 
               {/* Best-ever leaderboard — sorted by estimated 1RM descending.

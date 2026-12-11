@@ -219,7 +219,12 @@
     "setsCount_one": "{{count}} série",
     "setsCount_many": "{{count}} séries",
     "setsCount_other": "{{count}} séries",
-    "ormPoint": "{{weight}} {{unit}} estimé (d’après {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "{{weight}} {{unit}} estimé (d’après {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_one": "Enregistrez au moins 2 séances avec {{name}} pour voir une tendance. Vous en avez {{count}}.",
+    "needTwoWith_many": "Enregistrez au moins 2 séances avec {{name}} pour voir une tendance. Vous en avez {{count}}.",
+    "needTwoWith_other": "Enregistrez au moins 2 séances avec {{name}} pour voir une tendance. Vous en avez {{count}}.",
+    "goToToday": "Aller à Aujourd’hui",
+    "exercise": "Exercice"
   },
   "today": {
     "emptyWorkout": "Commencer une séance vide",

@@ -211,7 +211,10 @@
     "bwRatio": "{{ratio}}× 体重",
     "jumpEntries_other": "{{count}} 条记录",
     "setsCount_other": "{{count}} 组",
-    "ormPoint": "估算 {{weight}} {{unit}}（基于 {{setWeight}} {{unit}} × {{reps}}）"
+    "ormPoint": "估算 {{weight}} {{unit}}（基于 {{setWeight}} {{unit}} × {{reps}}）",
+    "needTwoWith_other": "至少记录 2 次包含 {{name}} 的训练才能看到趋势。你目前有 {{count}} 次。",
+    "goToToday": "前往今日",
+    "exercise": "动作"
   },
   "today": {
     "emptyWorkout": "开始空白训练",

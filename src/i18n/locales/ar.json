@@ -231,7 +231,15 @@
     "setsCount_few": "{{count}} مجموعات",
     "setsCount_many": "{{count}} مجموعة",
     "setsCount_other": "{{count}} مجموعة",
-    "ormPoint": "تقدير {{weight}} {{unit}} (من {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "تقدير {{weight}} {{unit}} (من {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_zero": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_one": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_two": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_few": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_many": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_other": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "goToToday": "انتقل إلى اليوم",
+    "exercise": "التمرين"
   },
   "today": {
     "emptyWorkout": "ابدأ تمرينًا فارغًا",

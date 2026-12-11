@@ -215,7 +215,11 @@
     "jumpEntries_other": "{{count}} merkintää",
     "setsCount_one": "{{count}} sarja",
     "setsCount_other": "{{count}} sarjaa",
-    "ormPoint": "Arvio {{weight}} {{unit}} (sarjasta {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "Arvio {{weight}} {{unit}} (sarjasta {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_one": "Kirjaa vähintään 2 treeniä liikkeellä {{name}}, niin näet kehityksen. Sinulla on {{count}}.",
+    "needTwoWith_other": "Kirjaa vähintään 2 treeniä liikkeellä {{name}}, niin näet kehityksen. Sinulla on {{count}}.",
+    "goToToday": "Siirry Tänään-näkymään",
+    "exercise": "Liike"
   },
   "today": {
     "emptyWorkout": "Aloita tyhjä treeni",

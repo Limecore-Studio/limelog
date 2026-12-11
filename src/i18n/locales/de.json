@@ -215,7 +215,11 @@
     "jumpEntries_other": "{{count}} Einträge",
     "setsCount_one": "{{count}} Satz",
     "setsCount_other": "{{count}} Sätze",
-    "ormPoint": "{{weight}} {{unit}} geschätzt (aus {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "{{weight}} {{unit}} geschätzt (aus {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_one": "Erfasse mindestens 2 Einheiten mit {{name}}, um einen Verlauf zu sehen. Du hast {{count}}.",
+    "needTwoWith_other": "Erfasse mindestens 2 Einheiten mit {{name}}, um einen Verlauf zu sehen. Du hast {{count}}.",
+    "goToToday": "Zu Heute",
+    "exercise": "Übung"
   },
   "today": {
     "emptyWorkout": "Leeres Training starten",
