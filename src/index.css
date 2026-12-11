@@ -85,6 +85,18 @@
   --danger: #ff5757;
   --danger-dim: rgba(255, 87, 87, 0.12);
 
+  /* v1.24 polish kit (design pass 2, Shared Patterns §0). --focus is its own
+     token and never equals --danger. --line-strong is the field border, 3:1
+     against the card (WCAG 1.4.11); card hairlines keep --border-*. */
+  --focus: #d6ff3d;
+  --danger-fill: #d93636;   /* destructive button fill, white text 4.6:1 */
+  --on-danger: #ffffff;
+  --on-accent: #0d0f11;
+  --sel-bg: var(--accent-dim);
+  --press: rgba(255, 255, 255, 0.06);
+  --surface-2: #1d2227;
+  --line-strong: #60676e;   /* 3.05:1 on --bg-surface */
+
   --warning: #f5a524;
   --warning-dim: rgba(245, 165, 36, 0.12);
 
@@ -128,6 +140,9 @@ body {
   color: var(--text-primary);
   -webkit-font-smoothing: antialiased;
   position: relative;
+  /* v1.24 polish (review F3): Barlow has a tnum feature, so timers, set
+     tables and stat numbers line up. Archivo (Cast Iron) has it too. */
+  font-variant-numeric: tabular-nums;
 }
 
 body::before {

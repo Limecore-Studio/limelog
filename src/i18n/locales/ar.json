@@ -990,5 +990,24 @@
     "TibialisRaise": "رفع عضلة الساق الأمامية",
     "ReverseHyper": "التمديد العكسي للورك",
     "GHDSitUp": "الجلوس على جهاز GHD"
+  },
+  "kit": {
+    "decrease": "إنقاص",
+    "increase": "زيادة",
+    "searchOptions": "ابحث في {{count}} خيارًا",
+    "noMatch": "لا شيء يطابق «{{query}}».",
+    "setDate": "تعيين التاريخ",
+    "prevMonth": "الشهر السابق",
+    "nextMonth": "الشهر التالي",
+    "discardTitle": "تجاهل التغييرات؟",
+    "discardBody": "لن تُحفظ تغييراتك.",
+    "discard": "تجاهل",
+    "keepEditing": "متابعة التعديل",
+    "quick": {
+      "today": "اليوم",
+      "yesterday": "أمس",
+      "tomorrow": "غدًا",
+      "nextWeek": "الأسبوع القادم"
+    }
   }
 }

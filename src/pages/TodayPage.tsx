@@ -14,6 +14,7 @@ import { useConfirm } from '@/components/confirmContext';
 import './TodayPage.css';
 import { OptionalChunk } from '@/components/OptionalChunk';
 import { exerciseLabel, shownName } from '@/i18n/names';
+import { PageHeader } from '@/components/kit/PageHeader';
 
 // v1.18.1 (LimeLog#70) — out of the startup chunk. The cardio form opens only
 // on a tap. The Health Connect strip renders nothing until its async
@@ -164,12 +165,7 @@ export function TodayPage() {
   if (!activeProgram) {
     return (
       <div className="today-page">
-        <div className="today-header">
-          <div>
-            <span className="today-header__day">{dayName}</span>
-            <span className="today-header__date">{dateStr}</span>
-          </div>
-        </div>
+        <PageHeader title={dayName} date={dateStr} />
         {resumeCards}
         {programs.length === 0 ? (
           // v1.22 (limelog#149, owner decision): no program at all, which is
@@ -229,12 +225,9 @@ export function TodayPage() {
 
   return (
     <div className="today-page">
+      <PageHeader title={dayName} date={dateStr} />
+      {phase && (
       <div className="today-header">
-        <div>
-          <span className="today-header__day">{dayName}</span>
-          <span className="today-header__date">{dateStr}</span>
-        </div>
-        {phase && (
           <Badge
             label={shownName(phase)}
             variant={
@@ -245,8 +238,8 @@ export function TodayPage() {
             }
             size="md"
           />
-        )}
       </div>
+      )}
 
       {/* v1.3 BUG-20 — Health Connect daily activity strip. Renders nothing
           when Health Connect is unavailable (web / F-Droid / no HC app). */}

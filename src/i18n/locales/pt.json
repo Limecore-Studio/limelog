@@ -936,5 +936,24 @@
     "TibialisRaise": "Elevação de tibial",
     "ReverseHyper": "Reverse hyper",
     "GHDSitUp": "Abdominal no GHD"
+  },
+  "kit": {
+    "decrease": "Diminuir",
+    "increase": "Aumentar",
+    "searchOptions": "Pesquisar {{count}} opções",
+    "noMatch": "Nada corresponde a “{{query}}”.",
+    "setDate": "Definir data",
+    "prevMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
+    "discardTitle": "Descartar alterações?",
+    "discardBody": "Suas alterações não serão salvas.",
+    "discard": "Descartar",
+    "keepEditing": "Continuar editando",
+    "quick": {
+      "today": "Hoje",
+      "yesterday": "Ontem",
+      "tomorrow": "Amanhã",
+      "nextWeek": "Próxima semana"
+    }
   }
 }

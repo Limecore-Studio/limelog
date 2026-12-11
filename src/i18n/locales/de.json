@@ -918,5 +918,24 @@
     "TibialisRaise": "Tibialis-Heben",
     "ReverseHyper": "Reverse Hyper",
     "GHDSitUp": "GHD-Sit-up"
+  },
+  "kit": {
+    "decrease": "Verringern",
+    "increase": "Erhöhen",
+    "searchOptions": "{{count}} Optionen durchsuchen",
+    "noMatch": "Nichts passt zu „{{query}}“.",
+    "setDate": "Datum festlegen",
+    "prevMonth": "Vorheriger Monat",
+    "nextMonth": "Nächster Monat",
+    "discardTitle": "Änderungen verwerfen?",
+    "discardBody": "Deine Änderungen werden nicht gespeichert.",
+    "discard": "Verwerfen",
+    "keepEditing": "Weiter bearbeiten",
+    "quick": {
+      "today": "Heute",
+      "yesterday": "Gestern",
+      "tomorrow": "Morgen",
+      "nextWeek": "Nächste Woche"
+    }
   }
 }

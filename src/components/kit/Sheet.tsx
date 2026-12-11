@@ -1,0 +1,74 @@
+// B5 overlays: a bottom sheet on the phone (LimeLog is phone-only). Focus
+// moves in, Tab stays inside, Esc and the scrim close it, focus returns to
+// where it was. The tab bar hides while any form overlay is open.
+import { useEffect, useId, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useOverlayOpen } from './useOverlayOpen';
+import './kit.css';
+
+interface SheetProps {
+  open: boolean;
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+  /** Sticky action bar at the bottom (Cancel + one verb). */
+  footer?: ReactNode;
+  /** Full height (pickers with search, long lists). */
+  tall?: boolean;
+}
+
+const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+export function Sheet({ open, title, onClose, children, footer, tall }: SheetProps) {
+  const { t } = useTranslation();
+  const panel = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useOverlayOpen(open);
+
+  useEffect(() => {
+    if (!open) return;
+    const back = document.activeElement as HTMLElement | null;
+    const first = panel.current?.querySelector<HTMLElement>('[data-autofocus]') ?? panel.current?.querySelector<HTMLElement>(FOCUSABLE);
+    first?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') { e.preventDefault(); onClose(); return; }
+      if (e.key !== 'Tab' || !panel.current) return;
+      const all = [...panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      if (all.length === 0) return;
+      const [a, z] = [all[0], all[all.length - 1]];
+      if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      back?.focus?.();
+    };
+  }, [open, onClose]);
+
+  if (!open) return null;
+  return createPortal(
+    <div className="kit-scrim" onClick={onClose}>
+      <div
+        ref={panel}
+        className={`kit-sheet${tall ? ' kit-sheet--tall' : ''}`}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="kit-sheet__head">
+          <h2 id={titleId} className="kit-sheet__title">{title}</h2>
+          <button type="button" className="kit-icon-btn" aria-label={t('common.close')} title={t('common.close')} onClick={onClose}>
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
+        <div className="kit-sheet__body">{children}</div>
+        {footer && <div className="kit-actionbar">{footer}</div>}
+      </div>
+    </div>,
+    document.body,
+  );
+}

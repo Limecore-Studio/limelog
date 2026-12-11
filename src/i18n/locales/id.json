@@ -900,5 +900,24 @@
     "TibialisRaise": "Tibialis raise",
     "ReverseHyper": "Reverse hyper",
     "GHDSitUp": "Sit-up GHD"
+  },
+  "kit": {
+    "decrease": "Kurangi",
+    "increase": "Tambah",
+    "searchOptions": "Cari di {{count}} pilihan",
+    "noMatch": "Tidak ada yang cocok dengan “{{query}}”.",
+    "setDate": "Tetapkan tanggal",
+    "prevMonth": "Bulan sebelumnya",
+    "nextMonth": "Bulan berikutnya",
+    "discardTitle": "Buang perubahan?",
+    "discardBody": "Perubahan Anda tidak akan disimpan.",
+    "discard": "Buang",
+    "keepEditing": "Lanjut mengedit",
+    "quick": {
+      "today": "Hari ini",
+      "yesterday": "Kemarin",
+      "tomorrow": "Besok",
+      "nextWeek": "Minggu depan"
+    }
   }
 }

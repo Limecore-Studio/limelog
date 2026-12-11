@@ -33,8 +33,11 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
   const { t } = useTranslation();
   const [pending, setPending] = useState<ConfirmOptions | null>(null);
   const resolver = useRef<((v: boolean) => void) | null>(null);
+  // v1.24 polish (B4): focus goes back to whatever raised the dialog.
+  const trigger = useRef<HTMLElement | null>(null);
 
   const confirm = useCallback<Confirm>((opts) => {
+    trigger.current = document.activeElement as HTMLElement | null;
     setPending(opts);
     return new Promise<boolean>((resolve) => {
       resolver.current = resolve;
@@ -45,6 +48,7 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     resolver.current?.(value);
     resolver.current = null;
     setPending(null);
+    trigger.current?.focus?.();
   }, []);
 
   const value = useMemo(() => confirm, [confirm]);
@@ -59,13 +63,25 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
           aria-modal="true"
           // Dismissing by backdrop is a cancel, matching the native dialog.
           onClick={() => settle(false)}
+          // B4: Esc cancels; Tab stays on the two buttons.
+          onKeyDown={(e) => {
+            if (e.key === 'Escape') settle(false);
+            if (e.key !== 'Tab') return;
+            const b = e.currentTarget.querySelectorAll('button');
+            const end = e.shiftKey ? b[0] : b[b.length - 1];
+            if (document.activeElement === end) {
+              e.preventDefault();
+              (e.shiftKey ? b[b.length - 1] : b[0]).focus();
+            }
+          }}
         >
           <div className="cfd-card" onClick={(e) => e.stopPropagation()}>
             {pending.title && <h2 className="cfd-title">{pending.title}</h2>}
             <p className="cfd-message">{pending.message}</p>
             <div className="cfd-actions">
               {!pending.notice && (
-                <button className="cfd-btn" onClick={() => settle(false)}>
+                // B4: focus starts on Cancel.
+                <button className="cfd-btn" onClick={() => settle(false)} autoFocus>
                   {pending.cancelLabel ?? t('common.cancel')}
                 </button>
               )}
@@ -76,8 +92,9 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
                   if (pending.destructive !== false) haptic.warning();
                   settle(true);
                 }}
-                autoFocus
+                autoFocus={pending.notice}
               >
+                {pending.destructive !== false && !pending.notice && <span className="cfd-trash" aria-hidden="true" />}
                 {pending.confirmLabel ?? t('common.confirm')}
               </button>
             </div>

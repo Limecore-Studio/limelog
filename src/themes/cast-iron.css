@@ -90,6 +90,20 @@
   --danger-dim: rgba(195, 58, 44, 0.14);
   --danger-border: rgba(195, 58, 44, 0.30);
 
+  /* v1.24 polish kit. The accent (Oxide) sits next to --danger in hue, so
+     focus is the ink, as in NCC's Rack. Border #776f62: 3.28:1 on the
+     surface, 3.03:1 on raised. Danger fill: white text 5.8:1. */
+  --focus: var(--cast-iron-ink);
+  --danger-fill: #b8382a;
+  --on-danger: #ffffff;
+  --on-accent: #171512;
+  --sel-bg: var(--accent-dim);
+  --press: rgba(230, 225, 214, 0.07);
+  --surface-2: #2a2620;
+  --line-strong: #776f62;
+  --radius-field: 2px;
+  --radius-dialog: 2px;
+
   --warning: #d6c08a;
   --warning-dim: rgba(214, 192, 138, 0.14);
   --warning-border: rgba(214, 192, 138, 0.25);

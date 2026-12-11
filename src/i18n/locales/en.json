@@ -918,5 +918,24 @@
     "TibialisRaise": "Tibialis Raise",
     "ReverseHyper": "Reverse Hyper",
     "GHDSitUp": "GHD Sit-Up"
+  },
+  "kit": {
+    "decrease": "Decrease",
+    "increase": "Increase",
+    "searchOptions": "Search {{count}} options",
+    "noMatch": "Nothing matches “{{query}}”.",
+    "setDate": "Set date",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "discardTitle": "Discard changes?",
+    "discardBody": "Your changes won’t be saved.",
+    "discard": "Discard",
+    "keepEditing": "Keep editing",
+    "quick": {
+      "today": "Today",
+      "yesterday": "Yesterday",
+      "tomorrow": "Tomorrow",
+      "nextWeek": "Next week"
+    }
   }
 }
