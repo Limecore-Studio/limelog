@@ -23,17 +23,20 @@
 // The context, the hook and the option type live in ./confirmContext so this
 // module exports only a component — see the note there.
 
-import { useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
-import { useTranslation } from 'react-i18next';
+import { lazy, Suspense, useCallback, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ConfirmContext, type Confirm, type ConfirmOptions } from './confirmContext';
-import { haptic } from '@/lib/haptic';
-import './ConfirmDialog.css';
+
+// v1.24 polish (B4): only the provider is in the startup chunk; the dialog
+// itself (markup, keyboard and focus handling, styles) loads on first open.
+// Capacitor serves chunks from the device, so the first open is not delayed
+// by a network. Owner-approved budget note: scripts/check-bundle-size.mjs.
+const ConfirmDialogView = lazy(() => import('./ConfirmDialogView').then((m) => ({ default: m.ConfirmDialogView })));
 
 export function ConfirmProvider({ children }: { children: ReactNode }) {
-  const { t } = useTranslation();
   const [pending, setPending] = useState<ConfirmOptions | null>(null);
   const resolver = useRef<((v: boolean) => void) | null>(null);
-  // v1.24 polish (B4): focus goes back to whatever raised the dialog.
+  // B4: focus goes back to whatever raised the dialog. Read here, at the call,
+  // before the lazy view can move focus.
   const trigger = useRef<HTMLElement | null>(null);
 
   const confirm = useCallback<Confirm>((opts) => {
@@ -57,49 +60,9 @@ export function ConfirmProvider({ children }: { children: ReactNode }) {
     <ConfirmContext.Provider value={value}>
       {children}
       {pending && (
-        <div
-          className="cfd-backdrop"
-          role="dialog"
-          aria-modal="true"
-          // Dismissing by backdrop is a cancel, matching the native dialog.
-          onClick={() => settle(false)}
-          // B4: Esc cancels; Tab stays on the two buttons.
-          onKeyDown={(e) => {
-            if (e.key === 'Escape') settle(false);
-            if (e.key !== 'Tab') return;
-            const b = e.currentTarget.querySelectorAll('button');
-            const end = e.shiftKey ? b[0] : b[b.length - 1];
-            if (document.activeElement === end) {
-              e.preventDefault();
-              (e.shiftKey ? b[b.length - 1] : b[0]).focus();
-            }
-          }}
-        >
-          <div className="cfd-card" onClick={(e) => e.stopPropagation()}>
-            {pending.title && <h2 className="cfd-title">{pending.title}</h2>}
-            <p className="cfd-message">{pending.message}</p>
-            <div className="cfd-actions">
-              {!pending.notice && (
-                // B4: focus starts on Cancel.
-                <button className="cfd-btn" onClick={() => settle(false)} autoFocus>
-                  {pending.cancelLabel ?? t('common.cancel')}
-                </button>
-              )}
-              <button
-                className={`cfd-btn cfd-btn--${pending.destructive === false ? 'primary' : 'danger'}`}
-                onClick={() => {
-                  // v1.22 (limecore#130): confirming a destructive action.
-                  if (pending.destructive !== false) haptic.warning();
-                  settle(true);
-                }}
-                autoFocus={pending.notice}
-              >
-                {pending.destructive !== false && !pending.notice && <span className="cfd-trash" aria-hidden="true" />}
-                {pending.confirmLabel ?? t('common.confirm')}
-              </button>
-            </div>
-          </div>
-        </div>
+        <Suspense fallback={null}>
+          <ConfirmDialogView pending={pending} settle={settle} />
+        </Suspense>
       )}
     </ConfirmContext.Provider>
   );

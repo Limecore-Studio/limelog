@@ -164,8 +164,9 @@ export function TodayPage() {
 
   if (!activeProgram) {
     return (
+      <>
+      <PageHeader title={dayName} date={dateStr} />
       <div className="today-page">
-        <PageHeader title={dayName} date={dateStr} />
         {resumeCards}
         {programs.length === 0 ? (
           // v1.22 (limelog#149, owner decision): no program at all, which is
@@ -220,12 +221,14 @@ export function TodayPage() {
           </OptionalChunk>
         )}
       </div>
+      </>
     );
   }
 
   return (
+    <>
+    <PageHeader title={dayName} date={dateStr} />
     <div className="today-page">
-      <PageHeader title={dayName} date={dateStr} />
       {phase && (
       <div className="today-header">
           <Badge
@@ -397,5 +400,6 @@ export function TodayPage() {
         })
       )}
     </div>
+    </>
   );
 }
