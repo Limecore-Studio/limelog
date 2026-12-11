@@ -294,7 +294,29 @@
     "themeSupporterNote": "Cast Iron adalah tema untuk pendukung. Semua fitur latihan tetap gratis — ini soal palet warna, bukan dinding berbayar.",
     "about": "Tentang",
     "fdroidCheck": "Periksa pembaruan di F-Droid",
-    "fdroidCheckNote": "Sekali sehari, LimeLog menanyakan versi terbaru ke f-droid.org. Tidak ada data tentang Anda yang dikirim. Jika dimatikan, permintaan ini tidak dikirim sama sekali."
+    "fdroidCheckNote": "Sekali sehari, LimeLog menanyakan versi terbaru ke f-droid.org. Tidak ada data tentang Anda yang dikirim. Jika dimatikan, permintaan ini tidak dikirim sama sekali.",
+    "title": "Pengaturan",
+    "groupAccount": "Akun",
+    "groupTraining": "Latihan",
+    "groupPrivacy": "Privasi & data",
+    "groupSupport": "Dukungan & masukan",
+    "displayName": "Nama tampilan",
+    "stallCount": "Jumlah stagnan",
+    "stallCountHelp": "Sesi stagnan sebelum deload",
+    "fatigueTrigger": "Batas kelelahan",
+    "fatigueTriggerHelp": "Rata-rata kelelahan, 1–10",
+    "bodyAndExercises": "Tubuh dan latihan Anda",
+    "injuryRestrictions": "Batasan cedera",
+    "activeCount_one": "{{count}} aktif",
+    "activeCount_other": "{{count}} aktif",
+    "myExercises": "Latihan saya",
+    "inLibrary_one": "{{count}} di Pustaka",
+    "inLibrary_other": "{{count}} di Pustaka",
+    "aiDebrief": "Ringkasan AI",
+    "moreInfo": "Tentang {{label}}",
+    "deleteTitle": "Hapus akun Anda?",
+    "deleteVerb": "Hapus akun",
+    "kofi": "Ko-fi"
   },
   "injury": {
     "newRestriction": "Batasan baru",
@@ -920,6 +942,8 @@
       "nextWeek": "Minggu depan"
     },
     "deleteTitle": "{{label}}?",
-    "deleteBody": "Ini tidak dapat dibatalkan."
+    "deleteBody": "Ini tidak dapat dibatalkan.",
+    "atMin": "Minimal {{n}}",
+    "atMax": "Maksimal {{n}}"
   }
 }

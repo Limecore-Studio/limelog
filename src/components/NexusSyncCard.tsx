@@ -15,6 +15,8 @@ import './NexusSyncCard.css';
 import { translateAuthError } from '@/lib/authErrors';
 import { meetsPasswordRule, PASSWORD_MIN_LENGTH } from '@/lib/passwordPolicy';
 import { PasswordChecklist } from '@/components/PasswordChecklist';
+import { useUserStore } from '@/store/userStore';
+import { Switch } from '@/components/kit/Form';
 
 // Inline plugin handle for the "is NCC session available?" probe. We can't
 // call inheritFromNexus to probe because that would actually set the
@@ -49,6 +51,11 @@ export function NexusSyncCard() {
   // v1.18.1 (LimeLog#94) — signed in means a session (the account id), as
   // in App.tsx's gate: a sign-up waiting for its code sets the email alone.
   const signedInAs = userId ? userEmail : null;
+  // v1.24 polish (limelog#230): the account card leads with the display name,
+  // else the email — never the "Athlete" placeholder.
+  const profileName = useUserStore((s) => s.profile.name);
+  const userName = useNexusStore((s) => s.userName);
+  const shownName = (profileName && profileName !== 'Athlete' ? profileName : userName) || signedInAs;
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
@@ -191,9 +198,10 @@ export function NexusSyncCard() {
     <Card padding="md">
       <div className="nexus-card__header">
         <Cloud size={18} />
-        <span className="settings-field__label" style={{ margin: 0 }}>{t('sync.title')}</span>
+        <span className="settings-field__label nexus-card__name" style={{ margin: 0 }}>{shownName ?? t('sync.title')}</span>
         {signedInAs && <Badge label={t('sync.connected')} variant="success" />}
       </div>
+      {signedInAs && <p className="nexus-card__meta">{t('sync.title')}</p>}
 
       {signedInAs ? (
         <>
@@ -203,16 +211,7 @@ export function NexusSyncCard() {
           {/* v1.17 (limecore#10): email/password accounts only. */}
           <ChangeEmail userEmail={signedInAs} />
 
-          <div className="nexus-card__row">
-            <span className="settings-field__sublabel">{t('sync.autoPush')}</span>
-            <button
-              className={`settings-toggle__btn${syncEnabled ? ' settings-toggle__btn--active' : ''}`}
-              onClick={() => setSyncEnabled(!syncEnabled)}
-              style={{ flex: 'none', padding: '6px 14px' }}
-            >
-              {syncEnabled ? t('sync.on') : t('sync.off')}
-            </button>
-          </div>
+          <Switch label={t('sync.autoPush')} checked={syncEnabled} onChange={setSyncEnabled} />
 
           <div className="nexus-card__row">
             <span className="settings-field__sublabel">

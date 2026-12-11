@@ -306,7 +306,31 @@
     "themeSupporterNote": "Cast Iron é um tema para apoiadores. Todos os recursos de treino continuam gratuitos — isto é uma paleta, não um muro de pagamento.",
     "about": "Sobre",
     "fdroidCheck": "Procurar atualizações no F-Droid",
-    "fdroidCheckNote": "Uma vez por dia, o LimeLog pergunta ao f-droid.org qual é a versão mais recente. Nada sobre você é enviado. Desativado, o pedido deixa de ser feito."
+    "fdroidCheckNote": "Uma vez por dia, o LimeLog pergunta ao f-droid.org qual é a versão mais recente. Nada sobre você é enviado. Desativado, o pedido deixa de ser feito.",
+    "title": "Configurações",
+    "groupAccount": "Conta",
+    "groupTraining": "Treino",
+    "groupPrivacy": "Privacidade e dados",
+    "groupSupport": "Apoio e feedback",
+    "displayName": "Nome de exibição",
+    "stallCount": "Estagnações",
+    "stallCountHelp": "Sessões estagnadas antes de um deload",
+    "fatigueTrigger": "Limite de fadiga",
+    "fatigueTriggerHelp": "Fadiga média, 1–10",
+    "bodyAndExercises": "Seu corpo e seus exercícios",
+    "injuryRestrictions": "Restrições por lesão",
+    "activeCount_one": "{{count}} ativa",
+    "activeCount_other": "{{count}} ativas",
+    "myExercises": "Meus exercícios",
+    "inLibrary_one": "{{count}} na biblioteca",
+    "inLibrary_other": "{{count}} na biblioteca",
+    "aiDebrief": "Resumo com IA",
+    "moreInfo": "Sobre {{label}}",
+    "deleteTitle": "Excluir sua conta?",
+    "deleteVerb": "Excluir conta",
+    "kofi": "Ko-fi",
+    "activeCount_many": "{{count}} ativas",
+    "inLibrary_many": "{{count}} na biblioteca"
   },
   "injury": {
     "newRestriction": "Nova restrição",
@@ -956,6 +980,8 @@
       "nextWeek": "Próxima semana"
     },
     "deleteTitle": "{{label}}?",
-    "deleteBody": "Isso não pode ser desfeito."
+    "deleteBody": "Isso não pode ser desfeito.",
+    "atMin": "O mínimo é {{n}}",
+    "atMax": "O máximo é {{n}}"
   }
 }

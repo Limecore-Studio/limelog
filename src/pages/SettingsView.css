@@ -1,0 +1,69 @@
+/* v1.24 polish (limelog#230): Settings in groups. Rows are one line, 56 dp;
+   the cards inside a group (sync, theme) lose their own frame. */
+.set-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 16px 16px calc(var(--nav-height) + 32px);
+}
+.set-group { display: flex; flex-direction: column; gap: 8px; }
+.set-group__label {
+  margin: 0;
+  padding-inline: 4px;
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.set-group__card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-field, 10px);
+  overflow: hidden;
+}
+.set-group__card > .card { border: 0; background: transparent; border-radius: 0; box-shadow: none; }
+.set-group__card > * + * { border-block-start: 1px solid var(--border-subtle); }
+.set-pad { display: flex; flex-direction: column; gap: 16px; padding: 12px 16px 16px; }
+.set-sub {
+  margin: 0;
+  padding: 16px 16px 4px;
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-block-size: 56px;
+  padding: 8px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 16px;
+  text-align: start;
+  cursor: pointer;
+}
+button.set-row:hover { background: var(--press); }
+.set-row:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.set-row--static { cursor: default; }
+.set-row__label { flex: 1; min-inline-size: 0; overflow-wrap: anywhere; }
+.set-row__value { color: var(--text-secondary); font-size: 14px; text-align: end; }
+.set-row svg { flex: none; color: var(--text-secondary); }
+[dir='rtl'] .set-row__chev { transform: scaleX(-1); }
+.set-row--danger,
+.set-row--danger svg { color: var(--danger); }
+.set-switch { display: flex; align-items: center; gap: 4px; }
+.set-switch > .kit-switch-row { flex: 1; min-inline-size: 0; }
+.set-info { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--text-secondary); white-space: pre-line; }
+.set-msg { margin: 0; padding: 12px 16px; font-size: 14px; color: var(--text-secondary); }
+/* The group already names it. */
+.set-group__card > .card > .settings-field__label:first-child { display: none; }

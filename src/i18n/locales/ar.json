@@ -324,7 +324,37 @@
     "themeSupporterNote": "Cast Iron سمة للداعمين. تبقى كل ميزات التمرين مجانية — الأمر يتعلق بالألوان لا بجدار دفع.",
     "about": "حول",
     "fdroidCheck": "التحقق من التحديثات على F-Droid",
-    "fdroidCheckNote": "يسأل LimeLog موقع f-droid.org مرة واحدة يوميًا عن أحدث إصدار. لا يُرسل أي شيء عنك. عند إيقافه لا يُرسل الطلب إطلاقًا."
+    "fdroidCheckNote": "يسأل LimeLog موقع f-droid.org مرة واحدة يوميًا عن أحدث إصدار. لا يُرسل أي شيء عنك. عند إيقافه لا يُرسل الطلب إطلاقًا.",
+    "title": "الإعدادات",
+    "groupAccount": "الحساب",
+    "groupTraining": "التدريب",
+    "groupPrivacy": "الخصوصية والبيانات",
+    "groupSupport": "الدعم والملاحظات",
+    "displayName": "الاسم المعروض",
+    "stallCount": "عدد مرات التوقف",
+    "stallCountHelp": "الحصص المتوقفة قبل التخفيف",
+    "fatigueTrigger": "حد الإرهاق",
+    "fatigueTriggerHelp": "متوسط الإرهاق، 1–10",
+    "bodyAndExercises": "جسمك وتمارينك",
+    "injuryRestrictions": "قيود الإصابات",
+    "activeCount_one": "قيد نشط واحد",
+    "activeCount_other": "{{count}} قيد نشط",
+    "myExercises": "تماريني",
+    "inLibrary_one": "تمرين واحد في المكتبة",
+    "inLibrary_other": "{{count}} تمرين في المكتبة",
+    "aiDebrief": "ملخص الذكاء الاصطناعي",
+    "moreInfo": "حول {{label}}",
+    "deleteTitle": "حذف حسابك؟",
+    "deleteVerb": "حذف الحساب",
+    "kofi": "Ko-fi",
+    "activeCount_zero": "لا قيود نشطة",
+    "inLibrary_zero": "لا تمارين في المكتبة",
+    "activeCount_two": "قيدان نشطان",
+    "inLibrary_two": "تمرينان في المكتبة",
+    "activeCount_few": "{{count}} قيود نشطة",
+    "inLibrary_few": "{{count}} تمارين في المكتبة",
+    "activeCount_many": "{{count}} قيدًا نشطًا",
+    "inLibrary_many": "{{count}} تمرينًا في المكتبة"
   },
   "injury": {
     "newRestriction": "قيد جديد",
@@ -1010,6 +1040,8 @@
       "nextWeek": "الأسبوع القادم"
     },
     "deleteTitle": "{{label}}؟",
-    "deleteBody": "لا يمكن التراجع عن هذا."
+    "deleteBody": "لا يمكن التراجع عن هذا.",
+    "atMin": "الحد الأدنى {{n}}",
+    "atMax": "الحد الأقصى {{n}}"
   }
 }

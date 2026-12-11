@@ -300,7 +300,29 @@
     "themeSupporterNote": "Cast Iron समर्थकों के लिए थीम है। सभी वर्कआउट सुविधाएँ मुफ़्त रहती हैं — यह रंगों की बात है, पेवॉल की नहीं।",
     "about": "ऐप के बारे में",
     "fdroidCheck": "F-Droid पर अपडेट जाँचें",
-    "fdroidCheckNote": "LimeLog दिन में एक बार f-droid.org से नवीनतम संस्करण पूछता है। आपके बारे में कुछ भी नहीं भेजा जाता। इसे बंद करने पर यह अनुरोध बिल्कुल नहीं भेजा जाता।"
+    "fdroidCheckNote": "LimeLog दिन में एक बार f-droid.org से नवीनतम संस्करण पूछता है। आपके बारे में कुछ भी नहीं भेजा जाता। इसे बंद करने पर यह अनुरोध बिल्कुल नहीं भेजा जाता।",
+    "title": "सेटिंग्स",
+    "groupAccount": "खाता",
+    "groupTraining": "ट्रेनिंग",
+    "groupPrivacy": "निजता और डेटा",
+    "groupSupport": "सहायता और फ़ीडबैक",
+    "displayName": "दिखने वाला नाम",
+    "stallCount": "ठहराव गिनती",
+    "stallCountHelp": "डीलोड से पहले रुके हुए सेशन",
+    "fatigueTrigger": "थकान सीमा",
+    "fatigueTriggerHelp": "औसत थकान, 1–10",
+    "bodyAndExercises": "आपका शरीर और एक्सरसाइज़",
+    "injuryRestrictions": "चोट की पाबंदियाँ",
+    "activeCount_one": "{{count}} सक्रिय",
+    "activeCount_other": "{{count}} सक्रिय",
+    "myExercises": "मेरी एक्सरसाइज़",
+    "inLibrary_one": "लाइब्रेरी में {{count}}",
+    "inLibrary_other": "लाइब्रेरी में {{count}}",
+    "aiDebrief": "AI समीक्षा",
+    "moreInfo": "{{label}} के बारे में",
+    "deleteTitle": "अपना खाता हटाएँ?",
+    "deleteVerb": "खाता हटाएँ",
+    "kofi": "Ko-fi"
   },
   "injury": {
     "newRestriction": "नई पाबंदी",
@@ -938,6 +960,8 @@
       "nextWeek": "अगले हफ़्ते"
     },
     "deleteTitle": "{{label}}?",
-    "deleteBody": "इसे पूर्ववत नहीं किया जा सकता।"
+    "deleteBody": "इसे पूर्ववत नहीं किया जा सकता।",
+    "atMin": "न्यूनतम {{n}} है",
+    "atMax": "अधिकतम {{n}} है"
   }
 }
