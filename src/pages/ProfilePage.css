@@ -199,3 +199,16 @@
   font-size: 12px;
   color: var(--text-secondary);
 }
+
+/* v1.24 polish (limelog#231): Injury restrictions on the kit rows. */
+.profile-note { margin: 0 0 12px; font-size: 14px; line-height: 1.5; color: var(--text-secondary); }
+.profile-rows {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-field, 10px);
+  overflow: hidden;
+}
+.profile-rows .kit-row:last-child { border-block-end: 0; }
+.profile-rows--resolved .kit-row__title { color: var(--text-secondary); }

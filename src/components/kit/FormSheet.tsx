@@ -28,12 +28,14 @@ interface FormSheetProps {
   /** Edit forms: "Delete restriction". Confirms first, then calls onDelete. */
   deleteLabel?: string;
   onDelete?: () => void;
+  /** Body of the delete confirm; defaults to "This can't be undone." */
+  deleteText?: string;
   /** LimeLog forms are full screen on the phone; kept for API parity. */
   variant?: 'auto' | 'sheet' | 'full' | 'dialog' | 'side';
   children: ReactNode;
 }
 
-export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discardText, deleteLabel, onDelete, children }: FormSheetProps) {
+export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discardText, deleteLabel, onDelete, deleteText, children }: FormSheetProps) {
   const { t } = useTranslation();
   const confirm = useConfirm();
   const body = useRef<HTMLDivElement>(null);
@@ -102,7 +104,7 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
               type="button"
               className="kit-btn kit-btn--danger-text"
               onClick={async () => {
-                if (await confirm({ title: t('kit.deleteTitle', { label: deleteLabel }), message: t('kit.deleteBody'), confirmLabel: deleteLabel })) onDelete();
+                if (await confirm({ title: t('kit.deleteTitle', { label: deleteLabel }), message: deleteText ?? t('kit.deleteBody'), confirmLabel: deleteLabel })) onDelete();
               }}
             >
               <Trash2 size={18} aria-hidden="true" />
