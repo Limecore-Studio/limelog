@@ -28,28 +28,6 @@
   min-width: 56px;
 }
 
-.body-metrics-prefs__unit-toggle {
-  display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-pill, 999px);
-  overflow: hidden;
-}
-.body-metrics-prefs__unit-toggle button {
-  font-family: var(--font-mono, monospace);
-  font-size: 12px;
-  font-weight: 600;
-  padding: 8px 14px;
-  background: transparent;
-  color: var(--text-muted);
-  border: none;
-  min-height: 44px;
-  cursor: pointer;
-}
-.body-metrics-prefs__unit-toggle button.is-on {
-  background: var(--accent, var(--lime));
-  color: var(--bg-base, #050505);
-}
-
 .body-metrics-prefs__chips {
   display: flex;
   gap: 6px;
