@@ -55,13 +55,21 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
     onClose();
   }, [dirty, confirm, t, discardText, onClose]);
 
+  // tryClose changes when `dirty` flips; keep it in a ref so the focus effect
+  // runs on mount only. Depending on it moved focus back to the first field on
+  // the first keystroke in any other field (#234 review).
+  const tryCloseRef = useRef(tryClose);
+  useEffect(() => {
+    tryCloseRef.current = tryClose;
+  });
+
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null;
     body.current?.querySelector<HTMLElement>('input, textarea, button')?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !document.querySelector('.kit-scrim, .cfd-backdrop')) {
         e.preventDefault();
-        void tryClose();
+        void tryCloseRef.current();
       }
     };
     document.addEventListener('keydown', onKey);
@@ -69,7 +77,7 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
       document.removeEventListener('keydown', onKey);
       back?.focus?.();
     };
-  }, [tryClose]);
+  }, []);
 
   const submit = async () => {
     if (await onSubmit()) return;

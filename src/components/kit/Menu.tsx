@@ -15,16 +15,22 @@ interface MenuProps {
 
 export function Menu({ anchorRef, items, onClose, width, id }: MenuProps) {
   const list = useRef<HTMLDivElement>(null);
+  // Ref, so a parent re-render (inline onClose) doesn't re-run the effect and
+  // pull focus back to the first item (same fix as Sheet, #234 review).
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
 
   useEffect(() => {
     list.current?.querySelector<HTMLButtonElement>('button:not([disabled])')?.focus();
     const away = (e: PointerEvent) => {
       const n = e.target as Node;
-      if (!list.current?.contains(n) && !anchorRef.current?.contains(n)) onClose();
+      if (!list.current?.contains(n) && !anchorRef.current?.contains(n)) closeRef.current();
     };
     document.addEventListener('pointerdown', away);
     return () => document.removeEventListener('pointerdown', away);
-  }, [anchorRef, onClose]);
+  }, [anchorRef]);
 
   const close = () => {
     onClose();
