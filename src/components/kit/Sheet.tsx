@@ -27,6 +27,14 @@ export function Sheet({ open, title, onClose, children, actions, variant = 'auto
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   useOverlayOpen(open);
+  // The callback lives in a ref so the effect below runs only when `open`
+  // changes. With onClose as a dependency, a parent passing an inline arrow
+  // re-ran it on every render: focus went back to the opener and then to the
+  // first field, so typing in a sheet lost focus after each key (#234 review).
+  const closeRef = useRef(onClose);
+  useEffect(() => {
+    closeRef.current = onClose;
+  });
 
   useEffect(() => {
     if (!open) return;
@@ -34,7 +42,13 @@ export function Sheet({ open, title, onClose, children, actions, variant = 'auto
     const first = panel.current?.querySelector<HTMLElement>('[data-autofocus]') ?? panel.current?.querySelector<HTMLElement>(FOCUSABLE);
     first?.focus();
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') { e.preventDefault(); onClose(); return; }
+      // A confirm dialog over the sheet takes Esc itself; close one layer only.
+      if (e.key === 'Escape') {
+        if (document.querySelector('.cfd-backdrop')) return;
+        e.preventDefault();
+        closeRef.current();
+        return;
+      }
       if (e.key !== 'Tab' || !panel.current) return;
       const all = [...panel.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
       if (all.length === 0) return;
@@ -47,7 +61,7 @@ export function Sheet({ open, title, onClose, children, actions, variant = 'auto
       document.removeEventListener('keydown', onKey);
       back?.focus?.();
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open) return null;
   return createPortal(
