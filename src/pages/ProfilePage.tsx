@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useSearchParams } from 'react-router-dom';
 import { useUserStore } from '@/store/userStore';
-import { Button, Card, Badge, EmptyState } from '@/components/ui';
 import { InjuryForm } from '@/components/InjuryForm';
 import { ExerciseLibrary } from '@/components/ExerciseLibrary';
 import { ShieldAlert } from 'lucide-react';
@@ -16,6 +15,9 @@ import { supabase, isNexusConfigured } from '@/lib/supabase';
 import './ProfilePage.css';
 import { PageHeader } from '@/components/kit/PageHeader';
 import { SettingsView } from './SettingsView';
+import { EmptyState, ListRow, SectionHeader } from '@/components/kit/Rows';
+import { MoreMenu, RowActions } from '@/components/kit/Menu';
+import type { InjuryRestriction } from '@/types/user';
 
 export function ProfilePage() {
   const { profile, resolveRestriction, removeRestriction } = useUserStore();
@@ -23,7 +25,10 @@ export function ProfilePage() {
   const confirm = useConfirm();
   const [params, setParams] = useSearchParams();
   const view = params.get('view');
-  const [showInjuryForm, setShowInjuryForm] = useState(false);
+  const [editing, setEditing] = useState<InjuryRestriction | 'new' | null>(null);
+  const askDelete = async (id: string, name: string) => {
+    if (await confirm({ title: t('injury.deleteTitle'), message: t('injury.deleteBody', { name }), confirmLabel: t('injury.deleteRestriction') })) removeRestriction(id);
+  };
   const [deleting, setDeleting] = useState(false);
   const [dataMsg, setDataMsg] = useState<string | null>(null);
 
@@ -116,64 +121,49 @@ export function ProfilePage() {
         />
         <div className="profile-page">
           {view === 'injuries' ? (
-        <div className="profile-section">
-              <div className="profile-section__header">
-                <span className="profile-section__label">{t('profile.activeRestrictions')}</span>
-                <Button size="sm" variant="primary" onClick={() => setShowInjuryForm(true)}>
-                  {t('common.add')}
-                </Button>
-              </div>
-    
-              {showInjuryForm && (
-                <InjuryForm onClose={() => setShowInjuryForm(false)} />
+            <div className="profile-section">
+              <SectionHeader label={t('profile.activeRestrictions')} addLabel={t('common.add')} onAdd={() => setEditing('new')} />
+              <p className="profile-note">{t('profile.injuriesNote')}</p>
+              {activeRestrictions.length === 0 ? (
+                <EmptyState icon={<ShieldAlert />} text={t('profile.noRestrictions')} actionLabel={t('profile.addRestriction')} onAction={() => setEditing('new')} />
+              ) : (
+                <div className="profile-rows">
+                  {activeRestrictions.map((r) => (
+                    <ListRow
+                      key={r.id}
+                      title={r.label}
+                      tag={t(`profile.severity.${r.severity}`)}
+                      meta={r.restrictedPatterns.length > 0 ? r.restrictedPatterns.map((p) => t(`library.pattern.${p}`, { defaultValue: p })).join(' · ') : undefined}
+                      onClick={() => setEditing(r)}
+                      actions={
+                        <MoreMenu
+                          label={t('profile.restrictionActions', { name: r.label })}
+                          items={[
+                            { label: t('profile.resolve'), onSelect: () => resolveRestriction(r.id) },
+                            { label: t('injury.deleteRestrictionDots'), danger: true, onSelect: () => void askDelete(r.id, r.label) },
+                          ]}
+                        />
+                      }
+                    />
+                  ))}
+                </div>
               )}
-    
-              {activeRestrictions.length === 0 && !showInjuryForm && (
-                <EmptyState
-                  icon={<ShieldAlert size={32} />}
-                  title={t('profile.noRestrictionsTitle')}
-                  description={t('profile.noRestrictionsBody')}
-                />
-              )}
-    
-              {activeRestrictions.map((r) => (
-                <Card key={r.id} padding="sm">
-                  <div className="restriction-row">
-                    <div className="restriction-row__left">
-                      <span className="restriction-row__label">{r.label}</span>
-                      <Badge
-                        label={t(`profile.severity.${r.severity}`, { defaultValue: r.severity })}
-                        variant={r.severity === 'avoid' ? 'danger' : r.severity === 'modify' ? 'warning' : 'info'}
-                      />
-                    </div>
-                    <div className="restriction-row__actions">
-                      <Button size="sm" variant="ghost" onClick={() => resolveRestriction(r.id)}>{t('profile.resolve')}</Button>
-                      <Button size="sm" variant="danger" onClick={() => removeRestriction(r.id)}>{t('profile.remove')}</Button>
-                    </div>
-                  </div>
-                  {r.restrictedPatterns.length > 0 && (
-                    <p className="restriction-row__patterns">
-                      {t('profile.patterns', { list: r.restrictedPatterns.map((p) => t(`library.pattern.${p}`, { defaultValue: p })).join(', ') })}
-                    </p>
-                  )}
-                </Card>
-              ))}
-    
               {resolvedRestrictions.length > 0 && (
                 <>
-                  <p className="profile-section__sublabel">{t('profile.resolved')}</p>
-                  {resolvedRestrictions.map((r) => (
-                    <Card key={r.id} padding="sm" className="restriction-row--resolved">
-                      <div className="restriction-row">
-                        <span className="restriction-row__label">{r.label}</span>
-                        <Button size="sm" variant="danger" onClick={() => removeRestriction(r.id)}>{t('profile.remove')}</Button>
-                      </div>
-                    </Card>
-                  ))}
+                  <SectionHeader label={t('profile.resolved')} />
+                  <div className="profile-rows profile-rows--resolved">
+                    {resolvedRestrictions.map((r) => (
+                      <ListRow
+                        key={r.id}
+                        title={r.label}
+                        actions={<RowActions label={t('profile.restrictionActions', { name: r.label })} onDelete={() => void askDelete(r.id, r.label)} deleteLabel={t('injury.deleteRestrictionDots')} />}
+                      />
+                    ))}
+                  </div>
                 </>
               )}
+              {editing && <InjuryForm editing={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}
             </div>
-    
           ) : (
             <ExerciseLibrary />
           )}

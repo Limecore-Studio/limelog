@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
@@ -40,7 +41,13 @@ export function ProgressPage() {
   // v1.2 — latest bodyweight for the strength-to-bodyweight ratio shown on
   // the 1RM leaderboard. Selector reads the latest entry that has weight set.
   const latestBodyweightKg = useBodyMetricsStore((s) => s.latestWeight());
-  const [selectedExId, setSelectedExId] = useState<string>(exercises[0]?.id ?? '');
+  // v1.24 polish (limelog#231): Library's "View history" opens with that
+  // exercise selected (?exercise=<id>).
+  const [params] = useSearchParams();
+  const asked = params.get('exercise');
+  const [selectedExId, setSelectedExId] = useState<string>(
+    asked && exercises.some((e) => e.id === asked) ? asked : (exercises[0]?.id ?? ''),
+  );
   const [showJumpModal, setShowJumpModal] = useState(false);
   const [activeTab, setActiveTab] = useState<ProgressTab>('load');
 
