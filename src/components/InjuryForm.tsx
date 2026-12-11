@@ -8,6 +8,7 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Check, ChevronDown, Search } from 'lucide-react';
 import { useUserStore } from '@/store/userStore';
+import { updateRestriction } from '@/store/restrictionEdit';
 import { useProgramStore } from '@/store/programStore';
 import type { MovementPattern, InjurySeverity } from '@/types';
 import type { InjuryRestriction } from '@/types/user';
@@ -27,7 +28,7 @@ interface Props {
 
 export function InjuryForm({ onClose, editing }: Props) {
   const { t } = useTranslation();
-  const { addRestriction, updateRestriction, removeRestriction } = useUserStore();
+  const { addRestriction, removeRestriction } = useUserStore();
   // v1.22 (limelog#122): archived exercises are not offered.
   const stored = useProgramStore((s) => s.exercises);
   const exercises = useMemo(() => stored.filter((e) => !e.archived), [stored]);

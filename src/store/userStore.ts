@@ -35,8 +35,6 @@ interface UserStore {
   setUnit: (unit: 'kg' | 'lb') => void;
   setAiEnabled: (on: boolean) => void;
   addRestriction: (r: Omit<InjuryRestriction, 'id' | 'createdAt'>) => void;
-  /** v1.24 polish (limelog#231): tapping a restriction edits it. */
-  updateRestriction: (id: string, patch: Partial<Omit<InjuryRestriction, 'id' | 'createdAt'>>) => void;
   resolveRestriction: (id: string) => void;
   removeRestriction: (id: string) => void;
   updateDeloadThresholds: (t: Partial<UserProfile['deloadThresholds']>) => void;
@@ -72,15 +70,6 @@ export const useUserStore = create<UserStore>((set, get) => ({
     const profile = {
       ...get().profile,
       activeRestrictions: [...get().profile.activeRestrictions, restriction],
-    };
-    storage.setProfile(profile);
-    set({ profile });
-  },
-
-  updateRestriction: (id, patch) => {
-    const profile = {
-      ...get().profile,
-      activeRestrictions: get().profile.activeRestrictions.map((r) => (r.id === id ? { ...r, ...patch } : r)),
     };
     storage.setProfile(profile);
     set({ profile });
