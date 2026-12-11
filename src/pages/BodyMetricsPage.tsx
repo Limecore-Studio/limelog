@@ -17,12 +17,14 @@ import { BodyMetricsPanel } from '@/components/BodyMetricsPanel';
 import { BodyMetricsSummaryCard } from '@/components/BodyMetricsSummaryCard';
 import { HealthWeekCard } from '@/components/HealthConnect';
 import './BodyMetricsPage.css';
+import { PageHeader } from '@/components/kit/PageHeader';
 
 export function BodyMetricsPage() {
   const { t } = useTranslation();
   return (
+    <>
+    <PageHeader title={t('body.title')} />
     <div className="body-page">
-      <h1 className="body-page__title">{t('body.title')}</h1>
       <p className="body-page__subtitle">{t('body.subtitle')}</p>
 
       {/* v1.4 — current weight + trend + measurements, NCC-style card. */}
@@ -34,5 +36,6 @@ export function BodyMetricsPage() {
 
       <BodyMetricsPanel showTrend={false} />
     </div>
+    </>
   );
 }

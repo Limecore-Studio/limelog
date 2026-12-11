@@ -5,10 +5,11 @@ import { useDeleteExercise } from '@/components/useDeleteExercise';
 import { BUILTIN_EXERCISES } from '@/data/builtinExercises';
 import type { MovementPattern, BuiltinMovementPattern, Equipment, BuiltinEquipment } from '@/types';
 import { Button, Tabs, TabPanel } from '@/components/ui';
-import { Plus, Trash2, Search, Dumbbell } from 'lucide-react';
+import { Plus, Trash2, Search } from 'lucide-react';
 import './LibraryPage.css';
 import { exerciseLabel } from '@/i18n/names';
 import { exerciseMatches, muscleLabel, muscleMatches } from '@/i18n/nameSearch';
+import { PageHeader } from '@/components/kit/PageHeader';
 
 const PATTERNS: BuiltinMovementPattern[] = ['push', 'pull', 'hinge', 'squat', 'carry', 'jump', 'core', 'accessory'];
 const EQUIPMENT: BuiltinEquipment[] = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight', 'band', 'kettlebell', 'other'];
@@ -125,17 +126,13 @@ export function LibraryPage() {
   const customCount = exercises.filter((e) => !builtinNames.has(e.name)).length;
 
   return (
+    <>
+    <PageHeader title={t('library.title')} />
     <div className="lib-page">
-      <div className="lib-page__header">
-        <div className="lib-page__title-row">
-          <Dumbbell size={20} aria-hidden="true" />
-          <h1 className="lib-page__title">{t('library.title')}</h1>
-        </div>
-        <p className="lib-page__subtitle">
-          {t('library.inLibrary', { count: exercises.length })}
-          {customCount > 0 && ` · ${t('library.customCount', { count: customCount })}`}
-        </p>
-      </div>
+      <p className="lib-page__subtitle">
+        {t('library.inLibrary', { count: exercises.length })}
+        {customCount > 0 && ` · ${t('library.customCount', { count: customCount })}`}
+      </p>
 
       {/* ── Tabs ── */}
       <Tabs
@@ -320,5 +317,6 @@ export function LibraryPage() {
         </div>
       </TabPanel>
     </div>
+    </>
   );
 }

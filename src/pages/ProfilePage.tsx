@@ -27,6 +27,7 @@ import { hasConsent, setConsent, subscribeConsent } from '@/lib/consent';
 import { useNexusStore } from '@/store/nexusStore';
 import '@/i18n/consentStrings'; // consent.* (loaded on demand)
 import './ProfilePage.css';
+import { PageHeader } from '@/components/kit/PageHeader';
 
 type Tab = 'injuries' | 'exercises' | 'settings';
 
@@ -173,10 +174,9 @@ export function ProfilePage() {
   const resolvedRestrictions = profile.activeRestrictions.filter((r) => !r.active);
 
   return (
+    <>
+    <PageHeader title={t('profile.title')} />
     <div className="profile-page">
-      <div className="profile-page__header">
-        <h1 className="profile-page__title">{t('profile.title')}</h1>
-      </div>
 
       <Tabs
         tabs={[
@@ -448,6 +448,7 @@ export function ProfilePage() {
         </div>
       </TabPanel>
     </div>
+    </>
   );
 }
 

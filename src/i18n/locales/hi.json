@@ -918,5 +918,26 @@
     "TibialisRaise": "टिबियालिस रेज़",
     "ReverseHyper": "रिवर्स हाइपर",
     "GHDSitUp": "GHD सिट-अप"
+  },
+  "kit": {
+    "decrease": "घटाएँ",
+    "increase": "बढ़ाएँ",
+    "searchOptions": "{{count}} विकल्पों में खोजें",
+    "noMatch": "“{{query}}” से कुछ मेल नहीं खाता।",
+    "setDate": "तारीख़ तय करें",
+    "prevMonth": "पिछला महीना",
+    "nextMonth": "अगला महीना",
+    "discardTitle": "बदलाव छोड़ दें?",
+    "discardBody": "आपके बदलाव सेव नहीं होंगे।",
+    "discard": "छोड़ें",
+    "keepEditing": "बदलाव जारी रखें",
+    "quick": {
+      "today": "आज",
+      "yesterday": "कल (बीता)",
+      "tomorrow": "कल (आने वाला)",
+      "nextWeek": "अगले हफ़्ते"
+    },
+    "deleteTitle": "{{label}}?",
+    "deleteBody": "इसे पूर्ववत नहीं किया जा सकता।"
   }
 }

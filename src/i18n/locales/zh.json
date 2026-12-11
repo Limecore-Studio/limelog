@@ -905,5 +905,26 @@
     "TibialisRaise": "胫骨前肌提拉",
     "ReverseHyper": "反向超伸",
     "GHDSitUp": "GHD 仰卧起坐"
+  },
+  "kit": {
+    "decrease": "减少",
+    "increase": "增加",
+    "searchOptions": "在 {{count}} 个选项中搜索",
+    "noMatch": "没有与“{{query}}”匹配的内容。",
+    "setDate": "设定日期",
+    "prevMonth": "上个月",
+    "nextMonth": "下个月",
+    "discardTitle": "放弃更改？",
+    "discardBody": "你的更改不会被保存。",
+    "discard": "放弃",
+    "keepEditing": "继续编辑",
+    "quick": {
+      "today": "今天",
+      "yesterday": "昨天",
+      "tomorrow": "明天",
+      "nextWeek": "下周"
+    },
+    "deleteTitle": "{{label}}？",
+    "deleteBody": "此操作无法撤销。"
   }
 }

@@ -1,0 +1,129 @@
+// B2 form container (FormSheet in the shared API). Phone: a full-screen form with ✕ and a title at the top,
+// the fields, Delete at the very end of edit forms, and a sticky action bar
+// (Cancel + one verb) that stays above the keyboard. The top-bar Save is not
+// built: it waits on an owner decision (review pass 2, item 2).
+//
+// Validation: the primary button is never disabled to signal missing input.
+// onSubmit returns false when something is invalid; the form then scrolls to
+// and focuses the first field marked aria-invalid. Closing after an edit asks
+// "Discard changes?".
+import { useCallback, useEffect, useId, useRef, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import { Trash2, X } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
+import { useConfirm } from '@/components/confirmContext';
+import { useOverlayOpen } from './useOverlayOpen';
+import './kit.css';
+
+interface FormSheetProps {
+  title: string;
+  /** True once anything was edited: closing then asks first. */
+  dirty: boolean;
+  onClose: () => void;
+  /** Return false to keep the form open (invalid input). */
+  onSubmit: () => boolean | Promise<boolean>;
+  submitLabel: string;
+  /** Body of "Discard changes?", naming the thing being edited. */
+  discardText?: string;
+  /** Edit forms: "Delete restriction". Confirms first, then calls onDelete. */
+  deleteLabel?: string;
+  onDelete?: () => void;
+  /** LimeLog forms are full screen on the phone; kept for API parity. */
+  variant?: 'auto' | 'sheet' | 'full' | 'dialog' | 'side';
+  children: ReactNode;
+}
+
+export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discardText, deleteLabel, onDelete, children }: FormSheetProps) {
+  const { t } = useTranslation();
+  const confirm = useConfirm();
+  const body = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  useOverlayOpen(true);
+
+  const tryClose = useCallback(async () => {
+    if (dirty) {
+      const ok = await confirm({
+        title: t('kit.discardTitle'),
+        message: discardText ?? t('kit.discardBody'),
+        confirmLabel: t('kit.discard'),
+        cancelLabel: t('kit.keepEditing'),
+      });
+      if (!ok) return;
+    }
+    onClose();
+  }, [dirty, confirm, t, discardText, onClose]);
+
+  // tryClose changes when `dirty` flips; keep it in a ref so the focus effect
+  // runs on mount only. Depending on it moved focus back to the first field on
+  // the first keystroke in any other field (#234 review).
+  const tryCloseRef = useRef(tryClose);
+  useEffect(() => {
+    tryCloseRef.current = tryClose;
+  });
+
+  useEffect(() => {
+    const back = document.activeElement as HTMLElement | null;
+    body.current?.querySelector<HTMLElement>('input, textarea, button')?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape' && !document.querySelector('.kit-scrim, .cfd-backdrop')) {
+        e.preventDefault();
+        void tryCloseRef.current();
+      }
+    };
+    document.addEventListener('keydown', onKey);
+    return () => {
+      document.removeEventListener('keydown', onKey);
+      back?.focus?.();
+    };
+  }, []);
+
+  const submit = async () => {
+    if (await onSubmit()) return;
+    // Let the error messages render, then take the user to the first one.
+    requestAnimationFrame(() => {
+      const bad = body.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      bad?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      bad?.focus({ preventScroll: true });
+    });
+  };
+
+  return createPortal(
+    <div className="kit-form" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+      <div className="kit-form__top">
+        <button type="button" className="kit-icon-btn" aria-label={t('common.close')} title={t('common.close')} onClick={() => void tryClose()}>
+          <X size={22} aria-hidden="true" />
+        </button>
+        <h1 id={titleId} className="kit-form__title">{title}</h1>
+      </div>
+      <form
+        className="kit-form__body"
+        noValidate
+        onSubmit={(e) => {
+          e.preventDefault();
+          void submit();
+        }}
+      >
+        <div ref={body} className="kit-form__fields">
+          {children}
+          {onDelete && deleteLabel && (
+            <button
+              type="button"
+              className="kit-btn kit-btn--danger-text"
+              onClick={async () => {
+                if (await confirm({ title: t('kit.deleteTitle', { label: deleteLabel }), message: t('kit.deleteBody'), confirmLabel: deleteLabel })) onDelete();
+              }}
+            >
+              <Trash2 size={18} aria-hidden="true" />
+              {deleteLabel}
+            </button>
+          )}
+        </div>
+        <div className="kit-actionbar">
+          <button type="button" className="kit-btn kit-btn--text" onClick={() => void tryClose()}>{t('common.cancel')}</button>
+          <button type="submit" className="kit-btn kit-btn--primary">{submitLabel}</button>
+        </div>
+      </form>
+    </div>,
+    document.body,
+  );
+}

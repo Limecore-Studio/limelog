@@ -918,5 +918,26 @@
     "TibialisRaise": "Säärilihasnosto",
     "ReverseHyper": "Reverse hyper",
     "GHDSitUp": "GHD-istumaannousu"
+  },
+  "kit": {
+    "decrease": "Vähennä",
+    "increase": "Lisää",
+    "searchOptions": "Hae {{count}} vaihtoehdosta",
+    "noMatch": "Mikään ei vastaa hakua ”{{query}}”.",
+    "setDate": "Valitse päivä",
+    "prevMonth": "Edellinen kuukausi",
+    "nextMonth": "Seuraava kuukausi",
+    "discardTitle": "Hylätäänkö muutokset?",
+    "discardBody": "Muutoksiasi ei tallenneta.",
+    "discard": "Hylkää",
+    "keepEditing": "Jatka muokkausta",
+    "quick": {
+      "today": "Tänään",
+      "yesterday": "Eilen",
+      "tomorrow": "Huomenna",
+      "nextWeek": "Ensi viikolla"
+    },
+    "deleteTitle": "{{label}}?",
+    "deleteBody": "Tätä ei voi perua."
   }
 }

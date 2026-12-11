@@ -936,5 +936,26 @@
     "TibialisRaise": "Relevé tibial",
     "ReverseHyper": "Reverse hyper",
     "GHDSitUp": "Sit-up au GHD"
+  },
+  "kit": {
+    "decrease": "Diminuer",
+    "increase": "Augmenter",
+    "searchOptions": "Rechercher parmi {{count}} options",
+    "noMatch": "Rien ne correspond à « {{query}} ».",
+    "setDate": "Choisir la date",
+    "prevMonth": "Mois précédent",
+    "nextMonth": "Mois suivant",
+    "discardTitle": "Abandonner les modifications ?",
+    "discardBody": "Vos modifications ne seront pas enregistrées.",
+    "discard": "Abandonner",
+    "keepEditing": "Continuer",
+    "quick": {
+      "today": "Aujourd’hui",
+      "yesterday": "Hier",
+      "tomorrow": "Demain",
+      "nextWeek": "Semaine prochaine"
+    },
+    "deleteTitle": "{{label}} ?",
+    "deleteBody": "Cette action est irréversible."
   }
 }

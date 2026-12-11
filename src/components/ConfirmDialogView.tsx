@@ -1,0 +1,64 @@
+// The visible part of the in-app confirm dialog (see ConfirmDialog.tsx for
+// why it replaces window.confirm()). Loaded on first open, v1.24 polish (B4):
+// centred card, focus starts on Cancel, Esc cancels, Tab stays on the two
+// buttons; the provider returns focus to the trigger.
+import { useTranslation } from 'react-i18next';
+import type { ConfirmOptions } from './confirmContext';
+import { haptic } from '@/lib/haptic';
+import './ConfirmDialog.css';
+
+export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions; settle: (v: boolean) => void }) {
+  const { t } = useTranslation();
+  return (
+    <div
+      className="cfd-backdrop"
+      role="dialog"
+      aria-modal="true"
+      // Dismissing by backdrop is a cancel, matching the native dialog.
+      onClick={() => settle(false)}
+      // B4: Esc cancels; Tab stays on the two buttons.
+      onKeyDown={(e) => {
+        if (e.key === 'Escape') {
+          // Stop here: React has already removed the dialog by the time a
+          // document listener runs, so a form or sheet underneath would
+          // otherwise take the same Esc and close (or re-ask) too.
+          e.stopPropagation();
+          settle(false);
+          return;
+        }
+        if (e.key !== 'Tab') return;
+        const b = e.currentTarget.querySelectorAll('button');
+        const end = e.shiftKey ? b[0] : b[b.length - 1];
+        if (document.activeElement === end) {
+          e.preventDefault();
+          (e.shiftKey ? b[b.length - 1] : b[0]).focus();
+        }
+      }}
+    >
+      <div className="cfd-card" onClick={(e) => e.stopPropagation()}>
+        {pending.title && <h2 className="cfd-title">{pending.title}</h2>}
+        <p className="cfd-message">{pending.message}</p>
+        <div className="cfd-actions">
+          {!pending.notice && (
+            // B4: focus starts on Cancel.
+            <button className="cfd-btn" onClick={() => settle(false)} autoFocus>
+              {pending.cancelLabel ?? t('common.cancel')}
+            </button>
+          )}
+          <button
+            className={`cfd-btn cfd-btn--${pending.destructive === false ? 'primary' : 'danger'}`}
+            onClick={() => {
+              // v1.22 (limecore#130): confirming a destructive action.
+              if (pending.destructive !== false) haptic.warning();
+              settle(true);
+            }}
+            autoFocus={pending.notice}
+          >
+            {pending.destructive !== false && !pending.notice && <span className="cfd-trash" aria-hidden="true" />}
+            {pending.confirmLabel ?? t('common.confirm')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
