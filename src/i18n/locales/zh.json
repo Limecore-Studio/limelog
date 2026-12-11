@@ -923,6 +923,8 @@
       "yesterday": "昨天",
       "tomorrow": "明天",
       "nextWeek": "下周"
-    }
+    },
+    "deleteTitle": "{{label}}？",
+    "deleteBody": "此操作无法撤销。"
   }
 }

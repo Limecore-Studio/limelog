@@ -1,19 +1,19 @@
-// v1.24 polish kit (design pass 2, "Shared Patterns"). The same props and
-// states as StudyDesk's and NCC's copies; each app skins them with its own
-// tokens. Types only here, so the component modules stay component-only
-// (react-refresh/only-export-components, lint runs at --max-warnings 0).
+// v1.24 polish kit (design pass 2, "Shared Patterns"). Same props and states
+// as StudyDesk's src/lib/kit and NCC's copy (shared API note, 2026-12-11);
+// each app skins them with its own tokens. Types only here, so the component
+// modules stay component-only (react-refresh, lint at --max-warnings 0).
 import type { ReactNode } from 'react';
 
-/** One entry of a ⋯ menu (B5). A destructive item ends in "…" and opens the
+/** One entry of a ⋯ menu (B5). A danger item ends in "…" and opens the
  *  confirm dialog (B4); it never deletes by itself. */
 export interface MenuItem {
   label: string;
   onSelect: () => void;
-  destructive?: boolean;
-  icon?: ReactNode;
+  danger?: boolean;
+  disabled?: boolean;
 }
 
-/** A header or section action: one verb, optionally with an icon. */
+/** A header action: one verb. */
 export interface ActionSpec {
   label: string;
   onClick: () => void;

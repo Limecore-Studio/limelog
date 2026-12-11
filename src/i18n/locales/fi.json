@@ -936,6 +936,8 @@
       "yesterday": "Eilen",
       "tomorrow": "Huomenna",
       "nextWeek": "Ensi viikolla"
-    }
+    },
+    "deleteTitle": "{{label}}?",
+    "deleteBody": "Tätä ei voi perua."
   }
 }

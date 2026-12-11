@@ -954,6 +954,8 @@
       "yesterday": "Ayer",
       "tomorrow": "Mañana",
       "nextWeek": "La semana que viene"
-    }
+    },
+    "deleteTitle": "¿{{label}}?",
+    "deleteBody": "No se puede deshacer."
   }
 }

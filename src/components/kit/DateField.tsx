@@ -11,13 +11,15 @@ import { Field } from './Form';
 import { Sheet } from './Sheet';
 import './kit.css';
 
-export type QuickDay = 'today' | 'yesterday' | 'tomorrow' | 'nextWeek';
+type QuickDay = 'today' | 'yesterday' | 'tomorrow' | 'nextWeek';
+const QUICK: QuickDay[] = ['today', 'yesterday', 'tomorrow', 'nextWeek'];
 
 interface DateFieldProps {
   label: string;
   value: string;
   onChange: (v: string) => void;
-  quick?: QuickDay[];
+  /** Quick chips (Today, Yesterday, Tomorrow, Next week) within min/max. */
+  quick?: boolean;
   /** Latest pickable day, 'YYYY-MM-DD' (Body: today). */
   max?: string;
   min?: string;
@@ -31,7 +33,7 @@ const parse = (key: string) => {
 };
 const shift = (d: Date, days: number) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + days);
 
-export function DateField({ label, value, onChange, quick = ['today', 'yesterday'], max, min, helper, error }: DateFieldProps) {
+export function DateField({ label, value, onChange, quick = true, max, min, helper, error }: DateFieldProps) {
   const { t } = useTranslation();
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -85,7 +87,7 @@ export function DateField({ label, value, onChange, quick = ['today', 'yesterday
         open={open}
         title={label}
         onClose={() => setOpen(false)}
-        footer={
+        actions={
           <>
             <button type="button" className="kit-btn kit-btn--text" onClick={() => setOpen(false)}>{t('common.cancel')}</button>
             <button type="button" className="kit-btn kit-btn--primary" onClick={() => { onChange(draft); setOpen(false); }}>{t('kit.setDate')}</button>
@@ -93,7 +95,7 @@ export function DateField({ label, value, onChange, quick = ['today', 'yesterday
         }
       >
         <div className="kit-chips kit-chips--quick">
-          {quick.filter((q) => allowed(quickKey[q])).map((q) => (
+          {quick && QUICK.filter((q) => allowed(quickKey[q])).map((q) => (
             <button key={q} type="button" className={`kit-chip${draft === quickKey[q] ? ' kit-chip--on' : ''}`} onClick={() => { setDraft(quickKey[q]); setMonth(parse(quickKey[q])); }}>
               {t(`kit.quick.${q}`)}
             </button>

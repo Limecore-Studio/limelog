@@ -936,6 +936,8 @@
       "yesterday": "Yesterday",
       "tomorrow": "Tomorrow",
       "nextWeek": "Next week"
-    }
+    },
+    "deleteTitle": "{{label}}?",
+    "deleteBody": "This can't be undone."
   }
 }

@@ -936,6 +936,8 @@
       "yesterday": "Gestern",
       "tomorrow": "Morgen",
       "nextWeek": "Nächste Woche"
-    }
+    },
+    "deleteTitle": "{{label}}?",
+    "deleteBody": "Das lässt sich nicht rückgängig machen."
   }
 }

@@ -936,6 +936,8 @@
       "yesterday": "कल (बीता)",
       "tomorrow": "कल (आने वाला)",
       "nextWeek": "अगले हफ़्ते"
-    }
+    },
+    "deleteTitle": "{{label}}?",
+    "deleteBody": "इसे पूर्ववत नहीं किया जा सकता।"
   }
 }

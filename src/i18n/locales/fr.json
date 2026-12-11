@@ -954,6 +954,8 @@
       "yesterday": "Hier",
       "tomorrow": "Demain",
       "nextWeek": "Semaine prochaine"
-    }
+    },
+    "deleteTitle": "{{label}} ?",
+    "deleteBody": "Cette action est irréversible."
   }
 }

@@ -14,14 +14,15 @@ interface SheetProps {
   onClose: () => void;
   children: ReactNode;
   /** Sticky action bar at the bottom (Cancel + one verb). */
-  footer?: ReactNode;
-  /** Full height (pickers with search, long lists). */
-  tall?: boolean;
+  actions?: ReactNode;
+  /** LimeLog is phone-only: 'auto' and 'side' are a bottom sheet, 'full' is
+   *  a full-height sheet (pickers with search), 'dialog' is centred. */
+  variant?: 'auto' | 'sheet' | 'full' | 'dialog' | 'side';
 }
 
 const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
 
-export function Sheet({ open, title, onClose, children, footer, tall }: SheetProps) {
+export function Sheet({ open, title, onClose, children, actions, variant = 'auto' }: SheetProps) {
   const { t } = useTranslation();
   const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
@@ -50,10 +51,10 @@ export function Sheet({ open, title, onClose, children, footer, tall }: SheetPro
 
   if (!open) return null;
   return createPortal(
-    <div className="kit-scrim" onClick={onClose}>
+    <div className={`kit-scrim${variant === 'dialog' ? ' kit-scrim--center' : ''}`} onClick={onClose}>
       <div
         ref={panel}
-        className={`kit-sheet${tall ? ' kit-sheet--tall' : ''}`}
+        className={`kit-sheet${variant === 'full' ? ' kit-sheet--tall' : variant === 'dialog' ? ' kit-sheet--dialog' : ''}`}
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
@@ -66,7 +67,7 @@ export function Sheet({ open, title, onClose, children, footer, tall }: SheetPro
           </button>
         </div>
         <div className="kit-sheet__body">{children}</div>
-        {footer && <div className="kit-actionbar">{footer}</div>}
+        {actions && <div className="kit-actionbar">{actions}</div>}
       </div>
     </div>,
     document.body,

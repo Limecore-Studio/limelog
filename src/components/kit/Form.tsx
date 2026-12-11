@@ -71,14 +71,14 @@ export function TextField({ label, value, onChange, helper, error, multiline, id
 
 interface SwitchProps {
   label: string;
-  description?: ReactNode;
+  helper?: ReactNode;
   checked: boolean;
   onChange: (on: boolean) => void;
   disabled?: boolean;
 }
 
 /** A settings or form row with a switch at the end. The whole row toggles. */
-export function Switch({ label, description, checked, onChange, disabled }: SwitchProps) {
+export function Switch({ label, helper, checked, onChange, disabled }: SwitchProps) {
   return (
     <button
       type="button"
@@ -90,7 +90,7 @@ export function Switch({ label, description, checked, onChange, disabled }: Swit
     >
       <span className="kit-switch-row__text">
         <span className="kit-switch-row__label">{label}</span>
-        {description && <span className="kit-switch-row__desc">{description}</span>}
+        {helper && <span className="kit-switch-row__desc">{helper}</span>}
       </span>
       <span className={`kit-switch${checked ? ' kit-switch--on' : ''}`} aria-hidden="true">
         <span className="kit-switch__thumb" />
@@ -171,48 +171,37 @@ export function Stepper({ label, value, min, max, step = 1, onChange, helper, at
   );
 }
 
-interface ChipGroupProps<V extends string> {
+type ChipGroupProps<V extends string> = {
   label: string;
   options: Option<V>[];
   helper?: ReactNode;
   error?: string | null;
-}
+} & ({ multi?: false; value: V | null; onChange: (v: V) => void } | { multi: true; value: V[]; onChange: (v: V[]) => void });
 
-/** Single choice: pills; selected = accent fill + check (shape, not colour alone). */
-export function ChipGroup<V extends string>({ label, options, value, onChange, helper, error }: ChipGroupProps<V> & { value: V | null; onChange: (v: V) => void }) {
+/** Single choice: pills, selected = accent fill + check (shape, not colour
+ *  alone). multi: square chips, selected = surface-2 fill, ink border, check. */
+export function ChipGroup<V extends string>(props: ChipGroupProps<V>) {
+  const { label, options, helper, error } = props;
   const labelId = useId();
+  const isOn = (v: V) => (props.multi ? props.value.includes(v) : props.value === v);
+  const pick = (v: V) => {
+    if (props.multi) props.onChange(isOn(v) ? props.value.filter((x) => x !== v) : [...props.value, v]);
+    else props.onChange(v);
+  };
   return (
     <Field label={label} labelId={labelId} helper={helper} error={error}>
-      <div className="kit-chips" role="radiogroup" aria-labelledby={labelId}>
+      <div className="kit-chips" role={props.multi ? 'group' : 'radiogroup'} aria-labelledby={labelId}>
         {options.map((o) => {
-          const on = o.value === value;
-          return (
-            <button key={o.value} type="button" role="radio" aria-checked={on} className={`kit-chip${on ? ' kit-chip--on' : ''}`} onClick={() => onChange(o.value)}>
-              {on && <Check size={16} aria-hidden="true" />}
-              {o.label}
-            </button>
-          );
-        })}
-      </div>
-    </Field>
-  );
-}
-
-/** Multi-select: square chips; selected = surface-2 fill, ink border, check. */
-export function MultiChipGroup<V extends string>({ label, options, value, onChange, helper, error }: ChipGroupProps<V> & { value: V[]; onChange: (v: V[]) => void }) {
-  const labelId = useId();
-  return (
-    <Field label={label} labelId={labelId} helper={helper} error={error}>
-      <div className="kit-chips" role="group" aria-labelledby={labelId}>
-        {options.map((o) => {
-          const on = value.includes(o.value);
+          const on = isOn(o.value);
           return (
             <button
               key={o.value}
               type="button"
-              aria-pressed={on}
-              className={`kit-chip kit-chip--multi${on ? ' kit-chip--on' : ''}`}
-              onClick={() => onChange(on ? value.filter((v) => v !== o.value) : [...value, o.value])}
+              role={props.multi ? undefined : 'radio'}
+              aria-checked={props.multi ? undefined : on}
+              aria-pressed={props.multi ? on : undefined}
+              className={`kit-chip${props.multi ? ' kit-chip--multi' : ''}${on ? ' kit-chip--on' : ''}`}
+              onClick={() => pick(o.value)}
             >
               {on && <Check size={16} aria-hidden="true" />}
               {o.label}

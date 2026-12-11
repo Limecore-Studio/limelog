@@ -100,7 +100,7 @@
   --sel-bg: var(--accent-dim);
   --press: rgba(230, 225, 214, 0.07);
   --surface-2: #2a2620;
-  --line-strong: #776f62;
+  --field-border: #776f62;
   --radius-field: 2px;
   --radius-dialog: 2px;
 

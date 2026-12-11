@@ -57,7 +57,7 @@ export function PickerField<V extends string>({ label, value, options, onChange,
         <span className="kit-input__value">{picked?.label ?? placeholder ?? ''}</span>
         <ChevronDown size={20} aria-hidden="true" className="kit-input__chev" />
       </button>
-      <Sheet open={open} title={sheetTitle ?? label} onClose={close} tall={searchable}>
+      <Sheet open={open} title={sheetTitle ?? label} onClose={close} variant={searchable ? 'full' : 'auto'}>
         {searchable && (
           <div className="kit-search">
             <Search size={18} aria-hidden="true" />

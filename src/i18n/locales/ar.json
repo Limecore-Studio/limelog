@@ -1008,6 +1008,8 @@
       "yesterday": "أمس",
       "tomorrow": "غدًا",
       "nextWeek": "الأسبوع القادم"
-    }
+    },
+    "deleteTitle": "{{label}}؟",
+    "deleteBody": "لا يمكن التراجع عن هذا."
   }
 }

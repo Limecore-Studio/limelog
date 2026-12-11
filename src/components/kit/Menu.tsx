@@ -1,47 +1,73 @@
-// B5 row actions: a ⋯ button with an anchored menu. Always visible on the
-// phone. ↑/↓ move, Esc closes and returns focus to the button.
-import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
+// B5: the anchored ⋯ menu. ↑/↓ move, Enter picks, Esc closes; focus returns
+// to the anchor. RowActions and the header's ⋯ (MoreMenu) are built on it.
+import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { MoreVertical } from 'lucide-react';
 import type { MenuItem } from './types';
+import './kit.css';
 
-interface RowActionsProps {
-  /** Accessible name of the ⋯ button, e.g. "Exercise actions". */
-  label: string;
+interface MenuProps {
+  anchorRef: RefObject<HTMLElement | null>;
   items: MenuItem[];
-  className?: string;
+  onClose: () => void;
+  width?: number;
+  id?: string;
 }
 
-export function RowActions({ label, items, className }: RowActionsProps) {
-  const [open, setOpen] = useState(false);
-  const btn = useRef<HTMLButtonElement>(null);
-  const menu = useRef<HTMLDivElement>(null);
-  const id = useId();
+export function Menu({ anchorRef, items, onClose, width, id }: MenuProps) {
+  const list = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!open) return;
-    menu.current?.querySelector<HTMLButtonElement>('button')?.focus();
+    list.current?.querySelector<HTMLButtonElement>('button:not([disabled])')?.focus();
     const away = (e: PointerEvent) => {
-      if (!menu.current?.contains(e.target as Node) && !btn.current?.contains(e.target as Node)) setOpen(false);
+      const n = e.target as Node;
+      if (!list.current?.contains(n) && !anchorRef.current?.contains(n)) onClose();
     };
     document.addEventListener('pointerdown', away);
     return () => document.removeEventListener('pointerdown', away);
-  }, [open]);
+  }, [anchorRef, onClose]);
 
   const close = () => {
-    setOpen(false);
-    btn.current?.focus();
+    onClose();
+    anchorRef.current?.focus();
   };
 
   const onKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    const all = [...(menu.current?.querySelectorAll<HTMLButtonElement>('button') ?? [])];
+    const all = [...(list.current?.querySelectorAll<HTMLButtonElement>('button:not([disabled])') ?? [])];
     const at = all.indexOf(document.activeElement as HTMLButtonElement);
     if (e.key === 'Escape') { e.preventDefault(); close(); }
     else if (e.key === 'ArrowDown') { e.preventDefault(); all[(at + 1) % all.length]?.focus(); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); all[(at - 1 + all.length) % all.length]?.focus(); }
+    else if (e.key === 'Tab') close();
   };
 
   return (
-    <div className={`kit-menu${className ? ` ${className}` : ''}`} onClick={(e) => e.stopPropagation()}>
+    <div ref={list} id={id} role="menu" className="kit-menu__list" style={width ? { inlineSize: width } : undefined} onKeyDown={onKey}>
+      {items.map((it) => (
+        <button
+          key={it.label}
+          type="button"
+          role="menuitem"
+          disabled={it.disabled}
+          className={`kit-menu__item${it.danger ? ' kit-menu__item--danger' : ''}`}
+          onClick={() => {
+            onClose();
+            it.onSelect();
+          }}
+        >
+          {it.label}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+/** A ⋯ button that opens a Menu. Used by the page header (lazily). */
+export function MoreMenu({ label, items }: { label: string; items: MenuItem[] }) {
+  const [open, setOpen] = useState(false);
+  const btn = useRef<HTMLButtonElement>(null);
+  const id = useId();
+  return (
+    <div className="kit-menu" onClick={(e) => e.stopPropagation()}>
       <button
         ref={btn}
         type="button"
@@ -55,25 +81,25 @@ export function RowActions({ label, items, className }: RowActionsProps) {
       >
         <MoreVertical size={20} aria-hidden="true" />
       </button>
-      {open && (
-        <div ref={menu} id={id} role="menu" className="kit-menu__list" onKeyDown={onKey}>
-          {items.map((it) => (
-            <button
-              key={it.label}
-              type="button"
-              role="menuitem"
-              className={`kit-menu__item${it.destructive ? ' kit-menu__item--danger' : ''}`}
-              onClick={() => {
-                setOpen(false);
-                it.onSelect();
-              }}
-            >
-              {it.icon}
-              <span>{it.label}</span>
-            </button>
-          ))}
-        </div>
-      )}
+      {open && <Menu id={id} anchorRef={btn} items={items} onClose={() => setOpen(false)} />}
     </div>
   );
+}
+
+interface RowActionsProps {
+  /** Accessible name of the ⋯ button, e.g. "Bench press actions". */
+  label: string;
+  onEdit?: () => void;
+  onDelete: () => void;
+  editLabel?: string;
+  /** Ends in "…": it opens the confirm dialog. */
+  deleteLabel: string;
+}
+
+/** B5 row ⋯: Edit · Delete…. The row itself opens edit. */
+export function RowActions({ label, onEdit, onDelete, editLabel, deleteLabel }: RowActionsProps) {
+  const items: MenuItem[] = [];
+  if (onEdit && editLabel) items.push({ label: editLabel, onSelect: onEdit });
+  items.push({ label: deleteLabel, onSelect: onDelete, danger: true });
+  return <MoreMenu label={label} items={items} />;
 }

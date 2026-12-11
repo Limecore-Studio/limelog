@@ -918,6 +918,8 @@
       "yesterday": "Kemarin",
       "tomorrow": "Besok",
       "nextWeek": "Minggu depan"
-    }
+    },
+    "deleteTitle": "{{label}}?",
+    "deleteBody": "Ini tidak dapat dibatalkan."
   }
 }

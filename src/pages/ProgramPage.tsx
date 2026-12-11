@@ -40,8 +40,8 @@ export function ProgramPage() {
       <PageHeader
         title={shownName(viewingProgram)}
         back={{ label: t('program.back'), onClick: () => setViewingProgramId(null) }}
-        action={viewingProgram.status !== 'active' ? { label: t('program.setActive'), onClick: () => setActiveProgram(viewingProgram.id) } : undefined}
-        menu={viewingProgram.status === 'active' ? [{ label: t('program.deactivate'), onSelect: () => deactivateProgram(viewingProgram.id) }] : undefined}
+        primary={viewingProgram.status !== 'active' ? { label: t('program.setActive'), onClick: () => setActiveProgram(viewingProgram.id) } : undefined}
+        more={viewingProgram.status === 'active' ? [{ label: t('program.deactivate'), onSelect: () => deactivateProgram(viewingProgram.id) }] : undefined}
       />
       <div className="program-page">
         {(viewingProgram.status === 'active' || viewingProgram.description) && (
@@ -62,7 +62,7 @@ export function ProgramPage() {
     <>
     <PageHeader
       title={t('program.title')}
-      action={{ label: t('program.new'), icon: <Plus size={18} aria-hidden="true" />, onClick: () => setShowNew(true) }}
+      primary={{ label: t('program.new'), icon: <Plus size={18} aria-hidden="true" />, onClick: () => setShowNew(true) }}
     />
     <div className="program-page">
 
