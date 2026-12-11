@@ -412,7 +412,13 @@
     "optionalRange": "Valinnainen · {{range}}",
     "entryEmpty": "Täytä vähintään yksi arvo.",
     "fieldsToTrack": "Seurattavat kentät",
-    "fieldsToTrackHelp": "Valitse, mitä mittoja tämä lomake kysyy."
+    "fieldsToTrackHelp": "Valitse, mitä mittoja tämä lomake kysyy.",
+    "photoField": "Edistymiskuva",
+    "photoFieldHelp": "Tallennetaan päivälle {{date}}, vain tälle laitteelle.",
+    "photoFieldReplace": "Tallennettu päivälle {{date}}. Uusi kuva korvaa sen.",
+    "photoTake": "Ota kuva",
+    "photoPick": "Valitse galleriasta",
+    "photoRemove": "Poista kuva"
   },
   "program": {
     "defaultPhaseName": "Pohja",

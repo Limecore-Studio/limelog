@@ -484,7 +484,13 @@
     "optionalRange": "اختياري · {{range}}",
     "entryEmpty": "أدخل قيمة واحدة على الأقل.",
     "fieldsToTrack": "الحقول المتتبَّعة",
-    "fieldsToTrackHelp": "اختر القياسات التي يطلبها هذا النموذج."
+    "fieldsToTrackHelp": "اختر القياسات التي يطلبها هذا النموذج.",
+    "photoField": "صورة التقدّم",
+    "photoFieldHelp": "تُحفظ ليوم {{date}}، على هذا الجهاز فقط.",
+    "photoFieldReplace": "محفوظة ليوم {{date}}. التقاط صورة أخرى أو اختيارها يستبدلها.",
+    "photoTake": "التقاط صورة",
+    "photoPick": "الاختيار من المعرض",
+    "photoRemove": "إزالة الصورة"
   },
   "profile": {
     "title": "الملف الشخصي",

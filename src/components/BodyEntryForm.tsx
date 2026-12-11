@@ -8,10 +8,13 @@
 // limelog#127): a field still showing the loaded value keeps the stored one,
 // out-of-range values stop the save, and an empty entry is not saved.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { FormSheet } from '@/components/kit/FormSheet';
-import { TextField, ChipGroup } from '@/components/kit/Form';
+import { TextField, ChipGroup, Field } from '@/components/kit/Form';
+import { Camera, ImageIcon, Trash2 } from 'lucide-react';
+import { useProgressPhoto } from '@/components/useProgressPhoto';
+import { formatDayKey } from '@/utils/helpers';
 import { DateField } from '@/components/kit/DateField';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
 import { useUnitSystem } from '@/store/unitSystem';
@@ -130,7 +133,9 @@ export function BodyEntryForm({ date, onClose }: { date?: string; onClose: () =>
     setErrors({});
     const next = loadFor(d);
     setLoaded(next);
-    setForm(next?.form ?? { ...form, date: d });
+    // Values typed for a new entry follow the date; values that came from
+    // another day's entry don't (they'd be saved as this day's).
+    setForm(next?.form ?? (loaded ? emptyForm(d) : { ...form, date: d }));
   };
 
   const num = (input: string): number | undefined => {
@@ -246,6 +251,7 @@ export function BodyEntryForm({ date, onClose }: { date?: string; onClose: () =>
         onChange={(v) => set('notes', v)}
         placeholder={t('body.notesPlaceholder')}
       />
+      <PhotoField date={form.date} />
       <ChipGroup<TrackKey>
         multi
         label={t('body.fieldsToTrack')}
@@ -259,5 +265,70 @@ export function BodyEntryForm({ date, onClose }: { date?: string; onClose: () =>
         }}
       />
     </FormSheet>
+  );
+}
+
+/**
+ * v1.24 polish (#238 review): the entry's progress photo, saved under the
+ * form's date (so back-dating a photo works). Take, pick from the gallery,
+ * replace (take or pick again) or remove. Photos are local-only and are saved
+ * the moment they are taken, not with the entry.
+ */
+function PhotoField({ date }: { date: string }) {
+  const { t } = useTranslation();
+  const labelId = useId();
+  const take = useRef<HTMLInputElement>(null);
+  const pick = useRef<HTMLInputElement>(null);
+  const takeBtn = useRef<HTMLButtonElement>(null);
+  const { photo, notice, native, okToEvict, captureNative, saveFile, remove } = useProgressPhoto(date);
+
+  const open = async (from: 'camera' | 'gallery') => {
+    if (native) return captureNative(from);
+    // Web: ask before the picker when the gallery is full (limelog#126).
+    if (await okToEvict()) (from === 'camera' ? take : pick).current?.click();
+  };
+  const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (file) await saveFile(file);
+  };
+
+  return (
+    <Field
+      label={t('body.photoField')}
+      labelId={labelId}
+      helper={notice ?? t(photo ? 'body.photoFieldReplace' : 'body.photoFieldHelp', { date: formatDayKey(date) })}
+    >
+      <div className="body-entry-photo" role="group" aria-labelledby={labelId}>
+        {photo && (
+          <img className="body-entry-photo__img" src={photo.dataUrl} alt={t('body.photoAlt', { date: formatDayKey(date) })} />
+        )}
+        <div className="body-entry-photo__actions">
+          <button ref={takeBtn} type="button" className="kit-btn kit-btn--outline" onClick={() => void open('camera')}>
+            <Camera size={18} aria-hidden="true" />{t('body.photoTake')}
+          </button>
+          <button type="button" className="kit-btn kit-btn--outline" onClick={() => void open('gallery')}>
+            <ImageIcon size={18} aria-hidden="true" />{t('body.photoPick')}
+          </button>
+          {photo && (
+            <button type="button" className="kit-btn kit-btn--danger-text" onClick={async () => {
+              await remove();
+              // The Remove button goes with the photo; keep focus in the field.
+              requestAnimationFrame(() => {
+                if (!document.activeElement || document.activeElement === document.body) takeBtn.current?.focus();
+              });
+            }}>
+              <Trash2 size={18} aria-hidden="true" />{t('body.photoRemove')}
+            </button>
+          )}
+        </div>
+        {!native && (
+          <>
+            <input ref={take} type="file" accept="image/*" capture="environment" hidden onChange={(e) => void onFile(e)} />
+            <input ref={pick} type="file" accept="image/*" hidden onChange={(e) => void onFile(e)} />
+          </>
+        )}
+      </div>
+    </Field>
   );
 }

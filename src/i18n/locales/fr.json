@@ -422,7 +422,13 @@
     "optionalRange": "Facultatif · {{range}}",
     "entryEmpty": "Renseignez au moins une valeur.",
     "fieldsToTrack": "Champs à suivre",
-    "fieldsToTrackHelp": "Choisissez les mesures demandées par ce formulaire."
+    "fieldsToTrackHelp": "Choisissez les mesures demandées par ce formulaire.",
+    "photoField": "Photo de progression",
+    "photoFieldHelp": "Enregistrée pour le {{date}}, sur cet appareil uniquement.",
+    "photoFieldReplace": "Enregistrée pour le {{date}}. En prendre ou en choisir une autre la remplace.",
+    "photoTake": "Prendre une photo",
+    "photoPick": "Choisir dans la galerie",
+    "photoRemove": "Supprimer la photo"
   },
   "program": {
     "defaultPhaseName": "Base",

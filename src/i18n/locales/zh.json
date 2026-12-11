@@ -405,7 +405,13 @@
     "optionalRange": "选填 · {{range}}",
     "entryEmpty": "请至少填写一项。",
     "fieldsToTrack": "要记录的字段",
-    "fieldsToTrackHelp": "选择此表单要填写哪些测量项。"
+    "fieldsToTrackHelp": "选择此表单要填写哪些测量项。",
+    "photoField": "进度照片",
+    "photoFieldHelp": "保存到 {{date}}，仅存于此设备。",
+    "photoFieldReplace": "已保存到 {{date}}。拍摄或选择新照片会替换它。",
+    "photoTake": "拍照",
+    "photoPick": "从相册选择",
+    "photoRemove": "删除照片"
   },
   "program": {
     "defaultPhaseName": "基础",

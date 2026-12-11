@@ -444,7 +444,13 @@
     "optionalRange": "वैकल्पिक · {{range}}",
     "entryEmpty": "कम से कम एक मान भरें।",
     "fieldsToTrack": "ट्रैक करने वाले फ़ील्ड",
-    "fieldsToTrackHelp": "चुनें कि यह फ़ॉर्म कौन-से माप पूछे।"
+    "fieldsToTrackHelp": "चुनें कि यह फ़ॉर्म कौन-से माप पूछे।",
+    "photoField": "प्रगति फ़ोटो",
+    "photoFieldHelp": "{{date}} के लिए, केवल इस डिवाइस पर सहेजी जाती है।",
+    "photoFieldReplace": "{{date}} के लिए सहेजी गई। नई फ़ोटो लेने या चुनने पर यह बदल जाएगी।",
+    "photoTake": "फ़ोटो लें",
+    "photoPick": "गैलरी से चुनें",
+    "photoRemove": "फ़ोटो हटाएँ"
   },
   "profile": {
     "title": "प्रोफ़ाइल",

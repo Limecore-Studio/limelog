@@ -412,7 +412,13 @@
     "optionalRange": "Optional · {{range}}",
     "entryEmpty": "Fill in at least one value.",
     "fieldsToTrack": "Fields to track",
-    "fieldsToTrackHelp": "Choose which measurements this form asks for."
+    "fieldsToTrackHelp": "Choose which measurements this form asks for.",
+    "photoField": "Progress photo",
+    "photoFieldHelp": "Saved for {{date}}, on this device only.",
+    "photoFieldReplace": "Saved for {{date}}. Taking or choosing another replaces it.",
+    "photoTake": "Take photo",
+    "photoPick": "Choose from gallery",
+    "photoRemove": "Remove photo"
   },
   "program": {
     "defaultPhaseName": "Base",

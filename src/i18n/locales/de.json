@@ -412,7 +412,13 @@
     "optionalRange": "Optional · {{range}}",
     "entryEmpty": "Gib mindestens einen Wert ein.",
     "fieldsToTrack": "Erfasste Felder",
-    "fieldsToTrackHelp": "Wähle, welche Maße dieses Formular abfragt."
+    "fieldsToTrackHelp": "Wähle, welche Maße dieses Formular abfragt.",
+    "photoField": "Fortschrittsfoto",
+    "photoFieldHelp": "Wird für {{date}} gespeichert, nur auf diesem Gerät.",
+    "photoFieldReplace": "Für {{date}} gespeichert. Ein neues Foto ersetzt es.",
+    "photoTake": "Foto aufnehmen",
+    "photoPick": "Aus Galerie wählen",
+    "photoRemove": "Foto entfernen"
   },
   "program": {
     "defaultPhaseName": "Basis",

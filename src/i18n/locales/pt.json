@@ -454,7 +454,13 @@
     "optionalRange": "Opcional · {{range}}",
     "entryEmpty": "Preencha pelo menos um valor.",
     "fieldsToTrack": "Campos a acompanhar",
-    "fieldsToTrackHelp": "Escolha quais medidas este formulário pede."
+    "fieldsToTrackHelp": "Escolha quais medidas este formulário pede.",
+    "photoField": "Foto de progresso",
+    "photoFieldHelp": "Salva para {{date}}, só neste dispositivo.",
+    "photoFieldReplace": "Salva para {{date}}. Tirar ou escolher outra a substitui.",
+    "photoTake": "Tirar foto",
+    "photoPick": "Escolher da galeria",
+    "photoRemove": "Remover foto"
   },
   "profile": {
     "title": "Perfil",

@@ -436,7 +436,13 @@
     "optionalRange": "Opsional · {{range}}",
     "entryEmpty": "Isi setidaknya satu nilai.",
     "fieldsToTrack": "Kolom yang dilacak",
-    "fieldsToTrackHelp": "Pilih ukuran yang diminta formulir ini."
+    "fieldsToTrackHelp": "Pilih ukuran yang diminta formulir ini.",
+    "photoField": "Foto progres",
+    "photoFieldHelp": "Disimpan untuk {{date}}, hanya di perangkat ini.",
+    "photoFieldReplace": "Disimpan untuk {{date}}. Mengambil atau memilih foto lain akan menggantinya.",
+    "photoTake": "Ambil foto",
+    "photoPick": "Pilih dari galeri",
+    "photoRemove": "Hapus foto"
   },
   "profile": {
     "title": "Profil",

@@ -422,7 +422,13 @@
     "optionalRange": "Opcional · {{range}}",
     "entryEmpty": "Rellena al menos un valor.",
     "fieldsToTrack": "Campos que registrar",
-    "fieldsToTrackHelp": "Elige qué medidas pide este formulario."
+    "fieldsToTrackHelp": "Elige qué medidas pide este formulario.",
+    "photoField": "Foto de progreso",
+    "photoFieldHelp": "Se guarda para el {{date}}, solo en este dispositivo.",
+    "photoFieldReplace": "Guardada para el {{date}}. Hacer o elegir otra la sustituye.",
+    "photoTake": "Hacer foto",
+    "photoPick": "Elegir de la galería",
+    "photoRemove": "Quitar foto"
   },
   "program": {
     "defaultPhaseName": "Base",

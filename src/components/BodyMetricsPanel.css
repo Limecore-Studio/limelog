@@ -300,3 +300,14 @@
 .body-scale-chart__dot {
   fill: var(--accent, var(--lime));
 }
+
+/* v1.24 polish (#238 review): the progress-photo field in the log form. */
+.body-entry-photo { display: flex; flex-direction: column; gap: 10px; }
+.body-entry-photo__img {
+  inline-size: 120px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-field, 10px);
+  border: 1px solid var(--field-border, var(--border));
+}
+.body-entry-photo__actions { display: flex; flex-wrap: wrap; gap: 8px; }

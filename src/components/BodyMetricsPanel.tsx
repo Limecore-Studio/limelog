@@ -13,16 +13,9 @@
 // Tapping a recent entry opens it there.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { PHOTO_DATE_KEY } from '@/lib/restoredResult';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/utils/numberFormat';
 import { formatDayKey } from '@/utils/helpers';
-import { Capacitor } from '@capacitor/core';
-import {
-  Camera as CapacitorCamera,
-  CameraResultType,
-  CameraSource,
-} from '@capacitor/camera';
 import { Card } from '@/components/ui';
 import { Camera, Download, Trash2 } from 'lucide-react';
 import { useConfirm } from '@/components/confirmContext';
@@ -38,19 +31,14 @@ import {
   weightTrendOverDays,
 } from '@/lib/bodyMetricsAnalysis';
 import {
-  savePhoto,
-  savePhotoFromDataUrl,
-  photoDataUrlFromWebPath,
   photoToEvict,
   savePhotoCopy,
-  getPhoto,
-  deletePhoto,
   listPhotos,
-  PhotoError,
   type ProgressPhoto,
 } from '@/lib/progressPhotos';
 import { HeightCard, ScaleTrendsCard } from '@/components/BodyScaleCards';
 import { localDateKey } from '@/utils/localDate';
+import { useProgressPhoto } from '@/components/useProgressPhoto';
 import './BodyMetricsPanel.css';
 
 export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boolean; onEdit?: (date: string) => void } = {}) {
@@ -60,7 +48,11 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
   const remove = useBodyMetricsStore((s) => s.remove);
   // Photos are taken for today; back-dating an entry happens in the form.
   const photoDate = localDateKey(new Date());
-  const [photoNotice, setPhotoNotice] = useState<string | null>(null);
+  // v1.24 polish (#238 review): the quick button takes today's photo; the
+  // log form takes one for its entry's date. Same hook, same paths.
+  const quick = useProgressPhoto(photoDate);
+  const [copyNotice, setCopyNotice] = useState<string | null>(null);
+  const photoNotice = copyNotice ?? quick.notice;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [photosNonce, setPhotosNonce] = useState(0); // re-renders gallery
   // v1.22 (limelog#125) — a photo saved from a restored camera result
@@ -87,7 +79,7 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
   // has no reactive dep, so we bump photosNonce to force a re-read.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const photos = useMemo(() => listPhotos(), [photosNonce]);
-  const photoForFormDate = getPhoto(photoDate);
+  const photoForFormDate = quick.photo;
 
   // v1.2.1 — native capture via @capacitor/camera.
   //
@@ -106,7 +98,7 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
   // result does NOT resolve this Promise after process death (it died with
   // the old WebView); it arrives as App's `appRestoredResult` event, which
   // lib/restoredResult.ts handles, saving for the day put in PHOTO_DATE_KEY
-  // below. The plugin also applies width + quality at capture time, so we
+  // (now by useProgressPhoto, for the date being captured). The plugin also applies width + quality at capture time, so we
   // skip the canvas resize on this path (savePhotoFromDataUrl bypasses it).
   //
   // Web path keeps using <input type="file"> + canvas pipeline — no
@@ -115,124 +107,22 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
   // v1.22 (limelog#126) — with the gallery full, a new day's photo deletes
   // the oldest. Said BEFORE the camera opens, with the chance to keep a copy
   // (Cancel, then save it) instead of a notice after it is gone.
-  async function okToEvict(): Promise<boolean> {
-    const oldest = photoToEvict(photoDate);
-    if (!oldest) return true;
-    return confirm({
-      title: t('body.photoFullTitle'),
-      message: t('body.photoFullConfirm', { date: oldest }),
-      confirmLabel: t('body.photoFullContinue'),
-    });
-  }
-
   async function handleSaveCopy(p: ProgressPhoto) {
-    setPhotoNotice(null);
+    setCopyNotice(null);
     try {
       const name = await savePhotoCopy(p);
-      if (name) setPhotoNotice(t('body.photoCopySaved', { name }));
+      if (name) setCopyNotice(t('body.photoCopySaved', { name }));
     } catch (err) {
       console.warn('[photos] save copy failed:', err);
-      setPhotoNotice(t('body.photoCopyFailed'));
+      setCopyNotice(t('body.photoCopyFailed'));
     }
   }
 
-  async function capturePhotoNative() {
-    setPhotoNotice(null);
-    if (!(await okToEvict())) return;
-    try {
-      localStorage.setItem(PHOTO_DATE_KEY, photoDate);
-    } catch {
-      /* without it a restored photo is saved for today */
-    }
-    try {
-      const photo = await CapacitorCamera.getPhoto({
-        quality: 72,
-        width: 600,
-        // Matches our existing canvas resize bounds. The plugin scales
-        // the long edge to `width` while preserving aspect, identical to
-        // the web canvas pipeline's `MAX_WIDTH=600`.
-        allowEditing: false,
-        // v1.7 (BUG-8) — Uri, NOT DataUrl. A DataUrl result keeps the full
-        // base64 image alive in the WebView across the whole camera intent,
-        // inflating our memory footprint exactly while the camera app is
-        // foreground — which is what tips a low-memory Android device into
-        // killing LimeLog's process (symptom: app "reopens to home" and the
-        // flow is lost after capture). With Uri the plugin writes the resized
-        // JPEG to a cache file and hands back a lightweight path, so the
-        // WebView holds almost nothing during that window. We read the file
-        // into a data URL only at save time, after we're safely back.
-        resultType: CameraResultType.Uri,
-        source: CameraSource.Camera,
-        saveToGallery: false,
-        // promptLabelHeader is only shown when source is Prompt — we go
-        // straight to camera here, so it's unused but harmless to omit.
-      });
-      const webPath = photo.webPath;
-      if (!webPath) {
-        // v1.18.1 (LimeLog#77) — this notice and the two below were English.
-        setPhotoNotice(t('body.photoNoImage'));
-        return;
-      }
-      const dataUrl = await photoDataUrlFromWebPath(webPath);
-      const { evicted } = await savePhotoFromDataUrl(photoDate, dataUrl);
-      setPhotosNonce((n) => n + 1);
-      if (evicted > 0) {
-        setPhotoNotice(t('body.photosEvicted', { count: evicted }));
-      }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (err instanceof PhotoError) {
-        setPhotoNotice(err.message);
-        return;
-      }
-      // User-cancelled is the plugin's standard "User cancelled photos
-      // app" error — silently no-op instead of flashing a scary message.
-      if (/cancel/i.test(msg)) return;
-      // v1.18.1 (LimeLog#82) — only a PhotoError's message is translated.
-      // The plugin's and the fetch's are the platform's English.
-      console.warn('[photos] capture failed:', msg);
-      setPhotoNotice(t('body.photoSaveFailed'));
-    } finally {
-      // Back in the same process: this call handled it, not the restore path.
-      try {
-        localStorage.removeItem(PHOTO_DATE_KEY);
-      } catch {
-        /* nothing kept */
-      }
-    }
-  }
-
+  // Web: the file input. Asks before the picker when the gallery is full.
   async function handlePhotoCapture(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (!file) return;
-    setPhotoNotice(null);
-    try {
-      const { evicted } = await savePhoto(photoDate, file);
-      setPhotosNonce((n) => n + 1);
-      if (evicted > 0) {
-        setPhotoNotice(t('body.photosEvicted', { count: evicted }));
-      }
-    } catch (err) {
-      // v1.18.1 (LimeLog#82) — a PhotoError's message is translated; any
-      // other error's is not, so it gets the generic line.
-      setPhotoNotice(err instanceof PhotoError ? err.message : t('body.photoSaveFailed'));
-    }
-    // Reset input so the same file path can be re-selected.
+    if (file) await quick.saveFile(file);
     if (fileInputRef.current) fileInputRef.current.value = '';
-  }
-
-  const useNativeCapture = Capacitor.isNativePlatform();
-
-  async function handlePhotoDelete(p: ProgressPhoto) {
-    if (!(await confirm({ message: t('body.deletePhotoConfirm', { date: formatDayKey(p.date) }) }))) return;
-    // v1.18.1 (LimeLog#82) — the delete rewrites the photo index, which can
-    // throw (a PhotoError); it escaped the click handler unseen.
-    try {
-      deletePhoto(p.date);
-    } catch (err) {
-      setPhotoNotice(err instanceof PhotoError ? err.message : t('body.photoSaveFailed'));
-    }
-    setPhotosNonce((n) => n + 1);
   }
 
   // ── Render ─────────────────────────────────────────────────────────────
@@ -327,7 +217,7 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
           <span className="body-metrics-section__subtle">{t('body.localOnly')}</span>
         </div>
         <div className="body-metrics-photo-capture">
-          {useNativeCapture ? (
+          {quick.native ? (
             // v1.2.1 — native capture button. Uses @capacitor/camera so the
             // capture survives process kill while the camera app is in the
             // foreground (Android low-memory devices were silently losing
@@ -335,7 +225,7 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
             <button
               type="button"
               className="body-metrics-photo-label"
-              onClick={capturePhotoNative}
+              onClick={() => { setCopyNotice(null); void quick.captureNative('camera'); }}
             >
               <Camera size={14} aria-hidden /> {t('body.captureFor', { date: formatDayKey(photoDate) })}
             </button>
@@ -352,7 +242,7 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
                   // v1.22 (limelog#126): ask before the picker when full.
                   if (!photoToEvict(photoDate)) return;
                   e.preventDefault();
-                  void okToEvict().then((ok) => ok && fileInputRef.current?.click());
+                  void quick.okToEvict().then((ok) => ok && fileInputRef.current?.click());
                 }}
                 className="body-metrics-photo-input"
               />
@@ -396,7 +286,7 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
                     type="button"
                     className="body-metrics-photo__delete"
                     aria-label={t('body.deletePhotoConfirm', { date: formatDayKey(p.date) })}
-                    onClick={() => handlePhotoDelete(p)}
+                    onClick={() => void quick.remove(p.date)}
                   >
                     <Trash2 size={12} aria-hidden />
                   </button>
