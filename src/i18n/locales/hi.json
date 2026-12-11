@@ -604,7 +604,14 @@
     },
     "deactivate": "निष्क्रिय करें",
     "deletePhaseConfirm": "चरण “{{name}}” और उसके सत्र हटाएँ? पूरे हुए वर्कआउट प्रगति में बने रहेंगे।",
-    "deleteSessionConfirm": "सत्र “{{name}}” हटाएँ? पूरे किए गए वर्कआउट प्रगति में बने रहेंगे।"
+    "deleteSessionConfirm": "सत्र “{{name}}” हटाएँ? पूरे किए गए वर्कआउट प्रगति में बने रहेंगे।",
+    "deletePhaseTitle": "चरण हटाएँ?",
+    "deletePhase": "चरण हटाएँ",
+    "deletePhaseDots": "चरण हटाएँ…",
+    "renamePhase": "चरण का नाम बदलें",
+    "phaseName": "चरण का नाम",
+    "phaseNameRequired": "चरण को नाम दें",
+    "phaseActions": "{{name}} के लिए कार्रवाइयाँ"
   },
   "library": {
     "deleteConfirm": "“{{name}}” को अपनी लाइब्रेरी से हटाएँ?",

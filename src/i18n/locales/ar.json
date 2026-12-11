@@ -656,7 +656,14 @@
     },
     "deactivate": "إلغاء التفعيل",
     "deletePhaseConfirm": "حذف المرحلة «{{name}}» وجلساتها؟ تبقى التمارين المكتملة في «التقدّم».",
-    "deleteSessionConfirm": "حذف الجلسة «{{name}}»؟ تبقى التمارين المكتملة في التقدم."
+    "deleteSessionConfirm": "حذف الجلسة «{{name}}»؟ تبقى التمارين المكتملة في التقدم.",
+    "deletePhaseTitle": "حذف المرحلة؟",
+    "deletePhase": "حذف المرحلة",
+    "deletePhaseDots": "حذف المرحلة…",
+    "renamePhase": "إعادة تسمية المرحلة",
+    "phaseName": "اسم المرحلة",
+    "phaseNameRequired": "سمِّ المرحلة",
+    "phaseActions": "إجراءات {{name}}"
   },
   "library": {
     "deleteConfirm": "إزالة «{{name}}» من مكتبتك؟",

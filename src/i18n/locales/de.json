@@ -465,7 +465,14 @@
     },
     "deactivate": "Deaktivieren",
     "deletePhaseConfirm": "Phase „{{name}}“ und ihre Einheiten löschen? Abgeschlossene Workouts bleiben unter Fortschritt.",
-    "deleteSessionConfirm": "Die Einheit „{{name}}“ löschen? Abgeschlossene Trainings bleiben im Fortschritt."
+    "deleteSessionConfirm": "Die Einheit „{{name}}“ löschen? Abgeschlossene Trainings bleiben im Fortschritt.",
+    "deletePhaseTitle": "Phase löschen?",
+    "deletePhase": "Phase löschen",
+    "deletePhaseDots": "Phase löschen…",
+    "renamePhase": "Phase umbenennen",
+    "phaseName": "Name der Phase",
+    "phaseNameRequired": "Gib der Phase einen Namen",
+    "phaseActions": "Aktionen für {{name}}"
   },
   "library": {
     "deleteConfirm": "„{{name}}“ aus deiner Bibliothek entfernen?",

@@ -593,7 +593,14 @@
     },
     "deactivate": "Nonaktifkan",
     "deletePhaseConfirm": "Hapus fase “{{name}}” beserta sesinya? Latihan yang selesai tetap ada di Progres.",
-    "deleteSessionConfirm": "Hapus sesi “{{name}}”? Latihan yang selesai tetap ada di Progres."
+    "deleteSessionConfirm": "Hapus sesi “{{name}}”? Latihan yang selesai tetap ada di Progres.",
+    "deletePhaseTitle": "Hapus fase?",
+    "deletePhase": "Hapus fase",
+    "deletePhaseDots": "Hapus fase…",
+    "renamePhase": "Ganti nama fase",
+    "phaseName": "Nama fase",
+    "phaseNameRequired": "Beri nama fase",
+    "phaseActions": "Tindakan untuk {{name}}"
   },
   "library": {
     "deleteConfirm": "Hapus “{{name}}” dari pustaka Anda?",

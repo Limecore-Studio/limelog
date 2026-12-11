@@ -465,7 +465,14 @@
     },
     "deactivate": "Poista käytöstä",
     "deletePhaseConfirm": "Poistetaanko vaihe ”{{name}}” ja sen harjoitukset? Tehdyt treenit jäävät Edistymiseen.",
-    "deleteSessionConfirm": "Poistetaanko treeni ”{{name}}”? Tehdyt treenit jäävät Edistymiseen."
+    "deleteSessionConfirm": "Poistetaanko treeni ”{{name}}”? Tehdyt treenit jäävät Edistymiseen.",
+    "deletePhaseTitle": "Poistetaanko vaihe?",
+    "deletePhase": "Poista vaihe",
+    "deletePhaseDots": "Poista vaihe…",
+    "renamePhase": "Nimeä vaihe uudelleen",
+    "phaseName": "Vaiheen nimi",
+    "phaseNameRequired": "Anna vaiheelle nimi",
+    "phaseActions": "Toiminnot: {{name}}"
   },
   "library": {
     "deleteConfirm": "Poistetaanko ”{{name}}” kirjastostasi?",

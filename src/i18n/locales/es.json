@@ -478,7 +478,14 @@
     "exercises_many": "{{count}} ejercicios",
     "deactivate": "Desactivar",
     "deletePhaseConfirm": "¿Eliminar la fase «{{name}}» y sus sesiones? Los entrenamientos terminados se quedan en Progreso.",
-    "deleteSessionConfirm": "¿Eliminar la sesión «{{name}}»? Los entrenamientos terminados se quedan en Progreso."
+    "deleteSessionConfirm": "¿Eliminar la sesión «{{name}}»? Los entrenamientos terminados se quedan en Progreso.",
+    "deletePhaseTitle": "¿Eliminar la fase?",
+    "deletePhase": "Eliminar fase",
+    "deletePhaseDots": "Eliminar fase…",
+    "renamePhase": "Cambiar nombre de la fase",
+    "phaseName": "Nombre de la fase",
+    "phaseNameRequired": "Ponle nombre a la fase",
+    "phaseActions": "Acciones para {{name}}"
   },
   "library": {
     "deleteConfirm": "¿Quitar «{{name}}» de tu biblioteca?",

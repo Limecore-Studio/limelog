@@ -8,7 +8,7 @@
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  overflow: hidden;
+  /* No overflow: hidden: it clipped the phase ⋯ menu (v1.24 polish, E6). */
 }
 
 .phase-list__header {
@@ -49,18 +49,6 @@
   color: var(--text-tertiary);
 }
 
-.phase-list__del {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--text-tertiary);
-  display: flex;
-  align-items: center;
-  padding: 2px;
-  border-radius: 4px;
-  transition: color 0.1s, background 0.1s;
-}
-.phase-list__del:hover { color: var(--danger); background: var(--danger-dim); }
 
 .phase-list__body {
   border-top: 1px solid var(--border-subtle);
@@ -102,15 +90,6 @@
 
 /* v1.22 (limelog#154) — a 44 px hit area around the small trash icon, without
    changing how it looks. */
-.phase-list__del { position: relative; }
-.phase-list__del::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 44px;
-  height: 44px;
-  transform: translate(-50%, -50%);
-}
 
 /* v1.22 (limelog#152, #158) — the toggle is its own button beside the delete. */
 .phase-list__header { gap: 6px; }

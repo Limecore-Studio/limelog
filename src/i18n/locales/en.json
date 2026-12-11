@@ -465,7 +465,14 @@
     },
     "deactivate": "Deactivate",
     "deletePhaseConfirm": "Delete the phase “{{name}}” and its sessions? Finished workouts stay in Progress.",
-    "deleteSessionConfirm": "Delete the session “{{name}}”? Finished workouts stay in Progress."
+    "deleteSessionConfirm": "Delete the session “{{name}}”? Finished workouts stay in Progress.",
+    "deletePhaseTitle": "Delete phase?",
+    "deletePhase": "Delete phase",
+    "deletePhaseDots": "Delete phase…",
+    "renamePhase": "Rename phase",
+    "phaseName": "Phase name",
+    "phaseNameRequired": "Name the phase",
+    "phaseActions": "Actions for {{name}}"
   },
   "library": {
     "deleteConfirm": "Remove “{{name}}” from your library?",

@@ -140,7 +140,9 @@ export function BodyEntryForm({ date, onClose }: { date?: string; onClose: () =>
   };
   const toKg = (s: string) => { const n = num(s); return n == null ? undefined : isImperial ? lbToKg(n) : n; };
   const toCm = (s: string) => { const n = num(s); return n == null ? undefined : isImperial ? inToCm(n) : n; };
-  const range = (min: number | string, max: number | string) => `${min}–${max}`;
+  // An LTR isolate keeps "1–75" in order in Arabic, where the dash between
+  // two numbers otherwise flips them to "75–1".
+  const range = (min: number | string, max: number | string) => `\u2066${min}–${max}\u2069`;
 
   function save(): boolean {
     const errs: Errors = {};

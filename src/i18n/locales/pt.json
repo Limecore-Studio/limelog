@@ -617,7 +617,14 @@
     },
     "deactivate": "Desativar",
     "deletePhaseConfirm": "Excluir a fase “{{name}}” e os seus treinos? Os treinos concluídos continuam em Progresso.",
-    "deleteSessionConfirm": "Eliminar a sessão «{{name}}»? Os treinos terminados ficam no Progresso."
+    "deleteSessionConfirm": "Eliminar a sessão «{{name}}»? Os treinos terminados ficam no Progresso.",
+    "deletePhaseTitle": "Excluir fase?",
+    "deletePhase": "Excluir fase",
+    "deletePhaseDots": "Excluir fase…",
+    "renamePhase": "Renomear fase",
+    "phaseName": "Nome da fase",
+    "phaseNameRequired": "Dê um nome à fase",
+    "phaseActions": "Ações para {{name}}"
   },
   "library": {
     "deleteConfirm": "Remover «{{name}}» da sua biblioteca?",

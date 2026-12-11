@@ -478,7 +478,14 @@
     "exercises_many": "{{count}} exercices",
     "deactivate": "Désactiver",
     "deletePhaseConfirm": "Supprimer la phase « {{name}} » et ses séances ? Les entraînements terminés restent dans Progrès.",
-    "deleteSessionConfirm": "Supprimer la séance « {{name}} » ? Les séances terminées restent dans Progression."
+    "deleteSessionConfirm": "Supprimer la séance « {{name}} » ? Les séances terminées restent dans Progression.",
+    "deletePhaseTitle": "Supprimer la phase ?",
+    "deletePhase": "Supprimer la phase",
+    "deletePhaseDots": "Supprimer la phase…",
+    "renamePhase": "Renommer la phase",
+    "phaseName": "Nom de la phase",
+    "phaseNameRequired": "Nommez la phase",
+    "phaseActions": "Actions pour {{name}}"
   },
   "library": {
     "deleteConfirm": "Retirer « {{name}} » de votre bibliothèque ?",
