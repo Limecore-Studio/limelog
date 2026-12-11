@@ -56,7 +56,11 @@ export function Menu({ anchorRef, items, onClose, width, id }: MenuProps) {
           disabled={it.disabled}
           className={`kit-menu__item${it.danger ? ' kit-menu__item--danger' : ''}`}
           onClick={() => {
+            // Close and put focus back on the ⋯ first, then act: a confirm
+            // opened by the action remembers the focused element and returns
+            // focus there, which must not be this item (it unmounts).
             onClose();
+            anchorRef.current?.focus();
             it.onSelect();
           }}
         >

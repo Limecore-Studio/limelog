@@ -211,7 +211,10 @@
     "bwRatio": "{{ratio}}× BB",
     "jumpEntries_other": "{{count}} catatan",
     "setsCount_other": "{{count}} set",
-    "ormPoint": "Perkiraan {{weight}} {{unit}} (dari {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "Perkiraan {{weight}} {{unit}} (dari {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_other": "Catat minimal 2 sesi dengan {{name}} untuk melihat tren. Anda punya {{count}}.",
+    "goToToday": "Ke Hari Ini",
+    "exercise": "Latihan"
   },
   "today": {
     "emptyWorkout": "Mulai latihan kosong",
@@ -423,9 +426,23 @@
       "outOfRange": "Tinggi harus antara {{min}} dan {{max}}.",
       "chart": "Tinggi dari waktu ke waktu",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "Dari berat terakhirmu dan tinggi yang diukur pada hari itu atau sebelumnya."
+      "bmiNote": "Dari berat terakhirmu dan tinggi yang diukur pada hari itu atau sebelumnya.",
+      "currentLine": "{{height}} · diukur {{date}}"
     },
-    "daysShort": "{{days}} hr"
+    "daysShort": "{{days}} hr",
+    "log": "Catat",
+    "usually": "Biasanya {{range}}",
+    "optional": "Opsional",
+    "optionalRange": "Opsional · {{range}}",
+    "entryEmpty": "Isi setidaknya satu nilai.",
+    "fieldsToTrack": "Kolom yang dilacak",
+    "fieldsToTrackHelp": "Pilih ukuran yang diminta formulir ini.",
+    "photoField": "Foto progres",
+    "photoFieldHelp": "Disimpan untuk {{date}}, hanya di perangkat ini.",
+    "photoFieldReplace": "Disimpan untuk {{date}}. Mengambil atau memilih foto lain akan menggantinya.",
+    "photoTake": "Ambil foto",
+    "photoPick": "Pilih dari galeri",
+    "photoRemove": "Hapus foto"
   },
   "profile": {
     "title": "Profil",
@@ -582,7 +599,14 @@
     },
     "deactivate": "Nonaktifkan",
     "deletePhaseConfirm": "Hapus fase “{{name}}” beserta sesinya? Latihan yang selesai tetap ada di Progres.",
-    "deleteSessionConfirm": "Hapus sesi “{{name}}”? Latihan yang selesai tetap ada di Progres."
+    "deleteSessionConfirm": "Hapus sesi “{{name}}”? Latihan yang selesai tetap ada di Progres.",
+    "deletePhaseTitle": "Hapus fase?",
+    "deletePhase": "Hapus fase",
+    "deletePhaseDots": "Hapus fase…",
+    "renamePhase": "Ganti nama fase",
+    "phaseName": "Nama fase",
+    "phaseNameRequired": "Beri nama fase",
+    "phaseActions": "Tindakan untuk {{name}}"
   },
   "library": {
     "deleteConfirm": "Hapus “{{name}}” dari pustaka Anda?",

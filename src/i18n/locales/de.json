@@ -215,7 +215,11 @@
     "jumpEntries_other": "{{count}} Einträge",
     "setsCount_one": "{{count}} Satz",
     "setsCount_other": "{{count}} Sätze",
-    "ormPoint": "{{weight}} {{unit}} geschätzt (aus {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "{{weight}} {{unit}} geschätzt (aus {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_one": "Erfasse mindestens 2 Einheiten mit {{name}}, um einen Verlauf zu sehen. Du hast {{count}}.",
+    "needTwoWith_other": "Erfasse mindestens 2 Einheiten mit {{name}}, um einen Verlauf zu sehen. Du hast {{count}}.",
+    "goToToday": "Zu Heute",
+    "exercise": "Übung"
   },
   "today": {
     "emptyWorkout": "Leeres Training starten",
@@ -398,9 +402,23 @@
       "outOfRange": "Die Größe muss zwischen {{min}} und {{max}} liegen.",
       "chart": "Größe im Verlauf",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "Aus deinem letzten Gewicht und der Größe, die an diesem Tag oder davor gemessen wurde."
+      "bmiNote": "Aus deinem letzten Gewicht und der Größe, die an diesem Tag oder davor gemessen wurde.",
+      "currentLine": "{{height}} · gemessen {{date}}"
     },
-    "daysShort": "{{days}} T"
+    "daysShort": "{{days}} T",
+    "log": "Erfassen",
+    "usually": "Meist {{range}}",
+    "optional": "Optional",
+    "optionalRange": "Optional · {{range}}",
+    "entryEmpty": "Gib mindestens einen Wert ein.",
+    "fieldsToTrack": "Erfasste Felder",
+    "fieldsToTrackHelp": "Wähle, welche Maße dieses Formular abfragt.",
+    "photoField": "Fortschrittsfoto",
+    "photoFieldHelp": "Wird für {{date}} gespeichert, nur auf diesem Gerät.",
+    "photoFieldReplace": "Für {{date}} gespeichert. Ein neues Foto ersetzt es.",
+    "photoTake": "Foto aufnehmen",
+    "photoPick": "Aus Galerie wählen",
+    "photoRemove": "Foto entfernen"
   },
   "program": {
     "defaultPhaseName": "Basis",
@@ -453,7 +471,14 @@
     },
     "deactivate": "Deaktivieren",
     "deletePhaseConfirm": "Phase „{{name}}“ und ihre Einheiten löschen? Abgeschlossene Workouts bleiben unter Fortschritt.",
-    "deleteSessionConfirm": "Die Einheit „{{name}}“ löschen? Abgeschlossene Trainings bleiben im Fortschritt."
+    "deleteSessionConfirm": "Die Einheit „{{name}}“ löschen? Abgeschlossene Trainings bleiben im Fortschritt.",
+    "deletePhaseTitle": "Phase löschen?",
+    "deletePhase": "Phase löschen",
+    "deletePhaseDots": "Phase löschen…",
+    "renamePhase": "Phase umbenennen",
+    "phaseName": "Name der Phase",
+    "phaseNameRequired": "Gib der Phase einen Namen",
+    "phaseActions": "Aktionen für {{name}}"
   },
   "library": {
     "deleteConfirm": "„{{name}}“ aus deiner Bibliothek entfernen?",

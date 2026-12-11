@@ -5,35 +5,6 @@
   gap: 16px;
 }
 
-.today-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding-bottom: 4px;
-}
-
-.today-header__day {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  line-height: 1;
-}
-
-.today-header__date {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.10em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  margin-top: 5px;
-}
-
 .today-alert {
   display: flex;
   align-items: center;
@@ -220,3 +191,33 @@
   width: 100%;
   max-width: 280px;
 }
+
+/* v1.24 polish (E3): the steps strip with the phase tag at its end. The tag
+   never shrinks or clips; a long phase name wraps the row instead. With no
+   Health Connect strip the tag sits alone at the end of the row. */
+.today-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px 12px;
+}
+.today-strip:empty { display: none; }
+.today-strip:has(> .hc-strip:not(.hc-strip--connect)) {
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: var(--surface, #16181a);
+  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  border-radius: var(--radius-md, 8px);
+}
+.today-strip > .hc-strip:not(.hc-strip--connect) {
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  padding: 0;
+  background: none;
+  border: 0;
+}
+.today-strip > .hc-strip--connect { flex: 1 1 12rem; }
+.today-strip > .badge { flex-shrink: 0; }

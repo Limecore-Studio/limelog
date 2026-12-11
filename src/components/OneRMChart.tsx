@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { SessionLog } from '@/types/logging';
 import { oneRMHistoryForExercise } from '@/utils/oneRepMax';
@@ -10,6 +10,8 @@ interface Props {
   exerciseId: string;
   sessionLogs: SessionLog[];
   unit: 'kg' | 'lb';
+  /** v1.24 polish (E5): what to show with fewer than 2 points; gets the count. */
+  empty?: (count: number) => ReactNode;
 }
 
 /**
@@ -26,7 +28,7 @@ interface Props {
  * src/utils/oneRepMax.ts — this is purely a presentation layer over the
  * data the helper returns.
  */
-export function OneRMChart({ exerciseId, sessionLogs, unit }: Props) {
+export function OneRMChart({ exerciseId, sessionLogs, unit, empty }: Props) {
   const { t } = useTranslation();
   const data = useMemo(() => {
     const points = oneRMHistoryForExercise([], sessionLogs, exerciseId).slice(-12);
@@ -43,6 +45,7 @@ export function OneRMChart({ exerciseId, sessionLogs, unit }: Props) {
   }, [exerciseId, sessionLogs, unit]);
 
   if (data.length < 2) {
+    if (empty) return <>{empty(data.length)}</>;
     return (
       <div className="load-chart load-chart--empty">
         <p>{t('chart.needMoreSessions')}</p>

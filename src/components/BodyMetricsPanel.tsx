@@ -8,135 +8,53 @@
 //      plus a delta pill ("−1.2 kg over 30d").
 //   3. Photos — date-keyed local-only progress photos with capture button.
 //
-// Settings inline — the "Track…" chip row lets the user toggle which
-// measurement fields appear in the form, so a weight-only user isn't
-// confronted with six empty inputs.
+// v1.24 polish (E4): the log form and its "Fields to track" chips moved to
+// BodyEntryForm, a full-screen form opened by "+ Log" in the page header.
+// Tapping a recent entry opens it there.
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { PHOTO_DATE_KEY } from '@/lib/restoredResult';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/utils/numberFormat';
 import { formatDayKey } from '@/utils/helpers';
-import { Capacitor } from '@capacitor/core';
-import {
-  Camera as CapacitorCamera,
-  CameraResultType,
-  CameraSource,
-} from '@capacitor/camera';
-import { Button, Card } from '@/components/ui';
+import { Card } from '@/components/ui';
 import { Camera, Download, Trash2 } from 'lucide-react';
 import { useConfirm } from '@/components/confirmContext';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
 import { useUnitSystem } from '@/store/unitSystem';
-import type { BodyMetric } from '@/types/bodyMetrics';
 import {
   formatLength,
   formatWeight,
   kgToLb,
-  lbToKg,
-  cmToIn,
-  inToCm,
 } from '@/types/bodyMetrics';
 import {
   weightSeries,
   weightTrendOverDays,
 } from '@/lib/bodyMetricsAnalysis';
 import {
-  savePhoto,
-  savePhotoFromDataUrl,
-  photoDataUrlFromWebPath,
   photoToEvict,
   savePhotoCopy,
-  getPhoto,
-  deletePhoto,
   listPhotos,
-  PhotoError,
   type ProgressPhoto,
 } from '@/lib/progressPhotos';
-import { SCALE_METRICS, parseScaleInput, scaleToInput, scaleUnit, type ScaleKey } from '@/lib/bodyScale';
 import { HeightCard, ScaleTrendsCard } from '@/components/BodyScaleCards';
+import { localDateKey } from '@/utils/localDate';
+import { useProgressPhoto } from '@/components/useProgressPhoto';
 import './BodyMetricsPanel.css';
 
-function todayLocalIso(): string {
-  const d = new Date();
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
-const TRACK_OPTIONS = [
-  { key: 'trackChest' as const, labelKey: 'body.chest' },
-  { key: 'trackWaist' as const, labelKey: 'body.waist' },
-  { key: 'trackHips' as const, labelKey: 'body.hips' },
-  { key: 'trackArms' as const, labelKey: 'body.arms' },
-  { key: 'trackLegs' as const, labelKey: 'body.legs' },
-  // v1.19 (LL#104) — one chip for the whole smart-scale group.
-  { key: 'trackScale' as const, labelKey: 'body.scale.chip' },
-];
-
-interface FormState {
-  date: string;
-  weight: string;
-  chest: string;
-  waist: string;
-  hips: string;
-  arms: string;
-  legs: string;
-  /** v1.19 (LL#104) — smart-scale readings, as typed. */
-  scale: Record<ScaleKey, string>;
-  notes: string;
-}
-
-const EMPTY_SCALE = Object.fromEntries(SCALE_METRICS.map((m) => [m.key, ''])) as Record<ScaleKey, string>;
-
-const EMPTY_FORM: FormState = {
-  date: todayLocalIso(),
-  weight: '',
-  chest: '',
-  waist: '',
-  hips: '',
-  arms: '',
-  legs: '',
-  scale: EMPTY_SCALE,
-  notes: '',
-};
-
-export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } = {}) {
+export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boolean; onEdit?: (date: string) => void } = {}) {
   const { t } = useTranslation();
   const confirm = useConfirm();
   const metrics = useBodyMetricsStore((s) => s.metrics);
-  const prefs = useBodyMetricsStore((s) => s.prefs);
-  const addOrUpdate = useBodyMetricsStore((s) => s.addOrUpdate);
   const remove = useBodyMetricsStore((s) => s.remove);
-  const updatePrefs = useBodyMetricsStore((s) => s.updatePrefs);
-
-  const [form, setForm] = useState<FormState>(EMPTY_FORM);
-  // v1.22 (limelog#127) — the entry loaded for editing, as stored and as its
-  // fields showed it: a field left as shown keeps the stored value, so an
-  // imperial edit does not round the weight through lb on every save.
-  const [loaded, setLoaded] = useState<{ row: BodyMetric; form: FormState } | null>(null);
-  // v1.22 (limelog#127) — a weight or girth outside the server's range.
-  const [fieldErr, setFieldErr] = useState<{ name: string; max: number } | null>(null);
-  const [photoNotice, setPhotoNotice] = useState<string | null>(null);
-  // v1.19 (LL#104) — which scale field is out of range, if any.
-  const [scaleErr, setScaleErr] = useState<ScaleKey | null>(null);
+  // Photos are taken for today; back-dating an entry happens in the form.
+  const photoDate = localDateKey(new Date());
+  // v1.24 polish (#238 review): the quick button takes today's photo; the
+  // log form takes one for its entry's date. Same hook, same paths.
+  const quick = useProgressPhoto(photoDate);
+  const [copyNotice, setCopyNotice] = useState<string | null>(null);
+  const photoNotice = copyNotice ?? quick.notice;
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const [photosNonce, setPhotosNonce] = useState(0); // re-renders gallery
-  // v1.22 (limecore#127) — the "Add body measurement" launcher shortcut
-  // (open/body?add=1) lands on the entry form, weight field focused.
-  const weightRef = useRef<HTMLInputElement | null>(null);
-  const [params, setParams] = useSearchParams();
-  const wantsAdd = params.get('add') === '1';
-  useEffect(() => {
-    if (!wantsAdd) return;
-    setParams({}, { replace: true });
-    const el = weightRef.current;
-    if (!el) return;
-    el.scrollIntoView({ block: 'center' });
-    el.focus();
-  }, [wantsAdd, setParams]);
   // v1.22 (limelog#125) — a photo saved from a restored camera result
   // (App.tsx) while this panel is open shows up at once.
   useEffect(() => {
@@ -161,114 +79,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
   // has no reactive dep, so we bump photosNonce to force a re-read.
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const photos = useMemo(() => listPhotos(), [photosNonce]);
-  const photoForFormDate = getPhoto(form.date);
-
-  // ── Form parsing ───────────────────────────────────────────────────────
-  function parseWeightInputToKg(input: string): number | undefined {
-    if (!input) return undefined;
-    const n = parseFloat(input);
-    if (!isFinite(n) || n <= 0) return undefined;
-    return isImperial ? lbToKg(n) : n;
-  }
-  function parseLengthInputToCm(input: string): number | undefined {
-    if (!input) return undefined;
-    const n = parseFloat(input);
-    if (!isFinite(n) || n <= 0) return undefined;
-    return isImperial ? inToCm(n) : n;
-  }
-
-  // v1.22 (limelog#127) — the server's limits (body_metrics CHECKs): a value
-  // past them saved here and then failed every push, holding up the queue.
-  const LIMITS = { weightKg: 500, chestCm: 300, waistCm: 300, hipsCm: 300, armsCm: 200, legsCm: 200 } as const;
-  type Basic = keyof typeof LIMITS;
-  const FIELD: Record<Basic, 'weight' | 'chest' | 'waist' | 'hips' | 'arms' | 'legs'> = {
-    weightKg: 'weight', chestCm: 'chest', waistCm: 'waist', hipsCm: 'hips', armsCm: 'arms', legsCm: 'legs',
-  };
-
-  function handleSave() {
-    // v1.19 (LL#104) — only what the scale showed is stored; an empty field
-    // is skipped, and an out-of-range one stops the save and says which.
-    const scale: Partial<Record<ScaleKey, number>> = {};
-    if (prefs.trackScale) {
-      for (const m of SCALE_METRICS) {
-        const v = parseScaleInput(m, form.scale[m.key], unit);
-        if (v === null) { setScaleErr(m.key); return; }
-        if (v !== undefined) scale[m.key] = v;
-      }
-    }
-    setScaleErr(null);
-    // A field still showing what was loaded keeps the stored value.
-    const same = loaded && loaded.row.date === form.date ? loaded : null;
-    const keep = (k: Basic, parsed: number | undefined) =>
-      same && form[FIELD[k]] === same.form[FIELD[k]] ? same.row[k] : parsed;
-    const payload = {
-      ...scale,
-      date: form.date,
-      weightKg: keep('weightKg', parseWeightInputToKg(form.weight)),
-      chestCm: prefs.trackChest ? keep('chestCm', parseLengthInputToCm(form.chest)) : undefined,
-      waistCm: prefs.trackWaist ? keep('waistCm', parseLengthInputToCm(form.waist)) : undefined,
-      hipsCm: prefs.trackHips ? keep('hipsCm', parseLengthInputToCm(form.hips)) : undefined,
-      armsCm: prefs.trackArms ? keep('armsCm', parseLengthInputToCm(form.arms)) : undefined,
-      legsCm: prefs.trackLegs ? keep('legsCm', parseLengthInputToCm(form.legs)) : undefined,
-      notes: form.notes.trim() || undefined,
-    };
-    for (const k of Object.keys(LIMITS) as Basic[]) {
-      const v = payload[k];
-      if (v != null && v >= LIMITS[k]) {
-        const max = k === 'weightKg'
-          ? (isImperial ? Math.floor(kgToLb(LIMITS[k])) : LIMITS[k])
-          : (isImperial ? Math.floor(cmToIn(LIMITS[k])) : LIMITS[k]);
-        setFieldErr({ name: t(`body.${FIELD[k]}`), max });
-        return;
-      }
-    }
-    setFieldErr(null);
-    // Suppress if nothing actually filled in.
-    const filled =
-      payload.weightKg != null ||
-      payload.chestCm != null ||
-      payload.waistCm != null ||
-      payload.hipsCm != null ||
-      payload.armsCm != null ||
-      payload.legsCm != null ||
-      Object.keys(scale).length > 0 ||
-      payload.notes != null;
-    if (!filled) return;
-    addOrUpdate(payload);
-    setForm(EMPTY_FORM);
-    setLoaded(null);
-  }
-
-  function loadEntryIntoForm(date: string) {
-    const row = metrics.find((m) => m.date === date);
-    if (!row) return;
-    setFieldErr(null);
-    const next: FormState = {
-      date: row.date,
-      weight: row.weightKg != null
-        ? String(isImperial ? kgToLb(row.weightKg).toFixed(1) : row.weightKg)
-        : '',
-      chest: row.chestCm != null
-        ? String(isImperial ? cmToIn(row.chestCm).toFixed(1) : row.chestCm)
-        : '',
-      waist: row.waistCm != null
-        ? String(isImperial ? cmToIn(row.waistCm).toFixed(1) : row.waistCm)
-        : '',
-      hips: row.hipsCm != null
-        ? String(isImperial ? cmToIn(row.hipsCm).toFixed(1) : row.hipsCm)
-        : '',
-      arms: row.armsCm != null
-        ? String(isImperial ? cmToIn(row.armsCm).toFixed(1) : row.armsCm)
-        : '',
-      legs: row.legsCm != null
-        ? String(isImperial ? cmToIn(row.legsCm).toFixed(1) : row.legsCm)
-        : '',
-      scale: Object.fromEntries(SCALE_METRICS.map((m) => [m.key, scaleToInput(m, row[m.key], unit)])) as Record<ScaleKey, string>,
-      notes: row.notes ?? '',
-    };
-    setForm(next);
-    setLoaded({ row, form: next });
-  }
+  const photoForFormDate = quick.photo;
 
   // v1.2.1 — native capture via @capacitor/camera.
   //
@@ -287,7 +98,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
   // result does NOT resolve this Promise after process death (it died with
   // the old WebView); it arrives as App's `appRestoredResult` event, which
   // lib/restoredResult.ts handles, saving for the day put in PHOTO_DATE_KEY
-  // below. The plugin also applies width + quality at capture time, so we
+  // (now by useProgressPhoto, for the date being captured). The plugin also applies width + quality at capture time, so we
   // skip the canvas resize on this path (savePhotoFromDataUrl bypasses it).
   //
   // Web path keeps using <input type="file"> + canvas pipeline — no
@@ -296,273 +107,29 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
   // v1.22 (limelog#126) — with the gallery full, a new day's photo deletes
   // the oldest. Said BEFORE the camera opens, with the chance to keep a copy
   // (Cancel, then save it) instead of a notice after it is gone.
-  async function okToEvict(): Promise<boolean> {
-    const oldest = photoToEvict(form.date);
-    if (!oldest) return true;
-    return confirm({
-      title: t('body.photoFullTitle'),
-      message: t('body.photoFullConfirm', { date: oldest }),
-      confirmLabel: t('body.photoFullContinue'),
-    });
-  }
-
   async function handleSaveCopy(p: ProgressPhoto) {
-    setPhotoNotice(null);
+    setCopyNotice(null);
     try {
       const name = await savePhotoCopy(p);
-      if (name) setPhotoNotice(t('body.photoCopySaved', { name }));
+      if (name) setCopyNotice(t('body.photoCopySaved', { name }));
     } catch (err) {
       console.warn('[photos] save copy failed:', err);
-      setPhotoNotice(t('body.photoCopyFailed'));
+      setCopyNotice(t('body.photoCopyFailed'));
     }
   }
 
-  async function capturePhotoNative() {
-    setPhotoNotice(null);
-    if (!(await okToEvict())) return;
-    try {
-      localStorage.setItem(PHOTO_DATE_KEY, form.date);
-    } catch {
-      /* without it a restored photo is saved for today */
-    }
-    try {
-      const photo = await CapacitorCamera.getPhoto({
-        quality: 72,
-        width: 600,
-        // Matches our existing canvas resize bounds. The plugin scales
-        // the long edge to `width` while preserving aspect, identical to
-        // the web canvas pipeline's `MAX_WIDTH=600`.
-        allowEditing: false,
-        // v1.7 (BUG-8) — Uri, NOT DataUrl. A DataUrl result keeps the full
-        // base64 image alive in the WebView across the whole camera intent,
-        // inflating our memory footprint exactly while the camera app is
-        // foreground — which is what tips a low-memory Android device into
-        // killing LimeLog's process (symptom: app "reopens to home" and the
-        // flow is lost after capture). With Uri the plugin writes the resized
-        // JPEG to a cache file and hands back a lightweight path, so the
-        // WebView holds almost nothing during that window. We read the file
-        // into a data URL only at save time, after we're safely back.
-        resultType: CameraResultType.Uri,
-        source: CameraSource.Camera,
-        saveToGallery: false,
-        // promptLabelHeader is only shown when source is Prompt — we go
-        // straight to camera here, so it's unused but harmless to omit.
-      });
-      const webPath = photo.webPath;
-      if (!webPath) {
-        // v1.18.1 (LimeLog#77) — this notice and the two below were English.
-        setPhotoNotice(t('body.photoNoImage'));
-        return;
-      }
-      const dataUrl = await photoDataUrlFromWebPath(webPath);
-      const { evicted } = await savePhotoFromDataUrl(form.date, dataUrl);
-      setPhotosNonce((n) => n + 1);
-      if (evicted > 0) {
-        setPhotoNotice(t('body.photosEvicted', { count: evicted }));
-      }
-    } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      if (err instanceof PhotoError) {
-        setPhotoNotice(err.message);
-        return;
-      }
-      // User-cancelled is the plugin's standard "User cancelled photos
-      // app" error — silently no-op instead of flashing a scary message.
-      if (/cancel/i.test(msg)) return;
-      // v1.18.1 (LimeLog#82) — only a PhotoError's message is translated.
-      // The plugin's and the fetch's are the platform's English.
-      console.warn('[photos] capture failed:', msg);
-      setPhotoNotice(t('body.photoSaveFailed'));
-    } finally {
-      // Back in the same process: this call handled it, not the restore path.
-      try {
-        localStorage.removeItem(PHOTO_DATE_KEY);
-      } catch {
-        /* nothing kept */
-      }
-    }
-  }
-
+  // Web: the file input. Asks before the picker when the gallery is full.
   async function handlePhotoCapture(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
-    if (!file) return;
-    setPhotoNotice(null);
-    try {
-      const { evicted } = await savePhoto(form.date, file);
-      setPhotosNonce((n) => n + 1);
-      if (evicted > 0) {
-        setPhotoNotice(t('body.photosEvicted', { count: evicted }));
-      }
-    } catch (err) {
-      // v1.18.1 (LimeLog#82) — a PhotoError's message is translated; any
-      // other error's is not, so it gets the generic line.
-      setPhotoNotice(err instanceof PhotoError ? err.message : t('body.photoSaveFailed'));
-    }
-    // Reset input so the same file path can be re-selected.
+    if (file) await quick.saveFile(file);
     if (fileInputRef.current) fileInputRef.current.value = '';
-  }
-
-  const useNativeCapture = Capacitor.isNativePlatform();
-
-  async function handlePhotoDelete(p: ProgressPhoto) {
-    if (!(await confirm({ message: t('body.deletePhotoConfirm', { date: formatDayKey(p.date) }) }))) return;
-    // v1.18.1 (LimeLog#82) — the delete rewrites the photo index, which can
-    // throw (a PhotoError); it escaped the click handler unseen.
-    try {
-      deletePhoto(p.date);
-    } catch (err) {
-      setPhotoNotice(err instanceof PhotoError ? err.message : t('body.photoSaveFailed'));
-    }
-    setPhotosNonce((n) => n + 1);
   }
 
   // ── Render ─────────────────────────────────────────────────────────────
   return (
     <div className="body-metrics-panel">
-      {/* Tracked-fields prefs. Units moved to Settings → Training (v1.24, limelog#229). */}
-      <Card padding="md" className="body-metrics-prefs">
-        <div className="body-metrics-prefs__row">
-          <span className="body-metrics-prefs__label">{t('body.track')}</span>
-          <div className="body-metrics-prefs__chips">
-            {TRACK_OPTIONS.map((opt) => {
-              const on = prefs[opt.key];
-              return (
-                <button
-                  type="button"
-                  key={opt.key}
-                  aria-pressed={on}
-                  className={`body-chip ${on ? 'is-on' : ''}`}
-                  onClick={() => updatePrefs({ [opt.key]: !on })}
-                >
-                  {t(opt.labelKey)}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-      </Card>
-
       {/* v1.19 (LL#104) — height, its log and BMI. */}
       <HeightCard />
-
-      {/* Log form */}
-      <Card padding="md">
-        <h3 className="body-metrics-section__title">{t('body.logEntry')}</h3>
-        <div className="body-metrics-form">
-          <label className="body-metrics-form__field">
-            <span>{t('body.date')}</span>
-            <input
-              type="date"
-              value={form.date}
-              onChange={(e) => {
-                const v = e.target.value;
-                setForm((f) => ({ ...f, date: v }));
-                loadEntryIntoForm(v);
-              }}
-            />
-          </label>
-          <label className="body-metrics-form__field">
-            <span>{t('body.weight')} ({isImperial ? 'lb' : 'kg'})</span>
-            <input
-              type="number"
-              inputMode="decimal"
-              step="0.1"
-              placeholder={isImperial ? '180.0' : '82.5'}
-              ref={weightRef}
-              value={form.weight}
-              onChange={(e) => setForm((f) => ({ ...f, weight: e.target.value }))}
-            />
-          </label>
-          {prefs.trackChest && (
-            <label className="body-metrics-form__field">
-              <span>{t('body.chest')} ({isImperial ? 'in' : 'cm'})</span>
-              <input type="number" inputMode="decimal" step="0.1"
-                value={form.chest}
-                onChange={(e) => setForm((f) => ({ ...f, chest: e.target.value }))}
-              />
-            </label>
-          )}
-          {prefs.trackWaist && (
-            <label className="body-metrics-form__field">
-              <span>{t('body.waist')} ({isImperial ? 'in' : 'cm'})</span>
-              <input type="number" inputMode="decimal" step="0.1"
-                value={form.waist}
-                onChange={(e) => setForm((f) => ({ ...f, waist: e.target.value }))}
-              />
-            </label>
-          )}
-          {prefs.trackHips && (
-            <label className="body-metrics-form__field">
-              <span>{t('body.hips')} ({isImperial ? 'in' : 'cm'})</span>
-              <input type="number" inputMode="decimal" step="0.1"
-                value={form.hips}
-                onChange={(e) => setForm((f) => ({ ...f, hips: e.target.value }))}
-              />
-            </label>
-          )}
-          {prefs.trackArms && (
-            <label className="body-metrics-form__field">
-              <span>{t('body.arms')} ({isImperial ? 'in' : 'cm'})</span>
-              <input type="number" inputMode="decimal" step="0.1"
-                value={form.arms}
-                onChange={(e) => setForm((f) => ({ ...f, arms: e.target.value }))}
-              />
-            </label>
-          )}
-          {prefs.trackLegs && (
-            <label className="body-metrics-form__field">
-              <span>{t('body.legs')} ({isImperial ? 'in' : 'cm'})</span>
-              <input type="number" inputMode="decimal" step="0.1"
-                value={form.legs}
-                onChange={(e) => setForm((f) => ({ ...f, legs: e.target.value }))}
-              />
-            </label>
-          )}
-          {prefs.trackScale && (
-            <>
-              <div className="body-metrics-form__group">{t('body.scale.group')}</div>
-              {SCALE_METRICS.map((m) => {
-                const u = scaleUnit(m, unit);
-                return (
-                  <label key={m.key} className="body-metrics-form__field">
-                    <span>{t(m.labelKey)}{u ? ` (${u})` : ''}</span>
-                    <input
-                      type="number"
-                      inputMode={m.step >= 1 ? 'numeric' : 'decimal'}
-                      step={m.step}
-                      placeholder={`${scaleToInput(m, m.min, unit)}–${scaleToInput(m, m.max, unit)}`}
-                      aria-invalid={scaleErr === m.key || undefined}
-                      value={form.scale[m.key]}
-                      onChange={(e) => { const v = e.target.value; setScaleErr(null); setForm((f) => ({ ...f, scale: { ...f.scale, [m.key]: v } })); }}
-                    />
-                  </label>
-                );
-              })}
-              {scaleErr && (() => {
-                const m = SCALE_METRICS.find((x) => x.key === scaleErr)!;
-                return <p className="body-metrics-error body-metrics-form__field--full" role="alert">{t('body.scale.outOfRange', { name: t(m.labelKey), min: scaleToInput(m, m.min, unit), max: scaleToInput(m, m.max, unit) })}</p>;
-              })()}
-            </>
-          )}
-          {fieldErr && (
-            <p className="body-metrics-error body-metrics-form__field--full" role="alert">
-              {t('body.scale.outOfRange', { name: fieldErr.name, min: 0, max: fieldErr.max })}
-            </p>
-          )}
-          <label className="body-metrics-form__field body-metrics-form__field--full">
-            <span>{t('body.notes')}</span>
-            <textarea
-              rows={2}
-              placeholder={t('body.notesPlaceholder')}
-              value={form.notes}
-              onChange={(e) => setForm((f) => ({ ...f, notes: e.target.value }))}
-            />
-          </label>
-        </div>
-        <Button variant="primary" fullWidth onClick={handleSave}>
-          {t('body.saveEntry')}
-        </Button>
-      </Card>
 
       {/* v1.19 (LL#104) — a chart per smart-scale metric that has readings. */}
       <ScaleTrendsCard />
@@ -608,7 +175,13 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
           <div className="body-metrics-list">
             {sorted.slice(0, 10).map((row) => (
               <div key={row.id} className="body-metrics-list__row">
-                <div className="body-metrics-list__date">{formatDayKey(row.date)}</div>
+                {onEdit ? (
+                  <button type="button" className="body-metrics-list__date body-metrics-list__edit" onClick={() => onEdit(row.date)}>
+                    {formatDayKey(row.date)}
+                  </button>
+                ) : (
+                  <div className="body-metrics-list__date">{formatDayKey(row.date)}</div>
+                )}
                 <div className="body-metrics-list__values">
                   {row.weightKg != null && (
                     <span>{formatWeight(row.weightKg, unit)}</span>
@@ -644,7 +217,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
           <span className="body-metrics-section__subtle">{t('body.localOnly')}</span>
         </div>
         <div className="body-metrics-photo-capture">
-          {useNativeCapture ? (
+          {quick.native ? (
             // v1.2.1 — native capture button. Uses @capacitor/camera so the
             // capture survives process kill while the camera app is in the
             // foreground (Android low-memory devices were silently losing
@@ -652,9 +225,9 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
             <button
               type="button"
               className="body-metrics-photo-label"
-              onClick={capturePhotoNative}
+              onClick={() => { setCopyNotice(null); void quick.captureNative('camera'); }}
             >
-              <Camera size={14} aria-hidden /> {t('body.captureFor', { date: formatDayKey(form.date) })}
+              <Camera size={14} aria-hidden /> {t('body.captureFor', { date: formatDayKey(photoDate) })}
             </button>
           ) : (
             <>
@@ -667,14 +240,14 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
                 onChange={handlePhotoCapture}
                 onClick={(e) => {
                   // v1.22 (limelog#126): ask before the picker when full.
-                  if (!photoToEvict(form.date)) return;
+                  if (!photoToEvict(photoDate)) return;
                   e.preventDefault();
-                  void okToEvict().then((ok) => ok && fileInputRef.current?.click());
+                  void quick.okToEvict().then((ok) => ok && fileInputRef.current?.click());
                 }}
                 className="body-metrics-photo-input"
               />
               <label htmlFor="body-metrics-photo-input" className="body-metrics-photo-label">
-                <Camera size={14} aria-hidden /> {t('body.captureFor', { date: formatDayKey(form.date) })}
+                <Camera size={14} aria-hidden /> {t('body.captureFor', { date: formatDayKey(photoDate) })}
               </label>
             </>
           )}
@@ -713,7 +286,7 @@ export function BodyMetricsPanel({ showTrend = true }: { showTrend?: boolean } =
                     type="button"
                     className="body-metrics-photo__delete"
                     aria-label={t('body.deletePhotoConfirm', { date: formatDayKey(p.date) })}
-                    onClick={() => handlePhotoDelete(p)}
+                    onClick={() => void quick.remove(p.date)}
                   >
                     <Trash2 size={12} aria-hidden />
                   </button>

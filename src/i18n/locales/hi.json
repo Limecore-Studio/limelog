@@ -215,7 +215,11 @@
     "jumpEntries_other": "{{count}} प्रविष्टियाँ",
     "setsCount_one": "{{count}} सेट",
     "setsCount_other": "{{count}} सेट",
-    "ormPoint": "अनुमानित {{weight}} {{unit}} ({{setWeight}} {{unit}} × {{reps}} से)"
+    "ormPoint": "अनुमानित {{weight}} {{unit}} ({{setWeight}} {{unit}} × {{reps}} से)",
+    "needTwoWith_one": "ट्रेंड देखने के लिए {{name}} के साथ कम से कम 2 सेशन दर्ज करें। अभी {{count}} है।",
+    "needTwoWith_other": "ट्रेंड देखने के लिए {{name}} के साथ कम से कम 2 सेशन दर्ज करें। अभी {{count}} है।",
+    "goToToday": "आज पर जाएँ",
+    "exercise": "एक्सरसाइज़"
   },
   "today": {
     "emptyWorkout": "खाली वर्कआउट शुरू करें",
@@ -430,9 +434,23 @@
       "outOfRange": "ऊँचाई {{min}} और {{max}} के बीच होनी चाहिए।",
       "chart": "समय के साथ ऊँचाई",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "आपके नवीनतम वज़न और उस दिन या उससे पहले मापी गई ऊँचाई से।"
+      "bmiNote": "आपके नवीनतम वज़न और उस दिन या उससे पहले मापी गई ऊँचाई से।",
+      "currentLine": "{{height}} · {{date}} को मापी गई"
     },
-    "daysShort": "{{days}} दिन"
+    "daysShort": "{{days}} दिन",
+    "log": "दर्ज करें",
+    "usually": "आमतौर पर {{range}}",
+    "optional": "वैकल्पिक",
+    "optionalRange": "वैकल्पिक · {{range}}",
+    "entryEmpty": "कम से कम एक मान भरें।",
+    "fieldsToTrack": "ट्रैक करने वाले फ़ील्ड",
+    "fieldsToTrackHelp": "चुनें कि यह फ़ॉर्म कौन-से माप पूछे।",
+    "photoField": "प्रगति फ़ोटो",
+    "photoFieldHelp": "{{date}} के लिए, केवल इस डिवाइस पर सहेजी जाती है।",
+    "photoFieldReplace": "{{date}} के लिए सहेजी गई। नई फ़ोटो लेने या चुनने पर यह बदल जाएगी।",
+    "photoTake": "फ़ोटो लें",
+    "photoPick": "गैलरी से चुनें",
+    "photoRemove": "फ़ोटो हटाएँ"
   },
   "profile": {
     "title": "प्रोफ़ाइल",
@@ -592,7 +610,14 @@
     },
     "deactivate": "निष्क्रिय करें",
     "deletePhaseConfirm": "चरण “{{name}}” और उसके सत्र हटाएँ? पूरे हुए वर्कआउट प्रगति में बने रहेंगे।",
-    "deleteSessionConfirm": "सत्र “{{name}}” हटाएँ? पूरे किए गए वर्कआउट प्रगति में बने रहेंगे।"
+    "deleteSessionConfirm": "सत्र “{{name}}” हटाएँ? पूरे किए गए वर्कआउट प्रगति में बने रहेंगे।",
+    "deletePhaseTitle": "चरण हटाएँ?",
+    "deletePhase": "चरण हटाएँ",
+    "deletePhaseDots": "चरण हटाएँ…",
+    "renamePhase": "चरण का नाम बदलें",
+    "phaseName": "चरण का नाम",
+    "phaseNameRequired": "चरण को नाम दें",
+    "phaseActions": "{{name}} के लिए कार्रवाइयाँ"
   },
   "library": {
     "deleteConfirm": "“{{name}}” को अपनी लाइब्रेरी से हटाएँ?",

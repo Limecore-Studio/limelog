@@ -219,7 +219,12 @@
     "setsCount_one": "{{count}} série",
     "setsCount_many": "{{count}} séries",
     "setsCount_other": "{{count}} séries",
-    "ormPoint": "{{weight}} {{unit}} estimado (de {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "{{weight}} {{unit}} estimado (de {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_one": "Registre pelo menos 2 sessões com {{name}} para ver uma tendência. Você tem {{count}}.",
+    "needTwoWith_many": "Registre pelo menos 2 sessões com {{name}} para ver uma tendência. Você tem {{count}}.",
+    "needTwoWith_other": "Registre pelo menos 2 sessões com {{name}} para ver uma tendência. Você tem {{count}}.",
+    "goToToday": "Ir para Hoje",
+    "exercise": "Exercício"
   },
   "today": {
     "emptyWorkout": "Começar um treino vazio",
@@ -439,9 +444,23 @@
       "outOfRange": "A altura deve estar entre {{min}} e {{max}}.",
       "chart": "Altura ao longo do tempo",
       "bmi": "IMC {{bmi}}",
-      "bmiNote": "A partir do seu último peso e da altura medida nesse dia ou antes."
+      "bmiNote": "A partir do seu último peso e da altura medida nesse dia ou antes.",
+      "currentLine": "{{height}} · medida em {{date}}"
     },
-    "daysShort": "{{days}} d"
+    "daysShort": "{{days}} d",
+    "log": "Registrar",
+    "usually": "Normalmente {{range}}",
+    "optional": "Opcional",
+    "optionalRange": "Opcional · {{range}}",
+    "entryEmpty": "Preencha pelo menos um valor.",
+    "fieldsToTrack": "Campos a acompanhar",
+    "fieldsToTrackHelp": "Escolha quais medidas este formulário pede.",
+    "photoField": "Foto de progresso",
+    "photoFieldHelp": "Salva para {{date}}, só neste dispositivo.",
+    "photoFieldReplace": "Salva para {{date}}. Tirar ou escolher outra a substitui.",
+    "photoTake": "Tirar foto",
+    "photoPick": "Escolher da galeria",
+    "photoRemove": "Remover foto"
   },
   "profile": {
     "title": "Perfil",
@@ -604,7 +623,14 @@
     },
     "deactivate": "Desativar",
     "deletePhaseConfirm": "Excluir a fase “{{name}}” e os seus treinos? Os treinos concluídos continuam em Progresso.",
-    "deleteSessionConfirm": "Eliminar a sessão «{{name}}»? Os treinos terminados ficam no Progresso."
+    "deleteSessionConfirm": "Eliminar a sessão «{{name}}»? Os treinos terminados ficam no Progresso.",
+    "deletePhaseTitle": "Excluir fase?",
+    "deletePhase": "Excluir fase",
+    "deletePhaseDots": "Excluir fase…",
+    "renamePhase": "Renomear fase",
+    "phaseName": "Nome da fase",
+    "phaseNameRequired": "Dê um nome à fase",
+    "phaseActions": "Ações para {{name}}"
   },
   "library": {
     "deleteConfirm": "Remover «{{name}}» da sua biblioteca?",

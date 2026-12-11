@@ -231,7 +231,15 @@
     "setsCount_few": "{{count}} مجموعات",
     "setsCount_many": "{{count}} مجموعة",
     "setsCount_other": "{{count}} مجموعة",
-    "ormPoint": "تقدير {{weight}} {{unit}} (من {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "تقدير {{weight}} {{unit}} (من {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_zero": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_one": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_two": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_few": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_many": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "needTwoWith_other": "سجّل جلستين على الأقل مع {{name}} لترى الاتجاه. لديك {{count}}.",
+    "goToToday": "انتقل إلى اليوم",
+    "exercise": "التمرين"
   },
   "today": {
     "emptyWorkout": "ابدأ تمرينًا فارغًا",
@@ -466,9 +474,23 @@
       "outOfRange": "يجب أن يكون الطول بين {{min}} و{{max}}.",
       "chart": "الطول عبر الزمن",
       "bmi": "مؤشر كتلة الجسم {{bmi}}",
-      "bmiNote": "من وزنك الأخير والطول المقيس في ذلك اليوم أو قبله."
+      "bmiNote": "من وزنك الأخير والطول المقيس في ذلك اليوم أو قبله.",
+      "currentLine": "{{height}} · قيس في {{date}}"
     },
-    "daysShort": "{{days}} يوم"
+    "daysShort": "{{days}} يوم",
+    "log": "تسجيل",
+    "usually": "عادةً {{range}}",
+    "optional": "اختياري",
+    "optionalRange": "اختياري · {{range}}",
+    "entryEmpty": "أدخل قيمة واحدة على الأقل.",
+    "fieldsToTrack": "الحقول المتتبَّعة",
+    "fieldsToTrackHelp": "اختر القياسات التي يطلبها هذا النموذج.",
+    "photoField": "صورة التقدّم",
+    "photoFieldHelp": "تُحفظ ليوم {{date}}، على هذا الجهاز فقط.",
+    "photoFieldReplace": "محفوظة ليوم {{date}}. التقاط صورة أخرى أو اختيارها يستبدلها.",
+    "photoTake": "التقاط صورة",
+    "photoPick": "الاختيار من المعرض",
+    "photoRemove": "إزالة الصورة"
   },
   "profile": {
     "title": "الملف الشخصي",
@@ -640,7 +662,14 @@
     },
     "deactivate": "إلغاء التفعيل",
     "deletePhaseConfirm": "حذف المرحلة «{{name}}» وجلساتها؟ تبقى التمارين المكتملة في «التقدّم».",
-    "deleteSessionConfirm": "حذف الجلسة «{{name}}»؟ تبقى التمارين المكتملة في التقدم."
+    "deleteSessionConfirm": "حذف الجلسة «{{name}}»؟ تبقى التمارين المكتملة في التقدم.",
+    "deletePhaseTitle": "حذف المرحلة؟",
+    "deletePhase": "حذف المرحلة",
+    "deletePhaseDots": "حذف المرحلة…",
+    "renamePhase": "إعادة تسمية المرحلة",
+    "phaseName": "اسم المرحلة",
+    "phaseNameRequired": "سمِّ المرحلة",
+    "phaseActions": "إجراءات {{name}}"
   },
   "library": {
     "deleteConfirm": "إزالة «{{name}}» من مكتبتك؟",

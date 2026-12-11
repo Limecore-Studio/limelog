@@ -54,11 +54,16 @@ export function HeightCard() {
     <Card padding="md">
       <div className="body-metrics-section__header">
         <h3 className="body-metrics-section__title">{t('body.height.title')}</h3>
-        {bmi && <span className="body-metrics-trend-pill is-flat" title={t('body.height.bmiNote')}>{t('body.height.bmi', { bmi: formatNumber(bmi.bmi, 1, true) })}</span>}
       </div>
       <p className="body-height__now">
         {latest
-          ? t('body.height.current', { height: formatHeight(latest.value, sys), date: formatDayKey(latest.date) })
+          ? (
+            // v1.24 polish (E4): one line, "190 cm · measured 23 Oct · BMI 22.1".
+            <>
+              {t('body.height.currentLine', { height: formatHeight(latest.value, sys), date: formatDayKey(latest.date) })}
+              {bmi && <span title={t('body.height.bmiNote')}>{' · '}{t('body.height.bmi', { bmi: formatNumber(bmi.bmi, 1, true) })}</span>}
+            </>
+          )
           : t('body.height.none')}
       </p>
       <div className="body-height__form">

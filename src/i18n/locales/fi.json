@@ -215,7 +215,11 @@
     "jumpEntries_other": "{{count}} merkintää",
     "setsCount_one": "{{count}} sarja",
     "setsCount_other": "{{count}} sarjaa",
-    "ormPoint": "Arvio {{weight}} {{unit}} (sarjasta {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "Arvio {{weight}} {{unit}} (sarjasta {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_one": "Kirjaa vähintään 2 treeniä liikkeellä {{name}}, niin näet kehityksen. Sinulla on {{count}}.",
+    "needTwoWith_other": "Kirjaa vähintään 2 treeniä liikkeellä {{name}}, niin näet kehityksen. Sinulla on {{count}}.",
+    "goToToday": "Siirry Tänään-näkymään",
+    "exercise": "Liike"
   },
   "today": {
     "emptyWorkout": "Aloita tyhjä treeni",
@@ -398,9 +402,23 @@
       "outOfRange": "Pituuden on oltava välillä {{min}}–{{max}}.",
       "chart": "Pituus ajan myötä",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "Viimeisimmästä painostasi ja sinä päivänä tai aiemmin mitatusta pituudesta."
+      "bmiNote": "Viimeisimmästä painostasi ja sinä päivänä tai aiemmin mitatusta pituudesta.",
+      "currentLine": "{{height}} · mitattu {{date}}"
     },
-    "daysShort": "{{days}} pv"
+    "daysShort": "{{days}} pv",
+    "log": "Kirjaa",
+    "usually": "Yleensä {{range}}",
+    "optional": "Valinnainen",
+    "optionalRange": "Valinnainen · {{range}}",
+    "entryEmpty": "Täytä vähintään yksi arvo.",
+    "fieldsToTrack": "Seurattavat kentät",
+    "fieldsToTrackHelp": "Valitse, mitä mittoja tämä lomake kysyy.",
+    "photoField": "Edistymiskuva",
+    "photoFieldHelp": "Tallennetaan päivälle {{date}}, vain tälle laitteelle.",
+    "photoFieldReplace": "Tallennettu päivälle {{date}}. Uusi kuva korvaa sen.",
+    "photoTake": "Ota kuva",
+    "photoPick": "Valitse galleriasta",
+    "photoRemove": "Poista kuva"
   },
   "program": {
     "defaultPhaseName": "Pohja",
@@ -453,7 +471,14 @@
     },
     "deactivate": "Poista käytöstä",
     "deletePhaseConfirm": "Poistetaanko vaihe ”{{name}}” ja sen harjoitukset? Tehdyt treenit jäävät Edistymiseen.",
-    "deleteSessionConfirm": "Poistetaanko treeni ”{{name}}”? Tehdyt treenit jäävät Edistymiseen."
+    "deleteSessionConfirm": "Poistetaanko treeni ”{{name}}”? Tehdyt treenit jäävät Edistymiseen.",
+    "deletePhaseTitle": "Poistetaanko vaihe?",
+    "deletePhase": "Poista vaihe",
+    "deletePhaseDots": "Poista vaihe…",
+    "renamePhase": "Nimeä vaihe uudelleen",
+    "phaseName": "Vaiheen nimi",
+    "phaseNameRequired": "Anna vaiheelle nimi",
+    "phaseActions": "Toiminnot: {{name}}"
   },
   "library": {
     "deleteConfirm": "Poistetaanko ”{{name}}” kirjastostasi?",

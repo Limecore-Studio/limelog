@@ -79,41 +79,6 @@
   color: var(--text-muted);
 }
 
-/* ── Form ─────────────────────────────────────────────────────────────── */
-
-.body-metrics-form {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 10px;
-  margin-bottom: 14px;
-}
-
-.body-metrics-form__field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.body-metrics-form__field span {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--text-muted);
-}
-.body-metrics-form__field input,
-.body-metrics-form__field textarea {
-  background: var(--bg-surface, rgba(255,255,255,0.04));
-  border: 1px solid var(--border);
-  color: var(--text-primary);
-  padding: 10px 12px;
-  border-radius: var(--radius-sm, 6px);
-  font-family: inherit;
-  font-size: 14px;
-  min-height: 44px;
-}
-.body-metrics-form__field--full {
-  grid-column: 1 / -1;
-}
-
 /* ── Trend pill ──────────────────────────────────────────────────────── */
 
 .body-metrics-trend-pill {
@@ -178,6 +143,18 @@
   font-family: var(--font-mono, monospace);
   font-size: 12px;
   color: var(--text-muted);
+}
+/* v1.24 polish (E4): the date opens that entry in the log form. */
+.body-metrics-list__edit {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 44px;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  text-align: start;
 }
 .body-metrics-list__values {
   display: flex;
@@ -315,15 +292,6 @@
   min-height: 44px;
   font-variant-numeric: tabular-nums;
 }
-.body-metrics-form__group {
-  grid-column: 1 / -1;
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  color: var(--text-tertiary, var(--text-muted));
-  padding-top: 6px;
-  border-top: 1px solid var(--border);
-}
 .body-metrics-error {
   font-size: 12px;
   color: var(--danger);
@@ -332,3 +300,14 @@
 .body-scale-chart__dot {
   fill: var(--accent, var(--lime));
 }
+
+/* v1.24 polish (#238 review): the progress-photo field in the log form. */
+.body-entry-photo { display: flex; flex-direction: column; gap: 10px; }
+.body-entry-photo__img {
+  inline-size: 120px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--radius-field, 10px);
+  border: 1px solid var(--field-border, var(--border));
+}
+.body-entry-photo__actions { display: flex; flex-wrap: wrap; gap: 8px; }
