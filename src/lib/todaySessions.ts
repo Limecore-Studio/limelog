@@ -39,8 +39,9 @@ export function phaseSessions(
   // A session whose phase was deleted is kept only so History can name its
   // workouts (deletePhase); it is never offered or reminded about.
   // v1.22 (limelog#121): nor is one deleted while it had workouts (retired).
+  // v1.24 (limelog#232): nor a one-off empty workout, which is not scheduled.
   const phaseIds = program.phases?.length ? new Set(program.phases.map((ph) => ph.id)) : null;
-  const live = program.sessions.filter((s) => !s.retired && (!phaseIds || phaseIds.has(s.phaseId)));
+  const live = program.sessions.filter((s) => !s.retired && !s.oneOff && (!phaseIds || phaseIds.has(s.phaseId)));
   if (!currentPhaseId) return live;
   const mine = live.filter((s) => s.phaseId === currentPhaseId);
   return mine.length > 0 ? mine : live;

@@ -680,7 +680,9 @@
     "restSeconds": "{{secs}}s rest",
     "restrictionAvoid": "{{label}} — flagged as avoid",
     "restrictionModify": "{{label}} — modify load/range",
-    "secondsShort": "{{secs}}s"
+    "secondsShort": "{{secs}}s",
+    "addToProgram": "Add to program (every {{day}})",
+    "addToProgramHelp": "Off: this stays a one-off workout. On: it's offered every {{day}} with these exercises."
   },
   "notif": {
     "sessionTitle": "{{day}} session",

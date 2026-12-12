@@ -575,7 +575,9 @@
     "restSeconds": "راحة {{secs}} ث",
     "restrictionAvoid": "{{label}} — مُعلَّم للتجنّب",
     "restrictionModify": "{{label}} — عدّل الحمل أو المدى",
-    "secondsShort": "{{secs}} ث"
+    "secondsShort": "{{secs}} ث",
+    "addToProgram": "أضِفه إلى البرنامج (كل {{day}})",
+    "addToProgramHelp": "إيقاف: يبقى هذا تمرينًا لمرة واحدة. تشغيل: يُعرض كل {{day}} بهذه التمارين."
   },
   "program": {
     "defaultPhaseName": "الأساس",

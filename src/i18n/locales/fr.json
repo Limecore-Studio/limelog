@@ -694,7 +694,9 @@
     "restSeconds": "{{secs}} s de repos",
     "restrictionAvoid": "{{label}} — à éviter",
     "restrictionModify": "{{label}} — adapter la charge ou l’amplitude",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Ajouter au programme (chaque {{day}})",
+    "addToProgramHelp": "Désactivé : cette séance reste ponctuelle. Activé : elle est proposée chaque {{day}} avec ces exercices."
   },
   "notif": {
     "sessionTitle": "Séance du {{day}}",

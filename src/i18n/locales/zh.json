@@ -674,7 +674,9 @@
     "restSeconds": "休息 {{secs}} 秒",
     "restrictionAvoid": "{{label}} —— 标记为避免",
     "restrictionModify": "{{label}} —— 调整负荷或动作幅度",
-    "secondsShort": "{{secs}} 秒"
+    "secondsShort": "{{secs}} 秒",
+    "addToProgram": "加入计划（每个{{day}}）",
+    "addToProgramHelp": "关闭：这次训练只算一次。开启：每个{{day}}都会用这些动作安排这次训练。"
   },
   "notif": {
     "sessionTitle": "{{day}}的训练",

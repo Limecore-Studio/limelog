@@ -680,7 +680,9 @@
     "restSeconds": "{{secs}} s Pause",
     "restrictionAvoid": "{{label}} — als „vermeiden“ markiert",
     "restrictionModify": "{{label}} — Last oder Bewegungsumfang anpassen",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Zum Programm hinzufügen (jeden {{day}})",
+    "addToProgramHelp": "Aus: Das bleibt ein einmaliges Workout. An: Es wird jeden {{day}} mit diesen Übungen angeboten."
   },
   "notif": {
     "sessionTitle": "Training am {{day}}",
