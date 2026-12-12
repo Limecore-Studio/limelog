@@ -112,4 +112,6 @@ Limelog is free, open source and ad-free. If it's useful to you, you can support
 
 ## License
 
-Personal project — no license declared.
+The repository includes an MIT License at [`LICENSE`](LICENSE). Redistribution and modification are permitted under its terms.
+
+The licence coverage of individual visual assets has not been separately reviewed or documented here.
