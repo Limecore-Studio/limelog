@@ -680,7 +680,9 @@
     "restSeconds": "{{secs}} s lepo",
     "restrictionAvoid": "{{label}} — merkitty vältettäväksi",
     "restrictionModify": "{{label}} — muokkaa kuormaa tai liikerataa",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Lisää ohjelmaan (joka {{day}})",
+    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä."
   },
   "notif": {
     "sessionTitle": "{{day}}n treeni",

@@ -694,7 +694,9 @@
     "restSeconds": "{{secs}} s de descanso",
     "restrictionAvoid": "{{label}} — marcado para evitar",
     "restrictionModify": "{{label}} — ajusta la carga o el recorrido",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Añadir al programa (cada {{day}})",
+    "addToProgramHelp": "Desactivado: queda como entrenamiento puntual. Activado: se ofrece cada {{day}} con estos ejercicios."
   },
   "notif": {
     "sessionTitle": "Sesión del {{day}}",

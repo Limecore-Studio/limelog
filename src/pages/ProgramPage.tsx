@@ -89,7 +89,7 @@ export function ProgramPage() {
           </div>
           {p.description && <p className="program-card__desc">{shownDesc(p)}</p>}
           <p className="program-card__meta">
-            {t('program.phases', { count: p.phases.length })} · {t('program.sessions', { count: p.sessions.length })}
+            {t('program.phases', { count: p.phases.length })} · {t('program.sessions', { count: p.sessions.filter((s) => !s.retired && !s.oneOff).length })}
           </p>
         </Card>
       ))}

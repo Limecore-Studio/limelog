@@ -539,7 +539,9 @@
     "restSeconds": "{{secs}} सेकंड आराम",
     "restrictionAvoid": "{{label}} — टालने के लिए चिह्नित",
     "restrictionModify": "{{label}} — भार या रेंज बदलें",
-    "secondsShort": "{{secs}} से."
+    "secondsShort": "{{secs}} से.",
+    "addToProgram": "प्रोग्राम में जोड़ें (हर {{day}})",
+    "addToProgramHelp": "बंद: यह एक बार का वर्कआउट रहेगा। चालू: यह हर {{day}} इन एक्सरसाइज़ के साथ दिखेगा।"
   },
   "program": {
     "defaultPhaseName": "आधार",

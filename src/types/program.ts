@@ -88,6 +88,12 @@ export interface SessionTemplate extends NameKey {
   /** v1.22 (limelog#149) — made by "Start an empty workout". Removed again
    *  when that workout is discarded, or finished, with no exercises added. */
   fromEmptyStart?: boolean;
+  /** v1.24 (limelog#232, owner decision) — an unscheduled one-off workout,
+   *  made by "Start an empty workout": never offered, reminded about or
+   *  listed on its weekday. History, Progress and the push still see its
+   *  workout. Cleared by "Add to program" when the workout is finished
+   *  (programStore.scheduleOneOff). Local-only, like the whole program. */
+  oneOff?: boolean;
 }
 
 export interface SessionExercise {

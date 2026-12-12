@@ -548,7 +548,9 @@
     "restSeconds": "{{secs}} s de descanso",
     "restrictionAvoid": "{{label}} — marcado para evitar",
     "restrictionModify": "{{label}} — ajuste a carga ou a amplitude",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Adicionar ao programa ({{day}}, toda semana)",
+    "addToProgramHelp": "Desligado: fica como um treino avulso. Ligado: ele aparece toda semana ({{day}}) com estes exercícios."
   },
   "program": {
     "defaultPhaseName": "Base",

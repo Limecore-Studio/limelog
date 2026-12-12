@@ -532,7 +532,9 @@
     "restSeconds": "Istirahat {{secs}} dtk",
     "restrictionAvoid": "{{label}} — ditandai untuk dihindari",
     "restrictionModify": "{{label}} — sesuaikan beban atau rentang gerak",
-    "secondsShort": "{{secs}} dtk"
+    "secondsShort": "{{secs}} dtk",
+    "addToProgram": "Tambahkan ke program (setiap {{day}})",
+    "addToProgramHelp": "Mati: ini tetap latihan sekali saja. Nyala: ditawarkan setiap {{day}} dengan latihan ini."
   },
   "program": {
     "defaultPhaseName": "Dasar",
