@@ -591,17 +591,7 @@
     "restrictionActions": "Toiminnot: {{name}}"
   },
   "exlib": {
-    "builtin": "Valmiit",
-    "custom": "Omat",
-    "searchPlaceholder": "Hae liikkeitä tai lihasta…",
-    "filters": "Suodattimet",
-    "reset": "Nollaa",
-    "removeFromLibrary": "Poista kirjastosta",
-    "addToLibrary": "Lisää kirjastoon",
-    "newExercise": "Uusi liike",
-    "exerciseNamePlaceholder": "Liikkeen nimi",
-    "noCustomYet": "Ei omia liikkeitä vielä. Luo yksi yllä.",
-    "noCustomFilter": "Yksikään oma liike ei vastaa suodattimia."
+    "searchPlaceholder": "Hae liikkeitä tai lihasta…"
   },
   "injury": {
     "newRestriction": "Uusi rajoitus",

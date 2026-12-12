@@ -352,17 +352,7 @@
     "noExercises": "Nenhum"
   },
   "exlib": {
-    "builtin": "Padrão",
-    "custom": "Personalizado",
-    "searchPlaceholder": "Buscar exercícios ou músculo…",
-    "filters": "Filtros",
-    "reset": "Redefinir",
-    "removeFromLibrary": "Remover da biblioteca",
-    "addToLibrary": "Adicionar à biblioteca",
-    "newExercise": "Novo exercício",
-    "exerciseNamePlaceholder": "Nome do exercício",
-    "noCustomYet": "Nenhum exercício personalizado ainda. Crie um acima.",
-    "noCustomFilter": "Nenhum exercício personalizado corresponde aos seus filtros."
+    "searchPlaceholder": "Buscar exercícios ou músculo…"
   },
   "body": {
     "savePhotoCopy": "Guardar uma cópia da foto de {{date}}",
