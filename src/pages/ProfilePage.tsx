@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { useSearchParams } from 'react-router-dom';
+import { Navigate, useSearchParams } from 'react-router-dom';
 import { useUserStore } from '@/store/userStore';
 import { InjuryForm } from '@/components/InjuryForm';
-import { ExerciseLibrary } from '@/components/ExerciseLibrary';
 import { ShieldAlert } from 'lucide-react';
 import { useConfirm } from '@/components/confirmContext';
 import { downloadExport, deleteAccount, wipeAllLocalData } from '@/lib/dataRights';
@@ -109,64 +108,63 @@ export function ProfilePage() {
   const resolvedRestrictions = profile.activeRestrictions.filter((r) => !r.active);
 
   // v1.24 polish (limelog#230): this route is Settings now, reached from the
-  // avatar. Injuries and My exercises open from Settings → Training as
-  // subviews (?view=), so no new route lands in the startup chunk.
-  if (view === 'injuries' || view === 'exercises') {
+  // avatar. Injuries opens from Settings → Training as a subview (?view=), so
+  // no new route lands in the startup chunk.
+  // C8: Library is the only exercise list. The old My exercises subview is
+  // gone; a saved or restored ?view=exercises lands on Library instead.
+  if (view === 'exercises') return <Navigate to="/library" replace />;
+  if (view === 'injuries') {
     return (
       <>
         <PageHeader
-          title={t(view === 'injuries' ? 'settings.injuryRestrictions' : 'settings.myExercises')}
+          title={t('settings.injuryRestrictions')}
           back={{ label: t('common.back'), onClick: () => setParams({}, { replace: false }) }}
           end={null}
         />
         <div className="profile-page">
-          {view === 'injuries' ? (
-            <div className="profile-section">
-              <SectionHeader label={t('profile.activeRestrictions')} addLabel={t('common.add')} onAdd={() => setEditing('new')} />
-              <p className="profile-note">{t('profile.injuriesNote')}</p>
-              {activeRestrictions.length === 0 ? (
-                <EmptyState icon={<ShieldAlert />} text={t('profile.noRestrictions')} actionLabel={t('profile.addRestriction')} onAction={() => setEditing('new')} />
-              ) : (
-                <div className="profile-rows">
-                  {activeRestrictions.map((r) => (
+          <div className="profile-section">
+            <SectionHeader label={t('profile.activeRestrictions')} addLabel={t('common.add')} onAdd={() => setEditing('new')} />
+            <p className="profile-note">{t('profile.injuriesNote')}</p>
+            {activeRestrictions.length === 0 ? (
+              <EmptyState icon={<ShieldAlert />} text={t('profile.noRestrictions')} actionLabel={t('profile.addRestriction')} onAction={() => setEditing('new')} />
+            ) : (
+              <div className="profile-rows">
+                {activeRestrictions.map((r) => (
+                  <ListRow
+                    key={r.id}
+                    title={r.label}
+                    tag={t(`profile.severity.${r.severity}`)}
+                    meta={r.restrictedPatterns.length > 0 ? r.restrictedPatterns.map((p) => t(`library.pattern.${p}`, { defaultValue: p })).join(' · ') : undefined}
+                    onClick={() => setEditing(r)}
+                    actions={
+                      <MoreMenu
+                        label={t('profile.restrictionActions', { name: r.label })}
+                        items={[
+                          { label: t('profile.resolve'), onSelect: () => resolveRestriction(r.id) },
+                          { label: t('injury.deleteRestrictionDots'), danger: true, onSelect: () => void askDelete(r.id, r.label) },
+                        ]}
+                      />
+                    }
+                  />
+                ))}
+              </div>
+            )}
+            {resolvedRestrictions.length > 0 && (
+              <>
+                <SectionHeader label={t('profile.resolved')} />
+                <div className="profile-rows profile-rows--resolved">
+                  {resolvedRestrictions.map((r) => (
                     <ListRow
                       key={r.id}
                       title={r.label}
-                      tag={t(`profile.severity.${r.severity}`)}
-                      meta={r.restrictedPatterns.length > 0 ? r.restrictedPatterns.map((p) => t(`library.pattern.${p}`, { defaultValue: p })).join(' · ') : undefined}
-                      onClick={() => setEditing(r)}
-                      actions={
-                        <MoreMenu
-                          label={t('profile.restrictionActions', { name: r.label })}
-                          items={[
-                            { label: t('profile.resolve'), onSelect: () => resolveRestriction(r.id) },
-                            { label: t('injury.deleteRestrictionDots'), danger: true, onSelect: () => void askDelete(r.id, r.label) },
-                          ]}
-                        />
-                      }
+                      actions={<RowActions label={t('profile.restrictionActions', { name: r.label })} onDelete={() => void askDelete(r.id, r.label)} deleteLabel={t('injury.deleteRestrictionDots')} />}
                     />
                   ))}
                 </div>
-              )}
-              {resolvedRestrictions.length > 0 && (
-                <>
-                  <SectionHeader label={t('profile.resolved')} />
-                  <div className="profile-rows profile-rows--resolved">
-                    {resolvedRestrictions.map((r) => (
-                      <ListRow
-                        key={r.id}
-                        title={r.label}
-                        actions={<RowActions label={t('profile.restrictionActions', { name: r.label })} onDelete={() => void askDelete(r.id, r.label)} deleteLabel={t('injury.deleteRestrictionDots')} />}
-                      />
-                    ))}
-                  </div>
-                </>
-              )}
-              {editing && <InjuryForm editing={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}
-            </div>
-          ) : (
-            <ExerciseLibrary />
-          )}
+              </>
+            )}
+            {editing && <InjuryForm editing={editing === 'new' ? undefined : editing} onClose={() => setEditing(null)} />}
+          </div>
         </div>
       </>
     );

@@ -338,17 +338,7 @@
     "noExercises": "Tidak ada"
   },
   "exlib": {
-    "builtin": "Bawaan",
-    "custom": "Kustom",
-    "searchPlaceholder": "Cari gerakan atau otot…",
-    "filters": "Filter",
-    "reset": "Atur ulang",
-    "removeFromLibrary": "Hapus dari pustaka",
-    "addToLibrary": "Tambahkan ke pustaka",
-    "newExercise": "Gerakan baru",
-    "exerciseNamePlaceholder": "Nama gerakan",
-    "noCustomYet": "Belum ada gerakan kustom. Buat satu di atas.",
-    "noCustomFilter": "Tidak ada gerakan kustom yang cocok dengan filtermu."
+    "searchPlaceholder": "Cari gerakan atau otot…"
   },
   "body": {
     "savePhotoCopy": "Simpan salinan foto dari {{date}}",

@@ -585,17 +585,7 @@
     "restrictionActions": "{{name}} 的操作"
   },
   "exlib": {
-    "builtin": "内置",
-    "custom": "自定义",
-    "searchPlaceholder": "搜索动作或肌肉…",
-    "filters": "筛选",
-    "reset": "重置",
-    "removeFromLibrary": "从动作库移除",
-    "addToLibrary": "添加到动作库",
-    "newExercise": "新动作",
-    "exerciseNamePlaceholder": "动作名称",
-    "noCustomYet": "还没有自定义动作。在上方创建一个。",
-    "noCustomFilter": "没有符合筛选条件的自定义动作。"
+    "searchPlaceholder": "搜索动作或肌肉…"
   },
   "injury": {
     "newRestriction": "新限制",

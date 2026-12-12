@@ -137,7 +137,7 @@ export function SettingsView({ onExport, onDeleteAccount, deleting, dataMsg }: S
           </div>
           <h3 className="set-sub">{t('settings.bodyAndExercises')}</h3>
           <NavRow label={t('settings.injuryRestrictions')} value={t('settings.activeCount', { count: activeInjuries })} onClick={() => navigate('/profile?view=injuries')} />
-          <NavRow label={t('settings.myExercises')} value={t('settings.inLibrary', { count: exerciseCount })} onClick={() => navigate('/profile?view=exercises')} />
+          <NavRow label={t('settings.myExercises')} value={t('settings.inLibrary', { count: exerciseCount })} onClick={() => navigate('/library')} />
         </Group>
 
         <Group label={t('settings.theme')}>
