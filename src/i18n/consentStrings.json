@@ -9,7 +9,7 @@
     "yes": "Yes",
     "no": "No",
     "done": "Done",
-    "later": "You can change these in Profile → Settings."
+    "later": "You can change these in Settings."
   },
   "fi": {
     "eyebrow": "Sinun valintasi",
@@ -21,7 +21,7 @@
     "yes": "Kyllä",
     "no": "Ei",
     "done": "Valmis",
-    "later": "Voit muuttaa näitä kohdassa Profiili → Asetukset."
+    "later": "Voit muuttaa näitä Asetuksissa."
   },
   "fr": {
     "eyebrow": "Votre choix",
@@ -33,7 +33,7 @@
     "yes": "Oui",
     "no": "Non",
     "done": "Terminé",
-    "later": "Vous pouvez modifier cela dans Profil → Réglages."
+    "later": "Vous pouvez modifier cela dans Réglages."
   },
   "de": {
     "eyebrow": "Deine Wahl",
@@ -45,7 +45,7 @@
     "yes": "Ja",
     "no": "Nein",
     "done": "Fertig",
-    "later": "Du kannst das unter Profil → Einstellungen ändern."
+    "later": "Du kannst das in den Einstellungen ändern."
   },
   "es": {
     "eyebrow": "Tú eliges",
@@ -57,7 +57,7 @@
     "yes": "Sí",
     "no": "No",
     "done": "Listo",
-    "later": "Puedes cambiarlo en Perfil → Ajustes."
+    "later": "Puedes cambiarlo en Ajustes."
   },
   "zh": {
     "eyebrow": "由你决定",
@@ -69,7 +69,7 @@
     "yes": "是",
     "no": "否",
     "done": "完成",
-    "later": "你可以在 个人资料 → 设置 中更改。"
+    "later": "你可以在“设置”中更改。"
   },
   "hi": {
     "eyebrow": "आपकी पसंद",
@@ -81,7 +81,7 @@
     "yes": "हाँ",
     "no": "नहीं",
     "done": "हो गया",
-    "later": "आप इन्हें प्रोफ़ाइल → सेटिंग्स में बदल सकते हैं।"
+    "later": "आप इन्हें सेटिंग्स में बदल सकते हैं।"
   },
   "pt": {
     "eyebrow": "Você escolhe",
@@ -93,7 +93,7 @@
     "yes": "Sim",
     "no": "Não",
     "done": "Concluído",
-    "later": "Você pode mudar isso em Perfil → Configurações."
+    "later": "Você pode mudar isso em Configurações."
   },
   "id": {
     "eyebrow": "Pilihan Anda",
@@ -105,7 +105,7 @@
     "yes": "Ya",
     "no": "Tidak",
     "done": "Selesai",
-    "later": "Anda dapat mengubahnya di Profil → Pengaturan."
+    "later": "Anda dapat mengubahnya di Pengaturan."
   },
   "ar": {
     "eyebrow": "اختيارك",
@@ -117,6 +117,6 @@
     "yes": "نعم",
     "no": "لا",
     "done": "تم",
-    "later": "يمكنك تغيير ذلك في الملف الشخصي ← الإعدادات."
+    "later": "يمكنك تغيير ذلك في الإعدادات."
   }
 }

@@ -73,7 +73,7 @@
     "haveAccount": "Já tem conta?",
     "back": "Voltar",
     "guest": "Continuar como convidado",
-    "guestNote": "Somente local — os treinos ficam neste aparelho. Você pode entrar depois em Perfil → Configurações.",
+    "guestNote": "Somente local — os treinos ficam neste aparelho. Você pode entrar depois em Configurações: toque no seu avatar no topo.",
     "guestHeldTitle": "Continuar como convidado?",
     "guestHeldEmail": "Este dispositivo tem dados locais da conta {{email}}.",
     "guestHeldAccount": "Este dispositivo tem dados locais da conta que estava conectada.",
