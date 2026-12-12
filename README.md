@@ -72,6 +72,29 @@ npx capacitor-assets generate --android
 
 ---
 
+## Official distribution and third-party builds
+
+LimeLog is developed and maintained by Limecore Studio.
+
+The official releases are distributed through the following channels:
+
+- **Android:** [F-Droid](https://f-droid.org/packages/com.limecore.workouttracker/)
+- **Android:** [GitHub Releases](https://github.com/Limecore-Studio/limelog/releases)
+
+The software may be redistributed, modified and independently built under the applicable licence terms for each component.
+
+However, permission to redistribute the software does not establish an official relationship with Limecore Studio.
+
+Any version distributed outside the official channels listed above is an independent third-party redistribution unless explicitly announced or linked by the project.
+
+Third-party redistributions are not operated, verified, maintained or endorsed by Limecore Studio. They may differ from official releases, contain modifications, use different signing keys or be outdated.
+
+Limecore Studio has no control over third-party distribution websites, their advertising, redirects, download processes, update mechanisms or privacy practices.
+
+Third parties must not misrepresent independent builds as official releases or imply affiliation, sponsorship or endorsement by Limecore Studio.
+
+For authenticity and security, users should obtain official releases through the links provided above.
+
 ## Architecture
 
 ```
