@@ -2,13 +2,18 @@
 // why it replaces window.confirm()). Loaded on first open, v1.24 polish (B4):
 // centred card, focus starts on Cancel, Esc cancels, Tab stays on the two
 // buttons; the provider returns focus to the trigger.
+import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
+import { onBack } from '@/lib/backStack';
 import type { ConfirmOptions } from './confirmContext';
 import { haptic } from '@/lib/haptic';
 import './ConfirmDialog.css';
 
 export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions; settle: (v: boolean) => void }) {
   const { t } = useTranslation();
+  // limelog#239: Android Back cancels, as Esc does. Mounted per dialog, so
+  // each confirm sits above whatever opened it on the back stack.
+  useEffect(() => onBack(() => settle(false)), [settle]);
   return (
     <div
       className="cfd-backdrop"

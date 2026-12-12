@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useOverlayOpen } from './useOverlayOpen';
+import { onBack } from '@/lib/backStack';
 import './kit.css';
 
 interface SheetProps {
@@ -57,7 +58,10 @@ export function Sheet({ open, title, onClose, children, actions, variant = 'auto
       else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
     };
     document.addEventListener('keydown', onKey);
+    // limelog#239: Android Back closes the sheet, as Esc does.
+    const offBack = onBack(() => closeRef.current());
     return () => {
+      offBack();
       document.removeEventListener('keydown', onKey);
       back?.focus?.();
     };

@@ -13,6 +13,7 @@ import { Trash2, X } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { useConfirm } from '@/components/confirmContext';
 import { useOverlayOpen } from './useOverlayOpen';
+import { onBack } from '@/lib/backStack';
 import './kit.css';
 
 interface FormSheetProps {
@@ -73,7 +74,11 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
       }
     };
     document.addEventListener('keydown', onKey);
+    // limelog#239: Android Back closes the form as Esc does, so a dirty one
+    // asks "Discard changes?" first.
+    const offBack = onBack(() => void tryCloseRef.current());
     return () => {
+      offBack();
       document.removeEventListener('keydown', onKey);
       back?.focus?.();
     };
