@@ -106,7 +106,7 @@
     "haveAccount": "Vous avez un compte ?",
     "back": "Retour",
     "guest": "Continuer en invité",
-    "guestNote": "Local uniquement — vos séances restent sur cet appareil. Vous pourrez vous connecter plus tard depuis Profil → Réglages.",
+    "guestNote": "Local uniquement — vos séances restent sur cet appareil. Vous pourrez vous connecter plus tard dans Réglages : touchez votre avatar en haut.",
     "guestHeldTitle": "Continuer en invité ?",
     "guestHeldEmail": "Cet appareil contient des données locales du compte {{email}}.",
     "guestHeldAccount": "Cet appareil contient des données locales du compte qui était connecté.",

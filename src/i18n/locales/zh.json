@@ -106,7 +106,7 @@
     "haveAccount": "已有账户？",
     "back": "返回",
     "guest": "以访客身份继续",
-    "guestNote": "仅本地存储——训练记录保留在本设备。你可以稍后在“个人资料 → 设置”中登录。",
+    "guestNote": "仅本地存储——训练记录保留在本设备。你可以稍后在“设置”中登录：点按顶部的头像。",
     "guestHeldTitle": "以访客身份继续？",
     "guestHeldEmail": "此设备上有账户 {{email}} 的本地数据。",
     "guestHeldAccount": "此设备上有之前登录的账户的本地数据。",
