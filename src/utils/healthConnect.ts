@@ -36,6 +36,13 @@ interface AggregateData {
   unit?: string;
 }
 
+/** A Steps record as the plugin returns it (RecordConverter.kt). */
+interface StepsRecordJson {
+  startTime: string;
+  count: number;
+  metadata?: { dataOrigin?: string };
+}
+
 interface HealthConnectModule {
   HealthConnect: {
     checkAvailability: () => Promise<{
@@ -46,6 +53,13 @@ interface HealthConnectModule {
       write: RecordType[];
     }) => Promise<PermissionsResponse>;
     getGrantedPermissions: () => Promise<PermissionsResponse>;
+    readRecords: (opts: {
+      start: string;
+      end: string;
+      type: 'Steps';
+      pageSize?: number;
+      pageToken?: string;
+    }) => Promise<{ records: StepsRecordJson[]; nextPageToken?: string }>;
     aggregateRecords: (opts: {
       start: string;
       end: string;
@@ -155,9 +169,62 @@ async function aggregateToday(type: AggregateRecordType): Promise<number | null>
   }
 }
 
+// limelog#247: steps are read as records, not COUNT_TOTAL. On the S24,
+// Health Connect records its own phone-sensor count AND Samsung Health writes
+// its full count, and the aggregate adds them (about 13k shown for 7.5k).
+// Per local day: Samsung Health's total if it has steps, else the single
+// largest source. Sources are never added together.
+const SAMSUNG_HEALTH = 'com.sec.android.app.shealth';
+
+/** Steps per local day, one source per day. `dayStarts` are local midnights,
+ *  ascending; a record counts on the day its start falls in. */
+export function stepsPerDay(records: StepsRecordJson[], dayStarts: Date[], end: Date): number[] {
+  const perDay = dayStarts.map(() => new Map<string, number>());
+  for (const r of records) {
+    const t = new Date(r.startTime).getTime();
+    if (!(t < end.getTime())) continue;
+    let i = -1;
+    for (let d = dayStarts.length - 1; d >= 0; d--) {
+      if (t >= dayStarts[d].getTime()) { i = d; break; }
+    }
+    if (i < 0) continue;
+    const origin = r.metadata?.dataOrigin ?? '';
+    perDay[i].set(origin, (perDay[i].get(origin) ?? 0) + (r.count || 0));
+  }
+  return perDay.map((bySource) => {
+    const samsung = bySource.get(SAMSUNG_HEALTH) ?? 0;
+    return Math.round(samsung > 0 ? samsung : Math.max(0, ...bySource.values()));
+  });
+}
+
+/** Every Steps record in [start, end), following page tokens. */
+async function readSteps(mod: HealthConnectModule, start: Date, end: Date): Promise<StepsRecordJson[]> {
+  const out: StepsRecordJson[] = [];
+  let pageToken: string | undefined;
+  do {
+    const page = await mod.HealthConnect.readRecords({
+      start: start.toISOString(),
+      end: end.toISOString(),
+      type: 'Steps',
+      pageSize: 1000,
+      ...(pageToken ? { pageToken } : {}),
+    });
+    out.push(...(page.records ?? []));
+    pageToken = page.nextPageToken || undefined;
+  } while (pageToken);
+  return out;
+}
+
 export async function readTodaySteps(): Promise<number | null> {
-  const total = await aggregateToday('Steps');
-  return total == null ? null : Math.round(total);
+  const mod = await loadPlugin();
+  if (!mod) return null;
+  try {
+    const start = startOfDay(new Date());
+    const end = new Date();
+    return stepsPerDay(await readSteps(mod, start, end), [start], end)[0];
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -189,21 +256,15 @@ export async function readWeeklySteps(): Promise<number[] | null> {
     const day = today.getDay() === 0 ? 7 : today.getDay();
     const monday = new Date(today);
     monday.setDate(today.getDate() - (day - 1));
+    // Local midnights, so a DST change in the week keeps each day whole.
+    const days = Array.from({ length: 7 }, (_, i) => {
+      const d = new Date(monday);
+      d.setDate(monday.getDate() + i);
+      return d;
+    });
     const sunday = new Date(monday);
     sunday.setDate(monday.getDate() + 7);
-    const result = await mod.HealthConnect.aggregateRecords({
-      start: monday.toISOString(),
-      end: sunday.toISOString(),
-      type: 'Steps',
-      groupBy: 'day',
-    });
-    const buckets: number[] = [0, 0, 0, 0, 0, 0, 0];
-    for (const a of result.aggregates ?? []) {
-      const d = startOfDay(new Date(a.startTime));
-      const idx = Math.floor((d.getTime() - monday.getTime()) / 86_400_000);
-      if (idx >= 0 && idx < 7) buckets[idx] = Math.round(a.value || 0);
-    }
-    return buckets;
+    return stepsPerDay(await readSteps(mod, monday, sunday), days, sunday);
   } catch {
     return null;
   }
