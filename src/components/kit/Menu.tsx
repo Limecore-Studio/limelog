@@ -3,6 +3,7 @@
 import { useEffect, useId, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
 import { MoreVertical } from 'lucide-react';
 import type { MenuItem } from './types';
+import { onBack } from '@/lib/backStack';
 import './kit.css';
 
 interface MenuProps {
@@ -29,7 +30,15 @@ export function Menu({ anchorRef, items, onClose, width, id }: MenuProps) {
       if (!list.current?.contains(n) && !anchorRef.current?.contains(n)) closeRef.current();
     };
     document.addEventListener('pointerdown', away);
-    return () => document.removeEventListener('pointerdown', away);
+    // limelog#239: Android Back closes the menu, as Esc does.
+    const offBack = onBack(() => {
+      closeRef.current();
+      anchorRef.current?.focus();
+    });
+    return () => {
+      offBack();
+      document.removeEventListener('pointerdown', away);
+    };
   }, [anchorRef]);
 
   const close = () => {
