@@ -317,6 +317,9 @@ export function TodayPage() {
           icon={<CheckCircle2 size={36} />}
           title={t('today.restTitle')}
           description={t('today.restBody')}
+          // limelog#232: a rest day (or a program with no sessions yet) still
+          // offers a lift. It is a one-off: the week stays as it is.
+          action={<Button variant="ghost" onClick={startEmpty}>{t('today.emptyWorkout')}</Button>}
         />
       ) : (
         todaySessions.map((session) => {

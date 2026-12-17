@@ -254,7 +254,11 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
   releaseEmptyStart: (sessionId, hasWorkouts) => {
     const prog = get().programs.find((p) => p.sessions.some((s) => s.id === sessionId));
     const session = prog?.sessions.find((s) => s.id === sessionId);
-    if (!prog || !session?.fromEmptyStart || session.exercises.length > 0) return;
+    // An exercise added keeps the session: as planned for an old (scheduled)
+    // empty start, and for a one-off whose workout is still kept (finished,
+    // or another workout names it). A one-off left with no workout goes
+    // (limelog#232).
+    if (!prog || !session?.fromEmptyStart || (session.exercises.length > 0 && (!session.oneOff || hasWorkouts))) return;
     get().deleteSession(sessionId, hasWorkouts);
     const left = get().programs.find((p) => p.id === prog.id);
     if (left?.fromEmptyStart && left.sessions.length === 0) get().deleteProgram(left.id);
