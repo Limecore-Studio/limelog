@@ -6,12 +6,14 @@ import pw from './passwordStrings.json';
 import consent from './consentStrings.json';
 import health from './healthStrings.json';
 import ai from './aiStrings.json';
+import setx from './settingsStrings.json';
 
 // limecore#73 — the auth.pw* strings load on demand (i18n/passwordStrings.ts).
 // v1.21.1 (limecore#87) — and the consent.* strings (i18n/consentStrings.ts).
 // v1.22 (limecore#122) — and the ai.* strings (i18n/aiStrings.ts).
 // v1.22 (limecore#91) — and the healthConsent.* strings (i18n/healthStrings.ts).
-const en = { ...enBase, auth: { ...enBase.auth, ...pw.en }, consent: consent.en, ai: ai.en, healthConsent: health.en };
+// limelog#250 — and the setx.* strings (i18n/settingsStrings.ts).
+const en = { ...enBase, auth: { ...enBase.auth, ...pw.en }, consent: consent.en, ai: ai.en, healthConsent: health.en, setx: setx.en };
 
 // v1.17 (limecore#12) — every literal key passed to `t()` must exist in
 // en.json. A missing key has no fallback: i18next prints the key itself, in

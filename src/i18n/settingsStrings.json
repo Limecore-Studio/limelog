@@ -1,0 +1,82 @@
+{
+  "en": {
+    "guest": "Not signed in · this device only",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "AI debrief on",
+    "aiOff": "AI debrief off",
+    "dataSummary": "Export or delete",
+    "supportSummary": "Feedback, Ko-fi, Discord"
+  },
+  "fi": {
+    "guest": "Ei kirjautunut · vain tällä laitteella",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "AI-yhteenveto päällä",
+    "aiOff": "AI-yhteenveto pois",
+    "dataSummary": "Vie tai poista",
+    "supportSummary": "Palaute, Ko-fi, Discord"
+  },
+  "fr": {
+    "guest": "Non connecté · cet appareil uniquement",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "Bilan IA activé",
+    "aiOff": "Bilan IA désactivé",
+    "dataSummary": "Exporter ou supprimer",
+    "supportSummary": "Commentaires, Ko-fi, Discord"
+  },
+  "de": {
+    "guest": "Nicht angemeldet · nur dieses Gerät",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "KI-Auswertung an",
+    "aiOff": "KI-Auswertung aus",
+    "dataSummary": "Exportieren oder löschen",
+    "supportSummary": "Feedback, Ko-fi, Discord"
+  },
+  "es": {
+    "guest": "Sin sesión · solo este dispositivo",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "Resumen con IA activado",
+    "aiOff": "Resumen con IA desactivado",
+    "dataSummary": "Exportar o eliminar",
+    "supportSummary": "Comentarios, Ko-fi, Discord"
+  },
+  "zh": {
+    "guest": "未登录 · 仅此设备",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "AI 复盘已开启",
+    "aiOff": "AI 复盘已关闭",
+    "dataSummary": "导出或删除",
+    "supportSummary": "反馈、Ko-fi、Discord"
+  },
+  "hi": {
+    "guest": "साइन इन नहीं · केवल यह डिवाइस",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "AI समीक्षा चालू",
+    "aiOff": "AI समीक्षा बंद",
+    "dataSummary": "निर्यात करें या हटाएँ",
+    "supportSummary": "प्रतिक्रिया, Ko-fi, Discord"
+  },
+  "pt": {
+    "guest": "Sem sessão · só neste dispositivo",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "Resumo com IA ligado",
+    "aiOff": "Resumo com IA desligado",
+    "dataSummary": "Exportar ou excluir",
+    "supportSummary": "Comentários, Ko-fi, Discord"
+  },
+  "id": {
+    "guest": "Belum masuk · hanya perangkat ini",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "Ringkasan AI aktif",
+    "aiOff": "Ringkasan AI nonaktif",
+    "dataSummary": "Ekspor atau hapus",
+    "supportSummary": "Masukan, Ko-fi, Discord"
+  },
+  "ar": {
+    "guest": "لم تسجّل الدخول · هذا الجهاز فقط",
+    "pair": "{{a}} · {{b}}",
+    "aiOn": "ملخص الذكاء الاصطناعي مفعّل",
+    "aiOff": "ملخص الذكاء الاصطناعي متوقف",
+    "dataSummary": "تصدير أو حذف",
+    "supportSummary": "الملاحظات، Ko-fi، Discord"
+  }
+}

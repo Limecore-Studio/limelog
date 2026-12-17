@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Navigate, useSearchParams } from 'react-router-dom';
+import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { useUserStore } from '@/store/userStore';
 import { InjuryForm } from '@/components/InjuryForm';
 import { ShieldAlert } from 'lucide-react';
@@ -14,9 +14,16 @@ import { supabase, isNexusConfigured } from '@/lib/supabase';
 import './ProfilePage.css';
 import { PageHeader } from '@/components/kit/PageHeader';
 import { SettingsView } from './SettingsView';
+import { useSubpageBack } from './settings/useSubpageBack';
 import { EmptyState, ListRow, SectionHeader } from '@/components/kit/Rows';
 import { MoreMenu, RowActions } from '@/components/kit/Menu';
 import type { InjuryRestriction } from '@/types/user';
+
+/** limelog#250: Back and Esc on Injuries go to Settings → Training. */
+function SubpageBack({ onBack }: { onBack: () => void }) {
+  useSubpageBack(onBack);
+  return null;
+}
 
 export function ProfilePage() {
   const { profile, resolveRestriction, removeRestriction } = useUserStore();
@@ -24,6 +31,13 @@ export function ProfilePage() {
   const confirm = useConfirm();
   const [params, setParams] = useSearchParams();
   const view = params.get('view');
+  const navigate = useNavigate();
+  const location = useLocation();
+  // Opened from Training: a history step back. Opened cold: Training.
+  const injuriesBack = () => {
+    if ((location.state as { fromList?: boolean } | null)?.fromList) navigate(-1);
+    else setParams({ view: 'training' }, { replace: true });
+  };
   const [editing, setEditing] = useState<InjuryRestriction | 'new' | null>(null);
   const askDelete = async (id: string, name: string) => {
     if (await confirm({ title: t('injury.deleteTitle'), message: t('injury.deleteBody', { name }), confirmLabel: t('injury.deleteRestriction') })) removeRestriction(id);
@@ -116,9 +130,10 @@ export function ProfilePage() {
   if (view === 'injuries') {
     return (
       <>
+        <SubpageBack onBack={injuriesBack} />
         <PageHeader
           title={t('settings.injuryRestrictions')}
-          back={{ label: t('common.back'), onClick: () => setParams({}, { replace: false }) }}
+          back={{ label: t('common.back'), onClick: injuriesBack }}
           end={null}
         />
         <div className="profile-page">
