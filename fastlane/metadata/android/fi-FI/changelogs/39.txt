@@ -1,0 +1,3 @@
+Asetukset ryhmissä, oikeat askeleet.
+
+Asetukset on nyt luettelo ryhmistä omine sivuineen, ja Kirjasto on ainoa paikka liikkeille. Askeleet ja kalorit tulevat yhdestä lähteestä päivässä, joten Samsung Healthia ja puhelimen laskuria ei lasketa yhteen. Treeni suunnittelemattomana päivänä jää kertaluonteiseksi, ja sen voi lisätä ohjelmaan. Takaisin-painike sulkee ensin päällimmäisen ikkunan ja kysyy ennen muutosten hylkäämistä.
