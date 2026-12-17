@@ -1,0 +1,3 @@
+Configurações em grupos, passos reais.
+
+As configurações agora são uma lista de grupos, cada um com sua página, e a Biblioteca é o único lugar para exercícios. Passos e calorias vêm de uma única fonte por dia: o Samsung Health e o contador do celular não são mais somados. Um treino em um dia sem plano fica avulso, com a opção de adicioná-lo ao programa. O botão Voltar fecha primeiro a janela de cima e pergunta antes de descartar.
