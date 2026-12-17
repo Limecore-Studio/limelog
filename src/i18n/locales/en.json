@@ -106,7 +106,7 @@
     "haveAccount": "Have an account?",
     "back": "Back",
     "guest": "Continue as guest",
-    "guestNote": "Local only — workouts stay on this device. You can sign in later from Profile → Settings.",
+    "guestNote": "Local only — workouts stay on this device. You can sign in later in Settings: tap your avatar at the top.",
     "guestHeldTitle": "Continue as guest?",
     "guestHeldEmail": "This device has local data tied to {{email}}.",
     "guestHeldAccount": "This device has local data tied to the account that was signed in.",

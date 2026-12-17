@@ -73,7 +73,7 @@
     "haveAccount": "Sudah punya akun?",
     "back": "Kembali",
     "guest": "Lanjutkan sebagai tamu",
-    "guestNote": "Hanya lokal — latihan tetap di perangkat ini. Kamu bisa masuk nanti lewat Profil → Pengaturan.",
+    "guestNote": "Hanya lokal — latihan tetap di perangkat ini. Kamu bisa masuk nanti di Pengaturan: ketuk avatarmu di bagian atas.",
     "guestHeldTitle": "Lanjutkan sebagai tamu?",
     "guestHeldEmail": "Perangkat ini menyimpan data lokal milik akun {{email}}.",
     "guestHeldAccount": "Perangkat ini menyimpan data lokal milik akun yang sebelumnya masuk.",

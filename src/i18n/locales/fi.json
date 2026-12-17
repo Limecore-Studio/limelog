@@ -106,7 +106,7 @@
     "haveAccount": "Onko sinulla tili?",
     "back": "Takaisin",
     "guest": "Jatka vieraana",
-    "guestNote": "Vain paikallinen — treenit pysyvät tällä laitteella. Voit kirjautua myöhemmin kohdasta Profiili → Asetukset.",
+    "guestNote": "Vain paikallinen — treenit pysyvät tällä laitteella. Voit kirjautua myöhemmin Asetuksissa: napauta profiilikuvaasi ylhäällä.",
     "guestHeldTitle": "Jatketaanko vieraana?",
     "guestHeldEmail": "Tällä laitteella on tilin {{email}} tietoja.",
     "guestHeldAccount": "Tällä laitteella on aiemmin sisään kirjautuneen tilin tietoja.",
