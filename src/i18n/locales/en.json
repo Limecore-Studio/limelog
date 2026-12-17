@@ -215,7 +215,11 @@
     "jumpEntries_other": "{{count}} entries",
     "setsCount_one": "{{count}} set",
     "setsCount_other": "{{count}} sets",
-    "ormPoint": "{{weight}} {{unit}} estimated (from {{setWeight}} {{unit}} × {{reps}})"
+    "ormPoint": "{{weight}} {{unit}} estimated (from {{setWeight}} {{unit}} × {{reps}})",
+    "needTwoWith_one": "Log at least 2 sessions with {{name}} to see a trend. You have {{count}}.",
+    "needTwoWith_other": "Log at least 2 sessions with {{name}} to see a trend. You have {{count}}.",
+    "goToToday": "Go to Today",
+    "exercise": "Exercise"
   },
   "today": {
     "emptyWorkout": "Start an empty workout",
@@ -398,9 +402,23 @@
       "outOfRange": "Height must be between {{min}} and {{max}}.",
       "chart": "Height over time",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "From your latest weight and the height measured on or before that day."
+      "bmiNote": "From your latest weight and the height measured on or before that day.",
+      "currentLine": "{{height}} · measured {{date}}"
     },
-    "daysShort": "{{days}} d"
+    "daysShort": "{{days}} d",
+    "log": "Log",
+    "usually": "Usually {{range}}",
+    "optional": "Optional",
+    "optionalRange": "Optional · {{range}}",
+    "entryEmpty": "Fill in at least one value.",
+    "fieldsToTrack": "Fields to track",
+    "fieldsToTrackHelp": "Choose which measurements this form asks for.",
+    "photoField": "Progress photo",
+    "photoFieldHelp": "Saved for {{date}}, on this device only.",
+    "photoFieldReplace": "Saved for {{date}}. Taking or choosing another replaces it.",
+    "photoTake": "Take photo",
+    "photoPick": "Choose from gallery",
+    "photoRemove": "Remove photo"
   },
   "program": {
     "defaultPhaseName": "Base",
@@ -453,7 +471,14 @@
     },
     "deactivate": "Deactivate",
     "deletePhaseConfirm": "Delete the phase “{{name}}” and its sessions? Finished workouts stay in Progress.",
-    "deleteSessionConfirm": "Delete the session “{{name}}”? Finished workouts stay in Progress."
+    "deleteSessionConfirm": "Delete the session “{{name}}”? Finished workouts stay in Progress.",
+    "deletePhaseTitle": "Delete phase?",
+    "deletePhase": "Delete phase",
+    "deletePhaseDots": "Delete phase…",
+    "renamePhase": "Rename phase",
+    "phaseName": "Phase name",
+    "phaseNameRequired": "Name the phase",
+    "phaseActions": "Actions for {{name}}"
   },
   "library": {
     "deleteConfirm": "Remove “{{name}}” from your library?",

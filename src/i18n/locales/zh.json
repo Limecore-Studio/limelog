@@ -211,7 +211,10 @@
     "bwRatio": "{{ratio}}× 体重",
     "jumpEntries_other": "{{count}} 条记录",
     "setsCount_other": "{{count}} 组",
-    "ormPoint": "估算 {{weight}} {{unit}}（基于 {{setWeight}} {{unit}} × {{reps}}）"
+    "ormPoint": "估算 {{weight}} {{unit}}（基于 {{setWeight}} {{unit}} × {{reps}}）",
+    "needTwoWith_other": "至少记录 2 次包含 {{name}} 的训练才能看到趋势。你目前有 {{count}} 次。",
+    "goToToday": "前往今日",
+    "exercise": "动作"
   },
   "today": {
     "emptyWorkout": "开始空白训练",
@@ -392,9 +395,23 @@
       "outOfRange": "身高必须在 {{min}} 到 {{max}} 之间。",
       "chart": "身高变化",
       "bmi": "BMI {{bmi}}",
-      "bmiNote": "根据你最近的体重和当天或之前测量的身高计算。"
+      "bmiNote": "根据你最近的体重和当天或之前测量的身高计算。",
+      "currentLine": "{{height}} · 测量于 {{date}}"
     },
-    "daysShort": "{{days}} 天"
+    "daysShort": "{{days}} 天",
+    "log": "记录",
+    "usually": "通常为 {{range}}",
+    "optional": "选填",
+    "optionalRange": "选填 · {{range}}",
+    "entryEmpty": "请至少填写一项。",
+    "fieldsToTrack": "要记录的字段",
+    "fieldsToTrackHelp": "选择此表单要填写哪些测量项。",
+    "photoField": "进度照片",
+    "photoFieldHelp": "保存到 {{date}}，仅存于此设备。",
+    "photoFieldReplace": "已保存到 {{date}}。拍摄或选择新照片会替换它。",
+    "photoTake": "拍照",
+    "photoPick": "从相册选择",
+    "photoRemove": "删除照片"
   },
   "program": {
     "defaultPhaseName": "基础",
@@ -447,7 +464,14 @@
     },
     "deactivate": "停用",
     "deletePhaseConfirm": "删除阶段“{{name}}”及其训练？已完成的训练仍保留在“进度”中。",
-    "deleteSessionConfirm": "删除训练课“{{name}}”？已完成的训练仍保留在进度中。"
+    "deleteSessionConfirm": "删除训练课“{{name}}”？已完成的训练仍保留在进度中。",
+    "deletePhaseTitle": "删除阶段？",
+    "deletePhase": "删除阶段",
+    "deletePhaseDots": "删除阶段…",
+    "renamePhase": "重命名阶段",
+    "phaseName": "阶段名称",
+    "phaseNameRequired": "请为阶段命名",
+    "phaseActions": "{{name}} 的操作"
   },
   "library": {
     "deleteConfirm": "从你的动作库中移除“{{name}}”？",

@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import './LoadChart.css';
 import type { SessionLog } from '@/types/logging';
@@ -9,6 +9,8 @@ interface Props {
   exerciseId: string;
   sessionLogs: SessionLog[];
   unit: 'kg' | 'lb';
+  /** v1.24 polish (E5): what to show with fewer than 2 points; gets the count. */
+  empty?: (count: number) => ReactNode;
 }
 
 interface DataPoint {
@@ -16,7 +18,7 @@ interface DataPoint {
   label: string;
 }
 
-export function LoadChart({ exerciseId, sessionLogs, unit }: Props) {
+export function LoadChart({ exerciseId, sessionLogs, unit, empty }: Props) {
   const { t } = useTranslation();
   const data: DataPoint[] = useMemo(() => {
     return sessionLogs
@@ -34,6 +36,7 @@ export function LoadChart({ exerciseId, sessionLogs, unit }: Props) {
   }, [exerciseId, sessionLogs, unit]);
 
   if (data.length < 2) {
+    if (empty) return <>{empty(data.length)}</>;
     return (
       <div className="load-chart load-chart--empty">
         <p>{t('progress.needTwo')}</p>
