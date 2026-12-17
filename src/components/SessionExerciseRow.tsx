@@ -6,6 +6,7 @@ import { WeightInput } from '@/components/WeightInput';
 import type { Program, SessionExercise } from '@/types/program';
 import { Trash2 } from 'lucide-react';
 import './SessionExerciseRow.css';
+import { exerciseLabel } from '@/i18n/names';
 
 interface Props {
   sessionExercise: SessionExercise;
@@ -25,7 +26,7 @@ export function SessionExerciseRow({ sessionExercise: se, sessionId, program: _ 
     <div className="se-row">
       <div className="se-row__top">
         <button className="se-row__name-btn" onClick={() => setOpen((v) => !v)}>
-          <span className="se-row__name">{exercise?.name ?? t('log.unknownExercise')}</span>
+          <span className="se-row__name">{exercise ? exerciseLabel(exercise.name) : t('log.unknownExercise')}</span>
           <span className="se-row__targets">{se.targetSets}×{se.targetReps}{se.targetRpe ? ` @${t('log.colRpe')}${se.targetRpe}` : ''}</span>
         </button>
         <button className="se-row__del" onClick={() => removeSessionExercise(sessionId, se.id)} aria-label={t('common.delete')}>
@@ -41,7 +42,7 @@ export function SessionExerciseRow({ sessionExercise: se, sessionId, program: _ 
           >
             {/* v1.22 (limelog#122): archived ones only as the current pick. */}
             {exercises.filter((ex) => !ex.archived || ex.id === se.exerciseId).map((ex) => (
-              <option key={ex.id} value={ex.id}>{ex.name}</option>
+              <option key={ex.id} value={ex.id}>{exerciseLabel(ex.name)}</option>
             ))}
           </select>
 

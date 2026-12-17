@@ -27,6 +27,8 @@ import { prSetId } from '@/lib/prDetection';
 import './WorkoutPage.css';
 import { haptic } from '@/lib/haptic';
 import { loadActiveRest, saveActiveRest, clearActiveRest, type RestState } from '@/lib/activeRest';
+import { exerciseLabel, shownName } from '@/i18n/names';
+import { Switch } from '@/components/kit/Form';
 
 const DEFAULT_REST_SECONDS = 90;
 
@@ -53,8 +55,13 @@ function remainingSecs(rest: RestState | null, now: number): number {
   return rest ? Math.max(0, Math.ceil((rest.endsAt - now) / 1000)) : 0;
 }
 
+/** The weekday's name in the app's language. 2026-11-15 was a Sunday. */
+function weekdayName(day: number, lang: string): string {
+  return new Date(2026, 10, 15 + day).toLocaleDateString(lang, { weekday: 'long' });
+}
+
 export function WorkoutPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const confirm = useConfirm();
   const { logId = '' } = useParams();
   const navigate = useNavigate();
@@ -74,6 +81,8 @@ export function WorkoutPage() {
     [programs, log?.sessionTemplateId]
   );
 
+  // limelog#232: "Add to program (every <weekday>)" for a one-off workout.
+  const [addToProgram, setAddToProgram] = useState(false);
   const [rest, setRest] = useState<RestState | null>(null);
   // Bumped once a second while a rest is active, purely to re-render the
   // wall-clock-derived countdown. Not the source of truth — `rest.endsAt` is.
@@ -182,7 +191,7 @@ export function WorkoutPage() {
     : undefined;
   const idleRestSecs = currentExercise?.restSeconds ?? DEFAULT_REST_SECONDS;
   // v1.18.1 (LimeLog#77) — shown in the rest bar, so it is translated.
-  const idleRestLabel = currentExerciseObj?.name ?? t('workout.workout');
+  const idleRestLabel = currentExerciseObj ? exerciseLabel(currentExerciseObj.name) : t('workout.workout');
 
   function computeQualifying(): QualifyingExercise[] {
     if (!log || !session) return [];
@@ -216,6 +225,12 @@ export function WorkoutPage() {
   // stale workouts quietly in the background (#120).
   function finishWorkout() {
     finalizeSession(log!.id);
+    // limelog#232: opted in at the finish, the one-off becomes a session of
+    // the program on its weekday. Off by default.
+    if (addToProgram && session?.oneOff && session.exercises.length > 0) {
+      const id = session.id;
+      void import('@/lib/emptyWorkout').then((m) => m.scheduleOneOff(id));
+    }
     haptic.success();
   }
 
@@ -283,7 +298,7 @@ export function WorkoutPage() {
             <ChevronLeft size={20} />
           </button>
           <div className="workout-top__title">
-            <span className="workout-top__session">{session.name}</span>
+            <span className="workout-top__session">{shownName(session)}</span>
             <span className="workout-top__progress-text">
               {t('log.setsProgress', { done: completedCount, total: plannedCount })}
             </span>
@@ -364,7 +379,7 @@ export function WorkoutPage() {
             <ExerciseSection
               key={se.id}
               index={idx + 1}
-              exerciseName={exercise.name}
+              exerciseName={exerciseLabel(exercise.name)}
               exerciseId={exercise.id}
               equipment={exercise.equipment}
               lastSession={lastSession}
@@ -378,7 +393,7 @@ export function WorkoutPage() {
               // a wrong placeholder and plate bay for its substitute.
               targetWeight={programmed ? undefined : se.targetWeight}
               restSeconds={se.restSeconds}
-              swappedFrom={programmed?.name}
+              swappedFrom={programmed && exerciseLabel(programmed.name)}
               // Offered until the first set is done, then withdrawn: a finished
               // set is a lift that happened and a swap must not orphan it.
               onSwap={doneSets === 0 ? () => setSwapSeId(se.id) : undefined}
@@ -401,7 +416,7 @@ export function WorkoutPage() {
                 // every tick against the workout still in progress, so the first
                 // set of a session flagged a plateau the rest of it then broke.
                 // finalizeSession runs it once, on completed sets.
-                if (completed) startRest(restSecs ?? DEFAULT_REST_SECONDS, exercise.name);
+                if (completed) startRest(restSecs ?? DEFAULT_REST_SECONDS, exerciseLabel(exercise.name));
               }}
             />
           );
@@ -440,6 +455,15 @@ export function WorkoutPage() {
           {/* Opt-in only. FatigueRating above stays as the always-available
               way to record how the session went. */}
           {profile.aiEnabled && <DebriefSection logId={log.id} />}
+
+          {session?.oneOff && session.exercises.length > 0 && (
+            <Switch
+              label={t('log.addToProgram', { day: weekdayName(session.dayOfWeek, i18n.language) })}
+              helper={t('log.addToProgramHelp', { day: weekdayName(session.dayOfWeek, i18n.language) })}
+              checked={addToProgram}
+              onChange={setAddToProgram}
+            />
+          )}
 
           <button className="workout-finish-btn" onClick={handleFinish}>
             <Flag size={16} />

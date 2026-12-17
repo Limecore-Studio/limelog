@@ -6,6 +6,9 @@ import { ProgramEditor } from '@/components/ProgramEditor';
 import { PhaseList } from '@/components/PhaseList';
 import { Plus, Layers } from 'lucide-react';
 import './ProgramPage.css';
+import { shownName } from '@/i18n/names';
+import { shownDesc } from '@/i18n/nameSearch';
+import { PageHeader } from '@/components/kit/PageHeader';
 
 export function ProgramPage() {
   const { t } = useTranslation();
@@ -32,53 +35,36 @@ export function ProgramPage() {
 
   if (viewingProgram) {
     return (
+      <>
+      {/* v1.24 polish (E6): back in the header; Deactivate lives in ⋯. */}
+      <PageHeader
+        title={shownName(viewingProgram)}
+        back={{ label: t('program.back'), onClick: () => setViewingProgramId(null) }}
+        primary={viewingProgram.status !== 'active' ? { label: t('program.setActive'), onClick: () => setActiveProgram(viewingProgram.id) } : undefined}
+        more={viewingProgram.status === 'active' ? [{ label: t('program.deactivate'), onSelect: () => deactivateProgram(viewingProgram.id) }] : undefined}
+      />
       <div className="program-page">
-        <div className="program-page__header">
-          <button className="program-page__back" onClick={() => setViewingProgramId(null)}>
-            <span className="rtl-mirror" aria-hidden>←</span> {t('program.back')}
-          </button>
-          <div className="program-page__header-right">
-            {viewingProgram.status !== 'active' && (
-              <Button size="sm" variant="primary" onClick={() => setActiveProgram(viewingProgram.id)}>
-                {t('program.setActive')}
-              </Button>
-            )}
-            {viewingProgram.status === 'active' && (
-              <>
-                <Badge label={t('program.active')} variant="accent" size="md" />
-                {/* The badge used to be the whole story: once a program was
-                    active nothing could turn it off, so a user with a single
-                    program was stuck with it. */}
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  onClick={() => deactivateProgram(viewingProgram.id)}
-                >
-                  {t('program.deactivate')}
-                </Button>
-              </>
+        {(viewingProgram.status === 'active' || viewingProgram.description) && (
+          <div className="program-page__title-row">
+            {viewingProgram.status === 'active' && <Badge label={t('program.active')} variant="accent" size="md" />}
+            {viewingProgram.description && (
+              <p className="program-page__desc">{shownDesc(viewingProgram)}</p>
             )}
           </div>
-        </div>
-        <div className="program-page__title-row">
-          <h1 className="program-page__title">{viewingProgram.name}</h1>
-          {viewingProgram.description && (
-            <p className="program-page__desc">{viewingProgram.description}</p>
-          )}
-        </div>
+        )}
         <PhaseList program={viewingProgram} />
       </div>
+      </>
     );
   }
 
   return (
+    <>
+    <PageHeader
+      title={t('program.title')}
+      primary={{ label: t('program.new'), icon: <Plus size={18} aria-hidden="true" />, onClick: () => setShowNew(true) }}
+    />
     <div className="program-page">
-      <div className="program-page__header">
-        <h1 className="program-page__title">{t('program.title')}</h1>
-        <Button size="sm" variant="primary" onClick={() => setShowNew(true)}>
-          <Plus size={14} /> {t('program.new')}
-        </Button>
-      </div>
 
       {showNew && (
         <ProgramEditor onSave={handleCreate} onCancel={() => setShowNew(false)} />
@@ -96,17 +82,18 @@ export function ProgramPage() {
       {programs.map((p) => (
         <Card key={p.id} onClick={() => setViewingProgramId(p.id)} className="program-card">
           <div className="program-card__row">
-            <span className="program-card__name">{p.name}</span>
+            <span className="program-card__name">{shownName(p)}</span>
             {p.status === 'active'
               ? <Badge label={t('program.active')} variant="accent" />
               : <Badge label={t('program.archived')} variant="muted" />}
           </div>
-          {p.description && <p className="program-card__desc">{p.description}</p>}
+          {p.description && <p className="program-card__desc">{shownDesc(p)}</p>}
           <p className="program-card__meta">
-            {t('program.phases', { count: p.phases.length })} · {t('program.sessions', { count: p.sessions.length })}
+            {t('program.phases', { count: p.phases.length })} · {t('program.sessions', { count: p.sessions.filter((s) => !s.retired && !s.oneOff).length })}
           </p>
         </Card>
       ))}
     </div>
+    </>
   );
 }

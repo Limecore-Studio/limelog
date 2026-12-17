@@ -18,6 +18,7 @@ import {
   type AiError,
 } from '@/lib/aiProvider';
 import '@/i18n/aiStrings'; // ai.* (loaded on demand)
+import { Switch } from '@/components/kit/Form';
 
 /** The last four characters only. */
 function maskKey(key: string): string {
@@ -72,6 +73,14 @@ export function AiKeySettings() {
   const locked = !key;
   return (
     <>
+      {/* v1.24 polish (limelog#230): a switch, locked off until a key is saved. */}
+      <Switch
+        label={t('settings.aiDebrief')}
+        helper={locked ? t('ai.needKey') : aiEnabled ? t('settings.aiFeaturesOnSub') : t('settings.aiFeaturesOffSub')}
+        checked={aiEnabled}
+        disabled={locked && !aiEnabled}
+        onChange={setAiEnabled}
+      />
       <div className="settings-field settings-field--mt">
         <span className="settings-field__sublabel">{t('ai.keyLabel')}</span>
         {key ? (
@@ -125,25 +134,6 @@ export function AiKeySettings() {
         )}
       </div>
 
-      <div className="settings-field settings-field--mt">
-        <span className="settings-field__sublabel">
-          {aiEnabled ? t('settings.aiFeaturesOnSub') : t('settings.aiFeaturesOffSub')}
-        </span>
-        <div className="settings-toggle">
-          {([false, true] as const).map((on) => (
-            <button
-              key={String(on)}
-              className={`settings-toggle__btn${aiEnabled === on ? ' settings-toggle__btn--active' : ''}`}
-              onClick={() => setAiEnabled(on)}
-              aria-pressed={aiEnabled === on}
-              disabled={on && locked}
-            >
-              {on ? t('settings.aiOn') : t('settings.aiOff')}
-            </button>
-          ))}
-        </div>
-        {locked && <div className="settings-field__sublabel settings-ai-note">{t('ai.needKey')}</div>}
-      </div>
       {/* Consent has to be informed where it is given, so this sits on the
           switch and not only in the policy. */}
       <div className="settings-field__sublabel settings-ai-note">{t('ai.terms')}</div>

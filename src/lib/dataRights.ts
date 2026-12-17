@@ -78,6 +78,9 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'audit_log', owner: 'none' },
   { table: 'feedback', columns: FEEDBACK_EXPORT_COLUMNS, owner: 'none' },
   { table: 'client_errors' },
+  // v1.24 (limecore#133): a scheduled deletion (v1.23, limecore#136). The
+  // owner can read it (the banner does); it has no `id` column.
+  { table: 'pending_deletions', orderBy: ['user_id'] },
   // Nexus Command Center
   { table: 'transactions' },
   { table: 'budget_categories' },
@@ -115,6 +118,9 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'progress_counter_days' },
   { table: 'commitments' },
   { table: 'focus_timers', orderBy: ['user_id'] },
+  // v1.24 (StudyDesk#369, #367): holidays and breaks; official report-card GPA.
+  { table: 'study_breaks' },
+  { table: 'gpa_official' },
   // LimeLog
   { table: 'workout_sessions' },
   { table: 'workout_sets' },

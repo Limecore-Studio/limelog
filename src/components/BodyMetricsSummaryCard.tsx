@@ -15,6 +15,7 @@ import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/utils/numberFormat';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
+import { useUnitSystem } from '@/store/unitSystem';
 import { weightSeries, weightTrendOverDays } from '@/lib/bodyMetricsAnalysis';
 import { formatWeight, formatLength, kgToLb } from '@/types/bodyMetrics';
 import type { BodyMetric } from '@/types/bodyMetrics';
@@ -31,8 +32,7 @@ const MEASURE_FIELDS: Array<{ key: keyof BodyMetric; labelKey: string }> = [
 export function BodyMetricsSummaryCard() {
   const { t } = useTranslation();
   const metrics = useBodyMetricsStore((s) => s.metrics);
-  const prefs = useBodyMetricsStore((s) => s.prefs);
-  const unit = prefs.unitSystem;
+  const unit = useUnitSystem();
   const isImperial = unit === 'imperial';
 
   const series = useMemo(() => weightSeries(metrics), [metrics]);

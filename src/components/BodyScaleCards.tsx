@@ -8,6 +8,7 @@ import { formatNumber } from '@/utils/numberFormat';
 import { formatDayKey } from '@/utils/helpers';
 import { Button, Card } from '@/components/ui';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
+import { useUnitSystem } from '@/store/unitSystem';
 import {
   HEIGHT_MAX_CM,
   HEIGHT_MIN_CM,
@@ -29,7 +30,7 @@ function todayLocalIso(): string {
 export function HeightCard() {
   const { t } = useTranslation();
   const metrics = useBodyMetricsStore((s) => s.metrics);
-  const sys = useBodyMetricsStore((s) => s.prefs.unitSystem);
+  const sys = useUnitSystem();
   const addOrUpdate = useBodyMetricsStore((s) => s.addOrUpdate);
   const [a, setA] = useState('');
   const [b, setB] = useState('');
@@ -53,11 +54,16 @@ export function HeightCard() {
     <Card padding="md">
       <div className="body-metrics-section__header">
         <h3 className="body-metrics-section__title">{t('body.height.title')}</h3>
-        {bmi && <span className="body-metrics-trend-pill is-flat" title={t('body.height.bmiNote')}>{t('body.height.bmi', { bmi: formatNumber(bmi.bmi, 1, true) })}</span>}
       </div>
       <p className="body-height__now">
         {latest
-          ? t('body.height.current', { height: formatHeight(latest.value, sys), date: formatDayKey(latest.date) })
+          ? (
+            // v1.24 polish (E4): one line, "190 cm · measured 23 Oct · BMI 22.1".
+            <>
+              {t('body.height.currentLine', { height: formatHeight(latest.value, sys), date: formatDayKey(latest.date) })}
+              {bmi && <span title={t('body.height.bmiNote')}>{' · '}{t('body.height.bmi', { bmi: formatNumber(bmi.bmi, 1, true) })}</span>}
+            </>
+          )
           : t('body.height.none')}
       </p>
       <div className="body-height__form">
@@ -82,7 +88,7 @@ export function HeightCard() {
 export function ScaleTrendsCard() {
   const { t } = useTranslation();
   const metrics = useBodyMetricsStore((s) => s.metrics);
-  const sys = useBodyMetricsStore((s) => s.prefs.unitSystem);
+  const sys = useUnitSystem();
   const withData = useMemo(() => SCALE_METRICS.filter((m) => scaleSeries(metrics, m.key).length > 0), [metrics]);
   const [picked, setPicked] = useState<ScaleKey | null>(null);
   if (!withData.length) return null;

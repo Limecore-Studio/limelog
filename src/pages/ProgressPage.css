@@ -14,10 +14,6 @@
   line-height: 1;
 }
 
-.progress-exercise-select {
-  margin-bottom: 4px;
-}
-
 .progress-stalls {
   background: var(--danger-dim);
   border: 1px solid rgba(255,87,87,0.2);

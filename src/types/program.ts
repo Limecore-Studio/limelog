@@ -53,7 +53,14 @@ export interface Exercise {
 
 export type PhaseType = 'accumulation' | 'intensification' | 'peaking' | 'deload';
 
-export interface Phase {
+/** v1.24 (limelog#197) — the i18n key a starter program, phase or session was
+ *  named from. While set, the name shows in the app's language (i18n/names.ts);
+ *  a rename must drop it (SessionEditor does; programs and phases have no
+ *  rename yet). `name` keeps the text it was created with, which is what
+ *  a session pushes as `session_type`. */
+type NameKey = { nameKey?: string };
+
+export interface Phase extends NameKey {
   id: string;
   programId: string;
   name: string;
@@ -66,7 +73,7 @@ export interface Phase {
 
 export type DayOfWeek = 0 | 1 | 2 | 3 | 4 | 5 | 6;
 
-export interface SessionTemplate {
+export interface SessionTemplate extends NameKey {
   id: string;
   phaseId: string;
   name: string;
@@ -81,6 +88,12 @@ export interface SessionTemplate {
   /** v1.22 (limelog#149) — made by "Start an empty workout". Removed again
    *  when that workout is discarded, or finished, with no exercises added. */
   fromEmptyStart?: boolean;
+  /** v1.24 (limelog#232, owner decision) — an unscheduled one-off workout,
+   *  made by "Start an empty workout": never offered, reminded about or
+   *  listed on its weekday. History, Progress and the push still see its
+   *  workout. Cleared by "Add to program" when the workout is finished
+   *  (programStore.scheduleOneOff). Local-only, like the whole program. */
+  oneOff?: boolean;
 }
 
 export interface SessionExercise {
@@ -111,11 +124,13 @@ export interface WorkoutTemplate {
   }>;
 }
 
-export interface Program {
+export interface Program extends NameKey {
   id: string;
   userId: string;
   name: string;
   description?: string;
+  /** v1.24 (limelog#197) — as `nameKey`, for the description. */
+  descKey?: string;
   status: 'active' | 'archived';
   createdAt: string;
   phases: Phase[];

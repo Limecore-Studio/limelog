@@ -23,7 +23,7 @@ import {
 // v1.21.1 (limecore#87): on demand; it records nothing without consent.
 const appOpens = () => import('@/lib/appOpens');
 import { useThemeStore } from '@/store/themeStore';
-import pkgJson from '../../package.json';
+import { version as appVersion } from '../../package.json';
 import i18n from '@/i18n';
 // v1.18.1 (LimeLog#88) — the account-scoped local data is cleared in one
 // place (accountWipe.ts), by sign-out and by a different account's session
@@ -290,7 +290,7 @@ export const useNexusStore = create<NexusStore>((set, get) => ({
           // Deferred: recordAppOpen asks auth-js for the session, and auth-js
           // holds its lock while this listener runs (see referralSource.ts).
           // A repeat is a no-op: the day guard stops it.
-          setTimeout(() => void appOpens().then((m) => m.recordAppOpen(pkgJson.version)), 0);
+          setTimeout(() => void appOpens().then((m) => m.recordAppOpen(appVersion)), 0);
         }
         // Signing out ends the entitlement with it. `syncEntitlement(null)`
         // clears the cache and hands the store `false`, which drops a paid
@@ -454,7 +454,7 @@ export const useNexusStore = create<NexusStore>((set, get) => ({
           // find no user and be skipped. The visibilitychange listener installed
           // here covers the commoner case — the app resumed from the background
           // days later without the process having died.
-          void appOpens().then((m) => m.watchAppOpens(pkgJson.version));
+          void appOpens().then((m) => m.watchAppOpens(appVersion));
 
           // v1.12 Item 5 — supporter entitlement, sited here for the same reason
           // as the line above: on a cold start there is usually no session until

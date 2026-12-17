@@ -10,6 +10,7 @@ import { SessionExerciseRow } from '@/components/SessionExerciseRow';
 import { ChevronDown, ChevronUp, Plus, Trash2, BookmarkPlus, FolderOpen, Pencil } from 'lucide-react';
 import './SessionEditor.css';
 import { enterSubmit } from '../lib/imeSubmit';
+import { shownName } from '@/i18n/names';
 
 const DAY_KEYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'] as const;
 
@@ -29,10 +30,10 @@ export function SessionEditor({ session, program }: Props) {
   // session with workouts logged (retired) so History still names them and
   // one in progress can still be finished.
   async function handleDelete() {
-    if (!(await confirm({ message: t('program.deleteSessionConfirm', { name: session.name }), confirmLabel: t('common.delete') }))) return;
+    if (!(await confirm({ message: t('program.deleteSessionConfirm', { name: shownName(session) }), confirmLabel: t('common.delete') }))) return;
     deleteSession(session.id, sessionHasWorkouts(session.id, useLogStore.getState().sessionLogs));
   }
-  const [name, setName] = useState(session.name);
+  const [name, setName] = useState(() => shownName(session));
 
   // Template UI state
   const [showSaveTemplate, setShowSaveTemplate] = useState(false);
@@ -42,7 +43,9 @@ export function SessionEditor({ session, program }: Props) {
   const sortedExercises = [...session.exercises].sort((a, b) => a.orderIndex - b.orderIndex);
 
   function handleNameSave() {
-    if (name.trim()) updateSession(session.id, { name: name.trim() });
+    // v1.24 (limelog#197): a rename makes a starter name the user's own, so it
+    // stops following the app's language. Leaving it unchanged is no rename.
+    if (name.trim() && name.trim() !== shownName(session)) updateSession(session.id, { name: name.trim(), nameKey: undefined });
     setEditingName(false);
   }
 
@@ -98,7 +101,7 @@ export function SessionEditor({ session, program }: Props) {
                 className="session-editor__name"
                 onDoubleClick={(e) => { e.stopPropagation(); setEditingName(true); }}
               >
-                {session.name}
+                {shownName(session)}
               </span>
               <span className="session-editor__day">{t(`program.days.${DAY_KEYS[session.dayOfWeek]}`)}</span>
             </span>
@@ -142,7 +145,7 @@ export function SessionEditor({ session, program }: Props) {
             </button>
             <button
               className="session-editor__tpl-btn"
-              onClick={() => { setShowSaveTemplate((v) => !v); setShowLoadTemplate(false); setTemplateName(session.name); }}
+              onClick={() => { setShowSaveTemplate((v) => !v); setShowLoadTemplate(false); setTemplateName(shownName(session)); }}
               title={t('program.saveAsTemplate')}
             >
               <BookmarkPlus size={13} /> {t('program.saveAsTemplate')}

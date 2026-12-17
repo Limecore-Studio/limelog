@@ -67,18 +67,31 @@ export async function createStarterProgram(t: TFunction, today: Date = new Date(
     return store().addExercise(builtin).id;
   };
 
+  // v1.24 (limelog#197): the keys go with the names, so they show in whatever
+  // language the app is in later. The names themselves are stored in today's
+  // language, as before: a session's name is what its workouts push to NCC.
   const program = store().createProgram({
     name: t('today.starterProgramName'),
+    nameKey: 'today.starterProgramName',
     description: t('today.starterProgramDesc'),
+    descKey: 'today.starterProgramDesc',
     status: 'archived',
   });
-  store().addPhase(program.id, { name: t('today.starterPhaseName'), type: 'accumulation', orderIndex: 0, weekStart: 1, weekEnd: 8 });
+  store().addPhase(program.id, {
+    name: t('today.starterPhaseName'),
+    nameKey: 'today.starterPhaseName',
+    type: 'accumulation',
+    orderIndex: 0,
+    weekStart: 1,
+    weekEnd: 8,
+  });
   const phaseId = store().programs.find((p) => p.id === program.id)!.phases[0].id;
 
   STARTER_DAYS.forEach((day, i) => {
     store().addSession({
       phaseId,
       name: t(`today.${day.key}`),
+      nameKey: `today.${day.key}`,
       dayOfWeek: ((today.getDay() + day.offset) % 7) as DayOfWeek,
       orderIndex: i,
     });

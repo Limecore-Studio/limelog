@@ -13,6 +13,8 @@ import { Dumbbell, AlertTriangle, CheckCircle2, TrendingUp, ChevronRight, Footpr
 import { useConfirm } from '@/components/confirmContext';
 import './TodayPage.css';
 import { OptionalChunk } from '@/components/OptionalChunk';
+import { exerciseLabel, shownName } from '@/i18n/names';
+import { PageHeader } from '@/components/kit/PageHeader';
 
 // v1.18.1 (LimeLog#70) — out of the startup chunk. The cardio form opens only
 // on a tap. The Health Connect strip renders nothing until its async
@@ -162,13 +164,9 @@ export function TodayPage() {
 
   if (!activeProgram) {
     return (
+      <>
+      <PageHeader title={dayName} date={dateStr} />
       <div className="today-page">
-        <div className="today-header">
-          <div>
-            <span className="today-header__day">{dayName}</span>
-            <span className="today-header__date">{dateStr}</span>
-          </div>
-        </div>
         {resumeCards}
         {programs.length === 0 ? (
           // v1.22 (limelog#149, owner decision): no program at all, which is
@@ -223,19 +221,24 @@ export function TodayPage() {
           </OptionalChunk>
         )}
       </div>
+      </>
     );
   }
 
   return (
+    <>
+    <PageHeader title={dayName} date={dateStr} />
     <div className="today-page">
-      <div className="today-header">
-        <div>
-          <span className="today-header__day">{dayName}</span>
-          <span className="today-header__date">{dateStr}</span>
-        </div>
+      {/* v1.24 polish (E3): the phase tag sits in the steps strip, at its
+          end. The row wraps instead of clipping a long phase name, and with
+          no Health Connect (web, F-Droid) the tag stands on its own. */}
+      <div className="today-strip">
+        <OptionalChunk>
+          <HealthTodayStrip />
+        </OptionalChunk>
         {phase && (
           <Badge
-            label={phase.name}
+            label={shownName(phase)}
             variant={
               phase.type === 'deload' ? 'info'
               : phase.type === 'peaking' ? 'accent'
@@ -246,12 +249,6 @@ export function TodayPage() {
           />
         )}
       </div>
-
-      {/* v1.3 BUG-20 — Health Connect daily activity strip. Renders nothing
-          when Health Connect is unavailable (web / F-Droid / no HC app). */}
-      <OptionalChunk>
-        <HealthTodayStrip />
-      </OptionalChunk>
 
       {resumeCards}
 
@@ -307,7 +304,7 @@ export function TodayPage() {
         <div className="today-phase-advance">
           <div className="today-phase-advance__copy">
             <span className="today-phase-advance__label">{t('today.nextPhase')}</span>
-            <span className="today-phase-advance__name">{nextPhase.name}</span>
+            <span className="today-phase-advance__name">{shownName(nextPhase)}</span>
           </div>
           <Button variant="primary" size="md" onClick={handleAdvancePhase}>
             {t('today.advance')} <ChevronRight size={14} aria-hidden="true" />
@@ -320,6 +317,9 @@ export function TodayPage() {
           icon={<CheckCircle2 size={36} />}
           title={t('today.restTitle')}
           description={t('today.restBody')}
+          // limelog#232: a rest day (or a program with no sessions yet) still
+          // offers a lift. It is a one-off: the week stays as it is.
+          action={<Button variant="ghost" onClick={startEmpty}>{t('today.emptyWorkout')}</Button>}
         />
       ) : (
         todaySessions.map((session) => {
@@ -342,14 +342,14 @@ export function TodayPage() {
             <div key={session.id} className="today-session">
               <div className="today-session__header">
                 <div className="today-session__title-block">
-                  <span className="today-session__name">{session.name}</span>
+                  <span className="today-session__name">{shownName(session)}</span>
                   <span className="today-session__sub">
                     {t('today.exercises', { count: session.exercises.length, sets: plannedCount })}
                   </span>
                   {firstExBest != null && firstExName && (
                     <span className="today-session__orm" title={t('today.e1rmTitle')}>
                       <TrendingUp size={11} aria-hidden="true" />
-                      {' '}{t('today.topE1rm')} · {firstExName}: {formatWeight(firstExBest, unit)}
+                      {' '}{t('today.topE1rm')} · {exerciseLabel(firstExName)}: {formatWeight(firstExBest, unit)}
                     </span>
                   )}
                 </div>
@@ -403,5 +403,6 @@ export function TodayPage() {
         })
       )}
     </div>
+    </>
   );
 }

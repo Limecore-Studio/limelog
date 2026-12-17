@@ -1,0 +1,3 @@
+Einstellungen in Gruppen, ehrliche Schritte.
+
+Die Einstellungen sind jetzt eine Liste von Gruppen mit je eigener Seite, und die Bibliothek ist der einzige Ort für Übungen. Schritte und Kalorien kommen aus einer Quelle pro Tag, Samsung Health und der Zähler des Handys werden nicht mehr addiert. Ein Training an einem ungeplanten Tag bleibt einmalig, mit der Option, es in dein Programm aufzunehmen. Die Zurück-Taste schließt zuerst das oberste Fenster und fragt vor dem Verwerfen.

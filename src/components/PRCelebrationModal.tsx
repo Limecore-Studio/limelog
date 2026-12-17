@@ -11,6 +11,7 @@ import { useUserStore } from '@/store/userStore';
 import { formatWeight } from '@/utils/helpers';
 import { Trophy } from 'lucide-react';
 import './PRCelebrationModal.css';
+import { exerciseLabel } from '@/i18n/names';
 
 export function PRCelebrationModal() {
   const prs = useLogStore((s) => s.lastCelebratedPRs);
@@ -32,7 +33,7 @@ export function PRCelebrationModal() {
         <div className="pr-modal__list">
           {prs.map((pr) => (
             <div key={pr.id} className="pr-modal__row">
-              <span className="pr-modal__ex">{pr.exerciseName}</span>
+              <span className="pr-modal__ex">{exerciseLabel(pr.exerciseName)}</span>
               <span className="pr-modal__val">
                 {pr.weightKg > 0 ? `${formatWeight(pr.weightKg, unit)} × ${pr.reps}` : t('progress.repsOnly', { count: pr.reps })}
               </span>

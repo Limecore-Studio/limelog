@@ -19,7 +19,7 @@
 import { useSyncExternalStore } from 'react';
 import { Capacitor } from '@capacitor/core';
 import { supabase } from './supabase';
-import pkg from '../../package.json';
+import { version as appVersion } from '../../package.json';
 
 const APP = 'limelog';
 const KEY = 'limelog-error-reports'; // 'on' enables; anything else (or nothing) is off
@@ -125,7 +125,7 @@ export function buildReport(error: unknown, screen: string = currentScreen()): E
   const stack = scrub(frames, STACK_MAX);
   return {
     app: APP,
-    app_version: pkg.version,
+    app_version: appVersion,
     platform: Capacitor.getPlatform(), // LimeLog ships no desktop build
     os_version: osVersion(),
     error_name: name,

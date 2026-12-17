@@ -23,7 +23,7 @@
 
 import type { User } from '@supabase/supabase-js';
 import { supabase } from './supabase';
-import pkg from '../../package.json';
+import { version as appVersion } from '../../package.json';
 
 const REFERRAL_KEY = 'referral_source';
 
@@ -118,7 +118,7 @@ export function recordReferralSource(user: User | null, source: string): void {
   const value = {
     source,
     app: 'limelog',
-    app_version: pkg.version,
+    app_version: appVersion,
     answered_at: new Date().toISOString(),
   };
   // Same deferral as scheduleOriginStamp: supabase-js holds an internal auth
