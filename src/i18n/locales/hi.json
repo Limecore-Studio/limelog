@@ -73,7 +73,7 @@
     "haveAccount": "खाता है?",
     "back": "वापस",
     "guest": "अतिथि के रूप में जारी रखें",
-    "guestNote": "केवल इस डिवाइस पर — वर्कआउट यहीं रहेंगे। आप बाद में प्रोफ़ाइल → सेटिंग्स से साइन इन कर सकते हैं।",
+    "guestNote": "केवल इस डिवाइस पर — वर्कआउट यहीं रहेंगे। आप बाद में सेटिंग्स से साइन इन कर सकते हैं: ऊपर अपने अवतार पर टैप करें।",
     "guestHeldTitle": "अतिथि के रूप में जारी रखें?",
     "guestHeldEmail": "इस डिवाइस पर खाते {{email}} का स्थानीय डेटा है।",
     "guestHeldAccount": "इस डिवाइस पर पहले साइन इन किए गए खाते का स्थानीय डेटा है।",
@@ -348,17 +348,7 @@
     "noExercises": "कोई नहीं"
   },
   "exlib": {
-    "builtin": "अंतर्निहित",
-    "custom": "कस्टम",
-    "searchPlaceholder": "व्यायाम या मांसपेशी खोजें…",
-    "filters": "फ़िल्टर",
-    "reset": "रीसेट",
-    "removeFromLibrary": "लाइब्रेरी से हटाएँ",
-    "addToLibrary": "लाइब्रेरी में जोड़ें",
-    "newExercise": "नया व्यायाम",
-    "exerciseNamePlaceholder": "व्यायाम का नाम",
-    "noCustomYet": "अभी कोई कस्टम व्यायाम नहीं। ऊपर से एक बनाएँ।",
-    "noCustomFilter": "आपके फ़िल्टर से मेल खाता कोई कस्टम व्यायाम नहीं।"
+    "searchPlaceholder": "व्यायाम या मांसपेशी खोजें…"
   },
   "body": {
     "savePhotoCopy": "{{date}} की फ़ोटो की कॉपी सहेजें",
@@ -557,7 +547,9 @@
     "restSeconds": "{{secs}} सेकंड आराम",
     "restrictionAvoid": "{{label}} — टालने के लिए चिह्नित",
     "restrictionModify": "{{label}} — भार या रेंज बदलें",
-    "secondsShort": "{{secs}} से."
+    "secondsShort": "{{secs}} से.",
+    "addToProgram": "प्रोग्राम में जोड़ें (हर {{day}})",
+    "addToProgramHelp": "बंद: यह एक बार का वर्कआउट रहेगा। चालू: यह हर {{day}} इन एक्सरसाइज़ के साथ दिखेगा।"
   },
   "program": {
     "defaultPhaseName": "आधार",

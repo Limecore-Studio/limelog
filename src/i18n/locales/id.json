@@ -73,7 +73,7 @@
     "haveAccount": "Sudah punya akun?",
     "back": "Kembali",
     "guest": "Lanjutkan sebagai tamu",
-    "guestNote": "Hanya lokal — latihan tetap di perangkat ini. Kamu bisa masuk nanti lewat Profil → Pengaturan.",
+    "guestNote": "Hanya lokal — latihan tetap di perangkat ini. Kamu bisa masuk nanti di Pengaturan: ketuk avatarmu di bagian atas.",
     "guestHeldTitle": "Lanjutkan sebagai tamu?",
     "guestHeldEmail": "Perangkat ini menyimpan data lokal milik akun {{email}}.",
     "guestHeldAccount": "Perangkat ini menyimpan data lokal milik akun yang sebelumnya masuk.",
@@ -341,17 +341,7 @@
     "noExercises": "Tidak ada"
   },
   "exlib": {
-    "builtin": "Bawaan",
-    "custom": "Kustom",
-    "searchPlaceholder": "Cari gerakan atau otot…",
-    "filters": "Filter",
-    "reset": "Atur ulang",
-    "removeFromLibrary": "Hapus dari pustaka",
-    "addToLibrary": "Tambahkan ke pustaka",
-    "newExercise": "Gerakan baru",
-    "exerciseNamePlaceholder": "Nama gerakan",
-    "noCustomYet": "Belum ada gerakan kustom. Buat satu di atas.",
-    "noCustomFilter": "Tidak ada gerakan kustom yang cocok dengan filtermu."
+    "searchPlaceholder": "Cari gerakan atau otot…"
   },
   "body": {
     "savePhotoCopy": "Simpan salinan foto dari {{date}}",
@@ -549,7 +539,9 @@
     "restSeconds": "Istirahat {{secs}} dtk",
     "restrictionAvoid": "{{label}} — ditandai untuk dihindari",
     "restrictionModify": "{{label}} — sesuaikan beban atau rentang gerak",
-    "secondsShort": "{{secs}} dtk"
+    "secondsShort": "{{secs}} dtk",
+    "addToProgram": "Tambahkan ke program (setiap {{day}})",
+    "addToProgramHelp": "Mati: ini tetap latihan sekali saja. Nyala: ditawarkan setiap {{day}} dengan latihan ini."
   },
   "program": {
     "defaultPhaseName": "Dasar",

@@ -106,7 +106,7 @@
     "haveAccount": "Onko sinulla tili?",
     "back": "Takaisin",
     "guest": "Jatka vieraana",
-    "guestNote": "Vain paikallinen — treenit pysyvät tällä laitteella. Voit kirjautua myöhemmin kohdasta Profiili → Asetukset.",
+    "guestNote": "Vain paikallinen — treenit pysyvät tällä laitteella. Voit kirjautua myöhemmin Asetuksissa: napauta profiilikuvaasi ylhäällä.",
     "guestHeldTitle": "Jatketaanko vieraana?",
     "guestHeldEmail": "Tällä laitteella on tilin {{email}} tietoja.",
     "guestHeldAccount": "Tällä laitteella on aiemmin sisään kirjautuneen tilin tietoja.",
@@ -616,17 +616,7 @@
     "restrictionActions": "Toiminnot: {{name}}"
   },
   "exlib": {
-    "builtin": "Valmiit",
-    "custom": "Omat",
-    "searchPlaceholder": "Hae liikkeitä tai lihasta…",
-    "filters": "Suodattimet",
-    "reset": "Nollaa",
-    "removeFromLibrary": "Poista kirjastosta",
-    "addToLibrary": "Lisää kirjastoon",
-    "newExercise": "Uusi liike",
-    "exerciseNamePlaceholder": "Liikkeen nimi",
-    "noCustomYet": "Ei omia liikkeitä vielä. Luo yksi yllä.",
-    "noCustomFilter": "Yksikään oma liike ei vastaa suodattimia."
+    "searchPlaceholder": "Hae liikkeitä tai lihasta…"
   },
   "injury": {
     "newRestriction": "Uusi rajoitus",
@@ -705,7 +695,9 @@
     "restSeconds": "{{secs}} s lepo",
     "restrictionAvoid": "{{label}} — merkitty vältettäväksi",
     "restrictionModify": "{{label}} — muokkaa kuormaa tai liikerataa",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Lisää ohjelmaan (joka {{day}})",
+    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä."
   },
   "notif": {
     "sessionTitle": "{{day}}n treeni",

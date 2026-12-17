@@ -106,7 +106,7 @@
     "haveAccount": "¿Ya tienes cuenta?",
     "back": "Atrás",
     "guest": "Continuar como invitado",
-    "guestNote": "Solo local: los entrenamientos se quedan en este dispositivo. Puedes iniciar sesión más tarde desde Perfil → Ajustes.",
+    "guestNote": "Solo local: los entrenamientos se quedan en este dispositivo. Puedes iniciar sesión más tarde en Ajustes: toca tu avatar arriba.",
     "guestHeldTitle": "¿Continuar como invitado?",
     "guestHeldEmail": "Este dispositivo tiene datos locales de la cuenta {{email}}.",
     "guestHeldAccount": "Este dispositivo tiene datos locales de la cuenta que tenía la sesión iniciada.",
@@ -631,17 +631,7 @@
     "restrictionActions": "Acciones de {{name}}"
   },
   "exlib": {
-    "builtin": "Integrados",
-    "custom": "Personalizados",
-    "searchPlaceholder": "Buscar ejercicios o músculo…",
-    "filters": "Filtros",
-    "reset": "Restablecer",
-    "removeFromLibrary": "Quitar de la biblioteca",
-    "addToLibrary": "Añadir a la biblioteca",
-    "newExercise": "Nuevo ejercicio",
-    "exerciseNamePlaceholder": "Nombre del ejercicio",
-    "noCustomYet": "Aún no hay ejercicios personalizados. Crea uno arriba.",
-    "noCustomFilter": "Ningún ejercicio personalizado coincide con tus filtros."
+    "searchPlaceholder": "Buscar ejercicios o músculo…"
   },
   "injury": {
     "newRestriction": "Nueva restricción",
@@ -720,7 +710,9 @@
     "restSeconds": "{{secs}} s de descanso",
     "restrictionAvoid": "{{label}} — marcado para evitar",
     "restrictionModify": "{{label}} — ajusta la carga o el recorrido",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Añadir al programa (cada {{day}})",
+    "addToProgramHelp": "Desactivado: queda como entrenamiento puntual. Activado: se ofrece cada {{day}} con estos ejercicios."
   },
   "notif": {
     "sessionTitle": "Sesión del {{day}}",

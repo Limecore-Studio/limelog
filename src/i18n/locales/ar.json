@@ -73,7 +73,7 @@
     "haveAccount": "لديك حساب؟",
     "back": "رجوع",
     "guest": "المتابعة كضيف",
-    "guestNote": "محليًا فقط — تبقى التمارين على هذا الجهاز. يمكنك تسجيل الدخول لاحقًا من الملف الشخصي ← الإعدادات.",
+    "guestNote": "محليًا فقط — تبقى التمارين على هذا الجهاز. يمكنك تسجيل الدخول لاحقًا من الإعدادات: اضغط على صورتك الرمزية في الأعلى.",
     "guestHeldTitle": "المتابعة كضيف؟",
     "guestHeldEmail": "على هذا الجهاز بيانات محلية للحساب {{email}}.",
     "guestHeldAccount": "على هذا الجهاز بيانات محلية للحساب الذي كان مسجّل الدخول.",
@@ -384,17 +384,7 @@
     "noExercises": "لا شيء"
   },
   "exlib": {
-    "builtin": "مدمج",
-    "custom": "مخصّص",
-    "searchPlaceholder": "ابحث عن تمرين أو عضلة…",
-    "filters": "عوامل التصفية",
-    "reset": "إعادة ضبط",
-    "removeFromLibrary": "إزالة من المكتبة",
-    "addToLibrary": "إضافة إلى المكتبة",
-    "newExercise": "تمرين جديد",
-    "exerciseNamePlaceholder": "اسم التمرين",
-    "noCustomYet": "لا توجد تمارين مخصّصة بعد. أنشئ واحدًا بالأعلى.",
-    "noCustomFilter": "لا توجد تمارين مخصّصة تطابق عوامل التصفية."
+    "searchPlaceholder": "ابحث عن تمرين أو عضلة…"
   },
   "body": {
     "savePhotoCopy": "حفظ نسخة من صورة {{date}}",
@@ -597,7 +587,9 @@
     "restSeconds": "راحة {{secs}} ث",
     "restrictionAvoid": "{{label}} — مُعلَّم للتجنّب",
     "restrictionModify": "{{label}} — عدّل الحمل أو المدى",
-    "secondsShort": "{{secs}} ث"
+    "secondsShort": "{{secs}} ث",
+    "addToProgram": "أضِفه إلى البرنامج (كل {{day}})",
+    "addToProgramHelp": "إيقاف: يبقى هذا تمرينًا لمرة واحدة. تشغيل: يُعرض كل {{day}} بهذه التمارين."
   },
   "program": {
     "defaultPhaseName": "الأساس",

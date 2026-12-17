@@ -106,7 +106,7 @@
     "haveAccount": "Vous avez un compte ?",
     "back": "Retour",
     "guest": "Continuer en invité",
-    "guestNote": "Local uniquement — vos séances restent sur cet appareil. Vous pourrez vous connecter plus tard depuis Profil → Réglages.",
+    "guestNote": "Local uniquement — vos séances restent sur cet appareil. Vous pourrez vous connecter plus tard dans Réglages : touchez votre avatar en haut.",
     "guestHeldTitle": "Continuer en invité ?",
     "guestHeldEmail": "Cet appareil contient des données locales du compte {{email}}.",
     "guestHeldAccount": "Cet appareil contient des données locales du compte qui était connecté.",
@@ -631,17 +631,7 @@
     "restrictionActions": "Actions pour {{name}}"
   },
   "exlib": {
-    "builtin": "Intégrés",
-    "custom": "Perso",
-    "searchPlaceholder": "Rechercher exercices ou muscle…",
-    "filters": "Filtres",
-    "reset": "Réinitialiser",
-    "removeFromLibrary": "Retirer de la bibliothèque",
-    "addToLibrary": "Ajouter à la bibliothèque",
-    "newExercise": "Nouvel exercice",
-    "exerciseNamePlaceholder": "Nom de l'exercice",
-    "noCustomYet": "Aucun exercice personnalisé. Créez-en un ci-dessus.",
-    "noCustomFilter": "Aucun exercice personnalisé ne correspond à vos filtres."
+    "searchPlaceholder": "Rechercher exercices ou muscle…"
   },
   "injury": {
     "newRestriction": "Nouvelle restriction",
@@ -720,7 +710,9 @@
     "restSeconds": "{{secs}} s de repos",
     "restrictionAvoid": "{{label}} — à éviter",
     "restrictionModify": "{{label}} — adapter la charge ou l’amplitude",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Ajouter au programme (chaque {{day}})",
+    "addToProgramHelp": "Désactivé : cette séance reste ponctuelle. Activé : elle est proposée chaque {{day}} avec ces exercices."
   },
   "notif": {
     "sessionTitle": "Séance du {{day}}",

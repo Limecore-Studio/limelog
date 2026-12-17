@@ -28,6 +28,7 @@ import './WorkoutPage.css';
 import { haptic } from '@/lib/haptic';
 import { loadActiveRest, saveActiveRest, clearActiveRest, type RestState } from '@/lib/activeRest';
 import { exerciseLabel, shownName } from '@/i18n/names';
+import { Switch } from '@/components/kit/Form';
 
 const DEFAULT_REST_SECONDS = 90;
 
@@ -54,8 +55,13 @@ function remainingSecs(rest: RestState | null, now: number): number {
   return rest ? Math.max(0, Math.ceil((rest.endsAt - now) / 1000)) : 0;
 }
 
+/** The weekday's name in the app's language. 2026-11-15 was a Sunday. */
+function weekdayName(day: number, lang: string): string {
+  return new Date(2026, 10, 15 + day).toLocaleDateString(lang, { weekday: 'long' });
+}
+
 export function WorkoutPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const confirm = useConfirm();
   const { logId = '' } = useParams();
   const navigate = useNavigate();
@@ -75,6 +81,8 @@ export function WorkoutPage() {
     [programs, log?.sessionTemplateId]
   );
 
+  // limelog#232: "Add to program (every <weekday>)" for a one-off workout.
+  const [addToProgram, setAddToProgram] = useState(false);
   const [rest, setRest] = useState<RestState | null>(null);
   // Bumped once a second while a rest is active, purely to re-render the
   // wall-clock-derived countdown. Not the source of truth — `rest.endsAt` is.
@@ -217,6 +225,12 @@ export function WorkoutPage() {
   // stale workouts quietly in the background (#120).
   function finishWorkout() {
     finalizeSession(log!.id);
+    // limelog#232: opted in at the finish, the one-off becomes a session of
+    // the program on its weekday. Off by default.
+    if (addToProgram && session?.oneOff && session.exercises.length > 0) {
+      const id = session.id;
+      void import('@/lib/emptyWorkout').then((m) => m.scheduleOneOff(id));
+    }
     haptic.success();
   }
 
@@ -441,6 +455,15 @@ export function WorkoutPage() {
           {/* Opt-in only. FatigueRating above stays as the always-available
               way to record how the session went. */}
           {profile.aiEnabled && <DebriefSection logId={log.id} />}
+
+          {session?.oneOff && session.exercises.length > 0 && (
+            <Switch
+              label={t('log.addToProgram', { day: weekdayName(session.dayOfWeek, i18n.language) })}
+              helper={t('log.addToProgramHelp', { day: weekdayName(session.dayOfWeek, i18n.language) })}
+              checked={addToProgram}
+              onChange={setAddToProgram}
+            />
+          )}
 
           <button className="workout-finish-btn" onClick={handleFinish}>
             <Flag size={16} />

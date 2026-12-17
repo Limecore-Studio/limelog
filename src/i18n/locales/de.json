@@ -106,7 +106,7 @@
     "haveAccount": "Schon ein Konto?",
     "back": "Zurück",
     "guest": "Als Gast fortfahren",
-    "guestNote": "Nur lokal — Workouts bleiben auf diesem Gerät. Du kannst dich später unter Profil → Einstellungen anmelden.",
+    "guestNote": "Nur lokal — Workouts bleiben auf diesem Gerät. Du kannst dich später in den Einstellungen anmelden: Tippe oben auf deinen Avatar.",
     "guestHeldTitle": "Als Gast fortfahren?",
     "guestHeldEmail": "Auf diesem Gerät sind lokale Daten des Kontos {{email}} gespeichert.",
     "guestHeldAccount": "Auf diesem Gerät sind lokale Daten des zuletzt angemeldeten Kontos gespeichert.",
@@ -616,17 +616,7 @@
     "restrictionActions": "Aktionen für {{name}}"
   },
   "exlib": {
-    "builtin": "Integriert",
-    "custom": "Eigene",
-    "searchPlaceholder": "Übungen oder Muskel suchen…",
-    "filters": "Filter",
-    "reset": "Zurücksetzen",
-    "removeFromLibrary": "Aus Bibliothek entfernen",
-    "addToLibrary": "Zur Bibliothek hinzufügen",
-    "newExercise": "Neue Übung",
-    "exerciseNamePlaceholder": "Übungsname",
-    "noCustomYet": "Noch keine eigenen Übungen. Erstelle oben eine.",
-    "noCustomFilter": "Keine eigenen Übungen entsprechen deinen Filtern."
+    "searchPlaceholder": "Übungen oder Muskel suchen…"
   },
   "injury": {
     "newRestriction": "Neue Einschränkung",
@@ -705,7 +695,9 @@
     "restSeconds": "{{secs}} s Pause",
     "restrictionAvoid": "{{label}} — als „vermeiden“ markiert",
     "restrictionModify": "{{label}} — Last oder Bewegungsumfang anpassen",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Zum Programm hinzufügen (jeden {{day}})",
+    "addToProgramHelp": "Aus: Das bleibt ein einmaliges Workout. An: Es wird jeden {{day}} mit diesen Übungen angeboten."
   },
   "notif": {
     "sessionTitle": "Training am {{day}}",

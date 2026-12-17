@@ -73,7 +73,7 @@
     "haveAccount": "Já tem conta?",
     "back": "Voltar",
     "guest": "Continuar como convidado",
-    "guestNote": "Somente local — os treinos ficam neste aparelho. Você pode entrar depois em Perfil → Configurações.",
+    "guestNote": "Somente local — os treinos ficam neste aparelho. Você pode entrar depois em Configurações: toque no seu avatar no topo.",
     "guestHeldTitle": "Continuar como convidado?",
     "guestHeldEmail": "Este dispositivo tem dados locais da conta {{email}}.",
     "guestHeldAccount": "Este dispositivo tem dados locais da conta que estava conectada.",
@@ -357,17 +357,7 @@
     "noExercises": "Nenhum"
   },
   "exlib": {
-    "builtin": "Padrão",
-    "custom": "Personalizado",
-    "searchPlaceholder": "Buscar exercícios ou músculo…",
-    "filters": "Filtros",
-    "reset": "Redefinir",
-    "removeFromLibrary": "Remover da biblioteca",
-    "addToLibrary": "Adicionar à biblioteca",
-    "newExercise": "Novo exercício",
-    "exerciseNamePlaceholder": "Nome do exercício",
-    "noCustomYet": "Nenhum exercício personalizado ainda. Crie um acima.",
-    "noCustomFilter": "Nenhum exercício personalizado corresponde aos seus filtros."
+    "searchPlaceholder": "Buscar exercícios ou músculo…"
   },
   "body": {
     "savePhotoCopy": "Guardar uma cópia da foto de {{date}}",
@@ -567,7 +557,9 @@
     "restSeconds": "{{secs}} s de descanso",
     "restrictionAvoid": "{{label}} — marcado para evitar",
     "restrictionModify": "{{label}} — ajuste a carga ou a amplitude",
-    "secondsShort": "{{secs}} s"
+    "secondsShort": "{{secs}} s",
+    "addToProgram": "Adicionar ao programa ({{day}}, toda semana)",
+    "addToProgramHelp": "Desligado: fica como um treino avulso. Ligado: ele aparece toda semana ({{day}}) com estes exercícios."
   },
   "program": {
     "defaultPhaseName": "Base",

@@ -106,7 +106,7 @@
     "haveAccount": "Have an account?",
     "back": "Back",
     "guest": "Continue as guest",
-    "guestNote": "Local only — workouts stay on this device. You can sign in later from Profile → Settings.",
+    "guestNote": "Local only — workouts stay on this device. You can sign in later in Settings: tap your avatar at the top.",
     "guestHeldTitle": "Continue as guest?",
     "guestHeldEmail": "This device has local data tied to {{email}}.",
     "guestHeldAccount": "This device has local data tied to the account that was signed in.",
@@ -616,17 +616,7 @@
     "restrictionActions": "Actions for {{name}}"
   },
   "exlib": {
-    "builtin": "Built-in",
-    "custom": "Custom",
-    "searchPlaceholder": "Search exercises or muscle…",
-    "filters": "Filters",
-    "reset": "Reset",
-    "removeFromLibrary": "Remove from library",
-    "addToLibrary": "Add to library",
-    "newExercise": "New exercise",
-    "exerciseNamePlaceholder": "Exercise name",
-    "noCustomYet": "No custom exercises yet. Create one above.",
-    "noCustomFilter": "No custom exercises match your filters."
+    "searchPlaceholder": "Search exercises or muscle…"
   },
   "injury": {
     "newRestriction": "New restriction",
@@ -705,7 +695,9 @@
     "restSeconds": "{{secs}}s rest",
     "restrictionAvoid": "{{label}} — flagged as avoid",
     "restrictionModify": "{{label}} — modify load/range",
-    "secondsShort": "{{secs}}s"
+    "secondsShort": "{{secs}}s",
+    "addToProgram": "Add to program (every {{day}})",
+    "addToProgramHelp": "Off: this stays a one-off workout. On: it's offered every {{day}} with these exercises."
   },
   "notif": {
     "sessionTitle": "{{day}} session",
