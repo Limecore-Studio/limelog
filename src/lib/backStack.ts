@@ -40,3 +40,8 @@ export function handleBack(canGoBack: boolean, back: () => void, exit: () => voi
   else if (canGoBack) back();
   else exit();
 }
+
+/** Whether `close` is the topmost entry: nothing has opened over it. */
+export function isTopBack(close: Closer): boolean {
+  return stack[stack.length - 1] === close;
+}
