@@ -376,17 +376,7 @@
     "noExercises": "لا شيء"
   },
   "exlib": {
-    "builtin": "مدمج",
-    "custom": "مخصّص",
-    "searchPlaceholder": "ابحث عن تمرين أو عضلة…",
-    "filters": "عوامل التصفية",
-    "reset": "إعادة ضبط",
-    "removeFromLibrary": "إزالة من المكتبة",
-    "addToLibrary": "إضافة إلى المكتبة",
-    "newExercise": "تمرين جديد",
-    "exerciseNamePlaceholder": "اسم التمرين",
-    "noCustomYet": "لا توجد تمارين مخصّصة بعد. أنشئ واحدًا بالأعلى.",
-    "noCustomFilter": "لا توجد تمارين مخصّصة تطابق عوامل التصفية."
+    "searchPlaceholder": "ابحث عن تمرين أو عضلة…"
   },
   "body": {
     "savePhotoCopy": "حفظ نسخة من صورة {{date}}",

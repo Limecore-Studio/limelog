@@ -591,17 +591,7 @@
     "restrictionActions": "Actions for {{name}}"
   },
   "exlib": {
-    "builtin": "Built-in",
-    "custom": "Custom",
-    "searchPlaceholder": "Search exercises or muscle…",
-    "filters": "Filters",
-    "reset": "Reset",
-    "removeFromLibrary": "Remove from library",
-    "addToLibrary": "Add to library",
-    "newExercise": "New exercise",
-    "exerciseNamePlaceholder": "Exercise name",
-    "noCustomYet": "No custom exercises yet. Create one above.",
-    "noCustomFilter": "No custom exercises match your filters."
+    "searchPlaceholder": "Search exercises or muscle…"
   },
   "injury": {
     "newRestriction": "New restriction",

@@ -344,17 +344,7 @@
     "noExercises": "कोई नहीं"
   },
   "exlib": {
-    "builtin": "अंतर्निहित",
-    "custom": "कस्टम",
-    "searchPlaceholder": "व्यायाम या मांसपेशी खोजें…",
-    "filters": "फ़िल्टर",
-    "reset": "रीसेट",
-    "removeFromLibrary": "लाइब्रेरी से हटाएँ",
-    "addToLibrary": "लाइब्रेरी में जोड़ें",
-    "newExercise": "नया व्यायाम",
-    "exerciseNamePlaceholder": "व्यायाम का नाम",
-    "noCustomYet": "अभी कोई कस्टम व्यायाम नहीं। ऊपर से एक बनाएँ।",
-    "noCustomFilter": "आपके फ़िल्टर से मेल खाता कोई कस्टम व्यायाम नहीं।"
+    "searchPlaceholder": "व्यायाम या मांसपेशी खोजें…"
   },
   "body": {
     "savePhotoCopy": "{{date}} की फ़ोटो की कॉपी सहेजें",
