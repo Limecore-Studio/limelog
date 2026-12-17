@@ -7,7 +7,8 @@ const readRecords = vi.fn();
 vi.mock('@capacitor/core', () => ({ Capacitor: { isNativePlatform: () => true } }));
 vi.mock('@devmaxime/capacitor-health-connect', () => ({ HealthConnect: { readRecords } }));
 
-const { stepsPerDay, readTodaySteps, readWeeklySteps } = await import('./healthConnect');
+const { onePerDay, readTodaySteps, readWeeklySteps, readTodayActiveCalories } = await import('./healthConnect');
+const stepsPerDay = (r: Parameters<typeof onePerDay>[0], d: Date[], e: Date) => onePerDay(r, (x) => x.count ?? 0, d, e).map(Math.round);
 
 const SH = 'com.sec.android.app.shealth';
 const HC = 'com.google.android.apps.healthdata';
@@ -88,5 +89,48 @@ describe('readTodaySteps', () => {
   it('a read failure is null', async () => {
     readRecords.mockRejectedValue(new Error('boom'));
     expect(await readTodaySteps()).toBeNull();
+  });
+});
+
+// The same rule for calories (patches/@devmaxime+capacitor-health-connect+1.1.0.patch
+// adds `kcal` to calorie records).
+describe('readTodayActiveCalories', () => {
+  const cal = (iso: string, kcal: number, origin: string) => ({ startTime: new Date(iso).toISOString(), kcal, metadata: { dataOrigin: origin } });
+  const byType = (m: Record<string, unknown[]>) =>
+    readRecords.mockImplementation(async ({ type }: { type: string }) => ({ records: m[type] ?? [] }));
+  beforeEach(() => vi.spyOn(console, 'warn').mockImplementation(() => {}));
+
+  it('active calories from two sources: Samsung Health’s, not the sum', async () => {
+    byType({ ActiveCaloriesBurned: [cal('2026-12-17T08:00:00', 210.4, SH), cal('2026-12-17T08:00:00', 190, HC)] });
+    expect(await readTodayActiveCalories()).toBe(210);
+  });
+
+  it('no active data: falls back to Total, one source (the larger without Samsung Health)', async () => {
+    byType({ TotalCaloriesBurned: [cal('2026-12-17T08:00:00', 1500, HC), cal('2026-12-17T09:00:00', 1700, FIT)] });
+    expect(await readTodayActiveCalories()).toBe(1700);
+  });
+
+  it('Total with Samsung Health and the phone: Samsung Health’s, not doubled', async () => {
+    byType({ TotalCaloriesBurned: [cal('2026-12-17T08:00:00', 1000, SH), cal('2026-12-17T14:00:00', 900, SH), cal('2026-12-17T08:00:00', 1800, HC)] });
+    expect(await readTodayActiveCalories()).toBe(1900);
+  });
+
+  it('connected with no records: 0, not null', async () => {
+    byType({});
+    expect(await readTodayActiveCalories()).toBe(0);
+  });
+
+  it('an unpatched plugin (records as strings, no kcal): null, never the aggregate', async () => {
+    byType({
+      ActiveCaloriesBurned: ['ActiveCaloriesBurnedRecord(startTime=…, energy=120.0 kcal, …)'],
+      TotalCaloriesBurned: ['TotalCaloriesBurnedRecord(startTime=…, energy=1500.0 kcal, …)'],
+    });
+    expect(await readTodayActiveCalories()).toBeNull();
+    expect(readRecords.mock.calls.every(([o]) => o.type !== 'aggregate')).toBe(true);
+  });
+
+  it('a failed read is null', async () => {
+    readRecords.mockRejectedValue(new Error('SecurityException'));
+    expect(await readTodayActiveCalories()).toBeNull();
   });
 });

@@ -22,26 +22,23 @@ interface HealthCapability {
 }
 
 type RecordType = 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned';
-type AggregateRecordType = 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned';
 
 interface PermissionsResponse {
   read: RecordType[];
   write: RecordType[];
 }
 
-interface AggregateData {
+/** A record as the plugin returns it (RecordConverter.kt). Steps carry
+ *  `count`; calorie records carry `kcal` only with our patch
+ *  (patches/@devmaxime+capacitor-health-connect+1.1.0.patch). Unpatched, a
+ *  calorie record comes back as a plain string. */
+interface HealthRecordJson {
   startTime: string;
-  endTime: string;
-  value: number;
-  unit?: string;
-}
-
-/** A Steps record as the plugin returns it (RecordConverter.kt). */
-interface StepsRecordJson {
-  startTime: string;
-  count: number;
+  count?: number;
+  kcal?: number;
   metadata?: { dataOrigin?: string };
 }
+type ReadType = 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned';
 
 interface HealthConnectModule {
   HealthConnect: {
@@ -56,16 +53,10 @@ interface HealthConnectModule {
     readRecords: (opts: {
       start: string;
       end: string;
-      type: 'Steps';
+      type: ReadType;
       pageSize?: number;
       pageToken?: string;
-    }) => Promise<{ records: StepsRecordJson[]; nextPageToken?: string }>;
-    aggregateRecords: (opts: {
-      start: string;
-      end: string;
-      type: AggregateRecordType;
-      groupBy?: 'day' | 'hour' | 'week' | 'month';
-    }) => Promise<{ aggregates: AggregateData[] }>;
+    }) => Promise<{ records: Array<HealthRecordJson | string>; nextPageToken?: string }>;
   };
 }
 
@@ -151,34 +142,22 @@ function startOfDay(d: Date): Date {
   return x;
 }
 
-async function aggregateToday(type: AggregateRecordType): Promise<number | null> {
-  const mod = await loadPlugin();
-  if (!mod) return null;
-  try {
-    const start = startOfDay(new Date());
-    const end = new Date();
-    const result = await mod.HealthConnect.aggregateRecords({
-      start: start.toISOString(),
-      end: end.toISOString(),
-      type,
-      groupBy: 'day',
-    });
-    return (result.aggregates ?? []).reduce((sum, a) => sum + (a.value || 0), 0);
-  } catch {
-    return null;
-  }
-}
-
-// limelog#247: steps are read as records, not COUNT_TOTAL. On the S24,
-// Health Connect records its own phone-sensor count AND Samsung Health writes
-// its full count, and the aggregate adds them (about 13k shown for 7.5k).
-// Per local day: Samsung Health's total if it has steps, else the single
-// largest source. Sources are never added together.
+// limelog#247: steps and calories are read as records, not as aggregates.
+// On the S24, Health Connect records its own phone-sensor figures AND Samsung
+// Health writes its full ones, and an aggregate adds them (about 13k steps
+// shown for 7.5k; calories doubled the same way). Per local day: Samsung
+// Health's total if it has any, else the single largest source. Sources are
+// never added together.
 const SAMSUNG_HEALTH = 'com.sec.android.app.shealth';
 
-/** Steps per local day, one source per day. `dayStarts` are local midnights,
- *  ascending; a record counts on the day its start falls in. */
-export function stepsPerDay(records: StepsRecordJson[], dayStarts: Date[], end: Date): number[] {
+/** One value per local day, one source per day. `dayStarts` are local
+ *  midnights, ascending; a record counts on the day its start falls in. */
+export function onePerDay(
+  records: HealthRecordJson[],
+  value: (r: HealthRecordJson) => number,
+  dayStarts: Date[],
+  end: Date,
+): number[] {
   const perDay = dayStarts.map(() => new Map<string, number>());
   for (const r of records) {
     const t = new Date(r.startTime).getTime();
@@ -189,23 +168,25 @@ export function stepsPerDay(records: StepsRecordJson[], dayStarts: Date[], end: 
     }
     if (i < 0) continue;
     const origin = r.metadata?.dataOrigin ?? '';
-    perDay[i].set(origin, (perDay[i].get(origin) ?? 0) + (r.count || 0));
+    perDay[i].set(origin, (perDay[i].get(origin) ?? 0) + (value(r) || 0));
   }
   return perDay.map((bySource) => {
     const samsung = bySource.get(SAMSUNG_HEALTH) ?? 0;
-    return Math.round(samsung > 0 ? samsung : Math.max(0, ...bySource.values()));
+    return samsung > 0 ? samsung : Math.max(0, ...bySource.values());
   });
 }
 
-/** Every Steps record in [start, end), following page tokens. */
-async function readSteps(mod: HealthConnectModule, start: Date, end: Date): Promise<StepsRecordJson[]> {
-  const out: StepsRecordJson[] = [];
+const stepCount = (r: HealthRecordJson) => r.count ?? 0;
+
+/** Every record of `type` in [start, end), following page tokens. */
+async function readAll(mod: HealthConnectModule, type: ReadType, start: Date, end: Date): Promise<Array<HealthRecordJson | string>> {
+  const out: Array<HealthRecordJson | string> = [];
   let pageToken: string | undefined;
   do {
     const page = await mod.HealthConnect.readRecords({
       start: start.toISOString(),
       end: end.toISOString(),
-      type: 'Steps',
+      type,
       pageSize: 1000,
       ...(pageToken ? { pageToken } : {}),
     });
@@ -215,13 +196,33 @@ async function readSteps(mod: HealthConnectModule, start: Date, end: Date): Prom
   return out;
 }
 
+/** Steps records always come back as objects with `count`. */
+async function readSteps(mod: HealthConnectModule, start: Date, end: Date): Promise<HealthRecordJson[]> {
+  return (await readAll(mod, 'Steps', start, end)).filter((r): r is HealthRecordJson => typeof r === 'object' && r !== null);
+}
+
+/** Today's kcal of one calorie type, one source. Throws when a record has no
+ *  numeric `kcal` (the plugin patch is missing): the caller shows nothing
+ *  rather than a doubled aggregate. */
+async function caloriesToday(mod: HealthConnectModule, type: 'ActiveCaloriesBurned' | 'TotalCaloriesBurned'): Promise<number> {
+  const start = startOfDay(new Date());
+  const end = new Date();
+  const records = await readAll(mod, type, start, end);
+  for (const r of records) {
+    if (typeof r !== 'object' || r === null || typeof r.kcal !== 'number' || !Number.isFinite(r.kcal)) {
+      throw new Error(`Health Connect ${type} record without kcal: is the plugin patch applied?`);
+    }
+  }
+  return onePerDay(records as HealthRecordJson[], (r) => r.kcal ?? 0, [start], end)[0];
+}
+
 export async function readTodaySteps(): Promise<number | null> {
   const mod = await loadPlugin();
   if (!mod) return null;
   try {
     const start = startOfDay(new Date());
     const end = new Date();
-    return stepsPerDay(await readSteps(mod, start, end), [start], end)[0];
+    return Math.round(onePerDay(await readSteps(mod, start, end), stepCount, [start], end)[0]);
   } catch {
     return null;
   }
@@ -234,13 +235,29 @@ export async function readTodaySteps(): Promise<number | null> {
  * Active has no data we fall back to Total (which includes BMR) rather than
  * showing nothing: a slightly higher "kcal" figure is far more useful than a
  * permanently blank one, and the UI labels it generically as "kcal".
+ * limelog#247: each is one source per day, as steps; a read that fails (or a
+ * plugin without the calorie patch) is null, never the doubled aggregate.
  *
  * Kept as `readTodayActiveCalories` for call-site compatibility.
  */
 export async function readTodayActiveCalories(): Promise<number | null> {
-  const active = await aggregateToday('ActiveCaloriesBurned');
+  const mod = await loadPlugin();
+  if (!mod) return null;
+  let active: number | null;
+  try {
+    active = await caloriesToday(mod, 'ActiveCaloriesBurned');
+  } catch (e) {
+    console.warn('[health] active calories:', e);
+    active = null;
+  }
   if (active != null && active > 0) return Math.round(active);
-  const total = await aggregateToday('TotalCaloriesBurned');
+  let total: number | null;
+  try {
+    total = await caloriesToday(mod, 'TotalCaloriesBurned');
+  } catch (e) {
+    console.warn('[health] total calories:', e);
+    total = null;
+  }
   if (total != null && total > 0) return Math.round(total);
   // Neither source had data — preserve the null-vs-zero distinction: return the
   // active reading (0 or null) so "connected but no data yet" still renders 0.
@@ -264,7 +281,7 @@ export async function readWeeklySteps(): Promise<number[] | null> {
     });
     const sunday = new Date(monday);
     sunday.setDate(monday.getDate() + 7);
-    return stepsPerDay(await readSteps(mod, monday, sunday), days, sunday);
+    return onePerDay(await readSteps(mod, monday, sunday), stepCount, days, sunday).map(Math.round);
   } catch {
     return null;
   }
