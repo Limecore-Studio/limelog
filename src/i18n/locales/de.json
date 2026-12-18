@@ -332,6 +332,7 @@
     "savePhotoCopy": "Kopie des Fotos vom {{date}} speichern",
     "photoCopySaved": "{{name}} gespeichert",
     "photoCopyFailed": "Die Kopie konnte nicht gespeichert werden.",
+    "savePhotosZip": "Alle Fotos speichern",
     "photoFullTitle": "Fotospeicher ist voll",
     "photoFullConfirm": "Auf diesem Gerät werden bis zu 30 Fortschrittsfotos gespeichert. Ein neues Foto löscht das älteste vom {{date}}. Um es zu behalten, brich ab und speichere zuerst eine Kopie.",
     "photoFullContinue": "Ältestes löschen und fortfahren",

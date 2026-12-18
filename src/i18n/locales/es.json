@@ -341,6 +341,7 @@
     "savePhotoCopy": "Guardar una copia de la foto del {{date}}",
     "photoCopySaved": "Guardado {{name}}",
     "photoCopyFailed": "No se pudo guardar la copia.",
+    "savePhotosZip": "Guardar todas las fotos",
     "photoFullTitle": "El almacenamiento de fotos está lleno",
     "photoFullConfirm": "Este dispositivo guarda hasta 30 fotos de progreso. Hacer una nueva elimina la más antigua, del {{date}}. Para conservarla, cancela y guarda antes una copia.",
     "photoFullContinue": "Eliminar la más antigua y continuar",

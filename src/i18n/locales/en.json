@@ -332,6 +332,7 @@
     "savePhotoCopy": "Save a copy of the photo from {{date}}",
     "photoCopySaved": "Saved {{name}}",
     "photoCopyFailed": "The copy could not be saved.",
+    "savePhotosZip": "Save all photos",
     "photoFullTitle": "Photo storage is full",
     "photoFullConfirm": "This device keeps up to 30 progress photos. Taking a new one deletes the oldest, from {{date}}. To keep it, cancel and save a copy of it first.",
     "photoFullContinue": "Delete oldest and continue",
