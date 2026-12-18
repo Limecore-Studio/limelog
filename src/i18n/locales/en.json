@@ -1034,5 +1034,36 @@
     "deleteBody": "This can't be undone.",
     "atMin": "Lowest is {{n}}",
     "atMax": "Highest is {{n}}"
+  },
+  "coach": {
+    "tab": "Coach",
+    "label": "Coach",
+    "deloadLabel": "Deload",
+    "plateau": "No new best in {{sessions}} sessions over {{days}} days. Try one lighter session: about {{pct}}% less weight and fewer sets, stopping a few reps short. The next session then suggests building back up.",
+    "reason": {
+      "hitTop": "Every set reached {{max}} reps at {{weight}}. Add {{inc}} and start again from {{min}} reps.",
+      "grind": "Every set reached {{max}} reps at {{weight}}, but at RPE {{rpe}}. Repeat it once more before adding weight.",
+      "addRep": "Your weakest set was {{lastReps}} reps at {{weight}}. Keep the weight and add a rep to each set, up to {{max}}, before adding load.",
+      "finishSets": "You did {{lastSets}} of {{sets}} planned sets at {{weight}}. Finish all {{sets}} before adding weight or reps.",
+      "repeat": "A set fell short of {{min}} reps at {{weight}}. Repeat the weight and aim for {{min}} reps on every set.",
+      "backOff": "Under {{min}} reps at {{weight}} two sessions in a row. Drop about {{pct}}% and build back up.",
+      "afterBreak": "It has been {{days}} days since you last did this. Start about {{pct}}% lighter and work back up.",
+      "rebuild": "Your last session was a lighter one. Go back to {{weight}} for {{min}} reps a set.",
+      "repsOnly": "Your weakest set was {{lastReps}} reps. Add one rep to each set."
+    },
+    "volumeTitle": "Weekly sets per muscle",
+    "volumeSub": "Hard sets per week against a target range, last 6 weeks. Each set counts under its exercise's main muscle; warm-ups are left out.",
+    "volumeEmpty": "Finish a workout to see your weekly volume.",
+    "thisWeek": "This week",
+    "cellAria": "{{muscle}}: {{sets}} sets, target {{min}} to {{max}}, {{status}}",
+    "status": {
+      "none": "None",
+      "low": "Below range",
+      "in": "In range",
+      "high": "Above range"
+    },
+    "stalledTitle": "Stalled lifts",
+    "stalledNone": "No stalled lifts. Everything you train regularly is still moving, or has too little history to judge yet.",
+    "note": "Coach gives suggestions from your own history, on this device. They never change what you log."
   }
 }

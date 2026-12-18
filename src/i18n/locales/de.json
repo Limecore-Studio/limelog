@@ -1034,5 +1034,36 @@
     "deleteBody": "Das lässt sich nicht rückgängig machen.",
     "atMin": "Minimum ist {{n}}",
     "atMax": "Maximum ist {{n}}"
+  },
+  "coach": {
+    "tab": "Coach",
+    "label": "Coach",
+    "deloadLabel": "Deload",
+    "plateau": "Seit {{sessions}} Einheiten ({{days}} Tage) keine neue Bestleistung. Versuche eine leichtere Einheit: etwa {{pct}} % weniger Gewicht und weniger Sätze, mit ein paar Wiederholungen Reserve. Danach schlägt die nächste Einheit den Wiederaufbau vor.",
+    "reason": {
+      "hitTop": "Jeder Satz erreichte {{max}} Wiederholungen mit {{weight}}. Erhöhe um {{inc}} und beginne wieder bei {{min}} Wiederholungen.",
+      "grind": "Jeder Satz erreichte {{max}} Wiederholungen mit {{weight}}, aber bei RPE {{rpe}}. Wiederhole es einmal, bevor du das Gewicht erhöhst.",
+      "addRep": "Dein schwächster Satz hatte {{lastReps}} Wiederholungen mit {{weight}}. Behalte das Gewicht und füge jedem Satz eine Wiederholung hinzu (bis {{max}}), bevor du steigerst.",
+      "finishSets": "Du hast {{lastSets}} von {{sets}} geplanten Sätzen mit {{weight}} gemacht. Mach alle {{sets}}, bevor du Gewicht oder Wiederholungen erhöhst.",
+      "repeat": "Ein Satz blieb unter {{min}} Wiederholungen bei {{weight}}. Wiederhole das Gewicht und peile {{min}} Wiederholungen in jedem Satz an.",
+      "backOff": "Zweimal hintereinander unter {{min}} Wiederholungen bei {{weight}}. Geh etwa {{pct}} % runter und baue wieder auf.",
+      "afterBreak": "Das letzte Mal ist {{days}} Tage her. Starte etwa {{pct}} % leichter und arbeite dich wieder hoch.",
+      "rebuild": "Deine letzte Einheit war leichter. Geh zurück auf {{weight}} mit {{min}} Wiederholungen pro Satz.",
+      "repsOnly": "Dein schwächster Satz hatte {{lastReps}} Wiederholungen. Füge jedem Satz eine Wiederholung hinzu."
+    },
+    "volumeTitle": "Wöchentliche Sätze pro Muskel",
+    "volumeSub": "Harte Sätze pro Woche im Vergleich zum Zielbereich, letzte 6 Wochen. Jeder Satz zählt für den Hauptmuskel der Übung; Aufwärmsätze zählen nicht.",
+    "volumeEmpty": "Beende ein Training, um dein Wochenvolumen zu sehen.",
+    "thisWeek": "Diese Woche",
+    "cellAria": "{{muscle}}: {{sets}} Sätze, Ziel {{min}} bis {{max}}, {{status}}",
+    "status": {
+      "none": "Keine",
+      "low": "Unter dem Bereich",
+      "in": "Im Bereich",
+      "high": "Über dem Bereich"
+    },
+    "stalledTitle": "Stagnierende Übungen",
+    "stalledNone": "Keine stagnierenden Übungen. Alles, was du regelmäßig trainierst, geht voran oder hat noch zu wenig Verlauf.",
+    "note": "Der Coach macht Vorschläge aus deinem eigenen Verlauf, auf diesem Gerät. Sie ändern nie, was du einträgst."
   }
 }

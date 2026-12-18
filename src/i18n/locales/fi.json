@@ -1034,5 +1034,36 @@
     "deleteBody": "Tätä ei voi perua.",
     "atMin": "Pienin on {{n}}",
     "atMax": "Suurin on {{n}}"
+  },
+  "coach": {
+    "tab": "Valmentaja",
+    "label": "Valmentaja",
+    "deloadLabel": "Kevennys",
+    "plateau": "Ei uutta ennätystä {{sessions}} treenissä ({{days}} päivää). Kokeile yhtä kevyempää treeniä: noin {{pct}} % vähemmän painoa ja vähemmän sarjoja, ja jätä muutama toisto tekemättä. Sen jälkeen seuraava treeni ehdottaa paluuta ylöspäin.",
+    "reason": {
+      "hitTop": "Jokainen sarja yltäsi {{max}} toistoon painolla {{weight}}. Lisää {{inc}} ja aloita taas {{min}} toistosta.",
+      "grind": "Jokainen sarja yltäsi {{max}} toistoon painolla {{weight}}, mutta RPE oli {{rpe}}. Toista vielä kerran ennen painon lisäystä.",
+      "addRep": "Heikoin sarjasi oli {{lastReps}} toistoa painolla {{weight}}. Pidä paino ja lisää jokaiseen sarjaan yksi toisto ({{max}} asti) ennen painon lisäystä.",
+      "finishSets": "Teit {{lastSets}} suunnitellusta {{sets}} sarjasta painolla {{weight}}. Tee kaikki {{sets}} ennen kuin lisäät painoa tai toistoja.",
+      "repeat": "Yksi sarja jäi alle {{min}} toiston painolla {{weight}}. Toista paino ja tähtää {{min}} toistoon joka sarjassa.",
+      "backOff": "Alle {{min}} toistoa painolla {{weight}} kahdessa treenissä peräkkäin. Pudota noin {{pct}} % ja nouse takaisin.",
+      "afterBreak": "Edellisestä kerrasta on {{days}} päivää. Aloita noin {{pct}} % kevyemmällä ja nouse takaisin.",
+      "rebuild": "Edellinen treenisi oli kevyempi. Palaa painoon {{weight}}, {{min}} toistoa per sarja.",
+      "repsOnly": "Heikoin sarjasi oli {{lastReps}} toistoa. Lisää jokaiseen sarjaan yksi toisto."
+    },
+    "volumeTitle": "Viikon sarjat lihasryhmittäin",
+    "volumeSub": "Kovat sarjat viikossa tavoitealueeseen verrattuna, viimeiset 6 viikkoa. Jokainen sarja lasketaan liikkeen päälihakselle; lämmittelyt jätetään pois.",
+    "volumeEmpty": "Viimeistele treeni nähdäksesi viikon volyymin.",
+    "thisWeek": "Tämä viikko",
+    "cellAria": "{{muscle}}: {{sets}} sarjaa, tavoite {{min}}–{{max}}, {{status}}",
+    "status": {
+      "none": "Ei sarjoja",
+      "low": "Alle tavoitteen",
+      "in": "Tavoitteessa",
+      "high": "Yli tavoitteen"
+    },
+    "stalledTitle": "Junnaavat liikkeet",
+    "stalledNone": "Ei junnaavia liikkeitä. Kaikki säännöllisesti tekemäsi liikkeet etenevät tai niistä ei ole vielä tarpeeksi historiaa.",
+    "note": "Valmentaja antaa ehdotuksia omasta historiastasi tällä laitteella. Ne eivät koskaan muuta kirjaamaasi."
   }
 }

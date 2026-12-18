@@ -1056,5 +1056,36 @@
     "deleteBody": "No se puede deshacer.",
     "atMin": "El mínimo es {{n}}",
     "atMax": "El máximo es {{n}}"
+  },
+  "coach": {
+    "tab": "Coach",
+    "label": "Coach",
+    "deloadLabel": "Descarga",
+    "plateau": "Sin nuevo récord en {{sessions}} sesiones ({{days}} días). Prueba una sesión más ligera: unos {{pct}} % menos de peso y menos series, dejando algunas repeticiones en reserva. La siguiente sesión sugerirá volver a subir.",
+    "reason": {
+      "hitTop": "Todas las series llegaron a {{max}} repeticiones con {{weight}}. Sube {{inc}} y vuelve a empezar desde {{min}} repeticiones.",
+      "grind": "Todas las series llegaron a {{max}} repeticiones con {{weight}}, pero con RPE {{rpe}}. Repítelo una vez más antes de subir el peso.",
+      "addRep": "Tu serie más floja fue de {{lastReps}} repeticiones con {{weight}}. Mantén el peso y suma una repetición a cada serie, hasta {{max}}, antes de subir la carga.",
+      "finishSets": "Hiciste {{lastSets}} de {{sets}} series previstas con {{weight}}. Completa las {{sets}} antes de subir peso o repeticiones.",
+      "repeat": "Una serie se quedó por debajo de {{min}} repeticiones con {{weight}}. Repite el peso y busca {{min}} repeticiones en cada serie.",
+      "backOff": "Menos de {{min}} repeticiones con {{weight}} dos sesiones seguidas. Baja un {{pct}} % aproximadamente y vuelve a subir.",
+      "afterBreak": "Hace {{days}} días que no lo haces. Empieza un {{pct}} % más ligero y vuelve a subir.",
+      "rebuild": "Tu última sesión fue más ligera. Vuelve a {{weight}} con {{min}} repeticiones por serie.",
+      "repsOnly": "Tu serie más floja fue de {{lastReps}} repeticiones. Suma una repetición a cada serie."
+    },
+    "volumeTitle": "Series por músculo y semana",
+    "volumeSub": "Series duras por semana frente a un rango objetivo, últimas 6 semanas. Cada serie cuenta para el músculo principal del ejercicio; el calentamiento no cuenta.",
+    "volumeEmpty": "Termina un entrenamiento para ver tu volumen semanal.",
+    "thisWeek": "Esta semana",
+    "cellAria": "{{muscle}}: {{sets}} series, objetivo {{min}} a {{max}}, {{status}}",
+    "status": {
+      "none": "Ninguna",
+      "low": "Por debajo del rango",
+      "in": "En el rango",
+      "high": "Por encima del rango"
+    },
+    "stalledTitle": "Ejercicios estancados",
+    "stalledNone": "No hay ejercicios estancados. Todo lo que entrenas con regularidad sigue avanzando o aún tiene poco historial.",
+    "note": "El coach da sugerencias a partir de tu propio historial, en este dispositivo. Nunca cambian lo que registras."
   }
 }

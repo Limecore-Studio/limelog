@@ -1056,5 +1056,36 @@
     "deleteBody": "Cette action est irréversible.",
     "atMin": "Minimum : {{n}}",
     "atMax": "Maximum : {{n}}"
+  },
+  "coach": {
+    "tab": "Coach",
+    "label": "Coach",
+    "deloadLabel": "Décharge",
+    "plateau": "Pas de nouveau record depuis {{sessions}} séances ({{days}} jours). Essayez une séance plus légère : environ {{pct}} % de charge en moins et moins de séries, en gardant quelques répétitions en réserve. La séance suivante proposera ensuite de remonter.",
+    "reason": {
+      "hitTop": "Chaque série a atteint {{max}} répétitions à {{weight}}. Ajoutez {{inc}} et repartez de {{min}} répétitions.",
+      "grind": "Chaque série a atteint {{max}} répétitions à {{weight}}, mais à RPE {{rpe}}. Refaites-le une fois avant d’ajouter de la charge.",
+      "addRep": "Votre série la plus faible était de {{lastReps}} répétitions à {{weight}}. Gardez la charge et ajoutez une répétition à chaque série, jusqu’à {{max}}, avant d’alourdir.",
+      "finishSets": "Vous avez fait {{lastSets}} séries sur {{sets}} prévues à {{weight}}. Faites les {{sets}} avant d’ajouter de la charge ou des répétitions.",
+      "repeat": "Une série est restée sous {{min}} répétitions à {{weight}}. Refaites cette charge en visant {{min}} répétitions à chaque série.",
+      "backOff": "Moins de {{min}} répétitions à {{weight}} deux séances de suite. Baissez d’environ {{pct}} % et remontez progressivement.",
+      "afterBreak": "Cela fait {{days}} jours que vous ne l’avez pas fait. Repartez environ {{pct}} % plus léger et remontez.",
+      "rebuild": "Votre dernière séance était plus légère. Revenez à {{weight}} pour {{min}} répétitions par série.",
+      "repsOnly": "Votre série la plus faible était de {{lastReps}} répétitions. Ajoutez une répétition à chaque série."
+    },
+    "volumeTitle": "Séries par muscle et par semaine",
+    "volumeSub": "Séries difficiles par semaine par rapport à une plage cible, 6 dernières semaines. Chaque série compte pour le muscle principal de l’exercice ; les échauffements sont exclus.",
+    "volumeEmpty": "Terminez une séance pour voir votre volume hebdomadaire.",
+    "thisWeek": "Cette semaine",
+    "cellAria": "{{muscle}} : {{sets}} séries, cible {{min}} à {{max}}, {{status}}",
+    "status": {
+      "none": "Aucune",
+      "low": "Sous la plage",
+      "in": "Dans la plage",
+      "high": "Au-dessus de la plage"
+    },
+    "stalledTitle": "Exercices en stagnation",
+    "stalledNone": "Aucun exercice en stagnation. Tout ce que vous faites régulièrement progresse encore ou manque d’historique.",
+    "note": "Le coach fait des suggestions à partir de votre propre historique, sur cet appareil. Elles ne modifient jamais ce que vous enregistrez."
   }
 }
