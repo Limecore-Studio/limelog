@@ -292,7 +292,6 @@
     "deleteAccountFailed": "Deletion failed: {{msg}}",
     "support": "Support",
     "supportDev": "Support development",
-    "supportDevSub": "A link to Ko-fi. Supporters get the Cast Iron theme; nothing else in the app is locked behind it.",
     "discord": "Discord community",
     "discordSub": "Questions, bug reports, and what's coming next",
     "theme": "Appearance",
@@ -300,8 +299,6 @@
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — supporter theme, locked",
-    "themeSupporterNote": "Cast Iron is a supporter theme. Every workout feature stays free — this is a palette, not a paywall.",
     "about": "About",
     "fdroidCheck": "Check F-Droid for updates",
     "fdroidCheckNote": "Once a day, LimeLog asks f-droid.org for its newest version. Nothing about you is sent. Turning this off stops the request entirely.",

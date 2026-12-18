@@ -292,7 +292,6 @@
     "deleteAccountFailed": "हटाना विफल: {{msg}}",
     "support": "सहयोग",
     "supportDev": "विकास में सहयोग करें",
-    "supportDevSub": "Ko-fi का लिंक। समर्थकों को Cast Iron थीम मिलती है; इसके पीछे और कुछ लॉक नहीं है।",
     "discord": "Discord समुदाय",
     "discordSub": "सवाल, बग रिपोर्ट और आगे क्या आ रहा है",
     "theme": "रूप-रंग",
@@ -300,8 +299,6 @@
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — समर्थक थीम, लॉक",
-    "themeSupporterNote": "Cast Iron समर्थकों के लिए थीम है। सभी वर्कआउट सुविधाएँ मुफ़्त रहती हैं — यह रंगों की बात है, पेवॉल की नहीं।",
     "about": "ऐप के बारे में",
     "fdroidCheck": "F-Droid पर अपडेट जाँचें",
     "fdroidCheckNote": "LimeLog दिन में एक बार f-droid.org से नवीनतम संस्करण पूछता है। आपके बारे में कुछ भी नहीं भेजा जाता। इसे बंद करने पर यह अनुरोध बिल्कुल नहीं भेजा जाता।",

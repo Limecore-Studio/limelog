@@ -50,7 +50,6 @@ vi.mock('@/lib/guestMode', () => ({ isGuestMode: () => h.guest, setGuestMode: vi
 vi.mock('@/lib/suiteSso', () => ({ inheritFromNexus: () => new Promise(() => {}) }));
 vi.mock('@/lib/originMarker', () => ({ scheduleOriginStamp: vi.fn() }));
 vi.mock('@/lib/appOpens', () => ({ watchAppOpens: vi.fn(), recordAppOpen: vi.fn(async () => true), forgetLastAppOpen: vi.fn() }));
-vi.mock('@/lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
 vi.mock('@/lib/outbox', () => ({
   drain: vi.fn(async () => {
     h.log.push('drain');
@@ -64,7 +63,6 @@ vi.mock('@/lib/outbox', () => ({
   noteError: (m: string) => void h.noted.push(m),
   installDrainTriggers: vi.fn(),
 }));
-vi.mock('@/store/themeStore', () => ({ useThemeStore: { getState: () => ({ syncEntitlement: vi.fn(async () => {}) }) } }));
 vi.mock('@/store/logStore', () => ({ useLogStore: { setState: (s: unknown) => void h.logStoreSet.push(s), getState: () => ({ sessionLogs: h.guestLogs }) } }));
 vi.mock('@/store/bodyMetricsStore', () => ({ useBodyMetricsStore: { setState: vi.fn(), getState: () => ({ metrics: [] }) } }));
 vi.mock('@/types/bodyMetrics', () => ({ DEFAULT_PREFS: {} }));

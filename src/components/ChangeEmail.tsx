@@ -9,9 +9,6 @@
 // Only for accounts that sign in with email and password: a Google account's
 // address comes from Google. The user is read with getUser(), which asks the
 // server without rotating any token, so it also gives the pending change.
-//
-// Supporters keep their Ko-fi renewals across a change: kofi_match_user follows
-// the address an entitlement was paid with (applied 2026-10-05, NCC#122).
 
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';

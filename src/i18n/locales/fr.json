@@ -299,7 +299,6 @@
     "deleteAccountFailed": "Échec de la suppression : {{msg}}",
     "support": "Soutien",
     "supportDev": "Soutenir le développement",
-    "supportDevSub": "Un lien vers Ko-fi. Les soutiens obtiennent le thème Cast Iron ; rien d’autre n’est verrouillé derrière.",
     "discord": "Communauté Discord",
     "discordSub": "Questions, rapports de bugs et la suite du programme",
     "theme": "Apparence",
@@ -307,8 +306,6 @@
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — thème réservé aux soutiens, verrouillé",
-    "themeSupporterNote": "Cast Iron est un thème réservé aux soutiens. Toutes les fonctions d'entraînement restent gratuites — c'est une palette, pas un péage.",
     "about": "À propos",
     "fdroidCheck": "Rechercher les mises à jour sur F-Droid",
     "fdroidCheckNote": "Une fois par jour, LimeLog demande à f-droid.org quelle est la version la plus récente. Rien vous concernant n’est envoyé. Désactivée, la requête n’est plus envoyée du tout.",

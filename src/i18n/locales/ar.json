@@ -320,7 +320,6 @@
     "deleteAccountFailed": "فشل الحذف: {{msg}}",
     "support": "الدعم",
     "supportDev": "ادعم التطوير",
-    "supportDevSub": "رابط إلى Ko-fi. يحصل الداعمون على سمة Cast Iron؛ ولا شيء آخر مقفل خلفه.",
     "discord": "مجتمع Discord",
     "discordSub": "الأسئلة وتقارير الأخطاء وما هو قادم",
     "theme": "المظهر",
@@ -328,8 +327,6 @@
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — سمة للداعمين، مقفلة",
-    "themeSupporterNote": "Cast Iron سمة للداعمين. تبقى كل ميزات التمرين مجانية — الأمر يتعلق بالألوان لا بجدار دفع.",
     "about": "حول",
     "fdroidCheck": "التحقق من التحديثات على F-Droid",
     "fdroidCheckNote": "يسأل LimeLog موقع f-droid.org مرة واحدة يوميًا عن أحدث إصدار. لا يُرسل أي شيء عنك. عند إيقافه لا يُرسل الطلب إطلاقًا.",
