@@ -386,6 +386,9 @@
     "photosEvicted_one": "Enregistrée. La photo la plus ancienne a été supprimée pour libérer de l’espace.",
     "photosEvicted_many": "Enregistrée. Les {{count}} photos les plus anciennes ont été supprimées pour libérer de l’espace.",
     "photosEvicted_other": "Enregistrée. Les {{count}} photos les plus anciennes ont été supprimées pour libérer de l’espace.",
+    "girth": {
+      "trends": "Évolution des mensurations"
+    },
     "scale": {
       "chip": "Balance connectée",
       "group": "Balance connectée",

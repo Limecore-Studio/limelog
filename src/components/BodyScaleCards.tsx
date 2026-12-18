@@ -8,6 +8,8 @@ import { formatNumber } from '@/utils/numberFormat';
 import { formatDayKey } from '@/utils/helpers';
 import { Button, Card } from '@/components/ui';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
+import { GIRTH_FIELDS, girthSeries, seriesChange, type GirthKey } from '@/lib/bodyMetricsAnalysis';
+import { formatLength } from '@/types/bodyMetrics';
 import { useUnitSystem } from '@/store/unitSystem';
 import {
   HEIGHT_MAX_CM,
@@ -113,6 +115,50 @@ export function ScaleTrendsCard() {
       <p className="body-height__now">{t('body.scale.latest', { value: formatScale(spec, last.value, sys), date: formatDayKey(last.date) })}</p>
       {points.length >= 2
         ? <SeriesChart points={points} format={(v) => formatScale(spec, v, sys)} label={t(spec.labelKey)} />
+        : <p className="body-metrics-empty">{t('body.scale.needTwo')}</p>}
+    </Card>
+  );
+}
+
+// v2 (limelog#257): a trend for each tape measurement (waist, chest, hips,
+// arms, legs) that has readings: the latest value, its change over about 30
+// days, and the chart. Neutral wording on purpose: arms up and waist down can
+// both be the goal, so no change is coloured good or bad.
+export function MeasurementTrendsCard() {
+  const { t } = useTranslation();
+  const metrics = useBodyMetricsStore((s) => s.metrics);
+  const sys = useUnitSystem();
+  const withData = useMemo(() => GIRTH_FIELDS.filter((f) => girthSeries(metrics, f.key).length > 0), [metrics]);
+  const [picked, setPicked] = useState<GirthKey | null>(null);
+  if (!withData.length) return null;
+  const spec = withData.find((f) => f.key === picked) ?? withData[0];
+  const points = girthSeries(metrics, spec.key);
+  const last = points[points.length - 1];
+  const change = seriesChange(points, 30);
+  const signed = change
+    ? `${change.delta > 0.05 ? '+' : change.delta < -0.05 ? '−' : ''}${formatLength(Math.abs(change.delta), sys)}`
+    : null;
+  return (
+    <Card padding="md">
+      <h3 className="body-metrics-section__title">{t('body.girth.trends')}</h3>
+      <div className="body-metrics-prefs__chips" role="tablist" aria-label={t('body.girth.trends')}>
+        {withData.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            role="tab"
+            aria-selected={f.key === spec.key}
+            className={`body-chip ${f.key === spec.key ? 'is-on' : ''}`}
+            onClick={() => setPicked(f.key)}
+          >{t(f.labelKey)}</button>
+        ))}
+      </div>
+      <p className="body-height__now">
+        {t('body.scale.latest', { value: formatLength(last.value, sys), date: formatDayKey(last.date) })}
+        {signed && change && <span>{' · '}{signed} {t('body.overDays', { days: change.days })}</span>}
+      </p>
+      {points.length >= 2
+        ? <SeriesChart points={points} format={(v) => formatLength(v, sys)} label={t(spec.labelKey)} />
         : <p className="body-metrics-empty">{t('body.scale.needTwo')}</p>}
     </Card>
   );

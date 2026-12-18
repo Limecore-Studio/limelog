@@ -386,6 +386,9 @@
     "photosEvicted_one": "Guardada. Se eliminó la foto más antigua para liberar espacio.",
     "photosEvicted_many": "Guardada. Se eliminaron las {{count}} fotos más antiguas para liberar espacio.",
     "photosEvicted_other": "Guardada. Se eliminaron las {{count}} fotos más antiguas para liberar espacio.",
+    "girth": {
+      "trends": "Evolución de las medidas"
+    },
     "scale": {
       "chip": "Báscula inteligente",
       "group": "Báscula inteligente",

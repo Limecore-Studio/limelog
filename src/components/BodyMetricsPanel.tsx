@@ -36,7 +36,7 @@ import {
   listPhotos,
   type ProgressPhoto,
 } from '@/lib/progressPhotos';
-import { HeightCard, ScaleTrendsCard } from '@/components/BodyScaleCards';
+import { HeightCard, MeasurementTrendsCard, ScaleTrendsCard } from '@/components/BodyScaleCards';
 import { localDateKey } from '@/utils/localDate';
 import { useProgressPhoto } from '@/components/useProgressPhoto';
 import './BodyMetricsPanel.css';
@@ -133,6 +133,9 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
 
       {/* v1.19 (LL#104) — a chart per smart-scale metric that has readings. */}
       <ScaleTrendsCard />
+
+      {/* v2 (limelog#257) — a trend per tape measurement. */}
+      <MeasurementTrendsCard />
 
       {/* Trend chart — suppressed when the page renders its own summary card
           (BodyMetricsSummaryCard) so we don't show two weight charts. */}

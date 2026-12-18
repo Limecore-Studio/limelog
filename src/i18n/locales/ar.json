@@ -438,6 +438,9 @@
     "photosEvicted_few": "تم الحفظ. حُذفت أقدم {{count}} صور لتوفير المساحة.",
     "photosEvicted_many": "تم الحفظ. حُذفت أقدم {{count}} صورة لتوفير المساحة.",
     "photosEvicted_other": "تم الحفظ. حُذفت أقدم {{count}} صورة لتوفير المساحة.",
+    "girth": {
+      "trends": "تطور القياسات"
+    },
     "scale": {
       "chip": "ميزان ذكي",
       "group": "ميزان ذكي",

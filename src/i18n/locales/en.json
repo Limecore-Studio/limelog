@@ -376,6 +376,9 @@
     "weightChartAvg": "Weight trend with 7-day moving average",
     "photosEvicted_one": "Saved. Oldest {{count}} photo removed to free space.",
     "photosEvicted_other": "Saved. Oldest {{count}} photos removed to free space.",
+    "girth": {
+      "trends": "Measurement trends"
+    },
     "scale": {
       "chip": "Smart scale",
       "group": "Smart scale",

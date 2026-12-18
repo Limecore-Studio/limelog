@@ -376,6 +376,9 @@
     "weightChartAvg": "Gewichtsverlauf mit gleitendem 7-Tage-Durchschnitt",
     "photosEvicted_one": "Gespeichert. Das älteste Foto wurde entfernt, um Platz zu schaffen.",
     "photosEvicted_other": "Gespeichert. Die {{count}} ältesten Fotos wurden entfernt, um Platz zu schaffen.",
+    "girth": {
+      "trends": "Verlauf der Körpermaße"
+    },
     "scale": {
       "chip": "Smarte Waage",
       "group": "Smarte Waage",

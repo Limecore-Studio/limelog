@@ -376,6 +376,9 @@
     "weightChartAvg": "Painon trendi 7 päivän liukuvalla keskiarvolla",
     "photosEvicted_one": "Tallennettu. Vanhin kuva poistettiin tilan vapauttamiseksi.",
     "photosEvicted_other": "Tallennettu. {{count}} vanhinta kuvaa poistettiin tilan vapauttamiseksi.",
+    "girth": {
+      "trends": "Mittojen kehitys"
+    },
     "scale": {
       "chip": "Älyvaaka",
       "group": "Älyvaaka",
