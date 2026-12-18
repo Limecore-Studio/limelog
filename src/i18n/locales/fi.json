@@ -715,7 +715,27 @@
     "steps": "askelta",
     "stepsToday": "askelta tänään",
     "kcal": "kcal",
-    "kcalToday": "kcal tänään"
+    "kcalToday": "kcal tänään",
+    "readiness": {
+      "title": "Valmius",
+      "connectBody": "Näe, miten hyvin olet palautunut viime yön unesta ja leposykkeestä. Tiedot luetaan Health Connectista vain tällä laitteella, niitä ei koskaan lähetetä.",
+      "connect": "Salli uni ja syke",
+      "level": {
+        "ready": "Valmis treenaamaan",
+        "fair": "Kohtalainen",
+        "easy": "Ota rauhallisemmin"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "Nukuit {{duration}}, alle tavoitteen {{target}}",
+      "sleepOk": "Nukuit {{duration}}",
+      "hrUp": "Leposyke {{bpm}} lyöntiä/min, {{delta}} yli tavallisen",
+      "hrOk": "Leposyke {{bpm}} lyöntiä/min, tavallinen",
+      "hrNoBase": "Leposyke {{bpm}} lyöntiä/min",
+      "noSleep": "Viime yön unta ei ole vielä kirjattu.",
+      "note": "Arvio unesta ja leposykkeestä, ei lääketieteellinen neuvo. Se ei muuta ohjelmaasi tai kirjattuja sarjoja.",
+      "sleepWeek": "Nukutut tunnit, viimeiset 7 yötä",
+      "hm": "{{h}} h {{m}} min"
+    }
   },
   "sync": {
     "title": "Nexus-synkronointi",

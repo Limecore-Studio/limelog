@@ -21,7 +21,7 @@ interface HealthCapability {
   needsInstall?: boolean;
 }
 
-type RecordType = 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned';
+type RecordType = 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned' | 'SleepSession' | 'RestingHeartRate';
 
 interface PermissionsResponse {
   read: RecordType[];
@@ -38,7 +38,7 @@ interface HealthRecordJson {
   kcal?: number;
   metadata?: { dataOrigin?: string };
 }
-type ReadType = 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned';
+type ReadType = RecordType;
 
 interface HealthConnectModule {
   HealthConnect: {
@@ -62,7 +62,9 @@ interface HealthConnectModule {
 
 let cached: HealthConnectModule | null | undefined;
 
-async function loadPlugin(): Promise<HealthConnectModule | null> {
+export type { HealthConnectModule, ReadType };
+
+export async function loadPlugin(): Promise<HealthConnectModule | null> {
   if (cached !== undefined) return cached;
   if (!Capacitor.isNativePlatform()) {
     cached = null;
@@ -179,7 +181,7 @@ export function onePerDay(
 const stepCount = (r: HealthRecordJson) => r.count ?? 0;
 
 /** Every record of `type` in [start, end), following page tokens. */
-async function readAll(mod: HealthConnectModule, type: ReadType, start: Date, end: Date): Promise<Array<HealthRecordJson | string>> {
+export async function readAll(mod: HealthConnectModule, type: ReadType, start: Date, end: Date): Promise<Array<HealthRecordJson | string>> {
   const out: Array<HealthRecordJson | string> = [];
   let pageToken: string | undefined;
   do {

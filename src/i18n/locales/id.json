@@ -703,7 +703,27 @@
     "steps": "langkah",
     "stepsToday": "langkah hari ini",
     "kcal": "kkal",
-    "kcalToday": "kkal hari ini"
+    "kcalToday": "kkal hari ini",
+    "readiness": {
+      "title": "Kesiapan",
+      "connectBody": "Lihat seberapa pulih kamu dari tidur semalam dan detak jantung istirahat. Dibaca dari Health Connect hanya di perangkat ini, tidak pernah diunggah.",
+      "connect": "Izinkan tidur & detak jantung",
+      "level": {
+        "ready": "Siap latihan",
+        "fair": "Cukup",
+        "easy": "Santai saja"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "Tidur {{duration}}, di bawah target {{target}}",
+      "sleepOk": "Tidur {{duration}}",
+      "hrUp": "Detak jantung istirahat {{bpm}} bpm, {{delta}} bpm di atas biasanya",
+      "hrOk": "Detak jantung istirahat {{bpm}} bpm, sesuai biasanya",
+      "hrNoBase": "Detak jantung istirahat {{bpm}} bpm",
+      "noSleep": "Belum ada tidur semalam yang tercatat.",
+      "note": "Panduan dari tidur dan detak jantung istirahat, bukan saran medis. Ini tidak mengubah rencana atau set yang kamu catat.",
+      "sleepWeek": "Jam tidur, 7 malam terakhir",
+      "hm": "{{h}} j {{m}} m"
+    }
   },
   "sync": {
     "title": "Sinkronisasi Nexus",

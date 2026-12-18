@@ -715,7 +715,27 @@
     "steps": "Schritte",
     "stepsToday": "Schritte heute",
     "kcal": "kcal",
-    "kcalToday": "kcal heute"
+    "kcalToday": "kcal heute",
+    "readiness": {
+      "title": "Bereitschaft",
+      "connectBody": "Sieh, wie erholt du bist, anhand des Schlafs der letzten Nacht und deines Ruhepulses. Gelesen aus Health Connect, nur auf diesem Gerät, nie hochgeladen.",
+      "connect": "Schlaf & Puls erlauben",
+      "level": {
+        "ready": "Bereit fürs Training",
+        "fair": "Mittel",
+        "easy": "Lass es ruhiger angehen"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "{{duration}} geschlafen, unter dem Ziel von {{target}}",
+      "sleepOk": "{{duration}} geschlafen",
+      "hrUp": "Ruhepuls {{bpm}} bpm, {{delta}} bpm über deinem Üblichen",
+      "hrOk": "Ruhepuls {{bpm}} bpm, wie üblich",
+      "hrNoBase": "Ruhepuls {{bpm}} bpm",
+      "noSleep": "Für letzte Nacht ist noch kein Schlaf erfasst.",
+      "note": "Eine Orientierung aus Schlaf und Ruhepuls, keine medizinische Beratung. Sie ändert weder deinen Plan noch deine erfassten Sätze.",
+      "sleepWeek": "Schlafstunden, letzte 7 Nächte",
+      "hm": "{{h}} Std. {{m}} Min."
+    }
   },
   "sync": {
     "title": "Nexus-Sync",

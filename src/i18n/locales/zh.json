@@ -708,7 +708,27 @@
     "steps": "步",
     "stepsToday": "今日步数",
     "kcal": "千卡",
-    "kcalToday": "今日千卡"
+    "kcalToday": "今日千卡",
+    "readiness": {
+      "title": "恢复状态",
+      "connectBody": "根据昨晚的睡眠和静息心率，了解你的恢复情况。数据仅在本设备上从 Health Connect 读取，绝不上传。",
+      "connect": "允许睡眠和心率",
+      "level": {
+        "ready": "可以训练",
+        "fair": "一般",
+        "easy": "放轻松些"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "睡了 {{duration}}，低于 {{target}} 的目标",
+      "sleepOk": "睡了 {{duration}}",
+      "hrUp": "静息心率 {{bpm}} 次/分，比平时高 {{delta}} 次/分",
+      "hrOk": "静息心率 {{bpm}} 次/分，与平时相当",
+      "hrNoBase": "静息心率 {{bpm}} 次/分",
+      "noSleep": "尚无昨晚的睡眠记录。",
+      "note": "根据睡眠和静息心率给出的参考，不构成医疗建议。它不会更改你的计划或已记录的组数。",
+      "sleepWeek": "过去 7 晚的睡眠时长",
+      "hm": "{{h}} 小时 {{m}} 分"
+    }
   },
   "sync": {
     "title": "Nexus 同步",

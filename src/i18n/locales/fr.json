@@ -730,7 +730,27 @@
     "steps": "pas",
     "stepsToday": "pas aujourd'hui",
     "kcal": "kcal",
-    "kcalToday": "kcal aujourd'hui"
+    "kcalToday": "kcal aujourd'hui",
+    "readiness": {
+      "title": "Disponibilité",
+      "connectBody": "Voyez votre niveau de récupération d’après le sommeil de la nuit dernière et votre fréquence cardiaque au repos. Lu depuis Health Connect sur cet appareil uniquement, jamais envoyé.",
+      "connect": "Autoriser sommeil et rythme cardiaque",
+      "level": {
+        "ready": "Prêt à s’entraîner",
+        "fair": "Moyen",
+        "easy": "Allez-y doucement"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "{{duration}} de sommeil, sous l’objectif de {{target}}",
+      "sleepOk": "{{duration}} de sommeil",
+      "hrUp": "Fréquence au repos {{bpm}} bpm, {{delta}} bpm au-dessus de votre habitude",
+      "hrOk": "Fréquence au repos {{bpm}} bpm, dans votre habitude",
+      "hrNoBase": "Fréquence au repos {{bpm}} bpm",
+      "noSleep": "Aucun sommeil enregistré pour la nuit dernière.",
+      "note": "Un repère basé sur le sommeil et la fréquence au repos, pas un avis médical. Il ne modifie ni votre programme ni vos séries enregistrées.",
+      "sleepWeek": "Heures de sommeil, 7 dernières nuits",
+      "hm": "{{h}} h {{m}} min"
+    }
   },
   "sync": {
     "title": "Synchronisation Nexus",

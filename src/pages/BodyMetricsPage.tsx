@@ -20,6 +20,7 @@ import { Plus } from 'lucide-react';
 import { BodyMetricsPanel } from '@/components/BodyMetricsPanel';
 import { BodyMetricsSummaryCard } from '@/components/BodyMetricsSummaryCard';
 import { HealthWeekCard } from '@/components/HealthConnect';
+import { ReadinessCard } from '@/components/ReadinessCard';
 import './BodyMetricsPage.css';
 import { PageHeader } from '@/components/kit/PageHeader';
 import { BodyEntryForm } from '@/components/BodyEntryForm';
@@ -54,6 +55,9 @@ export function BodyMetricsPage() {
       {/* v1.3 BUG-20 — Health Connect activity (today's steps/calories +
           7-day step bars). Self-gates; hidden when HC is unavailable. */}
       <HealthWeekCard />
+
+      {/* v2 (limelog#257) — readiness from sleep and resting heart rate. */}
+      <ReadinessCard />
 
       <BodyMetricsPanel showTrend={false} onEdit={(d) => setEntry(d)} />
     </div>

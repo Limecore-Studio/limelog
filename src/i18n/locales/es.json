@@ -730,7 +730,27 @@
     "steps": "pasos",
     "stepsToday": "pasos hoy",
     "kcal": "kcal",
-    "kcalToday": "kcal hoy"
+    "kcalToday": "kcal hoy",
+    "readiness": {
+      "title": "Preparación",
+      "connectBody": "Mira cuánto te has recuperado según el sueño de anoche y tu frecuencia cardíaca en reposo. Se lee de Health Connect solo en este dispositivo y nunca se sube.",
+      "connect": "Permitir sueño y pulso",
+      "level": {
+        "ready": "Listo para entrenar",
+        "fair": "Regular",
+        "easy": "Tómatelo con calma"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "Dormiste {{duration}}, por debajo del objetivo de {{target}}",
+      "sleepOk": "Dormiste {{duration}}",
+      "hrUp": "Pulso en reposo {{bpm}} lpm, {{delta}} lpm por encima de lo habitual",
+      "hrOk": "Pulso en reposo {{bpm}} lpm, como de costumbre",
+      "hrNoBase": "Pulso en reposo {{bpm}} lpm",
+      "noSleep": "Aún no hay sueño registrado de anoche.",
+      "note": "Una guía según el sueño y el pulso en reposo, no un consejo médico. No cambia tu plan ni tus series registradas.",
+      "sleepWeek": "Horas de sueño, últimas 7 noches",
+      "hm": "{{h}} h {{m}} min"
+    }
   },
   "sync": {
     "title": "Sincronización con Nexus",
