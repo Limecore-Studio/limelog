@@ -33,6 +33,7 @@ import {
 import {
   photoToEvict,
   savePhotoCopy,
+  savePhotosZip,
   listPhotos,
   type ProgressPhoto,
 } from '@/lib/progressPhotos';
@@ -107,6 +108,17 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
   // v1.22 (limelog#126) — with the gallery full, a new day's photo deletes
   // the oldest. Said BEFORE the camera opens, with the chance to keep a copy
   // (Cancel, then save it) instead of a notice after it is gone.
+  async function handleSaveAll() {
+    setCopyNotice(null);
+    try {
+      const saved = await savePhotosZip();
+      if (saved) setCopyNotice(t('body.photoCopySaved', { name: saved.name }));
+    } catch (err) {
+      console.warn('[photos] save all failed:', err);
+      setCopyNotice(t('body.photoCopyFailed'));
+    }
+  }
+
   async function handleSaveCopy(p: ProgressPhoto) {
     setCopyNotice(null);
     try {
@@ -267,6 +279,12 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
             {t('body.noPhotos')}
           </p>
         ) : (
+          <>
+          {photos.length > 1 && (
+            <button type="button" className="body-metrics-photo-saveall" onClick={() => void handleSaveAll()}>
+              <Download size={14} aria-hidden /> {t('body.savePhotosZip')}
+            </button>
+          )}
           <div className="body-metrics-photo-grid">
             {photos.map((p) => (
               <figure key={p.date} className="body-metrics-photo">
@@ -294,6 +312,7 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
               </figure>
             ))}
           </div>
+          </>
         )}
       </Card>
     </div>

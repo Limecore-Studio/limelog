@@ -338,6 +338,7 @@
     "savePhotoCopy": "Enregistrer une copie de la photo du {{date}}",
     "photoCopySaved": "{{name}} enregistré",
     "photoCopyFailed": "La copie n’a pas pu être enregistrée.",
+    "savePhotosZip": "Enregistrer toutes les photos",
     "photoFullTitle": "Stockage des photos plein",
     "photoFullConfirm": "Cet appareil conserve jusqu’à 30 photos de progression. En prendre une nouvelle supprime la plus ancienne, du {{date}}. Pour la garder, annulez et enregistrez-en d’abord une copie.",
     "photoFullContinue": "Supprimer la plus ancienne et continuer",

@@ -311,3 +311,21 @@
   border: 1px solid var(--field-border, var(--border));
 }
 .body-entry-photo__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* v2 (limelog#162): one zip of every progress photo. Secondary to the
+   capture button, so outlined rather than filled. */
+.body-metrics-photo-saveall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill, 999px);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}

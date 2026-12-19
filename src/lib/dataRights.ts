@@ -270,7 +270,8 @@ export async function buildExport(
     notes: {
       progressPhotos: 'Photos are stored only on this device and are never '
         + 'uploaded. Only the dates they were taken are listed here. To keep the '
-        + 'images, save a copy of each from Body > Progress photos.',
+        + 'images, use "Save all photos" (one zip) or save a copy of each from '
+        + 'Body > Progress photos.',
       server: 'Everything the account holds on the server, across NCC, StudyDesk '
         + 'and LimeLog, as read with your sign-in. A table that could not be read '
         + 'says so instead of being left out.',

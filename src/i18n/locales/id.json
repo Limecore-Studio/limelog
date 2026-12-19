@@ -344,6 +344,7 @@
     "savePhotoCopy": "Simpan salinan foto dari {{date}}",
     "photoCopySaved": "{{name}} disimpan",
     "photoCopyFailed": "Salinan tidak dapat disimpan.",
+    "savePhotosZip": "Simpan semua foto",
     "photoFullTitle": "Penyimpanan foto penuh",
     "photoFullConfirm": "Perangkat ini menyimpan hingga 30 foto progres. Mengambil foto baru akan menghapus yang terlama, dari {{date}}. Untuk menyimpannya, batalkan dan simpan salinannya terlebih dahulu.",
     "photoFullContinue": "Hapus yang terlama dan lanjutkan",

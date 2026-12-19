@@ -323,6 +323,7 @@
     "savePhotoCopy": "保存 {{date}} 照片的副本",
     "photoCopySaved": "已保存 {{name}}",
     "photoCopyFailed": "无法保存副本。",
+    "savePhotosZip": "保存全部照片",
     "photoFullTitle": "照片存储已满",
     "photoFullConfirm": "此设备最多保存 30 张进度照片。拍摄新照片会删除最早的一张（{{date}}）。如需保留，请取消并先保存它的副本。",
     "photoFullContinue": "删除最早的并继续",

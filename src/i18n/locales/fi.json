@@ -329,6 +329,7 @@
     "savePhotoCopy": "Tallenna kopio kuvasta {{date}}",
     "photoCopySaved": "Tallennettu {{name}}",
     "photoCopyFailed": "Kopiota ei voitu tallentaa.",
+    "savePhotosZip": "Tallenna kaikki kuvat",
     "photoFullTitle": "Kuvatila on täynnä",
     "photoFullConfirm": "Laitteelle mahtuu enintään 30 edistymiskuvaa. Uuden kuvan ottaminen poistaa vanhimman, päivältä {{date}}. Jos haluat säilyttää sen, peruuta ja tallenna siitä ensin kopio.",
     "photoFullContinue": "Poista vanhin ja jatka",
