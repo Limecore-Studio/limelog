@@ -1,48 +1,41 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
-// v1.19 (LimeLog#67 review) — a cold start whose token refresh was refused
-// emits SIGNED_OUT before the NCC inherit signs the user back in, and
-// SIGNED_OUT ends the entitlement. setEntitled(false) used to SAVE 'lime',
-// so a supporter's chosen theme was lost for good on that path.
+// v2 (LimeLog#258): every theme is free. A device that cached a supporter
+// entitlement keeps its chosen theme after updating; one that never paid can
+// pick every theme.
 
-const h = vi.hoisted(() => ({ saved: 'cast-iron' as string, entitled: true, applied: [] as string[] }));
+const h = vi.hoisted(() => ({ saved: 'cast-iron' as string, applied: [] as string[] }));
 vi.mock('@/utils/storage', () => ({
   storage: { getTheme: () => h.saved, setTheme: (t: string) => { h.saved = t; } },
 }));
-vi.mock('@/lib/entitlement', () => ({
-  isEntitled: () => h.entitled,
-  refreshEntitlement: async () => h.entitled,
-}));
 vi.stubGlobal('document', {
-  documentElement: { dataset: {}, setAttribute: (_k: string, v: string) => h.applied.push(v), classList: { add() {}, remove() {}, toggle() {} }, style: {} },
+  documentElement: { dataset: {} as Record<string, string>, classList: { add() {}, remove() {}, toggle() {} }, style: {} },
   querySelector: () => null,
 });
 vi.stubGlobal('getComputedStyle', () => ({ getPropertyValue: () => '' }));
 
-const { useThemeStore } = await import('./themeStore');
+const { useThemeStore, bootstrapTheme, THEME_IDS } = await import('./themeStore');
 
 beforeEach(() => {
   h.saved = 'cast-iron';
-  h.entitled = true;
-  useThemeStore.setState({ theme: 'cast-iron', entitled: true });
+  useThemeStore.setState({ theme: 'lime' });
 });
 
-describe('theme across a lapse in entitlement', () => {
-  it('shows the free theme without forgetting the chosen one, and restores it', () => {
-    h.entitled = false;
-    useThemeStore.getState().setEntitled(false);
-    expect(useThemeStore.getState().theme).toBe('lime');
-    expect(h.saved).toBe('cast-iron');
-
-    h.entitled = true;
-    useThemeStore.getState().setEntitled(true);
-    expect(useThemeStore.getState().theme).toBe('cast-iron');
+describe('themes are free for everyone', () => {
+  it('a stored Cast Iron choice is honoured with no entitlement anywhere', () => {
+    expect(bootstrapTheme()).toBe('cast-iron');
   });
 
-  it('a user who chose the free theme keeps it when entitlement returns', () => {
-    useThemeStore.getState().setTheme('lime');
-    expect(h.saved).toBe('lime');
-    useThemeStore.getState().setEntitled(true);
-    expect(useThemeStore.getState().theme).toBe('lime');
+  it('every theme can be picked and is saved', () => {
+    for (const id of THEME_IDS) {
+      useThemeStore.getState().setTheme(id);
+      expect(useThemeStore.getState().theme).toBe(id);
+      expect(h.saved).toBe(id);
+    }
+  });
+
+  it('falls back to lime for an unknown stored value', () => {
+    h.saved = 'neon';
+    expect(bootstrapTheme()).toBe('lime');
   });
 });

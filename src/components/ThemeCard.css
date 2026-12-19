@@ -32,14 +32,6 @@
   color: var(--text-primary);
 }
 
-/* Locked reads as unavailable rather than broken: dimmed, still legible, and
-   the cursor says why before the tap does. `disabled` already blocks the
-   press; this is the part a sighted user reads. */
-.theme-swatch--locked {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-
 .theme-swatch__preview {
   display: flex;
   align-items: flex-end;
@@ -75,12 +67,4 @@
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: uppercase;
-}
-
-.theme-swatch__lock {
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  font-size: 0.75rem;
-  line-height: 1;
 }

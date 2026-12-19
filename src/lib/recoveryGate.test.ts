@@ -46,14 +46,12 @@ vi.mock('@/lib/originMarker', () => ({ scheduleOriginStamp: vi.fn() }));
 vi.mock('@/lib/appOpens', () => ({ watchAppOpens: vi.fn(), recordAppOpen: vi.fn(async () => true), forgetLastAppOpen: vi.fn() }));
 vi.mock('@/lib/onboarding', () => ({ releaseOnboardingOnSignOut: vi.fn() }));
 vi.mock('@/lib/referralSource', () => ({ forgetReferralAskedLocally: vi.fn() }));
-vi.mock('@/lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
 vi.mock('@/lib/outbox', () => ({
   drain: vi.fn(async () => ({ sent: 0, remaining: 0 })),
   getStatus: () => ({ pending: 0, lastSuccessAt: null, lastError: null, lastErrorAt: null, oldestEnqueuedAt: null, stuck: 0 }),
   clear: vi.fn(),
   installDrainTriggers: vi.fn(),
 }));
-vi.mock('@/store/themeStore', () => ({ useThemeStore: { getState: () => ({ syncEntitlement: vi.fn(async () => {}) }) } }));
 vi.mock('@/store/logStore', () => ({ useLogStore: { setState: vi.fn(), getState: () => ({ sessionLogs: [] }) } }));
 vi.mock('@/store/bodyMetricsStore', () => ({ useBodyMetricsStore: { setState: vi.fn(), getState: () => ({ metrics: [] }) } }));
 vi.mock('@/types/bodyMetrics', () => ({ DEFAULT_PREFS: {} }));

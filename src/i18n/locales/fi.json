@@ -292,7 +292,6 @@
     "deleteAccountFailed": "Poisto epäonnistui: {{msg}}",
     "support": "Tuki",
     "supportDev": "Tue kehitystä",
-    "supportDevSub": "Linkki Ko-fiin. Tukijat saavat Cast Iron -teeman; muuta ei ole lukittu sen taakse.",
     "discord": "Discord-yhteisö",
     "discordSub": "Kysymykset, bugi-ilmoitukset ja mitä on tulossa",
     "theme": "Ulkoasu",
@@ -300,8 +299,6 @@
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — tukijoiden teema, lukittu",
-    "themeSupporterNote": "Cast Iron on tukijoiden teema. Kaikki treeniominaisuudet pysyvät ilmaisina — kyse on väreistä, ei maksumuurista.",
     "about": "Tietoja",
     "fdroidCheck": "Tarkista päivitykset F-Droidista",
     "fdroidCheckNote": "LimeLog kysyy kerran päivässä f-droid.orgilta uusinta versiota. Sinusta ei lähetetä mitään. Kun tämä on pois päältä, kyselyä ei tehdä lainkaan.",

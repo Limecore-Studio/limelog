@@ -285,7 +285,6 @@
     "deleteAccountFailed": "Penghapusan gagal: {{msg}}",
     "support": "Dukungan",
     "supportDev": "Dukung pengembangan",
-    "supportDevSub": "Tautan ke Ko-fi. Pendukung mendapatkan tema Cast Iron; tidak ada hal lain yang dikunci di baliknya.",
     "discord": "Komunitas Discord",
     "discordSub": "Pertanyaan, laporan bug, dan rencana berikutnya",
     "theme": "Tampilan",
@@ -293,8 +292,6 @@
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — tema pendukung, terkunci",
-    "themeSupporterNote": "Cast Iron adalah tema untuk pendukung. Semua fitur latihan tetap gratis — ini soal palet warna, bukan dinding berbayar.",
     "about": "Tentang",
     "fdroidCheck": "Periksa pembaruan di F-Droid",
     "fdroidCheckNote": "Sekali sehari, LimeLog menanyakan versi terbaru ke f-droid.org. Tidak ada data tentang Anda yang dikirim. Jika dimatikan, permintaan ini tidak dikirim sama sekali.",

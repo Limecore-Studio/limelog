@@ -299,7 +299,6 @@
     "deleteAccountFailed": "Falha na exclusão: {{msg}}",
     "support": "Apoio",
     "supportDev": "Apoiar o desenvolvimento",
-    "supportDevSub": "Um link para o Ko-fi. Apoiadores recebem o tema Cast Iron; nada mais fica bloqueado por trás dele.",
     "discord": "Comunidade no Discord",
     "discordSub": "Dúvidas, relatos de bugs e o que vem por aí",
     "theme": "Aparência",
@@ -307,8 +306,6 @@
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — tema de apoiador, bloqueado",
-    "themeSupporterNote": "Cast Iron é um tema para apoiadores. Todos os recursos de treino continuam gratuitos — isto é uma paleta, não um muro de pagamento.",
     "about": "Sobre",
     "fdroidCheck": "Procurar atualizações no F-Droid",
     "fdroidCheckNote": "Uma vez por dia, o LimeLog pergunta ao f-droid.org qual é a versão mais recente. Nada sobre você é enviado. Desativado, o pedido deixa de ser feito.",

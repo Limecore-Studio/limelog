@@ -286,7 +286,6 @@
     "deleteAccountFailed": "删除失败：{{msg}}",
     "support": "支持",
     "supportDev": "支持开发",
-    "supportDevSub": "一个 Ko-fi 链接。支持者可获得 Cast Iron 主题；除此之外没有任何功能被锁在后面。",
     "discord": "Discord 社区",
     "discordSub": "提问、报告问题，了解后续计划",
     "theme": "外观",
@@ -294,8 +293,6 @@
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — 支持者主题，已锁定",
-    "themeSupporterNote": "Cast Iron 是支持者主题。所有训练功能依然免费——这只是配色，不是付费墙。",
     "about": "关于",
     "fdroidCheck": "在 F-Droid 上检查更新",
     "fdroidCheckNote": "LimeLog 每天向 f-droid.org 查询一次最新版本，不会发送任何关于你的信息。关闭后将不再发送该请求。",
