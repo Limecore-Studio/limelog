@@ -367,6 +367,9 @@
     "weightChart": "体重趋势图",
     "weightChartAvg": "带 7 天移动平均的体重趋势",
     "photosEvicted_other": "已保存。为释放空间，已删除最早的 {{count}} 张照片。",
+    "girth": {
+      "trends": "围度趋势"
+    },
     "scale": {
       "chip": "智能秤",
       "group": "智能秤",

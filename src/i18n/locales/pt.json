@@ -406,6 +406,9 @@
     "photosEvicted_one": "Salva. A foto mais antiga foi removida para liberar espaço.",
     "photosEvicted_many": "Salva. As {{count}} fotos mais antigas foram removidas para liberar espaço.",
     "photosEvicted_other": "Salva. As {{count}} fotos mais antigas foram removidas para liberar espaço.",
+    "girth": {
+      "trends": "Evolução das medidas"
+    },
     "scale": {
       "chip": "Balança inteligente",
       "group": "Balança inteligente",
