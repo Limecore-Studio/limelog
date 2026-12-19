@@ -1,0 +1,87 @@
+// ── v2 Coach (limelog#256) — shared reading of the logged history ─────────
+//
+// Rule-based and offline: no AI service, nothing sent anywhere. Everything in
+// lib/coach only READS the session logs. A suggestion is a suggestion: it is
+// never written into a set, and the logged sets stay the record.
+
+import type { SessionLog } from '@/types/logging';
+import { sessionMoment } from '@/lib/sessionMoment';
+import { localDateKey } from '@/utils/localDate';
+
+export interface WorkingSet {
+  /** Kilograms; null for a bodyweight set. */
+  weightKg: number | null;
+  reps: number;
+  rpe: number | null;
+}
+
+export interface ExerciseSession {
+  logId: string;
+  /** Local day, 'YYYY-MM-DD'. */
+  date: string;
+  /** ms, for ordering. */
+  moment: number;
+  /** Counting sets only: done, with reps, warm-ups dropped. */
+  sets: WorkingSet[];
+}
+
+/** A set lighter than this share of the exercise's heaviest set that day is
+ *  a warm-up, and counts for nothing here (not volume, not the top set). */
+export const WARMUP_SHARE = 0.6;
+
+/** Done sets of one exercise in one log, warm-ups dropped. The completed flag
+ *  and reps > 0 are the same bar the LAST line uses (limelog#42). */
+export function countingSets(log: Pick<SessionLog, 'sets'>, exerciseId: string): WorkingSet[] {
+  const done = log.sets.filter(
+    (s) => s.exerciseId === exerciseId && s.completed && s.reps != null && s.reps > 0,
+  );
+  const heaviest = Math.max(0, ...done.map((s) => s.weightKg ?? 0));
+  return done
+    .filter((s) => heaviest <= 0 || (s.weightKg ?? 0) >= heaviest * WARMUP_SHARE)
+    .sort((a, b) => a.setNumber - b.setNumber)
+    .map((s) => ({
+      weightKg: s.weightKg != null && s.weightKg > 0 ? s.weightKg : null,
+      reps: s.reps!,
+      rpe: s.rpe ?? null,
+    }));
+}
+
+/** Finished strength workouts only (no cardio, no unfinished one). */
+export function finishedStrength(logs: readonly SessionLog[]): SessionLog[] {
+  return logs.filter((l) => l.finalizedAt !== undefined && !l.activityType);
+}
+
+/** The sessions that counted for an exercise, oldest first. */
+export function exerciseSessions(logs: readonly SessionLog[], exerciseId: string): ExerciseSession[] {
+  const out: ExerciseSession[] = [];
+  for (const l of finishedStrength(logs)) {
+    const sets = countingSets(l, exerciseId);
+    if (sets.length === 0) continue;
+    const at = sessionMoment(l);
+    out.push({ logId: l.id, date: localDateKey(at), moment: new Date(at).getTime(), sets });
+  }
+  return out.sort((a, b) => a.moment - b.moment);
+}
+
+/** The heaviest weight of a session, or null for a bodyweight session. */
+export function topWeightKg(s: ExerciseSession): number | null {
+  const w = Math.max(0, ...s.sets.map((x) => x.weightKg ?? 0));
+  return w > 0 ? w : null;
+}
+
+/** The sets at (within 3% of) the session's top weight: what the lift was
+ *  judged on. Back-off sets at a lighter weight are left out. */
+export function topSets(s: ExerciseSession): WorkingSet[] {
+  const top = topWeightKg(s);
+  if (top == null) return s.sets;
+  return s.sets.filter((x) => (x.weightKg ?? 0) >= top * 0.97);
+}
+
+/** Whole days between two local 'YYYY-MM-DD' days. */
+export function daysBetween(a: string, b: string): number {
+  const n = (k: string) => {
+    const [y, m, d] = k.split('-').map(Number);
+    return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
+  };
+  return n(b) - n(a);
+}

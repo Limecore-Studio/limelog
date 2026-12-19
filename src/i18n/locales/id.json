@@ -1036,5 +1036,36 @@
     "deleteBody": "Ini tidak dapat dibatalkan.",
     "atMin": "Minimal {{n}}",
     "atMax": "Maksimal {{n}}"
+  },
+  "coach": {
+    "tab": "Pelatih",
+    "label": "Pelatih",
+    "deloadLabel": "Deload",
+    "plateau": "Tidak ada rekor baru dalam {{sessions}} sesi ({{days}} hari). Coba satu sesi yang lebih ringan: beban sekitar {{pct}}% lebih rendah dan set lebih sedikit, berhenti dengan beberapa repetisi tersisa. Sesi berikutnya lalu menyarankan naik lagi.",
+    "reason": {
+      "hitTop": "Setiap set mencapai {{max}} repetisi dengan {{weight}}. Tambah {{inc}} dan mulai lagi dari {{min}} repetisi.",
+      "grind": "Setiap set mencapai {{max}} repetisi dengan {{weight}}, tetapi pada RPE {{rpe}}. Ulangi sekali lagi sebelum menambah beban.",
+      "addRep": "Set terlemahmu {{lastReps}} repetisi dengan {{weight}}. Pertahankan beban dan tambah satu repetisi di tiap set, hingga {{max}}, sebelum menambah beban.",
+      "finishSets": "Kamu menyelesaikan {{lastSets}} dari {{sets}} set yang direncanakan dengan {{weight}}. Selesaikan semua {{sets}} sebelum menambah beban atau repetisi.",
+      "repeat": "Satu set kurang dari {{min}} repetisi dengan {{weight}}. Ulangi bebannya dan targetkan {{min}} repetisi di setiap set.",
+      "backOff": "Kurang dari {{min}} repetisi dengan {{weight}} dua sesi berturut-turut. Turunkan sekitar {{pct}}% lalu naik lagi.",
+      "afterBreak": "Sudah {{days}} hari sejak terakhir kali. Mulai sekitar {{pct}}% lebih ringan lalu naik lagi.",
+      "rebuild": "Sesi terakhirmu lebih ringan. Kembali ke {{weight}} untuk {{min}} repetisi per set.",
+      "repsOnly": "Set terlemahmu {{lastReps}} repetisi. Tambah satu repetisi di tiap set."
+    },
+    "volumeTitle": "Set mingguan per otot",
+    "volumeSub": "Set berat per minggu dibandingkan rentang target, 6 minggu terakhir. Tiap set dihitung untuk otot utama latihannya; pemanasan tidak dihitung.",
+    "volumeEmpty": "Selesaikan satu latihan untuk melihat volume mingguanmu.",
+    "thisWeek": "Minggu ini",
+    "cellAria": "{{muscle}}: {{sets}} set, target {{min}} sampai {{max}}, {{status}}",
+    "status": {
+      "none": "Tidak ada",
+      "low": "Di bawah rentang",
+      "in": "Dalam rentang",
+      "high": "Di atas rentang"
+    },
+    "stalledTitle": "Latihan yang macet",
+    "stalledNone": "Tidak ada latihan yang macet. Semua yang rutin kamu latih masih naik, atau riwayatnya belum cukup.",
+    "note": "Pelatih memberi saran dari riwayatmu sendiri, di perangkat ini. Saran itu tidak pernah mengubah apa yang kamu catat."
   }
 }

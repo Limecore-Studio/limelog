@@ -7,6 +7,9 @@ import { useUserStore } from '@/store/userStore';
 import { formatWeight, toDisplayWeight, fromDisplayWeight } from '@/utils/helpers';
 import { playRestComplete } from '@/utils/audio';
 import { getLastSessionSets, type LastSessionRef } from '@/lib/lastSessionSets';
+import { coachFor, type CoachResult } from '@/lib/coach/forExercise';
+import { CoachHint } from '@/components/CoachHint';
+import { localDateKey } from '@/utils/localDate';
 import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
 import type { SetLog, ExercisePR } from '@/types/logging';
@@ -373,6 +376,8 @@ export function WorkoutPage() {
           const doneSets = mySets.filter((s) => s.completed).length;
           const allDone = doneSets >= se.targetSets;
           const lastSession = getLastSessionSets(sessionLogs, exercise.id, log.id);
+          // v2 (limelog#256): next time's weight and reps, from finished workouts only.
+          const coach = coachFor(sessionLogs, exercise, se, profile.unitPreference, localDateKey(new Date()));
           const pr = currentPRFor(exercise.id);
 
           return (
@@ -383,6 +388,7 @@ export function WorkoutPage() {
               exerciseId={exercise.id}
               equipment={exercise.equipment}
               lastSession={lastSession}
+              coach={coach}
               pr={pr}
               // v1.22 (limelog#148): the set that beats the record, badged now.
               prSet={prSetId(mySets, pr)}
@@ -511,6 +517,7 @@ interface ExerciseSectionProps {
   exerciseId: string;
   equipment?: string;
   lastSession?: LastSessionRef | null;
+  coach?: CoachResult | null;
   pr?: ExercisePR | null;
   /** v1.22 (limelog#148) — the set Finish will record as a new PR. */
   prSet: string | null;
@@ -540,6 +547,7 @@ function ExerciseSection({
   exerciseName,
   equipment,
   lastSession,
+  coach,
   pr,
   prSet,
   targetSetsCount,
@@ -745,6 +753,7 @@ function ExerciseSection({
           ) : (
             <div className="ex-section__last ex-section__last--empty">{t('log.noHistoryYet')}</div>
           )}
+          {coach && <CoachHint coach={coach} unit={unit} />}
 
           <div className="ex-section__set-grid ex-section__set-grid--head">
             <span>{t('log.colDone')}</span>

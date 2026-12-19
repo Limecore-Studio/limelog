@@ -1041,5 +1041,36 @@
     "deleteBody": "此操作无法撤销。",
     "atMin": "最小为 {{n}}",
     "atMax": "最大为 {{n}}"
+  },
+  "coach": {
+    "tab": "教练",
+    "label": "教练",
+    "deloadLabel": "减载",
+    "plateau": "{{sessions}} 次训练（{{days}} 天）没有新的最佳成绩。试试一次较轻的训练：重量减少约 {{pct}}%，组数减少，并留几次余力。之后下一次训练会建议逐步加回去。",
+    "reason": {
+      "hitTop": "每组都以 {{weight}} 完成了 {{max}} 次。加 {{inc}}，从 {{min}} 次重新开始。",
+      "grind": "每组都以 {{weight}} 完成了 {{max}} 次，但 RPE 为 {{rpe}}。再重复一次，然后再加重量。",
+      "addRep": "你最弱的一组是 {{weight}} 做 {{lastReps}} 次。保持重量，每组多做一次（最多 {{max}} 次），再考虑加重。",
+      "finishSets": "计划 {{sets}} 组，你以 {{weight}} 做了 {{lastSets}} 组。先做完全部 {{sets}} 组，再加重量或次数。",
+      "repeat": "有一组在 {{weight}} 时不足 {{min}} 次。重复这个重量，每组争取 {{min}} 次。",
+      "backOff": "连续两次训练在 {{weight}} 时不足 {{min}} 次。降低约 {{pct}}%，再逐步加回来。",
+      "afterBreak": "距离上次已有 {{days}} 天。从轻约 {{pct}}% 的重量开始，再逐步加回来。",
+      "rebuild": "你上次训练较轻。回到 {{weight}}，每组 {{min}} 次。",
+      "repsOnly": "你最弱的一组是 {{lastReps}} 次。每组多做一次。"
+    },
+    "volumeTitle": "每周各肌群组数",
+    "volumeSub": "每周的有效组数与目标范围对比，最近 6 周。每组计入该动作的主要肌群；热身组不计。",
+    "volumeEmpty": "完成一次训练即可查看每周训练量。",
+    "thisWeek": "本周",
+    "cellAria": "{{muscle}}：{{sets}} 组，目标 {{min}} 至 {{max}}，{{status}}",
+    "status": {
+      "none": "无",
+      "low": "低于范围",
+      "in": "在范围内",
+      "high": "高于范围"
+    },
+    "stalledTitle": "停滞的动作",
+    "stalledNone": "没有停滞的动作。你常练的动作都在进步，或记录还不足以判断。",
+    "note": "教练根据你自己的记录在本设备上给出建议。它们不会更改你记录的内容。"
   }
 }

@@ -11,6 +11,7 @@ import { JumpLogModal } from '@/components/JumpLogModal';
 import { LoadChart } from '@/components/LoadChart';
 import { OneRMChart } from '@/components/OneRMChart';
 import { PRHistory } from '@/components/PRHistory';
+import { CoachPanel } from '@/components/CoachPanel';
 import { bestEstimateForExercise } from '@/utils/oneRepMax';
 import { strengthToBodyweight } from '@/lib/bodyMetricsAnalysis';
 import { sessionMoment } from '@/lib/sessionMoment';
@@ -33,7 +34,7 @@ const JUMP_CONDITION_KEY: Record<JumpCondition, string> = {
 
 // v1.3 — the Body tab was promoted to its own /body page (BUG-19); ProgressPage
 // keeps the training-analytics tabs only.
-type ProgressTab = 'load' | 'orm' | 'jump' | 'history';
+type ProgressTab = 'coach' | 'load' | 'orm' | 'jump' | 'history';
 
 export function ProgressPage() {
   const { t } = useTranslation();
@@ -52,7 +53,9 @@ export function ProgressPage() {
     asked && exercises.some((e) => e.id === asked) ? asked : (exercises[0]?.id ?? ''),
   );
   const [showJumpModal, setShowJumpModal] = useState(false);
-  const [activeTab, setActiveTab] = useState<ProgressTab>('load');
+  // v2 (limelog#256): Coach is the first tab and the one that opens, unless a
+  // link asked for one exercise's history (?exercise=), which is on Load.
+  const [activeTab, setActiveTab] = useState<ProgressTab>(asked ? 'load' : 'coach');
 
   const unit = profile.unitPreference;
   const activeStalls = stallFlags.filter((f) => !f.resolved);
@@ -98,6 +101,7 @@ export function ProgressPage() {
 
       <Tabs
         tabs={[
+          { key: 'coach', label: t('coach.tab') },
           { key: 'load', label: t('progress.tabLoad') },
           { key: 'orm', label: t('progress.tabOrm') },
           { key: 'jump', label: t('progress.tabJump') },
@@ -106,6 +110,10 @@ export function ProgressPage() {
         activeKey={activeTab}
         onChange={(k) => setActiveTab(k as ProgressTab)}
       />
+
+      <TabPanel tabKey="coach" activeKey={activeTab}>
+        <CoachPanel />
+      </TabPanel>
 
       <TabPanel tabKey="load" activeKey={activeTab}>
         <>
