@@ -731,7 +731,27 @@
     "steps": "passos",
     "stepsToday": "passos hoje",
     "kcal": "kcal",
-    "kcalToday": "kcal hoje"
+    "kcalToday": "kcal hoje",
+    "readiness": {
+      "title": "Prontidão",
+      "connectBody": "Veja o quanto recuperou com base no sono da noite passada e na frequência cardíaca em repouso. Lido do Health Connect só neste dispositivo, nunca enviado.",
+      "connect": "Permitir sono e frequência cardíaca",
+      "level": {
+        "ready": "Pronto para treinar",
+        "fair": "Razoável",
+        "easy": "Vá com calma"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "Dormiu {{duration}}, abaixo da meta de {{target}}",
+      "sleepOk": "Dormiu {{duration}}",
+      "hrUp": "Frequência em repouso {{bpm}} bpm, {{delta}} bpm acima do habitual",
+      "hrOk": "Frequência em repouso {{bpm}} bpm, dentro do habitual",
+      "hrNoBase": "Frequência em repouso {{bpm}} bpm",
+      "noSleep": "Ainda não há sono registado da noite passada.",
+      "note": "Uma referência a partir do sono e da frequência em repouso, não é aconselhamento médico. Não altera o seu plano nem as séries registadas.",
+      "sleepWeek": "Horas de sono, últimas 7 noites",
+      "hm": "{{h}} h {{m}} min"
+    }
   },
   "sync": {
     "title": "Sincronização Nexus",

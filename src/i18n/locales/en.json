@@ -716,7 +716,27 @@
     "steps": "steps",
     "stepsToday": "steps today",
     "kcal": "kcal",
-    "kcalToday": "kcal today"
+    "kcalToday": "kcal today",
+    "readiness": {
+      "title": "Readiness",
+      "connectBody": "See how recovered you are from last night's sleep and your resting heart rate. Read from Health Connect on this device only, never uploaded.",
+      "connect": "Allow sleep & heart rate",
+      "level": {
+        "ready": "Ready to train",
+        "fair": "Fair",
+        "easy": "Take it easier"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "Slept {{duration}}, under the {{target}} target",
+      "sleepOk": "Slept {{duration}}",
+      "hrUp": "Resting heart rate {{bpm}} bpm, {{delta}} bpm above your usual",
+      "hrOk": "Resting heart rate {{bpm}} bpm, in line with your usual",
+      "hrNoBase": "Resting heart rate {{bpm}} bpm",
+      "noSleep": "No sleep recorded for last night yet.",
+      "note": "A guide from sleep and resting heart rate, not medical advice. It does not change your plan or your logged sets.",
+      "sleepWeek": "Hours slept, last 7 nights",
+      "hm": "{{h}}h {{m}}m"
+    }
   },
   "sync": {
     "title": "Nexus sync",
