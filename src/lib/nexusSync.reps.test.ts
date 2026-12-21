@@ -25,7 +25,7 @@ vi.mock('./supabase', () => ({
   },
 }));
 
-const { pushWorkoutToNexus, pushExercisePRToNexus } = await import('./nexusSync');
+const { pushWorkoutToNexus, pushExercisePRToNexus } = await import('./nexusPush');
 
 it('sends whole reps for a workout and a record queued with fractions', async () => {
   await pushWorkoutToNexus(

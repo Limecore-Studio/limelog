@@ -29,16 +29,6 @@
 // silent data loss is worse than a stuck queue surfaced in the UI.
 
 import {
-  pushWorkoutToNexus,
-  pushBodyMetricToNexus,
-  clearHealthDataInNexus,
-  pushSessionDebriefToNexus,
-  deleteBodyMetricFromNexus,
-  pushExercisePRToNexus,
-  deleteExercisePRFromNexus,
-  pushFeedbackToNexus,
-  pushAppOpenToNexus,
-  requireSessionUser,
   AccountChangedError,
   type NexusWorkoutPayload,
   type NexusBodyMetricPayload,
@@ -508,32 +498,18 @@ migrateLegacyQueue();
 
 // v1.18.1 (LimeLog#88) — each handler gets the account the drain is sending
 // for, and refuses (AccountChangedError) when the session is now another's.
+// The handlers are in nexusPush.ts, loaded on the first send so they are not
+// part of startup.
+const push = () => import('./nexusPush');
 const KIND_DISPATCH: { [K in OutboxKind]: (p: KindPayload[K], forUserId: string) => Promise<unknown> } = {
-  upsert_workout_session: (p, uid) => pushWorkoutToNexus(p, uid),
-  delete_workout_session: async (p, uid) => {
-    if (!isNexusConfigured) throw new Error('Nexus not configured');
-    await requireSessionUser(uid);
-    // v1.16 (limelog#32, registry P6) — a tombstone, never a DELETE. A hard
-    // delete left nothing behind, so a later push of the same workout from
-    // another device simply inserted it again. The server's guard lets a
-    // tombstone land whatever its stamp, and a workout upsert never sends
-    // `deleted_at`, so it cannot un-delete one. NCC's pull filters tombstoned
-    // sessions out (and prunes their sets); `purge_soft_deleted()` removes the
-    // row after 90 days, and its sets cascade with it then. Matching no row —
-    // a workout that was never pushed — is a no-op, not an error.
-    const stamp = new Date().toISOString();
-    const { error } = await supabase
-      .from('workout_sessions')
-      .update({ deleted_at: stamp, updated_at: stamp })
-      .eq('id', p.id);
-    if (error) throw error;
-  },
-  upsert_body_metric: (p, uid) => pushBodyMetricToNexus(p, uid),
-  delete_body_metric: (p, uid) => deleteBodyMetricFromNexus(p.id, p.date, uid),
-  upsert_exercise_pr: (p, uid) => pushExercisePRToNexus(p, uid),
-  delete_exercise_pr: (p, uid) => deleteExercisePRFromNexus(p.id, uid),
-  submit_feedback: (p, uid) => pushFeedbackToNexus(p, uid),
-  record_app_open: (p, uid) => pushAppOpenToNexus(p, uid),
-  clear_health_data: (_p, uid) => clearHealthDataInNexus(uid),
-  upsert_session_debrief: (p, uid) => pushSessionDebriefToNexus(p, uid),
+  upsert_workout_session: async (p, uid) => (await push()).pushWorkoutToNexus(p, uid),
+  delete_workout_session: async (p, uid) => (await push()).deleteWorkoutFromNexus(p.id, uid),
+  upsert_body_metric: async (p, uid) => (await push()).pushBodyMetricToNexus(p, uid),
+  delete_body_metric: async (p, uid) => (await push()).deleteBodyMetricFromNexus(p.id, p.date, uid),
+  upsert_exercise_pr: async (p, uid) => (await push()).pushExercisePRToNexus(p, uid),
+  delete_exercise_pr: async (p, uid) => (await push()).deleteExercisePRFromNexus(p.id, uid),
+  submit_feedback: async (p, uid) => (await push()).pushFeedbackToNexus(p, uid),
+  record_app_open: async (p, uid) => (await push()).pushAppOpenToNexus(p, uid),
+  clear_health_data: async (_p, uid) => (await push()).clearHealthDataInNexus(uid),
+  upsert_session_debrief: async (p, uid) => (await push()).pushSessionDebriefToNexus(p, uid),
 };

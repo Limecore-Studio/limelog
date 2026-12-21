@@ -89,7 +89,7 @@ function storage() {
 
 vi.stubGlobal('localStorage', storage());
 const outbox = await import('./outbox');
-const { pushWorkoutToNexus } = await import('./nexusSync');
+const { pushWorkoutToNexus } = await import('./nexusPush');
 
 const at = (iso: string) => vi.setSystemTime(new Date(iso));
 const online = (on: boolean) => vi.stubGlobal('navigator', { onLine: on });
