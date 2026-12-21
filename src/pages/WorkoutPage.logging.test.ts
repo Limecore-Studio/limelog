@@ -1,0 +1,84 @@
+// @vitest-environment jsdom
+// limelog#284, #290, #291, #296: what the workout screen records and offers.
+import { afterEach, describe, expect, it } from 'vitest';
+import {
+  click, currentSets, logged, planned, renderWorkout, setRows, typeKeys, unmountWorkout,
+} from '@/test/renderWorkout';
+import { useProgramStore } from '@/store/programStore';
+import type { SetLog } from '@/types/logging';
+
+afterEach(unmountWorkout);
+
+const set = (n: number, over: Partial<SetLog> = {}): SetLog => ({
+  id: `set-${n}`, sessionLogId: 'log-now', exerciseId: 'ex-squat', setNumber: n,
+  weightKg: 100, reps: 5, rpe: null, completed: true, ...over,
+});
+
+const lastWeek = logged({
+  id: 'log-before', loggedAt: '2026-12-01T10:00:00.000Z', finalizedAt: '2026-12-01T11:00:00.000Z',
+  sets: [set(1, { sessionLogId: 'log-before', id: 'old-1' })],
+});
+
+const finish = (host: HTMLElement) => click(host.querySelector('.workout-finish-btn')!);
+const target = () => useProgramStore.getState().programs[0].sessions[0].exercises[0].targetWeight;
+
+describe('the weight a row offers', () => {
+  it('is logged when only the reps were typed (#284)', async () => {
+    const host = await renderWorkout({ logs: [logged(), lastWeek] });
+    await typeKeys(setRows(host)[0].reps, '6');
+    expect(setRows(host)[0].weight.placeholder).toBe('100');
+    await click(setRows(host)[0].done);
+    expect(currentSets()[0]).toMatchObject({ weightKg: 100, reps: 6, completed: true });
+  });
+});
+
+describe('Apply & finish', () => {
+  it('targets the weight lifted plus the increase (#290)', async () => {
+    const host = await renderWorkout({ logs: [logged({ sets: [set(1), set(2), set(3)] })] });
+    await finish(host);
+    await click(document.querySelector('.weight-up-modal button.btn--primary')
+      ?? [...document.querySelectorAll('.weight-up-modal button')].find((b) => /apply/i.test(b.textContent!))!);
+    expect(target()).toBe(105);
+  });
+
+  it('offers nothing after one of three planned sets (#291)', async () => {
+    const host = await renderWorkout({ logs: [logged({ sets: [set(1, { reps: 6 })] })] });
+    await finish(host);
+    expect(document.querySelector('.weight-up-modal')).toBeNull();
+  });
+
+  it('offers nothing when no weight was logged', async () => {
+    const bare = { weightKg: null };
+    const host = await renderWorkout({ logs: [logged({ sets: [set(1, bare), set(2, bare), set(3, bare)] })] });
+    await finish(host);
+    expect(document.querySelector('.weight-up-modal')).toBeNull();
+  });
+});
+
+describe('the same exercise planned twice (#296)', () => {
+  const twice = [planned(), planned({ id: 'se-2', orderIndex: 1 })];
+  const counters = (host: HTMLElement) =>
+    [...host.querySelectorAll('.ex-section__counter-done')].map((e) => e.textContent);
+
+  it('counts a set for its own slot only', async () => {
+    const host = await renderWorkout({ exercises: twice });
+    const second = host.querySelectorAll('.ex-section')[1] as HTMLElement;
+    await click(setRows(second)[0].done);
+    expect(counters(host)).toEqual(['0', '1']);
+    expect(currentSets()[0].slotId).toBe('se-2');
+  });
+
+  it('numbers sets apart across slots', async () => {
+    const host = await renderWorkout({ exercises: twice });
+    const [a, b] = [...host.querySelectorAll('.ex-section')] as HTMLElement[];
+    await click(setRows(a)[0].done);
+    await click(setRows(b)[0].done);
+    expect(currentSets().map((s) => [s.slotId, s.setNumber])).toEqual([['se-1', 1], ['se-2', 2]]);
+    expect(setRows(b)[0].done.getAttribute('aria-label')).toContain('1');
+  });
+
+  it('counts a workout saved before slots for the first one', async () => {
+    const host = await renderWorkout({ exercises: twice, logs: [logged({ sets: [set(1), set(2)] })] });
+    expect(counters(host)).toEqual(['2', '0']);
+  });
+});
