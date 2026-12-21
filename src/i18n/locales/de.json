@@ -1061,6 +1061,7 @@
     "label": "Coach",
     "deloadLabel": "Deload",
     "plateau": "Seit {{sessions}} Einheiten ({{days}} Tage) keine neue Bestleistung. Versuche eine leichtere Einheit: etwa {{pct}} % weniger Gewicht und weniger Sätze, mit ein paar Wiederholungen Reserve. Danach schlägt die nächste Einheit den Wiederaufbau vor.",
+    "plateauBodyweight": "Keine neue Bestleistung in {{sessions}} Einheiten über {{days}} Tage. Mach eine leichtere Einheit: weniger Wiederholungen und Sätze, deutlich vor deiner Grenze. Danach wird vorgeschlagen, wieder aufzubauen.",
     "reason": {
       "hitTop": "Deine schwersten Sätze erreichten {{max}} Wiederholungen mit {{weight}}. Erhöhe um {{inc}} und beginne wieder bei {{min}} Wiederholungen.",
       "grind": "Deine schwersten Sätze erreichten {{max}} Wiederholungen mit {{weight}}, aber bei RPE {{rpe}}. Wiederhole es einmal, bevor du das Gewicht erhöhst.",

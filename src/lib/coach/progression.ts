@@ -15,6 +15,7 @@
 // words it in the user's language and unit. Weights are kg, as stored.
 
 import type { Equipment } from '@/types/program';
+import { repsPart } from '@/lib/repTarget';
 import { daysBetween, loadedSessions, topSets, topWeightKg, type ExerciseSession } from './history';
 
 export interface RepRange {
@@ -25,7 +26,7 @@ export interface RepRange {
 /** "8-10", "8–12", "5", "10+", "AMRAP 8" → a range. null when no number. */
 export function parseRepRange(text: string | undefined | null): RepRange | null {
   if (!text) return null;
-  const nums = (text.match(/\d+/g) ?? []).map(Number).filter((n) => n > 0 && n <= 100);
+  const nums = (repsPart(text).match(/\d+/g) ?? []).map(Number).filter((n) => n > 0 && n <= 100);
   if (nums.length === 0) return null;
   if (nums.length === 1) return { min: nums[0], max: nums[0] };
   const [a, b] = nums;

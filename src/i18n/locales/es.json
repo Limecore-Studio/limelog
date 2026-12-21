@@ -1083,6 +1083,7 @@
     "label": "Coach",
     "deloadLabel": "Descarga",
     "plateau": "Sin nuevo récord en {{sessions}} sesiones ({{days}} días). Prueba una sesión más ligera: unos {{pct}} % menos de peso y menos series, dejando algunas repeticiones en reserva. La siguiente sesión sugerirá volver a subir.",
+    "plateauBodyweight": "Sin nueva marca en {{sessions}} sesiones a lo largo de {{days}} días. Haz una sesión más ligera: menos repeticiones y series, parando bastante antes de tu límite. La siguiente sesión propondrá volver a subir.",
     "reason": {
       "hitTop": "Tus series más pesadas llegaron a {{max}} repeticiones con {{weight}}. Sube {{inc}} y vuelve a empezar desde {{min}} repeticiones.",
       "grind": "Tus series más pesadas llegaron a {{max}} repeticiones con {{weight}}, pero con RPE {{rpe}}. Repítelo una vez más antes de subir el peso.",

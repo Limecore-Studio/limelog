@@ -1042,6 +1042,7 @@
     "label": "Pelatih",
     "deloadLabel": "Deload",
     "plateau": "Tidak ada rekor baru dalam {{sessions}} sesi ({{days}} hari). Coba satu sesi yang lebih ringan: beban sekitar {{pct}}% lebih rendah dan set lebih sedikit, berhenti dengan beberapa repetisi tersisa. Sesi berikutnya lalu menyarankan naik lagi.",
+    "plateauBodyweight": "Tidak ada rekor baru dalam {{sessions}} sesi selama {{days}} hari. Lakukan satu sesi yang lebih ringan: repetisi dan set lebih sedikit, berhenti jauh sebelum batasmu. Sesi berikutnya akan menyarankan naik lagi.",
     "reason": {
       "hitTop": "Set terberatmu mencapai {{max}} repetisi dengan {{weight}}. Tambah {{inc}} dan mulai lagi dari {{min}} repetisi.",
       "grind": "Set terberatmu mencapai {{max}} repetisi dengan {{weight}}, tetapi pada RPE {{rpe}}. Ulangi sekali lagi sebelum menambah beban.",

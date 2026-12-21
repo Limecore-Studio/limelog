@@ -1083,6 +1083,7 @@
     "label": "Coach",
     "deloadLabel": "Décharge",
     "plateau": "Pas de nouveau record depuis {{sessions}} séances ({{days}} jours). Essayez une séance plus légère : environ {{pct}} % de charge en moins et moins de séries, en gardant quelques répétitions en réserve. La séance suivante proposera ensuite de remonter.",
+    "plateauBodyweight": "Aucun nouveau record en {{sessions}} séances sur {{days}} jours. Faites une séance plus légère : moins de répétitions et de séries, en vous arrêtant bien avant votre limite. La séance suivante proposera de remonter.",
     "reason": {
       "hitTop": "Vos séries les plus lourdes ont atteint {{max}} répétitions à {{weight}}. Ajoutez {{inc}} et repartez de {{min}} répétitions.",
       "grind": "Vos séries les plus lourdes ont atteint {{max}} répétitions à {{weight}}, mais à RPE {{rpe}}. Refaites-le une fois avant d’ajouter de la charge.",
