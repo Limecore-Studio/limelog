@@ -269,7 +269,11 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     const programs = get().programs.map((prog) => ({
       ...prog,
       sessions: prog.sessions.map((s) =>
-        s.id === sessionId ? { ...s, exercises: [...s.exercises, ex] } : s
+        // limelog#299: after deletions a count is no longer past the last
+        // number, and the new exercise would sort above the existing ones.
+        s.id === sessionId
+          ? { ...s, exercises: [...s.exercises, { ...ex, orderIndex: s.exercises.reduce((n, x) => Math.max(n, x.orderIndex + 1), ex.orderIndex) }] }
+          : s
       ),
     }));
     storage.setPrograms(programs);

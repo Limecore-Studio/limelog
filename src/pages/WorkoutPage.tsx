@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
@@ -162,6 +162,10 @@ export function WorkoutPage() {
       return next;
     });
   }, [logId]);
+
+  // limelog#298: a finished workout is changed through Undo (on Today), which
+  // takes its records and sync along. Back must not open it for editing.
+  if (log?.finalizedAt) return <Navigate to="/today" replace />;
 
   if (!log || !session) {
     return (
