@@ -13,7 +13,7 @@ import { localDateKey } from '@/utils/localDate';
 import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
 import { nextSetNumber, slotSets } from '@/lib/slotSets';
-import { earnedProgression, progressedWeightKg } from '@/lib/finishProgression';
+import { finishOffer } from '@/lib/finishProgression';
 import type { SetLog, ExercisePR } from '@/types/logging';
 import { WeightUpModal, type QualifyingExercise } from '@/components/WeightUpModal';
 import { FatigueRating } from '@/components/FatigueRating';
@@ -196,13 +196,8 @@ export function WorkoutPage() {
     for (const se of session.exercises) {
       const exercise = exercises.find((e) => e.id === se.exerciseId);
       if (!exercise) continue;
-      const done = earnedProgression(log, session.exercises, se);
-      if (!done) continue;
-      const pattern = exercise.movementPattern;
-      const increment = pattern === 'squat' || pattern === 'hinge' ? 5 : 2.5;
-      const nextKg = progressedWeightKg(done, increment);
-      if (nextKg == null) continue;
-      result.push({ se, exercise, increment, nextKg, sessionId: session.id });
+      const offer = finishOffer(log, sessionLogs, session.exercises, se, exercise, profile.unitPreference);
+      if (offer) result.push({ se, exercise, ...offer, sessionId: session.id });
     }
     return result;
   }

@@ -1,39 +1,39 @@
-// The "Ready to progress" offer on the finish screen (limelog#290, #291).
-import type { SessionExercise } from '@/types/program';
-import type { SessionLog, SetLog } from '@/types/logging';
+// The "Ready to progress" offer on the finish screen (limelog#290, #291). It
+// is Coach's own verdict on the workout being finished, so the two cannot
+// contradict each other: offered when every planned set is done and Coach's
+// next suggestion would add weight, and at that weight.
+import type { Exercise, SessionExercise } from '@/types/program';
+import type { SessionLog } from '@/types/logging';
 import { slotSets } from '@/lib/slotSets';
+import { sessionMoment } from '@/lib/sessionMoment';
+import { localDateKey } from '@/utils/localDate';
+import { coachFor } from '@/lib/coach/forExercise';
+import { parseRepRange } from '@/lib/coach/progression';
 
-export function parseRepCeiling(targetReps: string): number {
-  const parts = targetReps.replace(/–/g, '-').split('-');
-  return parseInt(parts[parts.length - 1], 10);
-}
-
-/**
- * The completed sets of a slot when it has earned more weight, else null:
- * every planned set done, each at the top of the rep range, and (with a target
- * RPE) each at least one point under it.
- */
-export function earnedProgression(
-  log: Pick<SessionLog, 'sets' | 'exerciseSwaps'>,
+export function finishOffer(
+  log: SessionLog,
+  history: readonly SessionLog[],
   slots: readonly SessionExercise[],
   se: SessionExercise,
-): SetLog[] | null {
+  exercise: Exercise,
+  unit: 'kg' | 'lb',
+): { increment: number; nextKg: number } | null {
   // v1.15 Item 8 — a swapped slot never proposes a weight increase: the target
   // weight belongs to the programmed lift, and topping out on a lighter
   // substitute says nothing about it.
   if (log.exerciseSwaps?.[se.id]) return null;
+  if (!parseRepRange(se.targetReps)) return null;
   const done = slotSets(log, slots, se).filter((s) => s.completed);
   if (done.length === 0 || done.length < se.targetSets) return null;
-  const ceiling = parseRepCeiling(se.targetReps);
-  if (isNaN(ceiling)) return null;
-  if (!done.every((s) => s.reps !== null && s.reps >= ceiling)) return null;
-  if (se.targetRpe !== undefined && !done.every((s) => s.rpe === null || s.rpe <= se.targetRpe! - 1)) return null;
-  return done;
-}
-
-/** The new target: the heaviest weight just lifted plus the increase. Null
- *  when nothing was weighed, as there is no load to add to. */
-export function progressedWeightKg(done: readonly SetLog[], incrementKg: number): number | null {
+  // Nothing weighed: no load to add to.
   const top = done.reduce((max, s) => (s.weightKg != null && s.weightKg > max ? s.weightKg : max), 0);
-  return top > 0 ? Math.round((top + incrementKg) * 100) / 100 : null;
+  if (top <= 0) return null;
+  const finished: SessionLog = { ...log, sets: done, finalizedAt: log.finalizedAt ?? new Date().toISOString() };
+  const coach = coachFor(
+    [...history.filter((l) => l.id !== log.id), finished],
+    exercise, se, unit, localDateKey(sessionMoment(finished)),
+  );
+  const next = coach && !coach.plateau ? coach.suggestion : null;
+  if (next?.reason.code !== 'hitTop' || next.weightKg == null) return null;
+  return { increment: next.reason.data.incKg!, nextKg: next.weightKg };
 }

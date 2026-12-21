@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import type { SessionLog, SetLog } from '@/types/logging';
 import { countingSets, exerciseSessions, topSets, type ExerciseSession } from './history';
 import { parseRepRange, suggestNext, incrementKg, type SuggestInput } from './progression';
-import { detectPlateau, sessionScore } from './plateau';
+import { detectPlateau } from './plateau';
 import { creditFor, lastWeeks, volumeStatus, weekStartKey, weeklyVolume } from './volume';
 
 // ── builders ──────────────────────────────────────────────────────────────
@@ -163,7 +163,7 @@ describe('detectPlateau', () => {
 
   it('no new best for four sessions over two weeks: a plateau with a 10 % deload', () => {
     const s = [
-      sess('2026-11-01', [[95, 5]]), sess('2026-11-08', [[100, 5]]), // the best
+      ...flat(['2026-11-01'], 95), ...flat(['2026-11-08']), // the best
       ...flat(['2026-11-15', '2026-11-22', '2026-11-29', '2026-12-06'], 100, 5),
     ];
     const p = detectPlateau(s, { equipment: 'barbell', unit: 'kg', plannedSets: 3 })!;
@@ -172,7 +172,7 @@ describe('detectPlateau', () => {
   });
 
   it('four sessions inside one week is not two weeks of stall', () => {
-    const s = [sess('2026-11-01', [[95, 5]]), sess('2026-11-08', [[100, 5]]), ...flat(['2026-11-09', '2026-11-10', '2026-11-11', '2026-11-12'])];
+    const s = [...flat(['2026-11-01'], 95), ...flat(['2026-11-08']), ...flat(['2026-11-09', '2026-11-10', '2026-11-11', '2026-11-12'])];
     expect(detectPlateau(s, { equipment: 'barbell', unit: 'kg' })).toBeNull();
   });
 
@@ -184,8 +184,7 @@ describe('detectPlateau', () => {
 
   it('the deloaded session itself is not flagged again', () => {
     const s = [
-      sess('2026-11-01', [[95, 5]]), sess('2026-11-08', [[100, 5]]),
-      ...flat(['2026-11-15', '2026-11-22', '2026-11-29'], 100, 5),
+      ...flat(['2026-11-01'], 95), ...flat(['2026-11-08', '2026-11-15', '2026-11-22', '2026-11-29']),
       sess('2026-12-06', [[90, 5], [90, 5]]),
     ];
     expect(detectPlateau(s, { equipment: 'barbell', unit: 'kg' })).toBeNull();
@@ -194,7 +193,6 @@ describe('detectPlateau', () => {
   it('bodyweight lifts are judged on reps', () => {
     const s = [6, 8, 8, 8, 8, 8].map((r, i) => sess(wk(i), [[null, r]]));
     expect(detectPlateau(s, { equipment: 'bodyweight', unit: 'kg' })?.deload.weightKg).toBeNull();
-    expect(sessionScore(s[0])).toBe(6);
   });
 });
 

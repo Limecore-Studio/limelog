@@ -55,6 +55,18 @@ describe('Apply & finish', () => {
   });
 });
 
+describe('the finish offer and Coach', () => {
+  it('offers no increase for a lift Coach wants to deload', async () => {
+    const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
+    const flat = [35, 28, 21, 14, 7].map((d) => logged({
+      id: `log-${d}`, loggedAt: ago(d), finalizedAt: ago(d), sets: [set(1), set(2), set(3)],
+    }));
+    const host = await renderWorkout({ logs: [logged({ sets: [set(1), set(2), set(3)] }), ...flat] });
+    await finish(host);
+    expect(document.querySelector('.weight-up-modal')).toBeNull();
+  });
+});
+
 describe('the same exercise planned twice (#296)', () => {
   const twice = [planned(), planned({ id: 'se-2', orderIndex: 1 })];
   const counters = (host: HTMLElement) =>
