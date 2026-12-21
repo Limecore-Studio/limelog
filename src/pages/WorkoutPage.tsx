@@ -12,6 +12,8 @@ import { CoachHint } from '@/components/CoachHint';
 import { localDateKey } from '@/utils/localDate';
 import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
+import { nextSetNumber, slotSets } from '@/lib/slotSets';
+import { earnedProgression, progressedWeightKg } from '@/lib/finishProgression';
 import type { SetLog, ExercisePR } from '@/types/logging';
 import { WeightUpModal, type QualifyingExercise } from '@/components/WeightUpModal';
 import { FatigueRating } from '@/components/FatigueRating';
@@ -34,12 +36,6 @@ import { exerciseLabel, shownName } from '@/i18n/names';
 import { Switch } from '@/components/kit/Form';
 
 const DEFAULT_REST_SECONDS = 90;
-
-function parseRepCeiling(targetReps: string): number {
-  const cleaned = targetReps.replace('–', '-').replace('–', '-');
-  const parts = cleaned.split('-');
-  return parseInt(parts[parts.length - 1], 10);
-}
 
 // v1.7 (BUG-9) — the rest timer is now WALL-CLOCK based, not a decrementing
 // in-memory counter. The old model ran `setInterval` subtracting 1 each tick
@@ -185,9 +181,7 @@ export function WorkoutPage() {
 
   // The "current" exercise is the first one that still has incomplete sets — drives the idle rest bar.
   const currentExercise = orderedExercises.find((se) => {
-    const exId = effectiveExerciseId(log, se);
-    const exDoneSets = log.sets.filter((s) => s.exerciseId === exId && s.completed).length;
-    return exDoneSets < se.targetSets;
+    return slotSets(log, orderedExercises, se).filter((s) => s.completed).length < se.targetSets;
   }) ?? orderedExercises[0];
   const currentExerciseObj = currentExercise
     ? exercises.find((e) => e.id === effectiveExerciseId(log, currentExercise))
@@ -200,25 +194,15 @@ export function WorkoutPage() {
     if (!log || !session) return [];
     const result: QualifyingExercise[] = [];
     for (const se of session.exercises) {
-      // v1.15 Item 8 — a swapped slot never proposes a weight increase: the
-      // target weight belongs to the programmed lift, and topping out on a
-      // lighter substitute says nothing about it.
-      if (log.exerciseSwaps?.[se.id]) continue;
       const exercise = exercises.find((e) => e.id === se.exerciseId);
       if (!exercise) continue;
-      const completedSets = log.sets.filter((s) => s.exerciseId === se.exerciseId && s.completed);
-      if (completedSets.length === 0) continue;
-      const ceiling = parseRepCeiling(se.targetReps);
-      if (isNaN(ceiling)) continue;
-      const allHitCeiling = completedSets.every((s) => s.reps !== null && s.reps >= ceiling);
-      if (!allHitCeiling) continue;
-      if (se.targetRpe !== undefined) {
-        const allBelowRpe = completedSets.every((s) => s.rpe === null || s.rpe <= se.targetRpe! - 1);
-        if (!allBelowRpe) continue;
-      }
+      const done = earnedProgression(log, session.exercises, se);
+      if (!done) continue;
       const pattern = exercise.movementPattern;
       const increment = pattern === 'squat' || pattern === 'hinge' ? 5 : 2.5;
-      result.push({ se, exercise, increment, sessionId: session.id });
+      const nextKg = progressedWeightKg(done, increment);
+      if (nextKg == null) continue;
+      result.push({ se, exercise, increment, nextKg, sessionId: session.id });
     }
     return result;
   }
@@ -252,8 +236,7 @@ export function WorkoutPage() {
     if (!modal) return;
     for (const item of modal.qualifying) {
       if (confirmedSeIds.includes(item.se.id)) {
-        const newWeight = (item.se.targetWeight ?? 0) + item.increment;
-        updateSessionExercise(item.sessionId, item.se.id, { targetWeight: newWeight });
+        updateSessionExercise(item.sessionId, item.se.id, { targetWeight: item.nextKg });
       }
     }
     finishWorkout();
@@ -370,9 +353,7 @@ export function WorkoutPage() {
           const programmed = exId !== se.exerciseId ? exercises.find((e) => e.id === se.exerciseId) : undefined;
           const restriction = getRestrictionForExercise(exId);
           const isRestrictedAvoid = restriction?.severity === 'avoid';
-          const mySets = log.sets
-            .filter((s) => s.exerciseId === exercise.id)
-            .sort((a, b) => a.setNumber - b.setNumber);
+          const mySets = slotSets(log, orderedExercises, se);
           const doneSets = mySets.filter((s) => s.completed).length;
           const allDone = doneSets >= se.targetSets;
           const lastSession = getLastSessionSets(sessionLogs, exercise.id, log.id);
@@ -410,7 +391,10 @@ export function WorkoutPage() {
               allDone={allDone}
               unit={profile.unitPreference}
               onLogSet={(newSet) =>
-                logSet(log.id, { ...newSet, exerciseId: exercise.id, setNumber: mySets.length + 1 })
+                logSet(log.id, {
+                  ...newSet, exerciseId: exercise.id, slotId: se.id,
+                  setNumber: nextSetNumber(log.sets, exercise.id),
+                })
               }
               onUpdateSet={(setId, updates) => updateSet(log.id, setId, updates)}
               onDeleteSet={(setId) => deleteSet(log.id, setId)}
@@ -596,7 +580,10 @@ function ExerciseSection({
   // whole point of drawing them.
   const castIron = useThemeStore((s) => s.theme) === 'cast-iron';
   const nextSet = sets.find((s) => !s.completed);
-  const nextWeightKg = nextSet?.weightKg ?? targetWeight ?? null;
+  // limelog#284: the weight a row offers is what its ✓ logs, whether it is
+  // still a ghost or already a set.
+  const offeredKg = (i: number) => ghostWeightKg(i, targetWeight, lastSession?.sets);
+  const nextWeightKg = (nextSet ? nextSet.weightKg ?? offeredKg(sets.indexOf(nextSet)) : targetWeight) ?? null;
   const showBay =
     castIron && !restricted && usesBarbell(equipment) && nextWeightKg != null && nextWeightKg > 0;
   // v1.14 Item 13 — the bay becomes the way in. It already shows the weight of
@@ -614,12 +601,12 @@ function ExerciseSection({
   // limelog#42 (B2): DONE on an empty field logs the target shown in it; with
   // no target to take, DONE is refused and the reps field is flagged instead.
   const [repsNeeded, setRepsNeeded] = useState<string | null>(null);
-  function tapDone(s: SetLog) {
+  function tapDone(s: SetLog, i: number) {
     if (s.completed) {
       onCompleteSet(s.id, false, restSeconds);
       return;
     }
-    const r = resolveDone(s, targetReps, targetWeight);
+    const r = resolveDone(s, targetReps, offeredKg(i));
     if (!r.ok) {
       setRepsNeeded(s.id);
       document.getElementById(`reps-${s.id}`)?.focus();
@@ -633,7 +620,7 @@ function ExerciseSection({
   // v1.22 (limelog#151) — the planned sets not logged yet, as ghost rows. Only
   // the first is live (sets are done in order); touching it creates the set.
   const ghosts = restricted ? 0 : ghostCount(targetSetsCount, sets.length);
-  const firstGhostWeight = ghostWeightKg(sets.length, targetWeight, lastSession?.sets);
+  const firstGhostWeight = offeredKg(sets.length);
   function ghostEdit(fields: Partial<Pick<SetLog, 'weightKg' | 'reps' | 'rpe'>>) {
     onLogSet({ weightKg: null, reps: null, rpe: null, completed: false, ...fields });
   }
@@ -774,11 +761,11 @@ function ExerciseSection({
             >
               <button
                 className="ex-section__set-check"
-                onClick={() => tapDone(s)}
-                aria-label={(s.completed ? t('log.setDone', { n: s.setNumber }) : t('log.markSetDone', { n: s.setNumber }))
+                onClick={() => tapDone(s, i)}
+                aria-label={(s.completed ? t('log.setDone', { n: i + 1 }) : t('log.markSetDone', { n: i + 1 }))
                   + (s.id === prSet ? `, ${t('workout.personalRecord')}` : '')}
               >
-                {s.completed ? '✓' : s.setNumber}
+                {s.completed ? '✓' : i + 1}
                 {s.id === prSet && (
                   <span className="ex-section__pr-badge" title={t('workout.personalRecord')}>
                     <Trophy size={9} aria-hidden="true" />
@@ -790,7 +777,7 @@ function ExerciseSection({
                 weightKg={s.weightKg}
                 unit={unit}
                 ariaLabel={unit}
-                placeholder={targetWeight !== undefined ? String(toDisplayWeight(targetWeight, unit)) : '—'}
+                placeholder={offeredKg(i) !== undefined ? String(toDisplayWeight(offeredKg(i)!, unit)) : '—'}
                 onChange={(weightKg) => onUpdateSet(s.id, { weightKg })}
               />
               <input
@@ -813,7 +800,7 @@ function ExerciseSection({
               <button
                 className="ex-section__set-del"
                 onClick={() => onDeleteSet(s.id)}
-                aria-label={t('log.deleteSetN', { n: s.setNumber })}
+                aria-label={t('log.deleteSetN', { n: i + 1 })}
               >
                 <Trash2 size={13} />
               </button>
@@ -822,7 +809,7 @@ function ExerciseSection({
           ...Array.from({ length: ghosts }, (_, g) => {
             const n = sets.length + g + 1;
             const live = g === 0;
-            const w = live ? firstGhostWeight : ghostWeightKg(n - 1, targetWeight, lastSession?.sets);
+            const w = live ? firstGhostWeight : offeredKg(n - 1);
             return (
               <div
                 key={`row-${n - 1}`}

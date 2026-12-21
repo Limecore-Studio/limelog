@@ -8,6 +8,9 @@ export interface SetLog {
   rpe: number | null;
   completed: boolean;
   notes?: string;
+  /** The planned slot (SessionExercise id) the set was logged under
+   *  (limelog#296). This device only. */
+  slotId?: string;
 }
 
 export type SessionMood = 'great' | 'good' | 'neutral' | 'bad' | 'terrible';

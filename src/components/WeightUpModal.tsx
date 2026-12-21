@@ -12,6 +12,8 @@ export interface QualifyingExercise {
   se: SessionExercise;
   exercise: Exercise;
   increment: number;
+  /** The new target: what was lifted plus the increase (limelog#290). */
+  nextKg: number;
   sessionId: string;
 }
 
@@ -54,8 +56,8 @@ export function WeightUpModal({ qualifying, unit, showBay = false, onConfirm, on
             // v1.14 Item 13 — "+2.5 kg" is a number; the bay is what it will
             // feel like to walk up to. The NEW total, not the old one: this
             // modal is asking you to agree to next week's bar.
-            const nextKg = q.se.targetWeight != null ? q.se.targetWeight + q.increment : null;
-            const bay = showBay && usesBarbell(q.exercise.equipment) && nextKg != null && nextKg > 0;
+            const nextKg = q.nextKg;
+            const bay = showBay && usesBarbell(q.exercise.equipment);
             return (
               <label key={q.se.id} className="weight-up-modal__item">
                 <input
