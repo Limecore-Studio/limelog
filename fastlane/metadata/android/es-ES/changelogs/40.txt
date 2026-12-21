@@ -1,0 +1,3 @@
+Vuelve a funcionar escribir en las series planificadas.
+
+Al escribir peso, repeticiones o RPE en una serie planificada solo se guardaba la primera cifra, así que 65 quedaba como 6. Ahora se guardan todas. Si registraste series planificadas escribiendo en versiones recientes, revisa sus pesos.

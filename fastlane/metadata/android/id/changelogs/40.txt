@@ -1,0 +1,3 @@
+Mengetik di set terencana berfungsi lagi.
+
+Saat mengetik beban, repetisi, atau RPE di set terencana, hanya digit pertama yang tersimpan, jadi 65 tersimpan sebagai 6. Sekarang semua digit tersimpan. Jika Anda mencatat set terencana dengan mengetik di versi terbaru, periksa bebannya.

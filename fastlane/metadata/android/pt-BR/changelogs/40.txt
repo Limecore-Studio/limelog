@@ -1,0 +1,3 @@
+Digitar nas séries planejadas voltou a funcionar.
+
+Ao digitar peso, repetições ou RPE em uma série planejada, só o primeiro dígito era salvo, então 65 virava 6. Agora todos os dígitos são mantidos. Se você registrou séries planejadas digitando nas versões recentes, confira os pesos.
