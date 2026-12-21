@@ -16,7 +16,7 @@ vi.mock('./supabase', () => ({
     return holder.client;
   },
 }));
-vi.mock('./outbox', () => ({ enqueue: (...a: unknown[]) => enqueue(...a) }));
+vi.mock('./outbox', () => ({ enqueue: (...a: unknown[]) => enqueue(...a), cancel: () => 0 }));
 
 function storage() {
   const m = new Map<string, string>();
