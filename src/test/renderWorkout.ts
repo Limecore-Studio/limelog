@@ -72,6 +72,14 @@ export async function click(el: Element): Promise<void> {
 
 const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
 
+/** A whole value at once, as a paste or a keyboard suggestion does. */
+export async function enter(el: HTMLInputElement, value: string): Promise<void> {
+  await act(async () => {
+    setValue.call(el, value);
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+}
+
 /** One key press at a time, into whatever holds the focus right then: an input
  *  that is replaced while typing loses the rest, as it does in the app. */
 export async function typeKeys(el: Element, text: string): Promise<void> {
