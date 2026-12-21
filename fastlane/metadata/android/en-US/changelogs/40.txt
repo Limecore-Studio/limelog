@@ -1,0 +1,3 @@
+Typing works in planned sets again.
+
+Typing a weight, reps or RPE into a planned set kept only the first digit, so 65 was saved as 6. Every digit is kept now. If you logged planned sets by typing in recent versions, check their weights.
