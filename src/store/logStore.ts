@@ -443,7 +443,9 @@ export const useLogStore = create<LogStore>((set, get) => ({
       // outgoing exercise are dropped: their weights belong to a different
       // movement, and carrying 100 kg from a squat onto a leg press would be a
       // wrong default rather than a helpful one.
-      const sets = l.sets.filter((s) => s.exerciseId !== from || s.completed);
+      // limelog#296: another slot's rows for the same exercise stay.
+      const sets = l.sets.filter((s) =>
+        s.exerciseId !== from || s.completed || (s.slotId != null && s.slotId !== sessionExerciseId));
       const swaps = { ...(l.exerciseSwaps ?? {}) };
       if (toExerciseId === programmedExerciseId) delete swaps[sessionExerciseId];
       else swaps[sessionExerciseId] = toExerciseId;
