@@ -764,8 +764,10 @@ function ExerciseSection({
           </div>
 
           {/* v1.22 (limelog#151): keyed by position, so a ghost row that becomes
-              a set keeps its inputs (and the focus, mid-typing). */}
-          {sets.map((s, i) => (
+              a set keeps its inputs (and the focus, mid-typing). limelog#289:
+              that holds only while set and ghost rows are ONE list; React does
+              not match keys across two. */}
+          {[...sets.map((s, i) => (
             <div
               key={`row-${i}`}
               className={`ex-section__set-grid ex-section__set-row${s.completed ? ' ex-section__set-row--done' : ''}${s.id === prSet ? ' ex-section__set-row--pr' : ''}`}
@@ -816,8 +818,8 @@ function ExerciseSection({
                 <Trash2 size={13} />
               </button>
             </div>
-          ))}
-          {Array.from({ length: ghosts }, (_, g) => {
+          )),
+          ...Array.from({ length: ghosts }, (_, g) => {
             const n = sets.length + g + 1;
             const live = g === 0;
             const w = live ? firstGhostWeight : ghostWeightKg(n - 1, targetWeight, lastSession?.sets);
@@ -869,7 +871,7 @@ function ExerciseSection({
                 </button>
               </div>
             );
-          })}
+          })]}
 
           <div className="ex-section__actions">
             <button className="ex-section__add" onClick={addSet}>
