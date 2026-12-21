@@ -15,19 +15,22 @@ export interface CoachResult {
 
 export function coachFor(
   logs: readonly SessionLog[],
-  exercise: Pick<Exercise, 'id' | 'equipment'>,
-  planned: { targetReps?: string; targetSets?: number } | null,
+  exercise: Pick<Exercise, 'id' | 'equipment'> & Partial<Pick<Exercise, 'movementPattern'>>,
+  planned: { targetReps?: string; targetSets?: number; targetRpe?: number } | null,
   unit: 'kg' | 'lb',
   today: string,
 ): CoachResult | null {
   const sessions = exerciseSessions(logs, exercise.id);
   if (sessions.length === 0) return null;
   const plannedSets = planned?.targetSets && planned.targetSets > 0 ? planned.targetSets : null;
-  const plateau = detectPlateau(sessions, { equipment: exercise.equipment, unit, plannedSets });
+  const range = parseRepRange(planned?.targetReps);
+  const plateau = detectPlateau(sessions, { equipment: exercise.equipment, unit, plannedSets, range, today });
   const suggestion = suggestNext({
     sessions,
-    range: parseRepRange(planned?.targetReps),
+    range,
     plannedSets,
+    targetRpe: planned?.targetRpe,
+    pattern: exercise.movementPattern,
     equipment: exercise.equipment,
     unit,
     today,

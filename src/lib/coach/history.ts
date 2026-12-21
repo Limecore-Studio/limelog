@@ -23,6 +23,10 @@ export interface ExerciseSession {
   moment: number;
   /** Counting sets only: done, with reps, warm-ups dropped. */
   sets: WorkingSet[];
+  /** Every done set with reps, warm-ups and unweighted ones included: what
+   *  "all planned sets done" is measured against (limelog#274). Defaults to
+   *  `sets.length`. */
+  doneSets?: number;
 }
 
 /** A set lighter than this share of the exercise's heaviest set that day is
@@ -58,7 +62,10 @@ export function exerciseSessions(logs: readonly SessionLog[], exerciseId: string
     const sets = countingSets(l, exerciseId);
     if (sets.length === 0) continue;
     const at = sessionMoment(l);
-    out.push({ logId: l.id, date: localDateKey(at), moment: new Date(at).getTime(), sets });
+    const doneSets = l.sets.filter(
+      (s) => s.exerciseId === exerciseId && s.completed && s.reps != null && s.reps > 0,
+    ).length;
+    out.push({ logId: l.id, date: localDateKey(at), moment: new Date(at).getTime(), sets, doneSets });
   }
   return out.sort((a, b) => a.moment - b.moment);
 }
@@ -67,6 +74,18 @@ export function exerciseSessions(logs: readonly SessionLog[], exerciseId: string
 export function topWeightKg(s: ExerciseSession): number | null {
   const w = Math.max(0, ...s.sets.map((x) => x.weightKg ?? 0));
   return w > 0 ? w : null;
+}
+
+/**
+ * The sessions a lift can be judged on. limelog#285: for a lift done with a
+ * load, a session logged without any weight says nothing about the load (it
+ * was not typed in), so it is left out rather than read as bodyweight. A
+ * bodyweight exercise, or one that never had a weight, keeps them all.
+ */
+export function loadedSessions(sessions: ExerciseSession[], equipment: string): ExerciseSession[] {
+  if (equipment === 'bodyweight') return sessions;
+  const weighted = sessions.filter((s) => topWeightKg(s) != null);
+  return weighted.length > 0 ? weighted : sessions;
 }
 
 /** The sets at (within 3% of) the session's top weight: what the lift was

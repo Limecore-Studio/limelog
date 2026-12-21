@@ -11,6 +11,7 @@ import { useUserStore } from '@/store/userStore';
 import { exerciseLabel } from '@/i18n/names';
 import { muscleLabel } from '@/i18n/nameSearch';
 import { exerciseSessions } from '@/lib/coach/history';
+import { localDateKey } from '@/utils/localDate';
 import { detectPlateau } from '@/lib/coach/plateau';
 import { GROUP_LABEL, MUSCLE_GROUPS, TARGET_RANGE, lastWeeks, volumeStatus, weeklyVolume } from '@/lib/coach/volume';
 import { formatLocale, formatNumber } from '@/utils/numberFormat';
@@ -37,7 +38,9 @@ export function CoachPanel() {
   const stalled = useMemo(() => {
     const out: Array<{ id: string; name: string; plateau: NonNullable<ReturnType<typeof detectPlateau>> }> = [];
     for (const e of exercises) {
-      const plateau = detectPlateau(exerciseSessions(sessionLogs, e.id), { equipment: e.equipment, unit });
+      const plateau = detectPlateau(exerciseSessions(sessionLogs, e.id), {
+        equipment: e.equipment, unit, today: localDateKey(new Date()),
+      });
       if (plateau) out.push({ id: e.id, name: exerciseLabel(e.name), plateau });
     }
     return out.sort((a, b) => b.plateau.sessions - a.plateau.sessions);

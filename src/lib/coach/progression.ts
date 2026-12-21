@@ -2,19 +2,20 @@
 //
 // For one exercise, from its logged history and the planned rep range:
 //
-//   all counting sets at the top of the range    → add weight, back to the bottom
+//   all planned sets done, top sets at the top   → add weight, back to the bottom
 //   some sets below the top, none below the floor → same weight, one more rep
 //   a set below the floor                         → repeat the weight
 //   below the floor twice at the same weight      → back off 5 %
 //   back after 3+ weeks away                      → 90 % of the old weight
 //   first session after a deload                  → back to the pre-deload weight
+//     (not after a back-off, which is built up from, nor after a break)
 //   bodyweight                                    → one more rep
 //
 // The answer carries a reason CODE and its numbers, never a sentence: the page
 // words it in the user's language and unit. Weights are kg, as stored.
 
 import type { Equipment } from '@/types/program';
-import { daysBetween, topSets, topWeightKg, type ExerciseSession } from './history';
+import { daysBetween, loadedSessions, topSets, topWeightKg, type ExerciseSession } from './history';
 
 export interface RepRange {
   min: number;
@@ -49,10 +50,22 @@ export function incrementKg(equipment: Equipment | string, unit: 'kg' | 'lb', we
   return weightKg < 20 ? 1 : 2.5;
 }
 
-/** A weight rounded to a multiple of the increment, for back-offs and deloads
- *  (an "added weight" is last weight plus the increment and is not snapped). */
-export function roundToStep(kg: number, step: number): number {
-  return Math.max(step, Math.round(kg / step) * step);
+/** What "add weight" adds. Barbell and machine squats and hinges move twice
+ *  the step, as the finish screen always has. */
+export function jumpKg(equipment: Equipment | string, unit: 'kg' | 'lb', weightKg: number, pattern?: string): number {
+  const step = incrementKg(equipment, unit, weightKg);
+  const big =
+    (pattern === 'squat' || pattern === 'hinge') && (equipment === 'barbell' || equipment === 'machine') && weightKg >= 20;
+  return big ? step * 2 : step;
+}
+
+/** `pct` percent lighter, on the step grid, and always at least one step
+ *  lighter (limelog#286). The same weight only when there is nothing below.
+ *  An "added weight" is last weight plus the jump and is not snapped. */
+export function lighterKg(weightKg: number, pct: number, step: number): number {
+  const snapped = Math.floor((weightKg * (1 - pct / 100)) / step + 1e-6) * step;
+  const lighter = Math.min(snapped, weightKg - step);
+  return lighter > 1e-6 ? lighter : weightKg;
 }
 
 export type ReasonCode =
@@ -85,20 +98,25 @@ export interface SuggestInput {
   range: RepRange | null;
   /** Planned sets, when the exercise is in a session template. */
   plannedSets: number | null;
+  /** Planned RPE: a set at it, or above, is not yet room to add weight. */
+  targetRpe?: number;
+  /** Movement pattern, for the size of the jump. */
+  pattern?: string;
   equipment: Equipment | string;
   unit: 'kg' | 'lb';
   /** Local 'YYYY-MM-DD' of today. */
   today: string;
 }
 
-const BREAK_DAYS = 21;
-const DELOAD_DROP = 0.93;
+export const BREAK_DAYS = 21;
+const DELOAD_DROP = 0.97;
 
 const sameWeight = (a: number | null, b: number | null) =>
   a == null || b == null ? a === b : Math.abs(a - b) <= Math.max(0.01, a * 0.005);
 
 export function suggestNext(input: SuggestInput): Suggestion | null {
-  const { sessions, equipment, unit, today } = input;
+  const { equipment, unit, today } = input;
+  const sessions = loadedSessions(input.sessions, equipment);
   if (sessions.length === 0) return null;
   const range = input.range ?? DEFAULT_RANGE;
   const last = sessions[sessions.length - 1];
@@ -110,9 +128,10 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
   const minR = Math.min(...reps);
   const rpes = tops.map((s) => s.rpe).filter((x): x is number => x != null);
   const avgRpe = rpes.length ? rpes.reduce((a, b) => a + b, 0) / rpes.length : null;
-  const planned = input.plannedSets && input.plannedSets > 0 ? input.plannedSets : tops.length;
+  const done = last.doneSets ?? last.sets.length;
+  const planned = input.plannedSets && input.plannedSets > 0 ? input.plannedSets : done;
   const days = daysBetween(last.date, today);
-  const base = { lastWeightKg: W, lastReps: minR, lastSets: tops.length, range };
+  const base = { lastWeightKg: W, lastReps: minR, lastSets: done, range };
   const make = (weightKg: number | null, r: number, code: ReasonCode, extra: Partial<Suggestion['reason']['data']> = {}): Suggestion => ({
     weightKg,
     reps: r,
@@ -128,13 +147,19 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
 
   // Away for three weeks or more: come back lighter.
   if (days >= BREAK_DAYS) {
-    return make(roundToStep(W * 0.9, inc), clamp(minR), 'afterBreak', { days, pct: 10, incKg: inc });
+    return make(lighterKg(W, 10, inc), clamp(minR), 'afterBreak', { days, pct: 10, incKg: inc });
   }
 
-  // The session after a deload goes back to the weight before it.
+  // The session after a deload goes back to the weight before it. Not when the
+  // lighter session followed a miss (a back-off is built up from in normal
+  // steps, or it loops) or a break (limelog#275).
   const before = sessions.length >= 2 ? sessions[sessions.length - 2] : null;
   const beforeW = before ? topWeightKg(before) : null;
-  if (beforeW != null && W <= beforeW * DELOAD_DROP && minR >= range.min) {
+  if (
+    before != null && beforeW != null && W <= beforeW * DELOAD_DROP && minR >= range.min &&
+    daysBetween(before.date, last.date) < BREAK_DAYS &&
+    Math.min(...topSets(before).map((s) => s.reps)) >= range.min
+  ) {
     return make(beforeW, range.min, 'rebuild', { incKg: inc });
   }
 
@@ -144,18 +169,22 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
       before != null &&
       sameWeight(beforeW, W) &&
       Math.min(...topSets(before).map((s) => s.reps)) < range.min;
-    if (missedBefore) return make(roundToStep(W * 0.95, inc), range.min, 'backOff', { pct: 5, incKg: inc });
+    if (missedBefore) return make(lighterKg(W, 5, inc), range.min, 'backOff', { pct: 5, incKg: inc });
     return make(W, range.min, 'repeat', { incKg: inc });
   }
 
   // Everything at the top of the range.
   if (minR >= range.max) {
-    if (tops.length < planned) return make(W, range.max, 'finishSets', { incKg: inc });
-    if (avgRpe != null && avgRpe >= 9.5) return make(W, range.max, 'grind', { rpe: avgRpe, incKg: inc });
-    return make(W + inc, range.min, 'hitTop', { incKg: inc });
+    if (done < planned) return make(W, range.max, 'finishSets', { incKg: inc });
+    const hard = input.targetRpe !== undefined
+      ? rpes.some((r) => r > input.targetRpe! - 1)
+      : avgRpe != null && avgRpe >= 9.5;
+    if (hard && avgRpe != null) return make(W, range.max, 'grind', { rpe: avgRpe, incKg: inc });
+    const jump = jumpKg(equipment, unit, W, input.pattern);
+    return make(W + jump, range.min, 'hitTop', { incKg: jump });
   }
 
   // In between: one more rep per set, before any more weight.
-  if (tops.length < planned) return make(W, clamp(minR + 1), 'finishSets', { incKg: inc });
+  if (done < planned) return make(W, clamp(minR + 1), 'finishSets', { incKg: inc });
   return make(W, Math.min(range.max, minR + 1), 'addRep', { reps: Math.min(range.max, minR + 1), incKg: inc });
 }
