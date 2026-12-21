@@ -276,23 +276,24 @@ export async function pushWorkoutToNexus(workout: NexusWorkoutPayload, forUserId
 export interface NexusBodyMetricPayload {
   id: string;
   date: string;
-  weightKg?: number;
-  chestCm?: number;
-  waistCm?: number;
-  hipsCm?: number;
-  armsCm?: number;
-  legsCm?: number;
+  // limelog#292: absent leaves the column as it is, null clears it.
+  weightKg?: number | null;
+  chestCm?: number | null;
+  waistCm?: number | null;
+  hipsCm?: number | null;
+  armsCm?: number | null;
+  legsCm?: number | null;
   // v1.19 (LL#104) — smart-scale readings and height. See lib/bodyScale.ts.
-  heightCm?: number;
-  bodyFatPct?: number;
-  waterPct?: number;
-  proteinPct?: number;
-  bmrKcal?: number;
-  visceralFat?: number;
-  boneMassKg?: number;
-  muscleMassKg?: number;
-  bodyAge?: number;
-  notes?: string;
+  heightCm?: number | null;
+  bodyFatPct?: number | null;
+  waterPct?: number | null;
+  proteinPct?: number | null;
+  bmrKcal?: number | null;
+  visceralFat?: number | null;
+  boneMassKg?: number | null;
+  muscleMassKg?: number | null;
+  bodyAge?: number | null;
+  notes?: string | null;
 }
 
 // v1.19 (LL#104) — the columns added by 20261023_body_metrics_scale.sql.
@@ -313,7 +314,7 @@ export async function pushBodyMetricToNexus(p: NexusBodyMetricPayload, forUserId
   // guard skips it), falls through to an insert that does nothing if the
   // day's row exists.
   const fields: Record<string, unknown> = { updated_at: new Date().toISOString() };
-  const set = (col: string, v: number | string | undefined) => {
+  const set = (col: string, v: number | string | null | undefined) => {
     if (v !== undefined) fields[col] = v;
   };
   set('weight_kg', p.weightKg);

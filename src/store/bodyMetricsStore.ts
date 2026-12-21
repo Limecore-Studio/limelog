@@ -14,7 +14,8 @@ import { create } from 'zustand';
 import { reportWriteFailure } from '@/utils/storage';
 import type { BodyMetric, BodyMetricsPrefs } from '@/types/bodyMetrics';
 import { DEFAULT_PREFS } from '@/types/bodyMetrics';
-import { enqueue } from '@/lib/outbox';
+import { cancel, enqueue } from '@/lib/outbox';
+import { isNexusConfigured } from '@/lib/supabase';
 import { syncAllowed } from '@/lib/syncSetting';
 import { healthConsent, requestHealthAsk, HEALTH_BODY_FIELDS } from '@/lib/healthConsent';
 import { readOwner } from '@/lib/accountOwner';
@@ -85,15 +86,18 @@ function savePrefs(prefs: BodyMetricsPrefs): void {
   }
 }
 
+type BodyValue = Exclude<keyof BodyMetric, 'id' | 'date' | 'createdAt' | 'updatedAt'>;
+
+/** limelog#292: a field left out keeps the day's stored value; `null` clears it. */
+export type BodyMetricInput = { date: string; id?: string } & { [K in BodyValue]?: BodyMetric[K] | null };
+
 interface BodyMetricsStore {
   metrics: BodyMetric[];
   prefs: BodyMetricsPrefs;
 
   /** Upsert by date — folds same-day entries into one row. Returns the row
    *  that landed (for the UI to scroll to / highlight). */
-  addOrUpdate: (
-    input: Omit<BodyMetric, 'id' | 'createdAt' | 'updatedAt'> & { id?: string },
-  ) => BodyMetric;
+  addOrUpdate: (input: BodyMetricInput) => BodyMetric;
   remove: (id: string) => void;
   /** v1.22 (limelog#124) - add pulled cloud rows for days this device has no
    *  entry for (and did not delete). Local entries win; nothing is pushed.
@@ -118,25 +122,28 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
     const id = input.id ?? existing?.id ?? crypto.randomUUID();
     // Merge: existing fields stay unless explicitly overwritten, so updating
     // "weight only" doesn't blow away yesterday-evening's measurements.
+    // limelog#292: `null` is the explicit "cleared".
+    const keep = <K extends BodyValue>(k: K): BodyMetric[K] | undefined =>
+      input[k] === null ? undefined : ((input[k] ?? existing?.[k]) as BodyMetric[K] | undefined);
     const merged: BodyMetric = {
       id,
       date: input.date,
-      weightKg: input.weightKg ?? existing?.weightKg,
-      chestCm: input.chestCm ?? existing?.chestCm,
-      waistCm: input.waistCm ?? existing?.waistCm,
-      hipsCm: input.hipsCm ?? existing?.hipsCm,
-      armsCm: input.armsCm ?? existing?.armsCm,
-      legsCm: input.legsCm ?? existing?.legsCm,
-      heightCm: input.heightCm ?? existing?.heightCm,
-      bodyFatPct: input.bodyFatPct ?? existing?.bodyFatPct,
-      waterPct: input.waterPct ?? existing?.waterPct,
-      proteinPct: input.proteinPct ?? existing?.proteinPct,
-      bmrKcal: input.bmrKcal ?? existing?.bmrKcal,
-      visceralFat: input.visceralFat ?? existing?.visceralFat,
-      boneMassKg: input.boneMassKg ?? existing?.boneMassKg,
-      muscleMassKg: input.muscleMassKg ?? existing?.muscleMassKg,
-      bodyAge: input.bodyAge ?? existing?.bodyAge,
-      notes: input.notes ?? existing?.notes,
+      weightKg: keep('weightKg'),
+      chestCm: keep('chestCm'),
+      waistCm: keep('waistCm'),
+      hipsCm: keep('hipsCm'),
+      armsCm: keep('armsCm'),
+      legsCm: keep('legsCm'),
+      heightCm: keep('heightCm'),
+      bodyFatPct: keep('bodyFatPct'),
+      waterPct: keep('waterPct'),
+      proteinPct: keep('proteinPct'),
+      bmrKcal: keep('bmrKcal'),
+      visceralFat: keep('visceralFat'),
+      boneMassKg: keep('boneMassKg'),
+      muscleMassKg: keep('muscleMassKg'),
+      bodyAge: keep('bodyAge'),
+      notes: keep('notes'),
       createdAt: existing?.createdAt ?? now,
       updatedAt: now,
     };
@@ -158,6 +165,8 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
     // a guest too). The guest is asked after signing in, when the data is
     // found on the device (HealthConsentPrompt).
     if (readOwner() && syncAllowed() && healthConsent() === 'unasked' && HEALTH_BODY_FIELDS.some((f) => merged[f] !== undefined)) requestHealthAsk();
+    // A cleared field goes up as null; one merely absent is left alone there.
+    const cleared = Object.fromEntries(Object.entries(input).filter(([, v]) => v === null));
     if (syncAllowed()) enqueue('upsert_body_metric', {
       id: merged.id,
       date: merged.date,
@@ -177,6 +186,7 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
       muscleMassKg: merged.muscleMassKg,
       bodyAge: merged.bodyAge,
       notes: merged.notes,
+      ...cleared,
     });
     return merged;
   },
@@ -188,7 +198,12 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
     set({ metrics: next });
     const deleted = loadDeleted();
     if (gone && !deleted.includes(gone.date)) saveDeleted([...deleted, gone.date]);
-    if (syncAllowed()) enqueue('delete_body_metric', { id, date: gone?.date });
+    // limelog#293: signed in, whatever the sync setting, as for a discarded
+    // workout (#127): a delete undoes what may already be upstream, and it
+    // sends nothing but the day. A save still queued would only bring it back.
+    if (!isNexusConfigured || !readOwner()) return;
+    if (gone) cancel('upsert_body_metric', (p) => p.date === gone.date);
+    enqueue('delete_body_metric', { id, date: gone?.date });
   },
 
   recoverMetrics(incoming) {

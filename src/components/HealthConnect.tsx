@@ -145,7 +145,8 @@ function Metric({
   return (
     <div className="hc-metric">
       <span className="hc-metric__icon">{icon}</span>
-      <span className="hc-metric__value">{formatNumber(value ?? 0, 0)}</span>
+      {/* limelog#276: a figure that could not be read is not a zero. */}
+      <span className="hc-metric__value">{value == null ? '—' : formatNumber(value, 0)}</span>
       <span className="hc-metric__label">{label}</span>
     </div>
   );

@@ -92,3 +92,24 @@ describe('readiness', () => {
     expect(readiness([null, null], week(56))!.sleepMin).toBeNull();
   });
 });
+
+describe('overlapping sessions from one source (limelog#277)', () => {
+  const night = (from: string, to: string, stages?: Array<[string, string, string]>) => ({
+    startTime: `2026-12-${from}:00`, endTime: `2026-12-${to}:00`,
+    stages: stages?.map(([a, b, stage]) => ({ startTime: `2026-12-${a}:00`, endTime: `2026-12-${b}:00`, stage })),
+    metadata: { dataOrigin: SAMSUNG_HEALTH },
+  });
+
+  it('count their shared time once', () => {
+    expect(sleepPerNight([night('01T23:00', '02T07:00'), night('01T23:30', '02T06:30')], ['2026-12-02'])).toEqual([480]);
+    expect(sleepPerNight([night('01T23:00', '02T03:00'), night('02T02:00', '02T06:00')], ['2026-12-02'])).toEqual([420]);
+  });
+
+  it('keep the awake time a staged session recorded', () => {
+    const staged = night('01T23:00', '02T07:00', [
+      ['01T23:00', '02T03:00', 'SLEEP_STAGE_LIGHT'], ['02T03:00', '02T04:00', 'SLEEP_STAGE_AWAKE'],
+      ['02T04:00', '02T07:00', 'SLEEP_STAGE_DEEP'],
+    ]);
+    expect(sleepPerNight([staged, night('01T23:00', '02T07:30')], ['2026-12-02'])).toEqual([450]);
+  });
+});

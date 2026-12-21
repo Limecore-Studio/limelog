@@ -45,6 +45,42 @@ export function asleepMinutes(r: SleepRecord): number {
   return minutesBetween(r.startTime, r.endTime);
 }
 
+type Span = [from: number, to: number];
+
+const span = (a: string, b: string): Span => [new Date(a).getTime(), new Date(b).getTime()];
+
+/** The spans minus what `covered` already accounts for. */
+function outside(spans: Span[], covered: Span[]): Span[] {
+  let rest = spans;
+  for (const [from, to] of covered) {
+    rest = rest.flatMap(([a, b]): Span[] => [[a, Math.min(b, from)], [Math.max(a, to), b]]).filter(([a, b]) => b > a);
+  }
+  return rest;
+}
+
+/** Total minutes of the spans, time in more than one counted once. */
+function unionMinutes(spans: Span[]): number {
+  let total = 0;
+  let end = -Infinity;
+  for (const [a, b] of [...spans].sort((x, y) => x[0] - y[0])) {
+    if (b <= end) continue;
+    total += b - Math.max(a, end);
+    end = b;
+  }
+  return total / 60_000;
+}
+
+/** limelog#277: one source can write overlapping sessions (watch and phone, an
+ *  edited night). Their time counts once. A session with stages says more than
+ *  one without, so the latter only adds what lies outside it. */
+function asleepUnion(sessions: SleepRecord[]): number {
+  const staged = sessions.filter((r) => r.stages && r.stages.length > 0);
+  const asleep = staged.flatMap((r) =>
+    r.stages!.filter((s) => ASLEEP_STAGES.has(s.stage)).map((s) => span(s.startTime, s.endTime)));
+  const plain = sessions.filter((r) => !staged.includes(r)).map((r) => span(r.startTime, r.endTime));
+  return unionMinutes([...asleep, ...outside(plain, staged.map((r) => span(r.startTime, r.endTime)))]);
+}
+
 function pickSource(bySource: Map<string, number>): number {
   const samsung = bySource.get(SAMSUNG_HEALTH) ?? 0;
   return samsung > 0 ? samsung : Math.max(0, ...bySource.values());
@@ -56,15 +92,15 @@ function pickSource(bySource: Map<string, number>): number {
  * day with no sleep at all, so "no data" is not read as "slept 0 h".
  */
 export function sleepPerNight(records: SleepRecord[], dayKeys: string[]): Array<number | null> {
-  const perDay = new Map<string, Map<string, number>>(dayKeys.map((k) => [k, new Map()]));
+  const perDay = new Map<string, Map<string, SleepRecord[]>>(dayKeys.map((k) => [k, new Map()]));
   for (const r of records) {
     const bySource = perDay.get(localDateKey(r.endTime));
     if (!bySource) continue;
     const origin = r.metadata?.dataOrigin ?? '';
-    bySource.set(origin, (bySource.get(origin) ?? 0) + asleepMinutes(r));
+    bySource.set(origin, [...(bySource.get(origin) ?? []), r]);
   }
   return dayKeys.map((k) => {
-    const v = pickSource(perDay.get(k)!);
+    const v = pickSource(new Map([...perDay.get(k)!].map(([origin, rs]) => [origin, asleepUnion(rs)])));
     return v > 0 ? v : null;
   });
 }
