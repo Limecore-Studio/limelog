@@ -1061,6 +1061,7 @@
     "label": "Valmentaja",
     "deloadLabel": "Kevennys",
     "plateau": "Ei uutta ennätystä {{sessions}} treenissä ({{days}} päivää). Kokeile yhtä kevyempää treeniä: noin {{pct}} % vähemmän painoa ja vähemmän sarjoja, ja jätä muutama toisto tekemättä. Sen jälkeen seuraava treeni ehdottaa paluuta ylöspäin.",
+    "plateauBodyweight": "Ei uutta parasta {{sessions}} treeniin {{days}} päivän aikana. Tee yksi kevyempi treeni: vähemmän toistoja ja sarjoja, selvästi ennen rajaasi. Seuraava treeni ehdottaa paluuta aiemmalle tasolle.",
     "reason": {
       "hitTop": "Raskaimmat sarjasi yltivät {{max}} toistoon painolla {{weight}}. Lisää {{inc}} ja aloita taas {{min}} toistosta.",
       "grind": "Raskaimmat sarjasi yltivät {{max}} toistoon painolla {{weight}}, mutta RPE oli {{rpe}}. Toista vielä kerran ennen painon lisäystä.",

@@ -8,6 +8,7 @@
 // value the user was looking at. When there is nothing to fall back on, DONE
 // is refused, so a completed set always has reps.
 import type { SetLog } from '@/types/logging';
+import { repsPart } from '@/lib/repTarget';
 
 /**
  * The reps a target like "5", "8-12", "8–12" or "5+" commits a set to when the
@@ -17,7 +18,7 @@ import type { SetLog } from '@/types/logging';
  */
 export function repFloor(targetReps: string | undefined): number | null {
   if (!targetReps) return null;
-  const m = targetReps.match(/\d+/);
+  const m = repsPart(targetReps).match(/\d+/);
   if (!m) return null;
   const n = parseInt(m[0], 10);
   return n > 0 ? n : null;

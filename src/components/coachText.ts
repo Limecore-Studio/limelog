@@ -33,5 +33,7 @@ export function suggestionReason(t: TFunction, s: Suggestion, unit: 'kg' | 'lb')
 }
 
 export function plateauReason(t: TFunction, p: Plateau): string {
-  return t('coach.plateau', { sessions: p.sessions, days: p.days, pct: p.deload.pct });
+  // limelog#280: a bodyweight lift has no weight to take off.
+  const key = p.deload.weightKg == null ? 'coach.plateauBodyweight' : 'coach.plateau';
+  return t(key, { sessions: p.sessions, days: p.days, pct: p.deload.pct });
 }

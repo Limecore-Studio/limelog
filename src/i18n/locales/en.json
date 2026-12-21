@@ -1061,6 +1061,7 @@
     "label": "Coach",
     "deloadLabel": "Deload",
     "plateau": "No new best in {{sessions}} sessions over {{days}} days. Try one lighter session: about {{pct}}% less weight and fewer sets, stopping a few reps short. The next session then suggests building back up.",
+    "plateauBodyweight": "No new best in {{sessions}} sessions over {{days}} days. Try one lighter session: fewer reps and sets, stopping well short of your limit. The next session then suggests building back up.",
     "reason": {
       "hitTop": "Your top sets reached {{max}} reps at {{weight}}. Add {{inc}} and start again from {{min}} reps.",
       "grind": "Your top sets reached {{max}} reps at {{weight}}, but at RPE {{rpe}}. Repeat it once more before adding weight.",

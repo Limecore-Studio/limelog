@@ -1083,6 +1083,7 @@
     "label": "Coach",
     "deloadLabel": "Descarga",
     "plateau": "Sem novo recorde em {{sessions}} sessões ({{days}} dias). Experimente uma sessão mais leve: cerca de {{pct}}% menos de carga e menos séries, parando com algumas repetições de reserva. A sessão seguinte sugere depois voltar a subir.",
+    "plateauBodyweight": "Sem novo recorde em {{sessions}} sessões ao longo de {{days}} dias. Faça uma sessão mais leve: menos repetições e séries, parando bem antes do seu limite. A sessão seguinte sugere voltar a subir.",
     "reason": {
       "hitTop": "Suas séries mais pesadas chegaram a {{max}} repetições com {{weight}}. Some {{inc}} e recomece em {{min}} repetições.",
       "grind": "Suas séries mais pesadas chegaram a {{max}} repetições com {{weight}}, mas com RPE {{rpe}}. Repita mais uma vez antes de aumentar a carga.",
