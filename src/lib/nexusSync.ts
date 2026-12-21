@@ -11,6 +11,7 @@
 // `enqueue('upsert_workout_session', payload)` from outbox.ts instead of the
 // removed `pushOrQueue` wrapper.
 
+import { wholeReps } from './wholeReps';
 import { supabase, isNexusConfigured } from './supabase';
 import type { SessionLog } from '@/types/logging';
 import { sessionMoment, localParts } from '@/lib/sessionMoment';
@@ -249,7 +250,9 @@ export async function pushWorkoutToNexus(workout: NexusWorkoutPayload, forUserId
     session_id: sessionId,
     exercise: s.exercise,
     weight_kg: s.weightKg ?? null,
-    reps: s.reps ?? null,
+    // limelog#295: the column is an integer. A fraction saved by an older
+    // build, possibly in a payload already queued, would be refused for ever.
+    reps: s.reps == null ? null : wholeReps(s.reps),
     rpe: s.rpe ?? null,
   })));
 
@@ -524,7 +527,7 @@ export async function pushExercisePRToNexus(p: NexusExercisePRPayload, forUserId
     exercise_id: p.exerciseId,
     exercise_name: p.exerciseName,
     weight_kg: p.weightKg,
-    reps: p.reps,
+    reps: wholeReps(p.reps),
     one_rep_max_kg: p.oneRepMaxKg,
     session_id: p.sessionId,
     pr_date: p.date,

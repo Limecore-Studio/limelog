@@ -2,7 +2,7 @@
 // limelog#284, #290, #291, #296: what the workout screen records and offers.
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-  click, currentSets, logged, planned, renderWorkout, setRows, typeKeys, unmountWorkout,
+  click, currentSets, enter, logged, planned, renderWorkout, setRows, typeKeys, unmountWorkout,
 } from '@/test/renderWorkout';
 import { useProgramStore } from '@/store/programStore';
 import type { SetLog } from '@/types/logging';
@@ -29,6 +29,17 @@ describe('the weight a row offers', () => {
     expect(setRows(host)[0].weight.placeholder).toBe('100');
     await click(setRows(host)[0].done);
     expect(currentSets()[0]).toMatchObject({ weightKg: 100, reps: 6, completed: true });
+  });
+});
+
+describe('reps', () => {
+  it('are whole numbers, in a planned row and in a logged one (#295)', async () => {
+    const host = await renderWorkout();
+    // Set in one go: jsdom, unlike a browser, forgets the text of "8.".
+    await enter(setRows(host)[0].reps, '8.5');
+    expect(currentSets()[0].reps).toBe(8);
+    await typeKeys(setRows(host)[1].reps, '12');
+    expect(currentSets()[1].reps).toBe(12);
   });
 });
 

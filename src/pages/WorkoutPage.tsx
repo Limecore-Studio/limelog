@@ -12,6 +12,7 @@ import { CoachHint } from '@/components/CoachHint';
 import { localDateKey } from '@/utils/localDate';
 import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
+import { wholeReps } from '@/lib/wholeReps';
 import { nextSetNumber, slotSets } from '@/lib/slotSets';
 import { finishOffer } from '@/lib/finishProgression';
 import type { SetLog, ExercisePR } from '@/types/logging';
@@ -783,7 +784,7 @@ function ExerciseSection({
                 value={s.reps ?? ''} placeholder={targetReps}
                 onChange={(e) => {
                   if (repsNeeded === s.id) setRepsNeeded(null);
-                  onUpdateSet(s.id, { reps: e.target.value === '' ? null : Math.max(0, Number(e.target.value)) });
+                  onUpdateSet(s.id, { reps: e.target.value === '' ? null : wholeReps(Number(e.target.value)) });
                 }}
               />
               <input
@@ -836,7 +837,7 @@ function ExerciseSection({
                   onChange={(e) => {
                     if (e.target.value === '') return;
                     setRepsNeeded(null);
-                    ghostEdit({ reps: Math.max(0, Number(e.target.value)) });
+                    ghostEdit({ reps: wholeReps(Number(e.target.value)) });
                   }}
                 />
                 <input
