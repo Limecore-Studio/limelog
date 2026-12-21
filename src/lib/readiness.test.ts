@@ -113,3 +113,17 @@ describe('overlapping sessions from one source (limelog#277)', () => {
     expect(sleepPerNight([staged, night('01T23:00', '02T07:30')], ['2026-12-02'])).toEqual([450]);
   });
 });
+
+describe('naps (limelog#278)', () => {
+  const at = (from: string, to: string) => ({
+    startTime: `2026-12-${from}:00`, endTime: `2026-12-${to}:00`, metadata: { dataOrigin: SAMSUNG_HEALTH },
+  });
+
+  it('are not added to the night', () => {
+    expect(sleepPerNight([at('01T23:00', '02T05:00'), at('02T14:00', '02T15:00')], ['2026-12-02'])).toEqual([360]);
+  });
+
+  it('but a night split by a short waking is still one night', () => {
+    expect(sleepPerNight([at('01T23:00', '02T03:00'), at('02T05:00', '02T07:00')], ['2026-12-02'])).toEqual([360]);
+  });
+});

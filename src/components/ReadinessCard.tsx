@@ -58,7 +58,9 @@ export function ReadinessCard() {
   const weekDays = data ? data.days.slice(-7) : [];
   const narrow = weekdayNames('narrow');
   const maxMin = Math.max(SLEEP_TARGET_MIN, ...week.map((m) => m ?? 0));
-  const hrDelta = r && r.rhr != null && r.rhrBaseline != null ? r.rhr - r.rhrBaseline : null;
+  // limelog#279: the sentence is picked from the rounded figures it prints.
+  const short = r?.sleepMin != null && Math.round(r.sleepMin) < SLEEP_TARGET_MIN;
+  const hrDelta = r && r.rhr != null && r.rhrBaseline != null ? Math.round(r.rhr - r.rhrBaseline) : null;
 
   return (
     <Card padding="md" className="hc-card">
@@ -75,7 +77,7 @@ export function ReadinessCard() {
           <ul className="hc-readiness__reasons">
             {r.sleepMin != null && (
               <li>
-                {r.sleepPenalty > 0
+                {short
                   ? t('health.readiness.sleepShort', { duration: hm(r.sleepMin), target: hm(SLEEP_TARGET_MIN) })
                   : t('health.readiness.sleepOk', { duration: hm(r.sleepMin) })}
               </li>
@@ -84,7 +86,7 @@ export function ReadinessCard() {
               <li>
                 {hrDelta == null
                   ? t('health.readiness.hrNoBase', { bpm: formatNumber(r.rhr, 0) })
-                  : r.rhrPenalty > 0
+                  : hrDelta > 0
                     ? t('health.readiness.hrUp', { bpm: formatNumber(r.rhr, 0), delta: formatNumber(hrDelta, 0) })
                     : t('health.readiness.hrOk', { bpm: formatNumber(r.rhr, 0) })}
               </li>
