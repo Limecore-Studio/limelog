@@ -1,0 +1,3 @@
+Tippen in geplanten Sätzen funktioniert wieder.
+
+Beim Tippen von Gewicht, Wiederholungen oder RPE in einen geplanten Satz blieb nur die erste Ziffer erhalten, aus 65 wurde 6. Jetzt bleiben alle Ziffern. Wenn du in den letzten Versionen geplante Sätze per Eingabe erfasst hast, prüfe ihre Gewichte.

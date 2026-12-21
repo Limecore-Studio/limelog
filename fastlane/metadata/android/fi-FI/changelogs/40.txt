@@ -1,0 +1,3 @@
+Kirjoittaminen toimii taas suunnitelluissa sarjoissa.
+
+Kun suunniteltuun sarjaan kirjoitti painon, toistot tai RPE:n, vain ensimmäinen numero tallentui, joten 65 tallentui lukuna 6. Nyt kaikki numerot säilyvät. Jos olet kirjannut suunniteltuja sarjoja kirjoittamalla viime versioissa, tarkista niiden painot.

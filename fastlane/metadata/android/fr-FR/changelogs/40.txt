@@ -1,0 +1,3 @@
+La saisie fonctionne à nouveau dans les séries prévues.
+
+En saisissant un poids, des répétitions ou un RPE dans une série prévue, seul le premier chiffre était gardé : 65 devenait 6. Tous les chiffres sont maintenant conservés. Si vous avez saisi des séries prévues avec les versions récentes, vérifiez leurs poids.
