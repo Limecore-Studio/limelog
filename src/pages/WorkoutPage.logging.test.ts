@@ -105,3 +105,10 @@ describe('the same exercise planned twice (#296)', () => {
     expect(counters(host)).toEqual(['2', '0']);
   });
 });
+
+describe('a finished workout', () => {
+  it('cannot be edited by going back to it (#298)', async () => {
+    const host = await renderWorkout({ logs: [logged({ finalizedAt: new Date().toISOString() })] });
+    expect(host.querySelectorAll('input')).toHaveLength(0);
+  });
+});
