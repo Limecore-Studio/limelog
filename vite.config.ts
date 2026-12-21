@@ -46,6 +46,8 @@ export default defineConfig({
   resolve: {
     alias: {
       '@': path.resolve(__dirname, './src'),
+      // Unused analytics client inside supabase-js; see the stub.
+      'iceberg-js': path.resolve(__dirname, './src/lib/noIceberg.ts'),
     },
   },
   // v1.17 (limecore#12): console.log/info/debug land in Android logcat, which
