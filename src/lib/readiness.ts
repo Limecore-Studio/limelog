@@ -81,6 +81,24 @@ function asleepUnion(sessions: SleepRecord[]): number {
   return unionMinutes([...asleep, ...outside(plain, staged.map((r) => span(r.startTime, r.endTime)))]);
 }
 
+/** Sleep this far from the rest of the day's is its own block: a nap. */
+const NAP_GAP_MS = 3 * 60 * 60_000;
+
+/** limelog#278: the night is the longest block of sleep that ended on the day,
+ *  so an afternoon nap is not added to it. A night split by a short waking
+ *  stays one block; going by length, not clock time, also fits a night shift. */
+function mainSleep(sessions: SleepRecord[]): number {
+  const blocks: SleepRecord[][] = [];
+  let end = -Infinity;
+  for (const r of [...sessions].sort((a, b) => new Date(a.startTime).getTime() - new Date(b.startTime).getTime())) {
+    const [from, to] = span(r.startTime, r.endTime);
+    if (from - end > NAP_GAP_MS) blocks.push([]);
+    blocks[blocks.length - 1].push(r);
+    end = Math.max(end, to);
+  }
+  return Math.max(0, ...blocks.map(asleepUnion));
+}
+
 function pickSource(bySource: Map<string, number>): number {
   const samsung = bySource.get(SAMSUNG_HEALTH) ?? 0;
   return samsung > 0 ? samsung : Math.max(0, ...bySource.values());
@@ -88,7 +106,8 @@ function pickSource(bySource: Map<string, number>): number {
 
 /**
  * Minutes asleep for each local day in `dayKeys` ('YYYY-MM-DD'), by the day
- * the sleep ENDED (the morning you woke up), one source per day. null for a
+ * the sleep ENDED (the morning you woke up), one source per day, naps left
+ * out. null for a
  * day with no sleep at all, so "no data" is not read as "slept 0 h".
  */
 export function sleepPerNight(records: SleepRecord[], dayKeys: string[]): Array<number | null> {
@@ -100,7 +119,7 @@ export function sleepPerNight(records: SleepRecord[], dayKeys: string[]): Array<
     bySource.set(origin, [...(bySource.get(origin) ?? []), r]);
   }
   return dayKeys.map((k) => {
-    const v = pickSource(new Map([...perDay.get(k)!].map(([origin, rs]) => [origin, asleepUnion(rs)])));
+    const v = pickSource(new Map([...perDay.get(k)!].map(([origin, rs]) => [origin, mainSleep(rs)])));
     return v > 0 ? v : null;
   });
 }
