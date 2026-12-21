@@ -11,6 +11,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { Capacitor } from '@capacitor/core';
 import { SaveFile } from './saveFile';
+import { localDateKey } from '@/utils/localDate';
 import { storage } from '@/utils/storage';
 import { supabase, isNexusConfigured, readStoredSession, clearStoredSession } from './supabase';
 import { listPhotos } from './progressPhotos';
@@ -322,7 +323,7 @@ export async function downloadExport(
 ): Promise<string | null> {
   const payload = await buildExport(user);
   const json = JSON.stringify(payload, null, 2);
-  const name = `limelog-export-${new Date().toISOString().slice(0, 10)}.json`;
+  const name = `limelog-export-${localDateKey(new Date())}.json`;
   if (Capacitor.isNativePlatform()) {
     const { saved } = await SaveFile.save({ filename: name, mimeType: 'application/json', data: json });
     return saved ? name : null;

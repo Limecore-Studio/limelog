@@ -19,6 +19,7 @@
 import i18n from '@/i18n';
 import { Capacitor } from '@capacitor/core';
 import { SaveFile } from './saveFile';
+import { localDateKey } from '@/utils/localDate';
 
 const STORAGE_KEY = 'limelog-progress-photos';
 const MAX_PHOTOS = 30;
@@ -209,7 +210,7 @@ export async function savePhotosZip(): Promise<{ name: string; count: number } |
     return { name: `limelog-photo-${p.date}.jpg`, data, date: new Date(p.savedAt) };
   });
   const zip = buildZip(files);
-  const name = `limelog-photos-${new Date().toISOString().slice(0, 10)}.zip`;
+  const name = `limelog-photos-${localDateKey(new Date())}.zip`;
   if (Capacitor.isNativePlatform()) {
     let bin = '';
     for (let i = 0; i < zip.length; i += 0x8000) bin += String.fromCharCode(...zip.subarray(i, i + 0x8000));
