@@ -117,8 +117,9 @@ export async function requestHealthPermissions(): Promise<{ ok: boolean; reason?
   if (!mod) return { ok: false, reason: 'Plugin missing.' };
   try {
     const result = await mod.HealthConnect.requestPermissions({ read: READ_PERMS, write: [] });
-    const granted = result.read ?? [];
-    if (granted.length === 0) {
+    // limelog#276: sleep and heart rate (the readiness card) are granted
+    // separately; this card needs steps.
+    if (!(result.read ?? []).includes('Steps')) {
       return { ok: false, reason: 'No permissions granted. Allow Steps + Active calories in Health Connect.' };
     }
     return { ok: true };
@@ -132,7 +133,7 @@ export async function hasHealthPermissions(): Promise<boolean> {
   if (!mod) return false;
   try {
     const result = await mod.HealthConnect.getGrantedPermissions();
-    return (result.read?.length ?? 0) > 0;
+    return (result.read ?? []).includes('Steps');
   } catch {
     return false;
   }

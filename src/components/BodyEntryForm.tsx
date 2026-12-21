@@ -161,11 +161,23 @@ export function BodyEntryForm({ date, onClose }: { date?: string; onClose: () =>
       }
     }
     const same = loaded && loaded.row.date === form.date ? loaded : null;
-    const keep = (k: Basic, parsed: number | undefined) =>
-      same && form[FIELD[k]] === same.form[FIELD[k]] ? same.row[k] : parsed;
+    // limelog#292: a field that showed a value and was emptied is cleared
+    // (null); one never filled in stays untouched (undefined).
+    const cleared = (before: string | undefined, now: string) => !!before && now.trim() === '';
+    const keep = (k: Basic, parsed: number | undefined) => {
+      if (!same) return parsed;
+      if (form[FIELD[k]] === same.form[FIELD[k]]) return same.row[k];
+      return cleared(same.form[FIELD[k]], form[FIELD[k]]) ? null : parsed;
+    };
+    const clearedScale = Object.fromEntries(
+      prefs.trackScale && same
+        ? SCALE_METRICS.filter((m) => cleared(same.form.scale[m.key], form.scale[m.key])).map((m) => [m.key, null])
+        : [],
+    ) as Partial<Record<ScaleKey, null>>;
     const tracked = (k: TrackKey) => prefs[k];
     const payload = {
       ...scale,
+      ...clearedScale,
       date: form.date,
       weightKg: keep('weightKg', toKg(form.weight)),
       chestCm: tracked('trackChest') ? keep('chestCm', toCm(form.chest)) : undefined,
@@ -173,7 +185,7 @@ export function BodyEntryForm({ date, onClose }: { date?: string; onClose: () =>
       hipsCm: tracked('trackHips') ? keep('hipsCm', toCm(form.hips)) : undefined,
       armsCm: tracked('trackArms') ? keep('armsCm', toCm(form.arms)) : undefined,
       legsCm: tracked('trackLegs') ? keep('legsCm', toCm(form.legs)) : undefined,
-      notes: form.notes.trim() || undefined,
+      notes: form.notes.trim() || (cleared(same?.form.notes, form.notes) ? null : undefined),
     };
     for (const k of Object.keys(LIMITS) as Basic[]) {
       const v = payload[k];
@@ -184,7 +196,11 @@ export function BodyEntryForm({ date, onClose }: { date?: string; onClose: () =>
         errs[FIELD[k]] = t('body.scale.outOfRange', { name: t(`body.${FIELD[k]}`), min: 0, max });
       }
     }
-    const filled = Object.entries(payload).some(([k, v]) => k !== 'date' && v != null);
+    // Something must be left in the entry: a new value, or a stored one that
+    // is not being cleared.
+    const after = { ...same?.row, ...Object.fromEntries(Object.entries(payload).filter(([, v]) => v !== undefined)) };
+    const filled = Object.entries(after).some(
+      ([k, v]) => !['id', 'date', 'createdAt', 'updatedAt'].includes(k) && v != null);
     if (!filled && Object.keys(errs).length === 0) errs.weight = t('body.entryEmpty');
     setErrors(errs);
     if (Object.keys(errs).length > 0) return false;
