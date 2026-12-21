@@ -275,7 +275,7 @@
     "resumeWorkout": "Reanudar entrenamiento"
   },
   "settings": {
-    "exportInterrupted": "La exportación se interrumpió porque Android cerró LimeLog con el selector de archivos abierto. No se guardó nada. Vuelve a tocar Exportar.",
+    "exportInterrupted": "El archivo no se guardó porque Android cerró LimeLog con el selector de archivos abierto. Intenta guardarlo otra vez.",
     "errorReports": "Enviar informes de errores",
     "errorReportsSub": "Desactivado por defecto · solo con cuenta",
     "errorReportsNote": "Cuando la app encuentra un error del que no puede recuperarse, nos envía qué error fue, en qué parte de nuestro código, la versión de la app y de Android o del navegador, y la pantalla abierta. Nunca lo que escribiste. Se guardan 90 días.",

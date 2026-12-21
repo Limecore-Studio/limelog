@@ -135,8 +135,10 @@ export function MeasurementTrendsCard() {
   const points = girthSeries(metrics, spec.key);
   const last = points[points.length - 1];
   const change = seriesChange(points, 30);
+  // limelog#283: the sign follows the printed figure, so nothing reads "+0.0".
+  const size = change && formatLength(Math.abs(change.delta), sys);
   const signed = change
-    ? `${change.delta > 0.05 ? '+' : change.delta < -0.05 ? '−' : ''}${formatLength(Math.abs(change.delta), sys)}`
+    ? `${size === formatLength(0, sys) ? '' : change.delta > 0 ? '+' : '−'}${size}`
     : null;
   return (
     <Card padding="md">
