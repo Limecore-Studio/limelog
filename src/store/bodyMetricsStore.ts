@@ -88,6 +88,11 @@ function savePrefs(prefs: BodyMetricsPrefs): void {
 
 type BodyValue = Exclude<keyof BodyMetric, 'id' | 'date' | 'createdAt' | 'updatedAt'>;
 
+const BODY_VALUES: readonly BodyValue[] = [
+  'weightKg', 'chestCm', 'waistCm', 'hipsCm', 'armsCm', 'legsCm', 'heightCm', 'bodyFatPct', 'waterPct',
+  'proteinPct', 'bmrKcal', 'visceralFat', 'boneMassKg', 'muscleMassKg', 'bodyAge', 'notes',
+];
+
 /** limelog#292: a field left out keeps the day's stored value; `null` clears it. */
 export type BodyMetricInput = { date: string; id?: string } & { [K in BodyValue]?: BodyMetric[K] | null };
 
@@ -167,6 +172,14 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
     if (readOwner() && syncAllowed() && healthConsent() === 'unasked' && HEALTH_BODY_FIELDS.some((f) => merged[f] !== undefined)) requestHealthAsk();
     // A cleared field goes up as null; one merely absent is left alone there.
     const cleared = Object.fromEntries(Object.entries(input).filter(([, v]) => v === null));
+    // limelog#294: a delete of this day still queued (one that kept failing is
+    // moved behind newer items) would run after this save and erase it. It is
+    // cancelled, and as the server row may then still be the old one, every
+    // field this entry doesn't have is cleared there too.
+    const replaces = syncAllowed() && cancel('delete_body_metric', (p) => p.date === merged.date) > 0;
+    const absent = replaces
+      ? Object.fromEntries(BODY_VALUES.filter((k) => merged[k] === undefined).map((k) => [k, null]))
+      : {};
     if (syncAllowed()) enqueue('upsert_body_metric', {
       id: merged.id,
       date: merged.date,
@@ -187,6 +200,7 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
       bodyAge: merged.bodyAge,
       notes: merged.notes,
       ...cleared,
+      ...absent,
     });
     return merged;
   },
