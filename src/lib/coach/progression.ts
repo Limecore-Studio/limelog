@@ -99,7 +99,7 @@ export interface SuggestInput {
   range: RepRange | null;
   /** Planned sets, when the exercise is in a session template. */
   plannedSets: number | null;
-  /** Planned RPE: a set at it, or above, is not yet room to add weight. */
+  /** Planned RPE: a set above it is not yet room to add weight. */
   targetRpe?: number;
   /** Movement pattern, for the size of the jump. */
   pattern?: string;
@@ -174,18 +174,27 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
     return make(W, range.min, 'repeat', { incKg: inc });
   }
 
+  // A set made lighter after the top weight that still fell short of the reps
+  // was not done. One that reached them is a back-off; lighter sets before the
+  // top weight are the ramp up to it.
+  const fromTop = last.sets.slice(last.sets.indexOf(tops[0]) + 1);
+  const held = done - fromTop.filter((s) => !tops.includes(s) && s.reps < range.min).length;
+
   // Everything at the top of the range.
   if (minR >= range.max) {
-    if (done < planned) return make(W, range.max, 'finishSets', { incKg: inc });
+    if (held < planned) return make(W, range.max, 'finishSets', { incKg: inc, lastSets: held });
+    // limelog#318: at the planned RPE is as planned, so it counts.
     const hard = input.targetRpe !== undefined
-      ? rpes.some((r) => r > input.targetRpe! - 1)
+      ? rpes.some((r) => r > input.targetRpe!)
       : avgRpe != null && avgRpe >= 9.5;
-    if (hard && avgRpe != null) return make(W, range.max, 'grind', { rpe: avgRpe, incKg: inc });
+    // With a planned RPE, the figure quoted is the set that went over it.
+    const rpe = input.targetRpe !== undefined ? Math.max(...rpes) : avgRpe!;
+    if (hard) return make(W, range.max, 'grind', { rpe, incKg: inc });
     const jump = jumpKg(equipment, unit, W, input.pattern);
     return make(W + jump, range.min, 'hitTop', { incKg: jump });
   }
 
   // In between: one more rep per set, before any more weight.
-  if (done < planned) return make(W, clamp(minR + 1), 'finishSets', { incKg: inc });
+  if (held < planned) return make(W, clamp(minR + 1), 'finishSets', { incKg: inc, lastSets: held });
   return make(W, Math.min(range.max, minR + 1), 'addRep', { reps: Math.min(range.max, minR + 1), incKg: inc });
 }
