@@ -65,7 +65,8 @@ describe('sessions logged without a weight are still training (limelog#322)', ()
 describe('the set count written last (limelog#323)', () => {
   it.each([
     ['8-12 x 3', 8, 12], ['8-12 x3', 8, 12], ['3x8-10', 8, 10], ['AMRAP 3x8', 8, 8], ['3 sets, 8-12', 8, 12],
-    ['8-12, 3 sets', 8, 12],
+    ['8-12, 3 sets', 8, 12], ['8 reps x 3', 8, 8], ['8 per side x2', 8, 8], ['10+ x 3', 10, 10], ['8 reps, 3 sets', 8, 8],
+    ['4 sets of 12', 12, 12], ['5x5', 5, 5],
   ])('%s → %i to %i', (text, min, max) => {
     expect(parseRepRange(text)).toEqual({ min, max });
   });
