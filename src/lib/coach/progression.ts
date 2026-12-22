@@ -16,7 +16,7 @@
 
 import type { Equipment } from '@/types/program';
 import { repsPart } from '@/lib/repTarget';
-import { daysBetween, loadedSessions, topSets, topWeightKg, type ExerciseSession } from './history';
+import { daysBetween, loadedSessions, topSets, topWeightKg, type ExerciseSession, awayFor } from './history';
 
 export interface RepRange {
   min: number;
@@ -131,7 +131,8 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
   const avgRpe = rpes.length ? rpes.reduce((a, b) => a + b, 0) / rpes.length : null;
   const done = last.doneSets ?? last.sets.length;
   const planned = input.plannedSets && input.plannedSets > 0 ? input.plannedSets : done;
-  const days = daysBetween(last.date, today);
+  // Since the lift was last trained, with a weight written down or without.
+  const days = daysBetween(input.sessions[input.sessions.length - 1].date, today);
   const base = { lastWeightKg: W, lastReps: minR, lastSets: done, range };
   const make = (weightKg: number | null, r: number, code: ReasonCode, extra: Partial<Suggestion['reason']['data']> = {}): Suggestion => ({
     weightKg,
@@ -158,7 +159,7 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
   const beforeW = before ? topWeightKg(before) : null;
   if (
     before != null && beforeW != null && W <= beforeW * DELOAD_DROP && minR >= range.min &&
-    daysBetween(before.date, last.date) < BREAK_DAYS &&
+    !awayFor(input.sessions, before.date, last.date, BREAK_DAYS) &&
     Math.min(...topSets(before).map((s) => s.reps)) >= range.min
   ) {
     return make(beforeW, range.min, 'rebuild', { incKg: inc });
