@@ -8,12 +8,13 @@ import { formatWeight, toDisplayWeight, fromDisplayWeight } from '@/utils/helper
 import { playRestComplete } from '@/utils/audio';
 import { getLastSessionSets, type LastSessionRef } from '@/lib/lastSessionSets';
 import { coachFor, type CoachResult } from '@/lib/coach/forExercise';
+import { deloadTemplates } from '@/lib/coach/history';
 import { CoachHint } from '@/components/CoachHint';
 import { localDateKey } from '@/utils/localDate';
 import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
 import { wholeReps } from '@/lib/wholeReps';
-import { nextSetNumber, slotSets } from '@/lib/slotSets';
+import { nextSetNumber, slotHistory, slotSets } from '@/lib/slotSets';
 import { finishOffer } from '@/lib/finishProgression';
 import type { SetLog, ExercisePR } from '@/types/logging';
 import { WeightUpModal, type QualifyingExercise } from '@/components/WeightUpModal';
@@ -195,13 +196,17 @@ export function WorkoutPage() {
   // v1.18.1 (LimeLog#77) — shown in the rest bar, so it is translated.
   const idleRestLabel = currentExerciseObj ? exerciseLabel(currentExerciseObj.name) : t('workout.workout');
 
+  const deloads = deloadTemplates(programs);
+
   function computeQualifying(): QualifyingExercise[] {
     if (!log || !session) return [];
+    // limelog#331: a deload phase is lifted lighter on purpose.
+    if (deloads.has(session.id)) return [];
     const result: QualifyingExercise[] = [];
     for (const se of session.exercises) {
       const exercise = exercises.find((e) => e.id === se.exerciseId);
       if (!exercise) continue;
-      const offer = finishOffer(log, sessionLogs, session.exercises, se, exercise, profile.unitPreference);
+      const offer = finishOffer(log, sessionLogs, session.exercises, se, exercise, profile.unitPreference, deloads);
       if (offer) result.push({ se, exercise, ...offer, sessionId: session.id });
     }
     return result;
@@ -356,9 +361,14 @@ export function WorkoutPage() {
           const mySets = slotSets(log, orderedExercises, se);
           const doneSets = mySets.filter((s) => s.completed).length;
           const allDone = doneSets >= se.targetSets;
-          const lastSession = getLastSessionSets(sessionLogs, exercise.id, log.id);
+          // limelog#320: with the exercise planned twice, each slot's own history.
+          const history = slotHistory(sessionLogs, orderedExercises, se, exercise.id);
+          const lastSession = getLastSessionSets(history, exercise.id, log.id);
           // v2 (limelog#256): next time's weight and reps, from finished workouts only.
-          const coach = coachFor(sessionLogs, exercise, se, profile.unitPreference, localDateKey(new Date()));
+          // None in a deload phase: a next weight there invites lifting heavy.
+          const coach = deloads.has(session.id)
+            ? null
+            : coachFor(history, exercise, se, profile.unitPreference, localDateKey(new Date()), deloads);
           const pr = currentPRFor(exercise.id);
 
           return (

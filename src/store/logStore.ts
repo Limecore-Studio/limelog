@@ -246,9 +246,10 @@ export const useLogStore = create<LogStore>((set, get) => ({
 
   finalizeSession: (logId, opts) => {
     cancelLivePush(logId);
-    const finalizedAt = opts?.at ?? new Date().toISOString();
+    const now = new Date().toISOString();
     const sessionLogs = get().sessionLogs.map((l) =>
-      l.id === logId ? { ...l, finalizedAt } : l
+      // limelog#333: finished again after Undo, it stays when it was done.
+      l.id === logId ? { ...l, finalizedAt: opts?.at ?? l.firstFinishedAt ?? now } : l
     );
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });
@@ -328,7 +329,9 @@ export const useLogStore = create<LogStore>((set, get) => ({
     // v1.20 — reopened here, it is this device's workout from now on: later
     // pulls must not overwrite it (see recoverSessions).
     const sessionLogs = get().sessionLogs.map((l) =>
-      l.id === logId ? { ...l, finalizedAt: undefined, origin: undefined } : l
+      l.id === logId
+        ? { ...l, finalizedAt: undefined, firstFinishedAt: l.firstFinishedAt ?? l.finalizedAt, origin: undefined }
+        : l
     );
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });

@@ -16,7 +16,7 @@
 
 import type { Equipment } from '@/types/program';
 import { repsPart } from '@/lib/repTarget';
-import { daysBetween, loadedSessions, topSets, topWeightKg, type ExerciseSession } from './history';
+import { daysBetween, loadedSessions, topSets, topWeightKg, type ExerciseSession, awayFor } from './history';
 
 export interface RepRange {
   min: number;
@@ -77,6 +77,7 @@ export type ReasonCode =
   | 'repeat' // missed the floor: repeat the weight
   | 'backOff' // missed the floor twice at this weight
   | 'afterBreak' // 3+ weeks since the last time
+  | 'afterBreakUnlogged' // trained since a break, but at no weight to go by
   | 'rebuild' // the session after a deload: back to the earlier weight
   | 'repsOnly'; // bodyweight: one more rep
 
@@ -99,7 +100,7 @@ export interface SuggestInput {
   range: RepRange | null;
   /** Planned sets, when the exercise is in a session template. */
   plannedSets: number | null;
-  /** Planned RPE: a set at it, or above, is not yet room to add weight. */
+  /** Planned RPE: a set above it is not yet room to add weight. */
   targetRpe?: number;
   /** Movement pattern, for the size of the jump. */
   pattern?: string;
@@ -131,7 +132,8 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
   const avgRpe = rpes.length ? rpes.reduce((a, b) => a + b, 0) / rpes.length : null;
   const done = last.doneSets ?? last.sets.length;
   const planned = input.plannedSets && input.plannedSets > 0 ? input.plannedSets : done;
-  const days = daysBetween(last.date, today);
+  // Since the lift was last trained, with a weight written down or without.
+  const days = daysBetween(input.sessions[input.sessions.length - 1].date, today);
   const base = { lastWeightKg: W, lastReps: minR, lastSets: done, range };
   const make = (weightKg: number | null, r: number, code: ReasonCode, extra: Partial<Suggestion['reason']['data']> = {}): Suggestion => ({
     weightKg,
@@ -146,9 +148,11 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
 
   const inc = incrementKg(equipment, unit, W);
 
-  // Away for three weeks or more: come back lighter.
-  if (days >= BREAK_DAYS) {
-    return make(lighterKg(W, 10, inc), clamp(minR), 'afterBreak', { days, pct: 10, incKg: inc });
+  // Away for three weeks or more since that weight was lifted: come back
+  // lighter, also when the lift has been done without one since (limelog#337).
+  if (awayFor(input.sessions, last.date, today, BREAK_DAYS)) {
+    const code = days >= BREAK_DAYS ? 'afterBreak' : 'afterBreakUnlogged';
+    return make(lighterKg(W, 10, inc), clamp(minR), code, { days, pct: 10, incKg: inc });
   }
 
   // The session after a deload goes back to the weight before it. Not when the
@@ -158,7 +162,7 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
   const beforeW = before ? topWeightKg(before) : null;
   if (
     before != null && beforeW != null && W <= beforeW * DELOAD_DROP && minR >= range.min &&
-    daysBetween(before.date, last.date) < BREAK_DAYS &&
+    !awayFor(input.sessions, before.date, last.date, BREAK_DAYS) &&
     Math.min(...topSets(before).map((s) => s.reps)) >= range.min
   ) {
     return make(beforeW, range.min, 'rebuild', { incKg: inc });
@@ -174,18 +178,29 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
     return make(W, range.min, 'repeat', { incKg: inc });
   }
 
+  // A set made lighter after the top weight that still fell short of the reps
+  // was not done. One that reached them is a back-off; lighter sets before the
+  // top weight are the ramp up to it.
+  const fromTop = last.sets.slice(last.sets.indexOf(tops[0]) + 1);
+  const short = fromTop.filter((s) => !tops.includes(s) && s.reps < range.min).length
+    + (last.lightAfterTop ?? []).filter((r) => r < range.min).length;
+  const held = done - short;
+
   // Everything at the top of the range.
   if (minR >= range.max) {
-    if (done < planned) return make(W, range.max, 'finishSets', { incKg: inc });
+    if (held < planned) return make(W, range.max, 'finishSets', { incKg: inc, lastSets: held });
+    // limelog#318: at the planned RPE is as planned, so it counts.
     const hard = input.targetRpe !== undefined
-      ? rpes.some((r) => r > input.targetRpe! - 1)
+      ? rpes.some((r) => r > input.targetRpe!)
       : avgRpe != null && avgRpe >= 9.5;
-    if (hard && avgRpe != null) return make(W, range.max, 'grind', { rpe: avgRpe, incKg: inc });
+    // With a planned RPE, the figure quoted is the set that went over it.
+    const rpe = input.targetRpe !== undefined ? Math.max(...rpes) : avgRpe!;
+    if (hard) return make(W, range.max, 'grind', { rpe, incKg: inc });
     const jump = jumpKg(equipment, unit, W, input.pattern);
     return make(W + jump, range.min, 'hitTop', { incKg: jump });
   }
 
   // In between: one more rep per set, before any more weight.
-  if (done < planned) return make(W, clamp(minR + 1), 'finishSets', { incKg: inc });
+  if (held < planned) return make(W, clamp(minR + 1), 'finishSets', { incKg: inc, lastSets: held });
   return make(W, Math.min(range.max, minR + 1), 'addRep', { reps: Math.min(range.max, minR + 1), incKg: inc });
 }

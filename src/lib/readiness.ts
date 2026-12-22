@@ -22,6 +22,8 @@ export const RHR_BASELINE_MIN_DAYS = 5;
 export interface SleepRecord {
   startTime: string;
   endTime: string;
+  /** Where the sleeper was, as "+02:00" or "Z"; empty when the source left it out. */
+  startZoneOffset?: string;
   stages?: Array<{ startTime: string; endTime: string; stage: string }>;
   metadata?: { dataOrigin?: string };
 }
@@ -81,6 +83,11 @@ function asleepUnion(sessions: SleepRecord[]): number {
   return unionMinutes([...asleep, ...outside(plain, staged.map((r) => span(r.startTime, r.endTime)))]);
 }
 
+/** A block this long is a night whenever it was slept. A shorter one is a
+ *  night only if it began between these hours, and a nap otherwise. */
+const ANY_TIME_NIGHT_MIN = 3 * 60;
+const NIGHT_FROM_HOUR = 20;
+const NIGHT_UNTIL_HOUR = 6;
 /** Sleep this far from the rest of the day's is its own block: a nap. */
 const NAP_GAP_MS = 3 * 60 * 60_000;
 
@@ -96,7 +103,21 @@ function mainSleep(sessions: SleepRecord[]): number {
     blocks[blocks.length - 1].push(r);
     end = Math.max(end, to);
   }
-  return Math.max(0, ...blocks.map(asleepUnion));
+  // limelog#324, #336: a day with naps alone has no night recorded (0), while
+  // a short night is still a night.
+  return Math.max(0, ...blocks.map((block) => {
+    const minutes = asleepUnion(block);
+    const hour = startHour(block[0]);
+    return minutes >= ANY_TIME_NIGHT_MIN || hour >= NIGHT_FROM_HOUR || hour < NIGHT_UNTIL_HOUR ? minutes : 0;
+  }));
+}
+
+/** The hour it was where the sleep began, else by this device's clock. */
+function startHour(r: SleepRecord): number {
+  const zone = /^(Z|([+-])(\d\d):(\d\d))/.exec(r.startZoneOffset ?? '');
+  if (!zone) return new Date(r.startTime).getHours();
+  const offset = zone[1] === 'Z' ? 0 : (zone[2] === '-' ? -1 : 1) * (Number(zone[3]) * 60 + Number(zone[4]));
+  return new Date(Date.parse(r.startTime) + offset * 60_000).getUTCHours();
 }
 
 function pickSource(bySource: Map<string, number>): number {

@@ -118,7 +118,8 @@ export function todaysLog(logs: SessionLog[], sessionId: string, now: Date): Ses
  *
  * Only the last week's, and one with no set done only for a day: these used
  * to vanish at midnight, so every Start tapped by mistake would otherwise sit
- * on Today for good.
+ * on Today for good. One reopened with Undo stays whatever its age: it is out
+ * of History until it is finished or discarded (limelog#334).
  */
 export const RESUME_WINDOW_MS = 7 * 24 * 3600 * 1000;
 const EMPTY_LOG_WINDOW_MS = 24 * 3600 * 1000;
@@ -128,8 +129,26 @@ export function resumableLogs(logs: SessionLog[], todaySessions: SessionTemplate
   const age = (l: SessionLog) => now.getTime() - new Date(l.loggedAt).getTime();
   return logs
     .filter((l) => !l.finalizedAt && !l.activityType && !onCards.has(l.id))
-    .filter((l) => age(l) <= RESUME_WINDOW_MS && (age(l) <= EMPTY_LOG_WINDOW_MS || l.sets.some((s) => s.completed)))
+    .filter((l) => l.firstFinishedAt !== undefined
+      || (age(l) <= RESUME_WINDOW_MS && (age(l) <= EMPTY_LOG_WINDOW_MS || l.sets.some((s) => s.completed))))
     .sort((a, b) => new Date(b.loggedAt).getTime() - new Date(a.loggedAt).getTime());
+}
+
+const UNDO_WINDOW_MS = 24 * 3600 * 1000;
+
+/**
+ * limelog#319 — workouts finished in the last day that none of Today's session
+ * cards shows: a one-off, one resumed from an earlier day, one finished just
+ * before midnight. Their Undo has no other place, and a finished workout cannot
+ * be opened to correct it (#298). One pulled from the cloud is undone on the
+ * device that made it.
+ */
+export function recentlyFinished(logs: SessionLog[], todaySessions: SessionTemplate[], now: Date): SessionLog[] {
+  const onCards = new Set(todaySessions.map((s) => todaysLog(logs, s.id, now)?.id));
+  return logs
+    .filter((l) => l.finalizedAt && !l.activityType && l.origin !== 'cloud' && !onCards.has(l.id)
+      && now.getTime() - Date.parse(l.finalizedAt) <= UNDO_WINDOW_MS)
+    .sort((a, b) => Date.parse(b.finalizedAt!) - Date.parse(a.finalizedAt!));
 }
 
 /**
@@ -143,6 +162,8 @@ export function staleUnfinishedLogs(logs: SessionLog[], now: Date): SessionLog[]
   return logs.filter(
     (l) =>
       !l.finalizedAt &&
+      // Reopened with Undo: the user is correcting it (limelog#334).
+      !l.firstFinishedAt &&
       !l.activityType &&
       now.getTime() - new Date(l.loggedAt).getTime() > RESUME_WINDOW_MS &&
       l.sets.some((s) => s.completed),

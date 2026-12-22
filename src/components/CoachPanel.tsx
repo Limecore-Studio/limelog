@@ -10,7 +10,7 @@ import { useProgramStore } from '@/store/programStore';
 import { useUserStore } from '@/store/userStore';
 import { exerciseLabel } from '@/i18n/names';
 import { muscleLabel } from '@/i18n/nameSearch';
-import { exerciseSessions } from '@/lib/coach/history';
+import { exerciseSessions, deloadTemplates } from '@/lib/coach/history';
 import { localDateKey } from '@/utils/localDate';
 import { detectPlateau } from '@/lib/coach/plateau';
 import { GROUP_LABEL, MUSCLE_GROUPS, TARGET_RANGE, lastWeeks, volumeStatus, weeklyVolume } from '@/lib/coach/volume';
@@ -29,6 +29,7 @@ export function CoachPanel() {
   const { t } = useTranslation();
   const sessionLogs = useLogStore((s) => s.sessionLogs);
   const exercises = useProgramStore((s) => s.exercises);
+  const programs = useProgramStore((s) => s.programs);
   const unit = useUserStore((s) => s.profile.unitPreference);
 
   const weeks = useMemo(() => lastWeeks(new Date(), WEEKS), []);
@@ -36,15 +37,16 @@ export function CoachPanel() {
   const hasAny = MUSCLE_GROUPS.some((g) => volume[g].some((v) => v > 0));
 
   const stalled = useMemo(() => {
+    const deloads = deloadTemplates(programs);
     const out: Array<{ id: string; name: string; plateau: NonNullable<ReturnType<typeof detectPlateau>> }> = [];
     for (const e of exercises) {
-      const plateau = detectPlateau(exerciseSessions(sessionLogs, e.id), {
+      const plateau = detectPlateau(exerciseSessions(sessionLogs, e.id, deloads), {
         equipment: e.equipment, unit, today: localDateKey(new Date()),
       });
       if (plateau) out.push({ id: e.id, name: exerciseLabel(e.name), plateau });
     }
     return out.sort((a, b) => b.plateau.sessions - a.plateau.sessions);
-  }, [sessionLogs, exercises, unit]);
+  }, [sessionLogs, programs, exercises, unit]);
 
   return (
     <div className="coach-panel">

@@ -66,6 +66,23 @@ describe('Apply & finish', () => {
   });
 });
 
+describe('the finish offer and the program (#331)', () => {
+  const done = () => logged({ sets: [set(1), set(2), set(3)] });
+
+  it('leaves a higher programmed weight alone', async () => {
+    const host = await renderWorkout({ exercises: [planned({ targetWeight: 120 })], logs: [done()] });
+    await finish(host);
+    expect(document.querySelector('.weight-up-modal')).toBeNull();
+    expect(target()).toBe(120);
+  });
+
+  it('offers nothing in a deload phase', async () => {
+    const host = await renderWorkout({ phase: 'deload', logs: [done()] });
+    await finish(host);
+    expect(document.querySelector('.weight-up-modal')).toBeNull();
+  });
+});
+
 describe('the finish offer and Coach', () => {
   it('offers no increase for a lift Coach wants to deload', async () => {
     const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();

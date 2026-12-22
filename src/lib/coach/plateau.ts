@@ -17,7 +17,7 @@
 // The older stall flag on Today and Progress (three flat top weights,
 // logStore.checkAndFlagStalls) is unchanged and independent of this.
 
-import { daysBetween, loadedSessions, topSets, topWeightKg, type ExerciseSession } from './history';
+import { awayFor, daysBetween, loadedSessions, topSets, topWeightKg, type ExerciseSession } from './history';
 import { BREAK_DAYS, incrementKg, lighterKg, type RepRange } from './progression';
 
 export const STALL_SESSIONS = 4;
@@ -48,8 +48,10 @@ function mark(s: ExerciseSession): Mark {
 }
 
 /** Whether `cur`, after `prev`, is a fresh start rather than a step on from it. */
-function restarts(prev: ExerciseSession, cur: ExerciseSession): boolean {
-  if (daysBetween(prev.date, cur.date) >= BREAK_DAYS) return true;
+function restarts(prev: ExerciseSession, cur: ExerciseSession, all: ExerciseSession[]): boolean {
+  if (awayFor(all, prev.date, cur.date, BREAK_DAYS)) return true;
+  // A deload phase in between.
+  if (all.some((s) => s.deload && s.moment > prev.moment && s.moment < cur.moment)) return true;
   const a = mark(prev);
   const b = mark(cur);
   if (b.weight > 0 && b.weight <= a.weight * LIGHTER) return true;
@@ -82,13 +84,15 @@ export function detectPlateau(
   const n = sessions.length;
   if (n < MIN_SESSIONS) return null;
   const last = sessions[n - 1];
-  if (opts.today && daysBetween(last.date, opts.today) >= BREAK_DAYS) return null;
+  if (opts.today && awayFor(history, last.date, opts.today, BREAK_DAYS)) return null;
+  // Deloaded since: not the moment to call for another (limelog#338).
+  if (history.some((s) => s.deload && s.moment > last.moment)) return null;
 
   let progress = 0;
   let marks = [mark(sessions[0])];
   for (let i = 1; i < n; i++) {
     const m = mark(sessions[i]);
-    if (restarts(sessions[i - 1], sessions[i])) {
+    if (restarts(sessions[i - 1], sessions[i], history)) {
       progress = i;
       marks = [m];
       continue;
