@@ -37,6 +37,7 @@ export function ProgramPage() {
   if (viewingProgram) {
     return (
       <>
+      <UndoBar />
       {/* v1.24 polish (E6): back in the header; Deactivate lives in ⋯. */}
       <PageHeader
         title={shownName(viewingProgram)}
@@ -61,7 +62,6 @@ export function ProgramPage() {
 
   return (
     <>
-    <UndoBar />
     <PageHeader
       title={t('program.title')}
       primary={{ label: t('program.new'), icon: <Plus size={18} aria-hidden="true" />, onClick: () => setShowNew(true) }}

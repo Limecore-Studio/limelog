@@ -471,13 +471,16 @@
 .ex-section__set-grid--head {
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--text-secondary);
-  padding: 2px 2px 4px;
+  padding: 2px 0 4px;
 }
-.ex-section__set-grid--head span:first-child {
+/* Centred over their fields: a long word over the narrow check column
+   ("Fertig" at 150 % text) then has room before the next one starts. */
+.ex-section__set-grid--head span {
   text-align: center;
+  white-space: nowrap;
 }
 
 .ex-section__set-check {

@@ -19,6 +19,8 @@
   font-size: 15px;
 }
 .undo-bar--bare { inset-block-end: calc(env(safe-area-inset-bottom, 0px) + 16px); }
+/* Above the floating "current workout" pill (44 px, 8 px over the tab bar). */
+body:has(.workout-pill) .undo-bar { inset-block-end: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 60px); }
 /* A sheet or a form is open: stay clear of its bottom bar. */
 body[data-overlays] .undo-bar { inset-block-end: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 16px); }
 .undo-bar__text { display: flex; min-inline-size: 0; white-space: pre; }
