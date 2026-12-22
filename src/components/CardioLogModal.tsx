@@ -29,6 +29,8 @@ import {
   type CardioActivity,
 } from '@/types/logging';
 import { Button } from '@/components/ui';
+import { NumberTextInput } from '@/components/NumberInput';
+import { parseNumberText } from '@/utils/numberText';
 import { X } from 'lucide-react';
 import './CardioLogModal.css';
 
@@ -67,19 +69,19 @@ export function CardioLogModal({ onClose }: Props) {
   // Imperial users think in miles, metric users in kilometres — the same
   // preference that already drives kg vs lb. See formatDistance.
   const distanceUnit = unit === 'lb' ? 'mi' : 'km';
-  const mins = parseFloat(minutes);
-  const canSave = !isNaN(mins) && mins > 0 && when !== null && !inFuture;
+  const mins = parseNumberText(minutes) ?? 0;
+  const canSave = mins > 0 && when !== null && !inFuture;
 
   function handleSave() {
     if (!canSave) return;
-    const dist = parseFloat(distance);
+    const dist = parseNumberText(distance) ?? 0;
     logCardio({
       activityType: activity,
       durationSeconds: Math.round(mins * 60),
       // Stored in metres regardless of what was typed, so the database has one
       // unit and only the display layer ever converts.
       distanceMeters:
-        showsDistance && !isNaN(dist) && dist > 0
+        showsDistance && dist > 0
           ? Math.round(dist * (unit === 'lb' ? 1609.344 : 1000))
           : undefined,
       notes: notes.trim() || undefined,
@@ -139,13 +141,12 @@ export function CardioLogModal({ onClose }: Props) {
 
           <label className="cardio-modal__label">
             {t('cardio.duration')}
-            <input
-              type="number"
+            <NumberTextInput
               inputMode="numeric"
-              min="1"
-              step="1"
+              min={1}
+              step={1}
               value={minutes}
-              onChange={(e) => setMinutes(e.target.value)}
+              onText={setMinutes}
               placeholder={t('cardio.durationPh')}
               autoFocus
             />
@@ -154,13 +155,10 @@ export function CardioLogModal({ onClose }: Props) {
           {showsDistance && (
             <label className="cardio-modal__label">
               {t('cardio.distance', { unit: distanceUnit })}
-              <input
-                type="number"
-                inputMode="decimal"
-                min="0"
-                step="0.1"
+              <NumberTextInput
+                step={0.1}
                 value={distance}
-                onChange={(e) => setDistance(e.target.value)}
+                onText={setDistance}
                 placeholder={t('cardio.distancePh')}
               />
             </label>

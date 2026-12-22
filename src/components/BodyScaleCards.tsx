@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/utils/numberFormat';
 import { formatDayKey } from '@/utils/helpers';
 import { Button, Card } from '@/components/ui';
+import { NumberTextInput } from '@/components/NumberInput';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
 import { GIRTH_FIELDS, girthSeries, seriesChange, type GirthKey } from '@/lib/bodyMetricsAnalysis';
 import { formatLength } from '@/types/bodyMetrics';
@@ -71,11 +72,11 @@ export function HeightCard() {
       <div className="body-height__form">
         {imperial ? (
           <>
-            <input type="number" inputMode="numeric" min="1" max="8" step="1" placeholder={t('body.height.ft')} aria-label={t('body.height.ft')} value={a} onChange={(e) => { setA(e.target.value); setErr(false); }} />
-            <input type="number" inputMode="decimal" min="0" max="11.9" step="0.5" placeholder={t('body.height.in')} aria-label={t('body.height.in')} value={b} onChange={(e) => { setB(e.target.value); setErr(false); }} />
+            <NumberTextInput whole min={1} max={8} step={1} placeholder={t('body.height.ft')} aria-label={t('body.height.ft')} value={a} onText={(v) => { setA(v); setErr(false); }} />
+            <NumberTextInput max={11.9} step={0.5} placeholder={t('body.height.in')} aria-label={t('body.height.in')} value={b} onText={(v) => { setB(v); setErr(false); }} />
           </>
         ) : (
-          <input type="number" inputMode="decimal" min={HEIGHT_MIN_CM} max={HEIGHT_MAX_CM} step="0.1" placeholder="cm" aria-label={t('body.height.title')} value={a} onChange={(e) => { setA(e.target.value); setErr(false); }} />
+          <NumberTextInput min={HEIGHT_MIN_CM} max={HEIGHT_MAX_CM} step={0.1} placeholder="cm" aria-label={t('body.height.title')} value={a} onText={(v) => { setA(v); setErr(false); }} />
         )}
         <Button variant="secondary" size="sm" onClick={save} disabled={!a.trim() && !b.trim()}>{t('body.height.update')}</Button>
       </div>
