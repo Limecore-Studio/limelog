@@ -54,7 +54,6 @@ const CODE_KEYS: Record<string, string> = {
 /** Lower-cased message fragments → `auth.*` i18n keys, for code-less errors. */
 const MESSAGE_KEYS: [string, string][] = [
   ['invalid login credentials', 'auth.errInvalidCredentials'],
-  ['different from the old password', 'si.errSamePassword'],
   ['already registered', 'auth.errAlreadyRegistered'],
   ['already been registered', 'auth.errAlreadyRegistered'],
   ['user already exists', 'auth.errAlreadyRegistered'],
@@ -76,9 +75,10 @@ type MaybeAuthError = { code?: string; message?: string; reasons?: unknown } | n
 export function translateAuthError(err: MaybeAuthError, t: TFunction): string | null {
   if (!err) return null;
 
-  // The message arm only for code-less errors: GoTrue's same_password text
-  // ("New password should be different…") also contains "password should".
+  // Before the weak-password arm: GoTrue's same_password text ("New password
+  // should be different…") also contains "password should".
   const weakMsg = (err.message ?? '').toLowerCase();
+  if (weakMsg.includes('different from the old password')) return t('si.errSamePassword');
   if (err.code === 'weak_password'
     || (!err.code && (weakMsg.includes('password should') || weakMsg.includes('weak password')))) {
     return weakPasswordMessage(err, t);
