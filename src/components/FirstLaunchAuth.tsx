@@ -141,9 +141,11 @@ export function FirstLaunchAuth({ onContinue, onClose }: FirstLaunchAuthProps) {
   }, [resetting, t]);
 
   // With nobody signed in, a reset left open earlier has no session to finish
-  // it, and must not catch the next ordinary sign-in.
+  // it, and must not catch the next ordinary sign-in. Not while the session is
+  // unverified: there may be one that could not be read for want of a network.
   useEffect(() => {
-    if (!useNexusStore.getState().userId) endRecovery();
+    const { userId, sessionUnverified } = useNexusStore.getState();
+    if (!userId && !sessionUnverified) endRecovery();
   }, []);
 
   // AUTH-2 — resend cooldown. An interval rather than a timeout chain, so a
