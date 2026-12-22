@@ -128,7 +128,6 @@ export function NexusSyncCard() {
     // v1.20 (limecore#73) — the rule, named before the server refuses it.
     if (mode === 'signup' && !meetsPasswordRule(password)) {
       setPwFlag(true);
-      setLocalError(t('auth.pwNotYet'));
       return;
     }
     try {
