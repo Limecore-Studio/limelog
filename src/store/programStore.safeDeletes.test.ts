@@ -105,12 +105,12 @@ describe('deleteExercise (limelog#122)', () => {
 });
 
 describe('saving a session as a template', () => {
-  it('keeps the rest times, through to the session it is loaded into', () => {
+  // Loading one is the session form's (SessionForm.test.ts).
+  it('keeps the rest times', () => {
     const { push } = setUp();
     store().addSessionExercise(push.id, { exerciseId: 'bench', orderIndex: 0, targetSets: 3, targetReps: '5', restSeconds: 180 });
     const session = () => store().programs.flatMap((p) => p.sessions).find((s) => s.id === push.id)!;
     const template = store().saveAsTemplate('Push', session());
-    store().applyTemplate(push.id, template.id);
-    expect(session().exercises.find((e) => e.exerciseId === 'bench')!.restSeconds).toBe(180);
+    expect(template.exercises.find((e) => e.exerciseId === 'bench')!.restSeconds).toBe(180);
   });
 });

@@ -100,7 +100,8 @@
     "loading": "Memuat…",
     "undo": "Urungkan",
     "clear": "Kosongkan",
-    "storageFull": "Penyimpanan penuh, jadi perubahan ini tidak dapat disimpan. Kosongkan ruang (mis. hapus beberapa foto progres) lalu coba lagi."
+    "storageFull": "Penyimpanan penuh, jadi perubahan ini tidak dapat disimpan. Kosongkan ruang (mis. hapus beberapa foto progres) lalu coba lagi.",
+    "deleteDots": "Hapus…"
   },
   "nav": {
     "today": "Hari ini",
@@ -523,7 +524,6 @@
     "weekRange": "Mgg {{start}}–{{end}}",
     "loadTemplate": "Muat templat",
     "saveAsTemplate": "Simpan sebagai templat",
-    "templateNamePlaceholder": "Nama templat…",
     "noTemplates": "Belum ada templat tersimpan. Susun satu sesi lalu simpan di atas.",
     "load": "Muat",
     "addExercise": "Tambah gerakan",
@@ -554,7 +554,13 @@
     "phaseNameRequired": "Beri nama fase",
     "phaseActions": "Tindakan untuk {{name}}",
     "loadTemplateTitle": "Muat {{template}}?",
-    "loadTemplateBody_other": "{{count}} gerakan di {{session}} diganti dengan {{to}} gerakan dari {{template}}. Ini tidak dapat dibatalkan."
+    "loadTemplateBody_other": "{{count}} gerakan di {{session}} diganti dengan {{to}} gerakan dari {{template}}. Ini tidak dapat dibatalkan.",
+    "editSession": "Edit sesi",
+    "day": "Hari",
+    "enterName": "Masukkan nama.",
+    "exercisesHeading": "Gerakan",
+    "templateName": "Nama templat",
+    "templateSaved": "Templat disimpan"
   },
   "library": {
     "tabMy": "Pustakaku",

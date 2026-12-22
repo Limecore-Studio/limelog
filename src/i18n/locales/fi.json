@@ -63,7 +63,8 @@
     "loading": "Ladataan…",
     "undo": "Kumoa",
     "clear": "Tyhjennä",
-    "storageFull": "Tallennustila on täynnä, joten muutosta ei voitu tallentaa. Vapauta tilaa (esim. poista edistymiskuvia) ja yritä uudelleen."
+    "storageFull": "Tallennustila on täynnä, joten muutosta ei voitu tallentaa. Vapauta tilaa (esim. poista edistymiskuvia) ja yritä uudelleen.",
+    "deleteDots": "Poista…"
   },
   "nav": {
     "today": "Tänään",
@@ -412,7 +413,6 @@
     "weekRange": "Vk {{start}}–{{end}}",
     "loadTemplate": "Lataa pohja",
     "saveAsTemplate": "Tallenna pohjaksi",
-    "templateNamePlaceholder": "Pohjan nimi…",
     "noTemplates": "Ei tallennettuja pohjia vielä. Rakenna harjoitus ja tallenna se yllä.",
     "load": "Lataa",
     "addExercise": "Lisää liike",
@@ -445,7 +445,13 @@
     "phaseActions": "Toiminnot: {{name}}",
     "loadTemplateTitle": "Ladataanko {{template}}?",
     "loadTemplateBody_one": "Treenin {{session}} liike korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua.",
-    "loadTemplateBody_other": "Treenin {{session}} {{count}} liikettä korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua."
+    "loadTemplateBody_other": "Treenin {{session}} {{count}} liikettä korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua.",
+    "editSession": "Muokkaa treeniä",
+    "day": "Päivä",
+    "enterName": "Anna nimi.",
+    "exercisesHeading": "Liikkeet",
+    "templateName": "Mallin nimi",
+    "templateSaved": "Malli tallennettu"
   },
   "library": {
     "tabMy": "Oma kirjasto",

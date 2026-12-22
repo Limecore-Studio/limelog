@@ -63,7 +63,8 @@
     "loading": "加载中…",
     "undo": "撤销",
     "clear": "清空",
-    "storageFull": "存储空间已满，此更改未能保存。请释放空间（例如删除一些进度照片）后重试。"
+    "storageFull": "存储空间已满，此更改未能保存。请释放空间（例如删除一些进度照片）后重试。",
+    "deleteDots": "删除…"
   },
   "nav": {
     "today": "今天",
@@ -405,7 +406,6 @@
     "weekRange": "第 {{start}}–{{end}} 周",
     "loadTemplate": "载入模板",
     "saveAsTemplate": "保存为模板",
-    "templateNamePlaceholder": "模板名称…",
     "noTemplates": "还没有保存的模板。先构建一个训练并在上方保存。",
     "load": "载入",
     "addExercise": "添加动作",
@@ -437,7 +437,13 @@
     "phaseNameRequired": "请为阶段命名",
     "phaseActions": "{{name}} 的操作",
     "loadTemplateTitle": "载入{{template}}？",
-    "loadTemplateBody_other": "{{session}}中的 {{count}} 个动作将替换为{{template}}中的 {{to}} 个动作。此操作无法撤销。"
+    "loadTemplateBody_other": "{{session}}中的 {{count}} 个动作将替换为{{template}}中的 {{to}} 个动作。此操作无法撤销。",
+    "editSession": "编辑训练课",
+    "day": "日期",
+    "enterName": "请输入名称。",
+    "exercisesHeading": "动作",
+    "templateName": "模板名称",
+    "templateSaved": "模板已保存"
   },
   "library": {
     "tabMy": "我的动作库",

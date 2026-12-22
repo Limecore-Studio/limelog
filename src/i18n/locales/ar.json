@@ -100,7 +100,8 @@
     "loading": "جارٍ التحميل…",
     "undo": "تراجع",
     "clear": "مسح",
-    "storageFull": "مساحة التخزين ممتلئة، لذا تعذّر حفظ هذا التغيير. وفّر بعض المساحة (مثلًا احذف بعض صور التقدّم) ثم أعد المحاولة."
+    "storageFull": "مساحة التخزين ممتلئة، لذا تعذّر حفظ هذا التغيير. وفّر بعض المساحة (مثلًا احذف بعض صور التقدّم) ثم أعد المحاولة.",
+    "deleteDots": "حذف…"
   },
   "nav": {
     "today": "اليوم",
@@ -581,7 +582,6 @@
     "weekRange": "أسبوع {{start}}–{{end}}",
     "loadTemplate": "تحميل قالب",
     "saveAsTemplate": "حفظ كقالب",
-    "templateNamePlaceholder": "اسم القالب…",
     "noTemplates": "لا توجد قوالب محفوظة بعد. أنشئ جلسة واحفظها بالأعلى.",
     "load": "تحميل",
     "addExercise": "إضافة تمرين",
@@ -622,7 +622,13 @@
     "loadTemplateBody_two": "سيُستبدل تمرينا {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
     "loadTemplateBody_few": "ستُستبدل {{count}} تمارين في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
     "loadTemplateBody_many": "سيُستبدل {{count}} تمرينًا في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
-    "loadTemplateBody_other": "سيُستبدل {{count}} تمرين في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا."
+    "loadTemplateBody_other": "سيُستبدل {{count}} تمرين في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "editSession": "تعديل الجلسة",
+    "day": "اليوم",
+    "enterName": "أدخل اسمًا.",
+    "exercisesHeading": "التمارين",
+    "templateName": "اسم القالب",
+    "templateSaved": "حُفظ القالب"
   },
   "library": {
     "tabMy": "مكتبتي",

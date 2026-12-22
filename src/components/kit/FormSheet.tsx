@@ -69,7 +69,7 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
     const first = body.current?.querySelector<HTMLElement>('[data-autofocus]') ?? body.current?.querySelector<HTMLElement>('input, textarea, button');
     first?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !document.querySelector('.kit-scrim:not(.kit-form-scrim), .cfd-backdrop')) {
+      if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('.kit-scrim:not(.kit-form-scrim), .cfd-backdrop')) {
         e.preventDefault();
         void tryCloseRef.current();
       }

@@ -63,7 +63,8 @@
     "loading": "Chargement…",
     "undo": "Annuler",
     "clear": "Effacer",
-    "storageFull": "Le stockage est plein : cette modification n’a pas pu être enregistrée. Libérez de l’espace (par ex. en supprimant des photos de progression) et réessayez."
+    "storageFull": "Le stockage est plein : cette modification n’a pas pu être enregistrée. Libérez de l’espace (par ex. en supprimant des photos de progression) et réessayez.",
+    "deleteDots": "Supprimer…"
   },
   "nav": {
     "today": "Aujourd'hui",
@@ -422,7 +423,6 @@
     "weekRange": "Sem. {{start}}–{{end}}",
     "loadTemplate": "Charger un modèle",
     "saveAsTemplate": "Enregistrer comme modèle",
-    "templateNamePlaceholder": "Nom du modèle…",
     "noTemplates": "Aucun modèle enregistré. Construisez une séance et enregistrez-la ci-dessus.",
     "load": "Charger",
     "addExercise": "Ajouter un exercice",
@@ -459,7 +459,13 @@
     "loadTemplateTitle": "Charger {{template}} ?",
     "loadTemplateBody_one": "L’exercice de {{session}} est remplacé par ceux de {{template}} ({{to}}). Cette action est irréversible.",
     "loadTemplateBody_many": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible.",
-    "loadTemplateBody_other": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible."
+    "loadTemplateBody_other": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible.",
+    "editSession": "Modifier la séance",
+    "day": "Jour",
+    "enterName": "Saisissez un nom.",
+    "exercisesHeading": "Exercices",
+    "templateName": "Nom du modèle",
+    "templateSaved": "Modèle enregistré"
   },
   "library": {
     "tabMy": "Ma bibliothèque",

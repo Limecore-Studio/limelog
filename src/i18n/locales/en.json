@@ -63,7 +63,8 @@
     "loading": "Loading…",
     "undo": "Undo",
     "clear": "Clear",
-    "storageFull": "Storage is full, so this change could not be saved. Free up space (e.g. delete some progress photos) and try again."
+    "storageFull": "Storage is full, so this change could not be saved. Free up space (e.g. delete some progress photos) and try again.",
+    "deleteDots": "Delete…"
   },
   "nav": {
     "today": "Today",
@@ -412,7 +413,6 @@
     "weekRange": "Wk {{start}}–{{end}}",
     "loadTemplate": "Load template",
     "saveAsTemplate": "Save as template",
-    "templateNamePlaceholder": "Template name…",
     "noTemplates": "No saved templates yet. Build a session and save it above.",
     "load": "Load",
     "addExercise": "Add exercise",
@@ -445,7 +445,13 @@
     "phaseActions": "Actions for {{name}}",
     "loadTemplateTitle": "Load {{template}}?",
     "loadTemplateBody_one": "The exercise in {{session}} is replaced by the {{to}} in {{template}}. This can’t be undone.",
-    "loadTemplateBody_other": "The {{count}} exercises in {{session}} are replaced by the {{to}} in {{template}}. This can’t be undone."
+    "loadTemplateBody_other": "The {{count}} exercises in {{session}} are replaced by the {{to}} in {{template}}. This can’t be undone.",
+    "editSession": "Edit session",
+    "day": "Day",
+    "enterName": "Enter a name.",
+    "exercisesHeading": "Exercises",
+    "templateName": "Template name",
+    "templateSaved": "Template saved"
   },
   "library": {
     "tabMy": "My Library",

@@ -63,7 +63,8 @@
     "loading": "Cargando…",
     "undo": "Deshacer",
     "clear": "Vaciar",
-    "storageFull": "El almacenamiento está lleno, así que este cambio no se pudo guardar. Libera espacio (p. ej., borra algunas fotos de progreso) y vuelve a intentarlo."
+    "storageFull": "El almacenamiento está lleno, así que este cambio no se pudo guardar. Libera espacio (p. ej., borra algunas fotos de progreso) y vuelve a intentarlo.",
+    "deleteDots": "Eliminar…"
   },
   "nav": {
     "today": "Hoy",
@@ -422,7 +423,6 @@
     "weekRange": "Sem. {{start}}–{{end}}",
     "loadTemplate": "Cargar plantilla",
     "saveAsTemplate": "Guardar como plantilla",
-    "templateNamePlaceholder": "Nombre de la plantilla…",
     "noTemplates": "Aún no hay plantillas guardadas. Crea una sesión y guárdala arriba.",
     "load": "Cargar",
     "addExercise": "Añadir ejercicio",
@@ -459,7 +459,13 @@
     "loadTemplateTitle": "¿Cargar {{template}}?",
     "loadTemplateBody_one": "El ejercicio de {{session}} se sustituye por los de {{template}} ({{to}}). No se puede deshacer.",
     "loadTemplateBody_many": "Los {{count}} ejercicios de {{session}} se sustituyen por los de {{template}} ({{to}}). No se puede deshacer.",
-    "loadTemplateBody_other": "Los {{count}} ejercicios de {{session}} se sustituyen por los de {{template}} ({{to}}). No se puede deshacer."
+    "loadTemplateBody_other": "Los {{count}} ejercicios de {{session}} se sustituyen por los de {{template}} ({{to}}). No se puede deshacer.",
+    "editSession": "Editar sesión",
+    "day": "Día",
+    "enterName": "Introduce un nombre.",
+    "exercisesHeading": "Ejercicios",
+    "templateName": "Nombre de la plantilla",
+    "templateSaved": "Plantilla guardada"
   },
   "library": {
     "tabMy": "Mi biblioteca",

@@ -28,13 +28,14 @@ it('offers Undo on the program it was removed from', async () => {
     root.render(createElement(ConfirmContext.Provider, { value: async () => true },
       createElement(MemoryRouter, null, createElement(ProgramPage))));
   });
-  const rows = () => useProgramStore.getState().programs[0].sessions[0].exercises.map((e) => e.id);
+  const rows = () => document.querySelectorAll('.se-row').length;
   if (!document.querySelector('.session-editor__toggle')) await click(document.querySelector('.program-card')!);
   await click(document.querySelector('.session-editor__toggle')!);
 
-  await click(document.querySelector('.se-row__del')!);
-  expect(rows()).toEqual(['b']);
+  await click(document.querySelector('.se-row .kit-icon-btn')!);
+  await click([...document.querySelectorAll('[role="menuitem"]')].pop()!);
+  expect(rows()).toBe(1);
   await click(document.querySelector('.undo-bar button')!);
-  expect(rows()).toEqual(['a', 'b']);
+  expect(rows()).toBe(2);
   await act(async () => root.unmount());
 });

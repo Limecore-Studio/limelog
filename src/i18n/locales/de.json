@@ -63,7 +63,8 @@
     "loading": "Wird geladen…",
     "undo": "Rückgängig",
     "clear": "Leeren",
-    "storageFull": "Der Speicher ist voll, deshalb konnte diese Änderung nicht gespeichert werden. Schaffe Platz (z. B. indem du Fortschrittsfotos löschst) und versuche es erneut."
+    "storageFull": "Der Speicher ist voll, deshalb konnte diese Änderung nicht gespeichert werden. Schaffe Platz (z. B. indem du Fortschrittsfotos löschst) und versuche es erneut.",
+    "deleteDots": "Löschen…"
   },
   "nav": {
     "today": "Heute",
@@ -412,7 +413,6 @@
     "weekRange": "Wo. {{start}}–{{end}}",
     "loadTemplate": "Vorlage laden",
     "saveAsTemplate": "Als Vorlage speichern",
-    "templateNamePlaceholder": "Vorlagenname…",
     "noTemplates": "Noch keine gespeicherten Vorlagen. Erstelle eine Einheit und speichere sie oben.",
     "load": "Laden",
     "addExercise": "Übung hinzufügen",
@@ -445,7 +445,13 @@
     "phaseActions": "Aktionen für {{name}}",
     "loadTemplateTitle": "{{template}} laden?",
     "loadTemplateBody_one": "Die Übung in {{session}} wird durch die Übungen aus {{template}} ({{to}}) ersetzt. Das lässt sich nicht rückgängig machen.",
-    "loadTemplateBody_other": "Die {{count}} Übungen in {{session}} werden durch die Übungen aus {{template}} ({{to}}) ersetzt. Das lässt sich nicht rückgängig machen."
+    "loadTemplateBody_other": "Die {{count}} Übungen in {{session}} werden durch die Übungen aus {{template}} ({{to}}) ersetzt. Das lässt sich nicht rückgängig machen.",
+    "editSession": "Einheit bearbeiten",
+    "day": "Tag",
+    "enterName": "Gib einen Namen ein.",
+    "exercisesHeading": "Übungen",
+    "templateName": "Vorlagenname",
+    "templateSaved": "Vorlage gespeichert"
   },
   "library": {
     "tabMy": "Meine Bibliothek",

@@ -127,7 +127,7 @@ export function PhaseList({ program }: Props) {
           {openPhase === phase.id && (
             <div className="phase-list__body">
               {phaseSessions(phase.id).map((session) => (
-                <SessionEditor key={session.id} session={session} program={program} />
+                <SessionEditor key={session.id} session={session} />
               ))}
               <Button size="sm" variant="ghost" onClick={() => addSession({
                 phaseId: phase.id,
