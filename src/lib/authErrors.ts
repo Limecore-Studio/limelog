@@ -18,6 +18,7 @@
 import type { TFunction } from 'i18next';
 import { PASSWORD_MIN_LENGTH, weakPasswordReasons } from '@/lib/passwordPolicy';
 import '@/i18n/passwordStrings'; // the auth.pw* strings (loaded on demand)
+import '@/i18n/signinStrings'; // si.errSamePassword
 
 // v1.20 (limecore#73) — say WHAT is wrong with a refused password; the one
 // generic line this replaced sent a visitor round five times in 40 s. Only the
@@ -43,6 +44,7 @@ const CODE_KEYS: Record<string, string> = {
   user_already_exists: 'auth.errAlreadyRegistered',
   email_exists: 'auth.errAlreadyRegistered',
   weak_password: 'auth.errWeakPassword',
+  same_password: 'si.errSamePassword',
   email_not_confirmed: 'auth.errEmailNotConfirmed',
   otp_expired: 'auth.errOtp',
   over_request_rate_limit: 'auth.errRateLimited',
@@ -52,6 +54,7 @@ const CODE_KEYS: Record<string, string> = {
 /** Lower-cased message fragments → `auth.*` i18n keys, for code-less errors. */
 const MESSAGE_KEYS: [string, string][] = [
   ['invalid login credentials', 'auth.errInvalidCredentials'],
+  ['different from the old password', 'si.errSamePassword'],
   ['already registered', 'auth.errAlreadyRegistered'],
   ['already been registered', 'auth.errAlreadyRegistered'],
   ['user already exists', 'auth.errAlreadyRegistered'],

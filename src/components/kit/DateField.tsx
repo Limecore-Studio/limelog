@@ -56,7 +56,7 @@ export function DateField({ label, value, onChange, quick = true, max, min, help
     nextWeek: localDateKey(shift(today, 7)),
   };
 
-  // Week starts Monday except where the locale's convention is Sunday.
+  // The locale's first day of the week.
   const weekStart = weekStartFor(loc);
   const first = new Date(month.getFullYear(), month.getMonth(), 1);
   const lead = (first.getDay() - weekStart + 7) % 7;
