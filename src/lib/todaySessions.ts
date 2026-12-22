@@ -132,6 +132,23 @@ export function resumableLogs(logs: SessionLog[], todaySessions: SessionTemplate
     .sort((a, b) => new Date(b.loggedAt).getTime() - new Date(a.loggedAt).getTime());
 }
 
+const UNDO_WINDOW_MS = 24 * 3600 * 1000;
+
+/**
+ * limelog#319 — workouts finished in the last day that none of Today's session
+ * cards shows: a one-off, one resumed from an earlier day, one finished just
+ * before midnight. Their Undo has no other place, and a finished workout cannot
+ * be opened to correct it (#298). One pulled from the cloud is undone on the
+ * device that made it.
+ */
+export function recentlyFinished(logs: SessionLog[], todaySessions: SessionTemplate[], now: Date): SessionLog[] {
+  const onCards = new Set(todaySessions.map((s) => todaysLog(logs, s.id, now)?.id));
+  return logs
+    .filter((l) => l.finalizedAt && !l.activityType && l.origin !== 'cloud' && !onCards.has(l.id)
+      && now.getTime() - Date.parse(l.finalizedAt) <= UNDO_WINDOW_MS)
+    .sort((a, b) => Date.parse(b.finalizedAt!) - Date.parse(a.finalizedAt!));
+}
+
 /**
  * v1.22 (limelog#120) — unfinished workouts that have aged out of the resume
  * window with at least one set done. Since v1.20 the first done set pushes the
