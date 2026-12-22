@@ -184,6 +184,12 @@ input:focus, select:focus, textarea:focus {
   border-color: var(--accent);
 }
 
+/* limelog#344: a number field reads left to right, and sits on the right in a
+   right-to-left language unless its screen aligns it. */
+:where([dir='rtl'] input[data-number]) {
+  text-align: right;
+}
+
 select option {
   background: var(--bg-overlay);
 }

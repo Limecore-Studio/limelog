@@ -6,6 +6,7 @@ import { useConfirm } from '@/components/confirmContext';
 import type { Program, Phase, PhaseType, DayOfWeek } from '@/types/program';
 import { Button, Badge } from '@/components/ui';
 import { SessionEditor } from '@/components/SessionEditor';
+import { NumberInput } from '@/components/NumberInput';
 import { ChevronDown, ChevronUp, Plus } from 'lucide-react';
 import { MoreMenu } from '@/components/kit/Menu';
 import { Sheet } from '@/components/kit/Sheet';
@@ -151,10 +152,10 @@ export function PhaseList({ program }: Props) {
             {PHASE_TYPES.map((pt) => <option key={pt} value={pt}>{t(`program.phaseType.${pt}`)}</option>)}
           </select>
           <div className="phase-form__weeks">
-            <label>{t('program.weekStart')}<input type="number" min="1" value={phaseForm.weekStart}
-              onChange={(e) => setPhaseForm((f) => ({ ...f, weekStart: Number(e.target.value) }))} /></label>
-            <label>{t('program.weekEnd')}<input type="number" min="1" value={phaseForm.weekEnd}
-              onChange={(e) => setPhaseForm((f) => ({ ...f, weekEnd: Number(e.target.value) }))} /></label>
+            <label>{t('program.weekStart')}<NumberInput whole min={1} step={1} value={phaseForm.weekStart}
+              onValue={(n) => setPhaseForm((f) => ({ ...f, weekStart: n ?? 0 }))} /></label>
+            <label>{t('program.weekEnd')}<NumberInput whole min={1} step={1} value={phaseForm.weekEnd}
+              onValue={(n) => setPhaseForm((f) => ({ ...f, weekEnd: n ?? 0 }))} /></label>
           </div>
           <div className="phase-form__actions">
             <Button size="sm" variant="ghost" onClick={() => setAddingPhase(false)}>{t('common.cancel')}</Button>

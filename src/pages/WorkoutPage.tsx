@@ -13,7 +13,6 @@ import { CoachHint } from '@/components/CoachHint';
 import { localDateKey } from '@/utils/localDate';
 import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
-import { wholeReps } from '@/lib/wholeReps';
 import { nextSetNumber, slotHistory, slotSets } from '@/lib/slotSets';
 import { finishOffer } from '@/lib/finishProgression';
 import type { SetLog, ExercisePR } from '@/types/logging';
@@ -24,6 +23,7 @@ import { useConfirm } from '@/components/confirmContext';
 import { PlateBar } from '@/components/PlateBar';
 import { PlateKeypad } from '@/components/PlateKeypad';
 import { WeightInput } from '@/components/WeightInput';
+import { NumberInput } from '@/components/NumberInput';
 import { convertLoad, usesBarbell } from '@/utils/plateMath';
 import { useThemeStore } from '@/store/themeStore';
 import { SwapExerciseSheet } from '@/components/SwapExerciseSheet';
@@ -790,22 +790,22 @@ function ExerciseSection({
                 placeholder={offeredKg(i) !== undefined ? String(toDisplayWeight(offeredKg(i)!, unit)) : '—'}
                 onChange={(weightKg) => onUpdateSet(s.id, { weightKg })}
               />
-              <input
-                type="number" inputMode="numeric" min="0" step="1"
+              <NumberInput
+                whole step={1}
                 id={`reps-${s.id}`}
                 aria-invalid={repsNeeded === s.id || undefined}
                 aria-label={t('log.colReps2')}
-                value={s.reps ?? ''} placeholder={targetReps}
-                onChange={(e) => {
+                value={s.reps} placeholder={targetReps}
+                onValue={(reps) => {
                   if (repsNeeded === s.id) setRepsNeeded(null);
-                  onUpdateSet(s.id, { reps: e.target.value === '' ? null : wholeReps(Number(e.target.value)) });
+                  onUpdateSet(s.id, { reps });
                 }}
               />
-              <input
-                type="number" inputMode="decimal" min="6" max="10" step="0.5"
+              <NumberInput
+                min={6} max={10} step={0.5}
                 aria-label={t('log.colRpe')}
-                value={s.rpe ?? ''} placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
-                onChange={(e) => onUpdateSet(s.id, { rpe: e.target.value === '' ? null : Number(e.target.value) })}
+                value={s.rpe} placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
+                onValue={(rpe) => onUpdateSet(s.id, { rpe })}
               />
               <button
                 className="ex-section__set-del"
@@ -841,25 +841,25 @@ function ExerciseSection({
                   placeholder={w !== undefined ? String(toDisplayWeight(w, unit)) : '—'}
                   onChange={(weightKg) => weightKg != null && ghostEdit({ weightKg })}
                 />
-                <input
-                  type="number" inputMode="numeric" min="0" step="1"
+                <NumberInput
+                  whole step={1}
                   id={live ? 'reps-ghost' : undefined}
                   aria-invalid={(live && repsNeeded === 'ghost') || undefined}
                   aria-label={t('log.colReps2')}
                   disabled={!live}
                   value="" placeholder={targetReps}
-                  onChange={(e) => {
-                    if (e.target.value === '') return;
+                  onValue={(reps) => {
+                    if (reps === null) return;
                     setRepsNeeded(null);
-                    ghostEdit({ reps: wholeReps(Number(e.target.value)) });
+                    ghostEdit({ reps });
                   }}
                 />
-                <input
-                  type="number" inputMode="decimal" min="6" max="10" step="0.5"
+                <NumberInput
+                  min={6} max={10} step={0.5}
                   aria-label={t('log.colRpe')}
                   disabled={!live}
                   value="" placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
-                  onChange={(e) => e.target.value !== '' && ghostEdit({ rpe: Number(e.target.value) })}
+                  onValue={(rpe) => rpe !== null && ghostEdit({ rpe })}
                 />
                 {/* Same shape as a set row, so the row keeps its DOM when it
                     becomes one; nothing to delete yet. */}
