@@ -62,6 +62,8 @@ interface LogStore {
   logSet: (logId: string, set: Omit<SetLog, 'id' | 'sessionLogId'>) => SetLog;
   updateSet: (logId: string, setId: string, updates: Partial<SetLog>) => void;
   deleteSet: (logId: string, setId: string) => void;
+  /** limelog#355: undo of deleteSet. The same set, at the same place. */
+  restoreSet: (logId: string, set: SetLog, index: number) => void;
   /** v1.15 Item 8 — use `toExerciseId` for one programmed slot in this
    *  workout only. Passing the programmed exercise clears the swap. */
   swapExercise: (logId: string, sessionExerciseId: string, programmedExerciseId: string, toExerciseId: string) => void;
@@ -441,6 +443,19 @@ export const useLogStore = create<LogStore>((set, get) => ({
     const sessionLogs = get().sessionLogs.map((l) =>
       l.id === logId ? { ...l, sets: l.sets.filter((s) => s.id !== setId) } : l
     );
+    storage.setSessionLogs(sessionLogs);
+    set({ sessionLogs });
+    scheduleLivePush(logId);
+  },
+
+  restoreSet: (logId, restored, index) => {
+    // Gone or finished meanwhile: there is nothing to put it back into. Already
+    // there: a second Undo must not make two.
+    const log = get().sessionLogs.find((l) => l.id === logId);
+    if (!log || log.finalizedAt || log.sets.some((s) => s.id === restored.id)) return;
+    const sets = [...log.sets];
+    sets.splice(index, 0, restored);
+    const sessionLogs = get().sessionLogs.map((l) => (l.id === logId ? { ...l, sets } : l));
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });
     scheduleLivePush(logId);

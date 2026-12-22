@@ -7,6 +7,7 @@ import { NumberInput } from '@/components/NumberInput';
 import type { Program, SessionExercise } from '@/types/program';
 import { Trash2 } from 'lucide-react';
 import './SessionExerciseRow.css';
+import { focusAfterDelete, offerUndo } from '@/components/undo';
 import { exerciseLabel } from '@/i18n/names';
 
 interface Props {
@@ -23,6 +24,18 @@ export function SessionExerciseRow({ sessionExercise: se, sessionId, program: _ 
 
   const exercise = exercises.find((e) => e.id === se.exerciseId);
 
+  // limelog#355 (LL-2): at once, with a way back.
+  function remove(row: Element) {
+    const session = useProgramStore.getState().programs.flatMap((p) => p.sessions).find((s) => s.id === sessionId);
+    const at = session?.exercises.findIndex((e) => e.id === se.id) ?? 0;
+    const list = row.parentElement;
+    const shown = [...(list?.querySelectorAll('.se-row') ?? [])].indexOf(row);
+    removeSessionExercise(sessionId, se.id);
+    offerUndo('undo.removed', { name: exercise ? exerciseLabel(exercise.name) : t('log.unknownExercise') },
+      () => useProgramStore.getState().restoreSessionExercise(sessionId, se, at));
+    focusAfterDelete(list, '.se-row__name-btn', shown, '.session-editor__add');
+  }
+
   return (
     <div className="se-row">
       <div className="se-row__top">
@@ -30,7 +43,7 @@ export function SessionExerciseRow({ sessionExercise: se, sessionId, program: _ 
           <span className="se-row__name">{exercise ? exerciseLabel(exercise.name) : t('log.unknownExercise')}</span>
           <span className="se-row__targets">{se.targetSets}×{se.targetReps}{se.targetRpe ? ` @${t('log.colRpe')}${se.targetRpe}` : ''}</span>
         </button>
-        <button className="se-row__del" onClick={() => removeSessionExercise(sessionId, se.id)} aria-label={t('common.delete')}>
+        <button className="se-row__del" onClick={(e) => remove(e.currentTarget.closest('.se-row')!)} aria-label={t('common.delete')}>
           <Trash2 size={12} />
         </button>
       </div>

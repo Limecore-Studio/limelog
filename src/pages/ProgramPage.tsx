@@ -9,6 +9,7 @@ import './ProgramPage.css';
 import { shownName } from '@/i18n/names';
 import { shownDesc } from '@/i18n/nameSearch';
 import { PageHeader } from '@/components/kit/PageHeader';
+import { UndoBar } from '@/components/UndoBar';
 
 export function ProgramPage() {
   const { t } = useTranslation();
@@ -60,6 +61,7 @@ export function ProgramPage() {
 
   return (
     <>
+    <UndoBar />
     <PageHeader
       title={t('program.title')}
       primary={{ label: t('program.new'), icon: <Plus size={18} aria-hidden="true" />, onClick: () => setShowNew(true) }}

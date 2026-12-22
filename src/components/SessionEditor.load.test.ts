@@ -19,7 +19,7 @@ async function load(exercises: ReturnType<typeof slot>[], answer: boolean) {
   const session = { id: 's', programId: 'p', phaseId: 'ph', name: 'Legs', dayOfWeek: 1 as const, orderIndex: 0, exercises };
   const program = { id: 'p', name: 'P', status: 'active' as const, phases: [], sessions: [session] };
   useProgramStore.setState({
-    programs: [program],
+    programs: [program] as never,
     workoutTemplates: [{ id: 'tpl', name: 'Push', exercises: [slot('a', 3), slot('b', 3)] }] as never,
   });
   const confirm = vi.fn(async (_: { title?: string; message: string }) => answer);
@@ -59,4 +59,23 @@ it('loads into an empty session without asking', async () => {
   const { confirm, now } = await load([], false);
   expect(confirm).not.toHaveBeenCalled();
   expect(now).toEqual(['a', 'b']);
+});
+
+// limelog#355 (LL-2): the store side of the other two undos.
+it('puts a removed exercise and a deleted template back where they were', () => {
+  const exercises = [slot('x', 3), slot('y', 4), slot('z', 5)];
+  const session = { id: 's', programId: 'p', phaseId: 'ph', name: 'Legs', dayOfWeek: 1, orderIndex: 0, exercises };
+  const templates = ['one', 'two', 'three'].map((id) => ({ id, name: id, exercises: [] }));
+  useProgramStore.setState({ programs: [{ id: 'p', status: 'active', phases: [], sessions: [session] }] as never, workoutTemplates: templates as never });
+  const store = useProgramStore.getState();
+  const rows = () => useProgramStore.getState().programs[0].sessions[0].exercises;
+
+  store.removeSessionExercise('s', 'y');
+  store.deleteWorkoutTemplate('two');
+  store.restoreSessionExercise('s', exercises[1], 1);
+  store.restoreWorkoutTemplate(templates[1] as never, 1);
+  store.restoreSessionExercise('s', exercises[1], 1); // a second Undo
+
+  expect(rows()).toEqual(exercises);
+  expect(useProgramStore.getState().workoutTemplates.map((w) => w.id)).toEqual(['one', 'two', 'three']);
 });

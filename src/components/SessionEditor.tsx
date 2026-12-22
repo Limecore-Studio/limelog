@@ -9,6 +9,7 @@ import { Button } from '@/components/ui';
 import { SessionExerciseRow } from '@/components/SessionExerciseRow';
 import { ChevronDown, ChevronUp, Plus, Trash2, BookmarkPlus, FolderOpen, Pencil } from 'lucide-react';
 import './SessionEditor.css';
+import { focusAfterDelete, offerUndo } from '@/components/undo';
 import { enterSubmit } from '../lib/imeSubmit';
 import { shownName } from '@/i18n/names';
 
@@ -69,6 +70,14 @@ export function SessionEditor({ session, program }: Props) {
     saveAsTemplate(templateName.trim(), session);
     setTemplateName('');
     setShowSaveTemplate(false);
+  }
+
+  // limelog#355 (LL-2): at once, with a way back.
+  function handleDeleteTemplate(tpl: WorkoutTemplate, picker: Element | null) {
+    const at = workoutTemplates.findIndex((w) => w.id === tpl.id);
+    deleteWorkoutTemplate(tpl.id);
+    offerUndo('undo.deleted', { name: tpl.name }, () => useProgramStore.getState().restoreWorkoutTemplate(tpl, at));
+    focusAfterDelete(picker, '.session-editor__tpl-load', at, 'button');
   }
 
   // limelog#355 (LL-1): loading replaces every exercise, so a session that has
@@ -202,7 +211,7 @@ export function SessionEditor({ session, program }: Props) {
                       </button>
                       <button
                         className="session-editor__tpl-del"
-                        onClick={() => deleteWorkoutTemplate(tpl.id)}
+                        onClick={(e) => handleDeleteTemplate(tpl, e.currentTarget.closest('.session-editor__tpl-picker'))}
                         title={t('common.delete')}
                       >
                         <Trash2 size={12} />
@@ -219,7 +228,7 @@ export function SessionEditor({ session, program }: Props) {
             <SessionExerciseRow key={se.id} sessionExercise={se} sessionId={session.id} program={program} />
           ))}
 
-          <Button size="sm" variant="ghost" onClick={handleAddExercise}>
+          <Button size="sm" variant="ghost" className="session-editor__add" onClick={handleAddExercise}>
             <Plus size={13} /> {t('program.addExercise')}
           </Button>
         </div>

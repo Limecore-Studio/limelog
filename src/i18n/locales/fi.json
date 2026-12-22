@@ -1027,5 +1027,10 @@
     "stalledTitle": "Junnaavat liikkeet",
     "stalledNone": "Ei junnaavia liikkeitä. Kaikki säännöllisesti tekemäsi liikkeet etenevät tai niistä ei ole vielä tarpeeksi historiaa.",
     "note": "Valmentaja antaa ehdotuksia omasta historiastasi tällä laitteella. Ne eivät koskaan muuta kirjaamaasi."
+  },
+  "undo": {
+    "set": "Sarja {{n}} poistettu",
+    "removed": "”{{name}}” poistettu",
+    "deleted": "”{{name}}” poistettu"
   }
 }

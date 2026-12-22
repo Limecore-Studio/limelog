@@ -98,7 +98,7 @@
     "confirm": "Confirmar",
     "continue": "Continuar",
     "loading": "Carregando…",
-    "undo": "Anular",
+    "undo": "Desfazer",
     "clear": "Limpar",
     "storageFull": "O armazenamento está cheio, então esta alteração não pôde ser salva. Libere espaço (por exemplo, exclua algumas fotos de progresso) e tente novamente."
   },
@@ -1049,5 +1049,10 @@
     "stalledTitle": "Exercícios estagnados",
     "stalledNone": "Nenhum exercício estagnado. Tudo o que você treina com regularidade continua evoluindo ou ainda tem pouco histórico.",
     "note": "O coach dá sugestões a partir do seu próprio histórico, neste dispositivo. Elas nunca alteram o que você registra."
+  },
+  "undo": {
+    "set": "Série {{n}} excluída",
+    "removed": "“{{name}}” removido",
+    "deleted": "“{{name}}” excluído"
   }
 }

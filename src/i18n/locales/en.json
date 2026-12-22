@@ -1027,5 +1027,10 @@
     "stalledTitle": "Stalled lifts",
     "stalledNone": "No stalled lifts. Everything you train regularly is still moving, or has too little history to judge yet.",
     "note": "Coach gives suggestions from your own history, on this device. They never change what you log."
+  },
+  "undo": {
+    "set": "Set {{n}} deleted",
+    "removed": "“{{name}}” removed",
+    "deleted": "“{{name}}” deleted"
   }
 }

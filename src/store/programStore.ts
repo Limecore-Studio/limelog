@@ -70,10 +70,13 @@ interface ProgramStore {
   addSessionExercise: (sessionId: string, e: Omit<SessionExercise, 'id' | 'sessionId'>) => void;
   updateSessionExercise: (sessionId: string, exId: string, updates: Partial<SessionExercise>) => void;
   removeSessionExercise: (sessionId: string, exId: string) => void;
+  /** limelog#355: undo of removeSessionExercise, at the same place. */
+  restoreSessionExercise: (sessionId: string, exercise: SessionExercise, index: number) => void;
 
   // Workout Template CRUD
   saveAsTemplate: (name: string, session: SessionTemplate) => WorkoutTemplate;
   deleteWorkoutTemplate: (id: string) => void;
+  restoreWorkoutTemplate: (template: WorkoutTemplate, index: number) => void;
   applyTemplate: (sessionId: string, templateId: string) => void;
 }
 
@@ -295,6 +298,20 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
   },
 
+  restoreSessionExercise: (sessionId, exercise, index) => {
+    const programs = get().programs.map((prog) => ({
+      ...prog,
+      sessions: prog.sessions.map((s) => {
+        if (s.id !== sessionId || s.exercises.some((e) => e.id === exercise.id)) return s;
+        const exercises = [...s.exercises];
+        exercises.splice(index, 0, exercise);
+        return { ...s, exercises };
+      }),
+    }));
+    storage.setPrograms(programs);
+    set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
+  },
+
   saveAsTemplate: (name, session) => {
     const template: WorkoutTemplate = {
       id: generateId(),
@@ -319,6 +336,14 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
 
   deleteWorkoutTemplate: (id) => {
     const workoutTemplates = get().workoutTemplates.filter((t) => t.id !== id);
+    storage.setWorkoutTemplates(workoutTemplates);
+    set({ workoutTemplates });
+  },
+
+  restoreWorkoutTemplate: (template, index) => {
+    if (get().workoutTemplates.some((t) => t.id === template.id)) return;
+    const workoutTemplates = [...get().workoutTemplates];
+    workoutTemplates.splice(index, 0, template);
     storage.setWorkoutTemplates(workoutTemplates);
     set({ workoutTemplates });
   },
