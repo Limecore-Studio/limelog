@@ -1,7 +1,8 @@
 // The "Ready to progress" offer on the finish screen (limelog#290, #291). It
 // is Coach's own verdict on the workout being finished, so the two cannot
 // contradict each other: offered when every planned set is done and Coach's
-// next suggestion would add weight, and at that weight.
+// next suggestion would add weight, and at that weight. It is written over the
+// slot's programmed weight, so it has to be above that (limelog#331).
 import type { Exercise, SessionExercise } from '@/types/program';
 import type { SessionLog } from '@/types/logging';
 import { slotHistory, slotSets } from '@/lib/slotSets';
@@ -35,5 +36,7 @@ export function finishOffer(
   );
   const next = coach && !coach.plateau ? coach.suggestion : null;
   if (next?.reason.code !== 'hitTop' || next.weightKg == null) return null;
+  // The margin is for pounds stored as rounded kilograms.
+  if (se.targetWeight != null && next.weightKg <= se.targetWeight + 0.1) return null;
   return { increment: next.reason.data.incKg!, nextKg: next.weightKg };
 }
