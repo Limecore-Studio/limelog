@@ -11,7 +11,7 @@ it('writes the rest as 2:30 and the last session as a short date', async () => {
   const set = { id: 'st', sessionLogId: 'old', exerciseId: 'ex-squat', setNumber: 1, weightKg: 100, reps: 5, completed: true };
   const host = await renderWorkout({
     exercises: [planned({ restSeconds: 150 })],
-    logs: [logged(), logged({ id: 'old', loggedAt: `${year}-01-06T10:00:00Z`, completedAt: `${year}-01-06T11:00:00Z`, sets: [set] as never })],
+    logs: [logged(), logged({ id: 'old', loggedAt: `${year}-01-06T10:00:00Z`, sets: [set] as never })],
   });
   expect(host.querySelector('.rest-bar__label-ex')!.textContent).toContain('2:30');
   await click(host.querySelector('.rest-bar__start')!);
