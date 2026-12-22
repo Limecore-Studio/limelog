@@ -113,8 +113,6 @@ interface BodyMetricsStore {
   // ── Selectors ────────────────────────────────────────────────────────
   /** Latest entry that has a weight value, or null. */
   latestWeight: () => number | null;
-  /** Most-recent first. */
-  sortedByDate: () => BodyMetric[];
 }
 
 export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
@@ -248,9 +246,5 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
     if (rows.length === 0) return null;
     const sorted = [...rows].sort((a, b) => (a.date > b.date ? -1 : 1));
     return sorted[0].weightKg ?? null;
-  },
-
-  sortedByDate() {
-    return [...get().metrics].sort((a, b) => (a.date > b.date ? -1 : 1));
   },
 }));

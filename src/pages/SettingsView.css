@@ -28,16 +28,6 @@
 .set-group__card > .card { border: 0; background: transparent; border-radius: 0; box-shadow: none; }
 .set-group__card > * + * { border-block-start: 1px solid var(--border-subtle); }
 .set-pad { display: flex; flex-direction: column; gap: 16px; padding: 12px 16px 16px; }
-.set-sub {
-  margin: 0;
-  padding: 16px 16px 4px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
 .set-row {
   display: flex;
   align-items: center;

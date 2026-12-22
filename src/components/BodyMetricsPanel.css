@@ -8,26 +8,6 @@
 
 /* ── Prefs row ────────────────────────────────────────────────────────── */
 
-.body-metrics-prefs__row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.body-metrics-prefs__row + .body-metrics-prefs__row {
-  margin-top: 10px;
-}
-
-.body-metrics-prefs__label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-  min-width: 56px;
-}
-
 .body-metrics-prefs__chips {
   display: flex;
   gap: 6px;

@@ -50,20 +50,16 @@
   "auth": {
     "nexusErr": {
       "unavailable": "O Nexus Command Center não está instalado ou não foi possível contactá-lo.",
-      "noSession": "Inicie sessão no Nexus Command Center primeiro e tente novamente.",
-      "failed": "O início de sessão pelo Nexus falhou. Inicie sessão normalmente.",
-      "offline": "O início de sessão pelo Nexus precisa de ligação à rede.",
-      "timedOut": "O início de sessão pelo Nexus excedeu o tempo. Verifique a ligação e tente novamente."
+      "noSession": "Faça login no Nexus Command Center primeiro e tente novamente.",
+      "failed": "O login pelo Nexus falhou. Faça login normalmente.",
+      "offline": "O login pelo Nexus precisa de conexão com a internet.",
+      "timedOut": "O login pelo Nexus excedeu o tempo. Verifique a conexão e tente novamente."
     },
     "nexus": "Continuar com o Nexus",
-    "nexusNote": "CONECTADO AO NEXUS COMMAND CENTER NESTE APARELHO",
     "google": "Continuar com o Google",
     "emailLabel": "E-mail",
     "passwordLabel": "Senha",
     "signIn": "Entrar",
-    "createAccount": "Criar conta",
-    "needAccount": "Precisa de uma conta?",
-    "haveAccount": "Já tem conta?",
     "guest": "Continuar como convidado",
     "guestHeldTitle": "Continuar como convidado?",
     "guestHeldEmail": "Este dispositivo tem dados locais da conta {{email}}.",
@@ -116,9 +112,6 @@
   },
   "workout": {
     "workout": "Treino",
-    "set": "Série",
-    "rep": "Repetição",
-    "weight": "Carga",
     "personalRecord": "Recorde pessoal"
   },
   "onboarding": {
@@ -164,7 +157,7 @@
     "nice": "Boa",
     "loadTrend": "Gráfico de tendência de carga",
     "ormTrend": "Tendência do 1RM estimado",
-    "needTwo": "Registe pelo menos 2 sessões para ver uma tendência.",
+    "needTwo": "Registre pelo menos 2 sessões para ver uma tendência.",
     "weightUpBody": "Você fez todas as séries planejadas e as mais pesadas chegaram ao topo da faixa de repetições nos exercícios abaixo. Confirme que a técnica estava sólida para aplicar o aumento de carga.",
     "fatigueRating": "Fadiga {{n}}",
     "newPrTitle_one": "Novo recorde pessoal",
@@ -256,32 +249,25 @@
     "resumeWorkout": "Retomar treino"
   },
   "settings": {
-    "exportInterrupted": "O ficheiro não foi guardado porque o Android fechou o LimeLog com o seletor de ficheiros aberto. Tente guardá-lo novamente.",
+    "exportInterrupted": "O arquivo não foi salvo porque o Android fechou o LimeLog com o seletor de arquivos aberto. Tente salvá-lo novamente.",
     "errorReports": "Enviar relatórios de erro",
-    "errorReportsSub": "Desativado por padrão · só com conta",
     "errorReportsNote": "Quando o app encontra um erro do qual não consegue se recuperar, ele nos envia qual foi o erro, onde no nosso código, a versão do app e do Android ou do navegador, e a tela aberta. Nunca o que você digitou. Guardados por 90 dias.",
     "language": "Idioma",
     "privacy": "Privacidade e IA",
-    "aiOn": "Ligado",
-    "aiOff": "Desligado",
     "aiFeaturesOnSub": "Resumo com IA ligado — a nota que você escreve após o treino é enviada ao Google Gemini.",
     "aiFeaturesOffSub": "Resumo com IA desligado — nada é enviado ao Google. Avalie a fadiga com os pontos acima.",
     "privacyPolicy": "Política de privacidade",
     "yourData": "Seus dados",
-    "yourDataNote": "Leve uma cópia de tudo ou apague. Uma conta cobre o Nexus Command Center, o LimeLog e o StudyDesk.",
     "exportData": "Exportar meus dados",
     "exportDone": "{{name}} salvo",
     "exportFailed": "Falha na exportação: {{msg}}",
     "deleteAccount": "Excluir minha conta",
     "deletingAccount": "Excluindo…",
-    "deleteAccountNote": "Agenda a exclusão da sua conta e de todos os dados dela, nos três aplicativos, após 7 dias. Entre nesse prazo para cancelar; depois disso, nada pode ser recuperado. Este aparelho é limpo na hora. Fotos de progresso, programas e modelos ficam só neste aparelho, então cancelar não os traz de volta.",
     "deleteAccountConfirm1": "Excluir sua conta e tudo nela, nos três aplicativos? Ela será apagada após 7 dias, a menos que você entre e cancele.",
     "deleteAccountConfirm2": "Última verificação — isso também apaga seus dados do Nexus Command Center e do StudyDesk. Continuar?",
     "deleteAccountFailed": "Falha na exclusão: {{msg}}",
-    "support": "Apoio",
     "supportDev": "Apoiar o desenvolvimento",
     "discord": "Comunidade no Discord",
-    "discordSub": "Dúvidas, relatos de bugs e o que vem por aí",
     "theme": "Aparência",
     "themeName": {
       "lime": "Lime",
@@ -293,7 +279,6 @@
     "title": "Configurações",
     "groupAccount": "Conta",
     "groupTraining": "Treino",
-    "groupPrivacy": "Privacidade e dados",
     "groupSupport": "Apoio e feedback",
     "displayName": "Nome de exibição",
     "stallCount": "Estagnações",
@@ -338,15 +323,15 @@
     "searchPlaceholder": "Buscar exercícios ou músculo…"
   },
   "body": {
-    "savePhotoCopy": "Guardar uma cópia da foto de {{date}}",
-    "photoCopySaved": "{{name}} guardado",
-    "photoCopyFailed": "Não foi possível guardar a cópia.",
-    "savePhotosZip": "Guardar todas as fotos",
+    "savePhotoCopy": "Salvar uma cópia da foto de {{date}}",
+    "photoCopySaved": "{{name}} salvo",
+    "photoCopyFailed": "Não foi possível salvar a cópia.",
+    "savePhotosZip": "Salvar todas as fotos",
     "photoFullTitle": "Armazenamento de fotos cheio",
-    "photoFullConfirm": "Este dispositivo guarda até 30 fotos de progresso. Tirar uma nova elimina a mais antiga, de {{date}}. Para a manter, cancele e guarde primeiro uma cópia.",
-    "photoFullContinue": "Eliminar a mais antiga e continuar",
-    "photoRestored": "A sua foto de progresso de {{date}} foi guardada.",
-    "photoRestoreFailed": "Não foi possível guardar a foto de progresso que acabou de tirar. Tire-a novamente.",
+    "photoFullConfirm": "Este dispositivo guarda até 30 fotos de progresso. Tirar uma nova exclui a mais antiga, de {{date}}. Para mantê-la, cancele e salve uma cópia primeiro.",
+    "photoFullContinue": "Excluir a mais antiga e continuar",
+    "photoRestored": "Sua foto de progresso de {{date}} foi salva.",
+    "photoRestoreFailed": "Não foi possível salvar a foto de progresso que você acabou de tirar. Tire-a novamente.",
     "title": "Corpo",
     "subtitle": "Peso, medidas e fotos de progresso",
     "currentWeight": "Peso atual",
@@ -360,7 +345,6 @@
     "hips": "Quadril",
     "arms": "Braços",
     "legs": "Pernas",
-    "track": "Acompanhar",
     "logEntry": "Registrar entrada",
     "date": "Data",
     "notes": "Notas",
@@ -392,7 +376,6 @@
     },
     "scale": {
       "chip": "Balança inteligente",
-      "group": "Balança inteligente",
       "bodyFat": "Gordura corporal",
       "water": "Água",
       "protein": "Proteína",
@@ -408,7 +391,6 @@
     },
     "height": {
       "title": "Altura",
-      "current": "{{height}} (medida em {{date}})",
       "none": "Ainda sem altura. Adicione para ver seu IMC.",
       "update": "Atualizar altura",
       "ft": "ft",
@@ -435,25 +417,13 @@
     "photoRemove": "Remover foto"
   },
   "profile": {
-    "title": "Perfil",
-    "tabInjuries": "Lesões",
-    "tabExercises": "Exercícios",
-    "tabSettings": "Configurações",
     "activeRestrictions": "Restrições ativas",
-    "noRestrictionsTitle": "Nenhuma restrição ativa",
-    "noRestrictionsBody": "Adicione marcações de lesão para bloquear movimentos restritos durante o registro.",
     "resolve": "Resolver",
-    "remove": "Remover",
     "resolved": "Resolvida",
-    "patterns": "Padrões: {{list}}",
-    "name": "Nome",
     "units": "Unidades",
     "unitsMetric": "Métrico · kg, cm",
     "unitsImperial": "Imperial · lb, in",
     "unitsHint": "Para cargas, peso corporal e medidas.",
-    "deloadThresholds": "Limites de deload",
-    "stallTrigger": "Gatilho de estagnação",
-    "fatigueTrigger": "Gatilho de fadiga média (1–10)",
     "severity": {
       "monitor": "Leve",
       "modify": "Moderada",
@@ -486,7 +456,7 @@
     "restNotifSkip": "Saltar",
     "restNotifPlus30": "+30 s",
     "addExercise": "Adicionar exercício",
-    "emptyWorkoutHint": "Adicione os exercícios que faz hoje. Ficam nesta sessão para a próxima vez.",
+    "emptyWorkoutHint": "Adicione os exercícios que você vai fazer hoje. Eles ficam nesta sessão para a próxima vez.",
     "prBadge": "RP",
     "pillReturn": "Voltar ao treino",
     "pillRest": "Descanso {{time}}",
@@ -525,7 +495,7 @@
     "colReps2": "Reps",
     "setDone": "Série {{n}} feita",
     "markSetDone": "Marcar série {{n}} como feita",
-    "deleteSetN": "Eliminar série {{n}}",
+    "deleteSetN": "Excluir série {{n}}",
     "currentPr": "Recorde pessoal atual",
     "setsProgress": "{{done}}/{{total}} séries",
     "discardConfirm": "Descartar este treino? Todas as séries registradas serão perdidas.",
@@ -545,7 +515,7 @@
   },
   "program": {
     "defaultPhaseName": "Base",
-    "renameSession": "Mudar o nome da sessão",
+    "renameSession": "Renomear sessão",
     "title": "Programas",
     "new": "Novo",
     "back": "Programas",
@@ -597,7 +567,7 @@
     },
     "deactivate": "Desativar",
     "deletePhaseConfirm": "Excluir a fase “{{name}}” e os seus treinos? Os treinos concluídos continuam em Progresso.",
-    "deleteSessionConfirm": "Eliminar a sessão «{{name}}»? Os treinos terminados ficam no Progresso.",
+    "deleteSessionConfirm": "Excluir a sessão “{{name}}”? Os treinos concluídos continuam em Progresso.",
     "deletePhaseTitle": "Excluir fase?",
     "deletePhase": "Excluir fase",
     "deletePhaseDots": "Excluir fase…",
@@ -607,13 +577,6 @@
     "phaseActions": "Ações para {{name}}"
   },
   "library": {
-    "deleteConfirm": "Remover «{{name}}» da sua biblioteca?",
-    "deleteInUseConfirm": "Remover «{{name}}» da sua biblioteca? É usado no seu programa ou em treinos anteriores, por isso fica lá e no Progresso. Apenas deixa de ser sugerido.",
-    "title": "Biblioteca de exercícios",
-    "inLibrary_one": "{{count}} exercício na sua biblioteca",
-    "inLibrary_other": "{{count}} exercícios na sua biblioteca",
-    "inLibrary_many": "{{count}} exercícios na sua biblioteca",
-    "customCount": "{{count}} personalizados",
     "tabMy": "Minha biblioteca",
     "tabBrowse": "Explorar e adicionar",
     "searchPlaceholder": "Buscar por nome ou músculo",
@@ -622,16 +585,10 @@
     "allEquipment": "Todos os equipamentos",
     "filterPatternAria": "Filtrar por padrão de movimento",
     "filterEquipAria": "Filtrar por equipamento",
-    "clear": "Limpar",
     "newCustom": "Novo exercício personalizado",
-    "namePlaceholder": "Nome do exercício *",
-    "primaryMusclePlaceholder": "Músculo principal",
-    "bilateral": "Bilateral",
-    "custom": "personalizado",
     "emptyNoneMy": "Nenhum exercício ainda. Use Explorar e adicionar para montar sua biblioteca.",
     "emptyNoFilter": "Nenhum exercício corresponde aos seus filtros.",
     "emptyAllAdded": "Todos os exercícios padrão já estão na sua biblioteca.",
-    "removeAria": "Remover {{name}} da biblioteca",
     "addAria": "Adicionar {{name}} à minha biblioteca",
     "pattern": {
       "push": "Empurrar",
@@ -728,8 +685,8 @@
       "hrUp": "Frequência em repouso {{bpm}} bpm, {{delta}} bpm acima do habitual",
       "hrOk": "Frequência em repouso {{bpm}} bpm, dentro do habitual",
       "hrNoBase": "Frequência em repouso {{bpm}} bpm",
-      "noSleep": "Ainda não há sono registado da noite passada.",
-      "note": "Uma referência a partir do sono e da frequência em repouso, não é aconselhamento médico. Não altera o seu plano nem as séries registadas.",
+      "noSleep": "Ainda não há sono registrado da noite passada.",
+      "note": "Uma referência a partir do sono e da frequência em repouso, não é aconselhamento médico. Não altera o seu plano nem as séries registradas.",
       "sleepWeek": "Horas de sono, últimas 7 noites",
       "hm": "{{h}} h {{m}} min"
     }
@@ -737,7 +694,7 @@
   "sync": {
     "title": "Sincronização Nexus",
     "connected": "Ligado",
-    "signedInAs": "Sessão iniciada como",
+    "signedInAs": "Conectado como",
     "changeEmail": "Alterar e-mail",
     "changeEmailWhy": "Isso altera o e-mail com que você entra no StudyDesk, no NCC e no LimeLog. Enviamos um link para o seu endereço atual e outro para o novo, e a alteração vale assim que você abrir os dois.",
     "changeEmailLabel": "Novo e-mail",
@@ -776,16 +733,13 @@
     "retryNow": "Tentar novamente",
     "gettingReady": "Preparando seus dados…",
     "gettingReadySlow": "Isso está demorando mais que o normal.",
-    "orUseEmail": "ou usar e-mail",
     "queueEmpty": "Fila vazia",
     "queued_one": "{{count}} alteração na fila",
     "queued_many": "{{count}} alterações na fila",
     "queued_other": "{{count}} alterações na fila",
     "queuedSignedOut_one": "{{count}} alteração na fila — será sincronizada após entrar na conta.",
     "queuedSignedOut_many": "{{count}} alterações na fila — serão sincronizadas após entrar na conta.",
-    "queuedSignedOut_other": "{{count}} alterações na fila — serão sincronizadas após entrar na conta.",
-    "on": "Ligado",
-    "off": "Desligado"
+    "queuedSignedOut_other": "{{count}} alterações na fila — serão sincronizadas após entrar na conta."
   },
   "jump": {
     "title": "Registrar salto vertical",
@@ -818,8 +772,8 @@
     "needMoreSessions": "São necessárias pelo menos 2 sessões com peso × repetições para estimar a tendência de 1RM."
   },
   "cardio": {
-    "logButton": "Registar atividade",
-    "title": "Registar atividade",
+    "logButton": "Registrar atividade",
+    "title": "Registrar atividade",
     "activity": {
       "run": "Corrida",
       "cycle": "Ciclismo",
@@ -835,7 +789,7 @@
       "handball": "Andebol",
       "tennis": "Ténis",
       "martialArts": "Artes marciais",
-      "otherSport": "Outro desporto"
+      "otherSport": "Outro esporte"
     },
     "duration": "Duração (minutos)",
     "durationPh": "p. ex. 35",
@@ -874,20 +828,20 @@
   },
   "reportPrompt": {
     "title": "Enviar relatórios de erros?",
-    "body": "Se algo falhar, o LimeLog pode enviar-nos os detalhes técnicos: a versão da app, o erro e o ecrã onde aconteceu. Nunca o que escreve. Pode alterar isto nas Definições.",
+    "body": "Se algo falhar, o LimeLog pode nos enviar os detalhes técnicos: a versão do app, o erro e a tela onde aconteceu. Nunca o que você digita. Você pode alterar isso nas Configurações.",
     "yes": "Sim, enviar",
     "notNow": "Agora não"
   },
   "guestData": {
-    "title": "Registado sem conta",
-    "body": "Este dispositivo tem treinos ou medidas registados como convidado. Adicioná-los a {{email}}? Depois serão sincronizados com essa conta.",
+    "title": "Registrado sem conta",
+    "body": "Este dispositivo tem treinos ou medidas registrados como convidado. Adicioná-los a {{email}}? Depois eles serão sincronizados com essa conta.",
     "thisAccount": "esta conta",
     "counts": "Treinos: {{workouts}} · Medidas corporais: {{measurements}} · Fotos de progresso: {{photos}}",
     "keep": "Adicionar à minha conta",
     "notMine": "Não adicionar",
-    "removeTitle": "Eliminar os dados de convidado?",
-    "removeBody": "Os treinos, medidas e fotos registados como convidado serão eliminados deste dispositivo. Não é possível anular.",
-    "removeFailed": "Não foi possível eliminar parte dos dados de convidado. Nada foi adicionado à sua conta. Tente novamente."
+    "removeTitle": "Excluir os dados de convidado?",
+    "removeBody": "Os treinos, medidas e fotos registrados como convidado serão excluídos deste dispositivo. Não é possível desfazer.",
+    "removeFailed": "Não foi possível excluir parte dos dados de convidado. Nada foi adicionado à sua conta. Tente novamente."
   },
   "plate": {
     "barOnly": "Só a barra · {{weight}} {{unit}}",
@@ -1089,7 +1043,7 @@
       "high": "Acima do intervalo"
     },
     "stalledTitle": "Exercícios estagnados",
-    "stalledNone": "Nenhum exercício estagnado. Tudo o que treina com regularidade continua a evoluir ou ainda tem pouco histórico.",
-    "note": "O coach dá sugestões a partir do seu próprio histórico, neste dispositivo. Nunca alteram o que regista."
+    "stalledNone": "Nenhum exercício estagnado. Tudo o que você treina com regularidade continua evoluindo ou ainda tem pouco histórico.",
+    "note": "O coach dá sugestões a partir do seu próprio histórico, neste dispositivo. Elas nunca alteram o que você registra."
   }
 }

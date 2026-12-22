@@ -31,7 +31,6 @@ interface LogStore {
     /** ISO timestamp; defaults to now. Lets the user log yesterday's run. */
     when?: string;
   }) => SessionLog;
-  updateSessionNote: (logId: string, notes: string) => void;
   setPerceivedFatigue: (logId: string, fatigue: number) => void;
   setSessionDebrief: (
     logId: string,
@@ -69,21 +68,16 @@ interface LogStore {
 
   // Jump logging
   logJump: (j: Omit<VerticalJumpLog, 'id'>) => void;
-  deleteJump: (id: string) => void;
 
   // Stall flags
   checkAndFlagStalls: (exerciseId: string) => void;
-  resolveFlag: (flagId: string, action: StallFlag['resolutionAction']) => void;
 
   // PRs
   clearCelebratedPRs: () => void;
   currentPRFor: (exerciseId: string) => ExercisePR | null;
-  prHistoryFor: (exerciseId: string) => ExercisePR[];
-  prsForSession: (sessionId: string) => ExercisePR[];
 
   // Selectors
   getSetsForExercise: (exerciseId: string) => SetLog[];
-  getLastSessionLog: (sessionTemplateId: string) => SessionLog | null;
 }
 
 // v1.18.1 (LimeLog#72) — a PR belongs to the finished workout it was detected
@@ -209,12 +203,6 @@ export const useLogStore = create<LogStore>((set, get) => ({
     set({ sessionLogs });
     get().finalizeSession(log.id);
     return log;
-  },
-
-  updateSessionNote: (logId, notes) => {
-    const sessionLogs = get().sessionLogs.map((l) => (l.id === logId ? { ...l, notes } : l));
-    storage.setSessionLogs(sessionLogs);
-    set({ sessionLogs });
   },
 
   setPerceivedFatigue: (logId, fatigue) => {
@@ -487,12 +475,6 @@ export const useLogStore = create<LogStore>((set, get) => ({
     set({ jumpLogs });
   },
 
-  deleteJump: (id) => {
-    const jumpLogs = get().jumpLogs.filter((j) => j.id !== id);
-    storage.setJumpLogs(jumpLogs);
-    set({ jumpLogs });
-  },
-
   checkAndFlagStalls: (exerciseId) => {
     // v1.18.1 (LimeLog#75): finished workouts and completed sets only. This
     // counted the workout in progress, unfinished rows included, so after two
@@ -532,30 +514,10 @@ export const useLogStore = create<LogStore>((set, get) => ({
     set({ stallFlags });
   },
 
-  resolveFlag: (flagId, action) => {
-    const stallFlags = get().stallFlags.map((f) =>
-      f.id === flagId ? { ...f, resolved: true, resolutionAction: action } : f
-    );
-    storage.setStallFlags(stallFlags);
-    set({ stallFlags });
-  },
-
   clearCelebratedPRs: () => set({ lastCelebratedPRs: null }),
 
   currentPRFor: (exerciseId) => currentPR(get().exercisePRs, exerciseId),
 
-  prHistoryFor: (exerciseId) =>
-    get()
-      .exercisePRs.filter((p) => p.exerciseId === exerciseId)
-      .sort((a, b) => a.date.localeCompare(b.date)),
-
-  prsForSession: (sessionId) => get().exercisePRs.filter((p) => p.sessionId === sessionId),
-
   getSetsForExercise: (exerciseId) =>
     get().sessionLogs.flatMap((l) => l.sets.filter((s) => s.exerciseId === exerciseId)),
-
-  getLastSessionLog: (sessionTemplateId) =>
-    get().sessionLogs
-      .filter((l) => l.sessionTemplateId === sessionTemplateId)
-      .sort((a, b) => new Date(b.loggedAt).getTime() - new Date(a.loggedAt).getTime())[0] ?? null,
 }));

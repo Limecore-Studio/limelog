@@ -5,38 +5,6 @@
   gap: 14px;
 }
 
-.program-page__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-
-.program-page__header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.program-page__back {
-  font-size: 14px;
-  color: var(--accent);
-  background: none;
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  font-family: var(--font-body);
-}
-
-.program-page__title {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--text-primary);
-  line-height: 1;
-}
-
 .program-page__desc {
   font-family: var(--font-display);
   font-size: 11px;

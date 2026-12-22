@@ -96,16 +96,16 @@
     "later": "Você pode mudar isso em Configurações."
   },
   "id": {
-    "eyebrow": "Pilihan Anda",
+    "eyebrow": "Pilihanmu",
     "title": "Dua tambahan opsional",
     "updateCheck": "Periksa pembaruan di F-Droid",
-    "updateCheckNote": "Sekali sehari, menanyakan versi terbaru ke f-droid.org. Tidak ada data tentang Anda yang dikirim.",
-    "appOpens": "Catat hari Anda membuka LimeLog",
-    "appOpensNote": "Satu baris per hari di akun Anda (tanggal, versi, platform), disimpan 13 bulan. Membantu kami melihat apakah aplikasi membuat orang tetap berlatih.",
+    "updateCheckNote": "Sekali sehari, menanyakan versi terbaru ke f-droid.org. Tidak ada data tentangmu yang dikirim.",
+    "appOpens": "Catat hari kamu membuka LimeLog",
+    "appOpensNote": "Satu baris per hari di akunmu (tanggal, versi, platform), disimpan 13 bulan. Membantu kami melihat apakah aplikasi membuat orang tetap berlatih.",
     "yes": "Ya",
     "no": "Tidak",
     "done": "Selesai",
-    "later": "Anda dapat mengubahnya di Pengaturan."
+    "later": "Kamu dapat mengubahnya di Pengaturan."
   },
   "ar": {
     "eyebrow": "اختيارك",

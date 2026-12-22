@@ -16,6 +16,7 @@
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import type { SessionLog } from '@/types/logging';
 import { supabase } from './supabase';
+import { msUntilStale } from './pullStamp';
 import { HINT_APP, HINT_EVENT, DEVICE_ID, hintTopic, tablesFromHint, backoffMs } from './liveHints';
 
 export interface LiveOptions {
@@ -40,6 +41,8 @@ interface Live extends LiveOptions {
   retryTimer: ReturnType<typeof setTimeout> | null;
   batch: Set<string>;
   batchTimer: ReturnType<typeof setTimeout> | null;
+  /** The pull a rejoin still owes, put off to the end of the window. */
+  catchUp: ReturnType<typeof setTimeout> | null;
   detach: () => void;
 }
 let live: Live | null = null;
@@ -59,7 +62,11 @@ async function refresh(session: Live): Promise<void> {
     do {
       session.again = false;
       if (live !== session || !session.isCurrent()) return;
+      // A pull that starts now and succeeds covers what a rejoin was owed. One
+      // that fails does not, so the timer is dropped only afterwards.
+      const owed = session.catchUp;
       const logs = await session.pull(session.userId);
+      if (owed && session.catchUp === owed) dropCatchUp(session);
       if (live === session && session.isCurrent()) session.apply(logs);
     } while (session.again);
   } catch (e) {
@@ -67,6 +74,29 @@ async function refresh(session: Live): Promise<void> {
   } finally {
     session.refreshing = false;
   }
+}
+
+function dropCatchUp(session: Live): void {
+  if (session.catchUp) clearTimeout(session.catchUp);
+  session.catchUp = null;
+}
+
+/**
+ * The pull after a rejoin: broadcasts are not replayed, so whatever was said
+ * while the channel was down is only found by pulling. limelog#352: right after
+ * a full pull it waits for the end of that window, so a flapping connection
+ * costs at most one download per window and misses nothing.
+ */
+function catchUpAfterRejoin(session: Live): void {
+  const wait = msUntilStale(session.userId);
+  if (wait === 0) {
+    void refresh(session);
+    return;
+  }
+  session.catchUp ??= setTimeout(() => {
+    session.catchUp = null;
+    void refresh(session);
+  }, wait);
 }
 
 async function refreshRealtimeAuth(): Promise<void> {
@@ -94,6 +124,7 @@ export function startLive(opts: LiveOptions): void {
     retryTimer: null,
     batch: new Set(),
     batchTimer: null,
+    catchUp: null,
     detach: () => {},
   };
   live = session;
@@ -136,7 +167,7 @@ function join(session: Live): void {
     if (status === 'SUBSCRIBED') {
       session.attempt = 0;
       session.joined = true;
-      if (session.joinedOnce) void refresh(session);
+      if (session.joinedOnce) catchUpAfterRejoin(session);
       session.joinedOnce = true;
       return;
     }
@@ -212,6 +243,7 @@ export function stopLive(): void {
   session.detach();
   if (session.retryTimer) clearTimeout(session.retryTimer);
   if (session.batchTimer) clearTimeout(session.batchTimer);
+  dropCatchUp(session);
   if (session.channel) void supabase.removeChannel(session.channel);
   session.channel = null;
 }

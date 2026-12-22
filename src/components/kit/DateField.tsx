@@ -10,6 +10,7 @@ import { localDateKey } from '@/utils/localDate';
 import { Field } from './Form';
 import { Sheet } from './Sheet';
 import './kit.css';
+import { weekStartFor } from '@/utils/weekStart';
 
 type QuickDay = 'today' | 'yesterday' | 'tomorrow' | 'nextWeek';
 const QUICK: QuickDay[] = ['today', 'yesterday', 'tomorrow', 'nextWeek'];
@@ -55,13 +56,13 @@ export function DateField({ label, value, onChange, quick = true, max, min, help
     nextWeek: localDateKey(shift(today, 7)),
   };
 
-  // Week starts Monday except where the locale's convention is Sunday.
-  const sundayFirst = /^(en-US|en-CA|pt-BR|hi|ar|zh|id)/.test(loc) || loc === 'en';
+  // The locale's first day of the week.
+  const weekStart = weekStartFor(loc);
   const first = new Date(month.getFullYear(), month.getMonth(), 1);
-  const lead = (first.getDay() - (sundayFirst ? 0 : 1) + 7) % 7;
+  const lead = (first.getDay() - weekStart + 7) % 7;
   const days = new Date(month.getFullYear(), month.getMonth() + 1, 0).getDate();
   const cells: (Date | null)[] = [...Array(lead).fill(null), ...Array.from({ length: days }, (_, i) => new Date(month.getFullYear(), month.getMonth(), i + 1))];
-  const weekdays = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, (sundayFirst ? 7 : 8) + i).toLocaleDateString(loc, { weekday: 'narrow' }));
+  const weekdays = Array.from({ length: 7 }, (_, i) => new Date(2024, 0, 7 + weekStart + i).toLocaleDateString(loc, { weekday: 'narrow' }));
 
   const openSheet = () => {
     setDraft(value);

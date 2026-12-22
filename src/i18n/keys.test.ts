@@ -68,7 +68,7 @@ describe('i18n keys', () => {
   it('the v1.18.1 keys exist in every locale', () => {
     const KEYS = [
       'log.lastSession', 'log.restSeconds', 'log.restrictionAvoid', 'log.restrictionModify',
-      'sync.on', 'sync.off', 'sync.queued_other', 'sync.queueEmpty', 'sync.queuedSignedOut_other',
+      'sync.queued_other', 'sync.queueEmpty', 'sync.queuedSignedOut_other',
       'progress.unknownSession', 'progress.loadCaption', 'progress.ormCaption', 'body.photosEvicted_other',
       'notif.channelName', 'notif.channelDescription', 'notif.startAction',
       'today.startedOn', 'today.resumeWorkout', 'log.targetWeight',
