@@ -10,11 +10,8 @@ import { useProgramStore } from '@/store/programStore';
 import { useUserStore } from '@/store/userStore';
 import { exerciseLabel } from '@/i18n/names';
 import { muscleLabel } from '@/i18n/nameSearch';
-import { exerciseSessions, deloadTemplates } from '@/lib/coach/history';
 import { localDateKey } from '@/utils/localDate';
-import { detectPlateau } from '@/lib/coach/plateau';
-import { parseRepRange } from '@/lib/coach/progression';
-import { phaseSessions, resolvePhase } from '@/lib/todaySessions';
+import { stalledLifts } from '@/lib/coach/stalled';
 import { GROUP_LABEL, MUSCLE_GROUPS, TARGET_RANGE, lastWeeks, volumeStatus, weeklyVolume } from '@/lib/coach/volume';
 import { formatLocale, formatNumber } from '@/utils/numberFormat';
 import { plateauReason, targetLine } from './coachText';
@@ -38,23 +35,11 @@ export function CoachPanel() {
   const volume = useMemo(() => weeklyVolume(sessionLogs, exercises, weeks), [sessionLogs, exercises, weeks]);
   const hasAny = MUSCLE_GROUPS.some((g) => volume[g].some((v) => v > 0));
 
-  const stalled = useMemo(() => {
-    const deloads = deloadTemplates(programs);
-    const active = programs.find((p) => p.status === 'active');
-    const planned = phaseSessions(active, resolvePhase(active).current?.id).flatMap((s) => s.exercises);
-    const out: Array<{ id: string; name: string; plateau: NonNullable<ReturnType<typeof detectPlateau>> }> = [];
-    for (const e of exercises) {
-      // The planned sets and range, as the workout hint has them: without
-      // them the two give different deload set counts.
-      const slot = planned.find((se) => se.exerciseId === e.id);
-      const plateau = detectPlateau(exerciseSessions(sessionLogs, e.id, deloads), {
-        equipment: e.equipment, unit, today: localDateKey(new Date()),
-        plannedSets: slot?.targetSets, range: parseRepRange(slot?.targetReps),
-      });
-      if (plateau) out.push({ id: e.id, name: exerciseLabel(e.name), plateau });
-    }
-    return out.sort((a, b) => b.plateau.sessions - a.plateau.sessions);
-  }, [sessionLogs, programs, exercises, unit]);
+  const stalled = useMemo(
+    () => stalledLifts(sessionLogs, exercises, programs, unit, localDateKey(new Date()))
+      .map(({ exercise, plateau }) => ({ id: exercise.id, name: exerciseLabel(exercise.name), plateau })),
+    [sessionLogs, programs, exercises, unit],
+  );
 
   return (
     <div className="coach-panel">
