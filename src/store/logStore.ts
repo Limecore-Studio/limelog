@@ -364,13 +364,13 @@ export const useLogStore = create<LogStore>((set, get) => ({
     // is always sent; for a workout that was never pushed it matches no row.
     // v1.22 (limelog#127) — signed in, whatever the sync setting: a workout
     // pushed before sync was turned off stayed live upstream otherwise.
+    // limelog#345 — signed in or not: a guest's queued push went up once they
+    // signed in and kept their data. v1.20 — signed in, it would only be
+    // deleted again.
+    outboxCancel('upsert_workout_session', (p) => p.sessionId === logId);
     const nexus = useNexusStore.getState();
-    if (nexus.configured && nexus.userId) {
-      // v1.20 — an in-progress push still queued would only be deleted again.
-      outboxCancel('upsert_workout_session', (p) => p.sessionId === logId);
-      outboxEnqueue('delete_workout_session', { id: logId });
-      nexus.refreshPendingCount();
-    }
+    if (nexus.configured && nexus.userId) outboxEnqueue('delete_workout_session', { id: logId });
+    nexus.refreshPendingCount();
   },
 
   // v1.20 (LimeLog#110 item 1) — `incoming` is every live workout upstream.

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
 import { useUserStore } from '@/store/userStore';
 import { WeightInput } from '@/components/WeightInput';
+import { NumberInput } from '@/components/NumberInput';
 import type { Program, SessionExercise } from '@/types/program';
 import { Trash2 } from 'lucide-react';
 import './SessionExerciseRow.css';
@@ -48,16 +49,16 @@ export function SessionExerciseRow({ sessionExercise: se, sessionId, program: _ 
 
           <div className="se-row__fields">
             <label>{t('log.sets')}
-              <input type="number" min="1" value={se.targetSets}
-                onChange={(e) => updateSessionExercise(sessionId, se.id, { targetSets: Math.max(0, Number(e.target.value)) })} />
+              <NumberInput whole min={1} step={1} value={se.targetSets}
+                onValue={(n) => updateSessionExercise(sessionId, se.id, { targetSets: n ?? 0 })} />
             </label>
             <label>{t('log.colReps')}
               <input type="text" value={se.targetReps} placeholder={t('log.repsPlaceholder')}
                 onChange={(e) => updateSessionExercise(sessionId, se.id, { targetReps: e.target.value })} />
             </label>
             <label>{t('log.colRpe')}
-              <input type="number" min="6" max="10" step="0.5" value={se.targetRpe ?? ''}
-                onChange={(e) => updateSessionExercise(sessionId, se.id, { targetRpe: e.target.value ? Number(e.target.value) : undefined })} />
+              <NumberInput min={6} max={10} step={0.5} value={se.targetRpe}
+                onValue={(n) => updateSessionExercise(sessionId, se.id, { targetRpe: n ?? undefined })} />
             </label>
             {/* v1.18.1 (LimeLog#78) — in the user's unit, like the set field
                 (#71). An lb user typed 225 here and it was stored, and then
@@ -66,13 +67,13 @@ export function SessionExerciseRow({ sessionExercise: se, sessionId, program: _ 
               <WeightInput
                 weightKg={se.targetWeight}
                 unit={unit}
-                step="2.5"
+                step={2.5}
                 onChange={(kg) => updateSessionExercise(sessionId, se.id, { targetWeight: kg ?? undefined })}
               />
             </label>
             <label>{t('log.restSecs')}
-              <input type="number" min="0" step="15" value={se.restSeconds ?? ''}
-                onChange={(e) => updateSessionExercise(sessionId, se.id, { restSeconds: e.target.value ? Number(e.target.value) : undefined })} />
+              <NumberInput whole step={15} value={se.restSeconds}
+                onValue={(n) => updateSessionExercise(sessionId, se.id, { restSeconds: n ?? undefined })} />
             </label>
           </div>
 

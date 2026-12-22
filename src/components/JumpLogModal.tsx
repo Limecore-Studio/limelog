@@ -3,6 +3,8 @@ import { useTranslation } from 'react-i18next';
 import { useLogStore } from '@/store/logStore';
 import type { JumpCondition } from '@/types/logging';
 import { Button } from '@/components/ui';
+import { NumberTextInput } from '@/components/NumberInput';
+import { parseNumberText } from '@/utils/numberText';
 import { X } from 'lucide-react';
 import './JumpLogModal.css';
 
@@ -24,8 +26,8 @@ export function JumpLogModal({ onClose }: Props) {
   const [notes, setNotes] = useState('');
 
   function handleSave() {
-    const h = parseFloat(heightCm);
-    if (isNaN(h) || h <= 0) return;
+    const h = parseNumberText(heightCm);
+    if (h === null || h <= 0) return;
     logJump({
       userId: 'local',
       loggedAt: new Date().toISOString(),
@@ -49,12 +51,10 @@ export function JumpLogModal({ onClose }: Props) {
         <div className="jump-modal__body">
           <label className="jump-modal__label">
             {t('jump.height')}
-            <input
-              type="number"
-              min="0"
-              step="0.5"
+            <NumberTextInput
+              step={0.5}
               value={heightCm}
-              onChange={(e) => setHeightCm(e.target.value)}
+              onText={setHeightCm}
               placeholder={t('jump.heightPh')}
               autoFocus
             />
@@ -90,7 +90,7 @@ export function JumpLogModal({ onClose }: Props) {
             variant="primary"
             size="sm"
             onClick={handleSave}
-            disabled={!heightCm || parseFloat(heightCm) <= 0}
+            disabled={(parseNumberText(heightCm) ?? 0) <= 0}
           >
             {t('common.save')}
           </Button>
