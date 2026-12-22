@@ -4,7 +4,7 @@ import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
 import { useConfirm } from '@/components/confirmContext';
 import { sessionHasWorkouts } from '@/lib/exerciseRefs';
-import type { Program, SessionTemplate, DayOfWeek } from '@/types/program';
+import type { Program, SessionTemplate, DayOfWeek, WorkoutTemplate } from '@/types/program';
 import { Button } from '@/components/ui';
 import { SessionExerciseRow } from '@/components/SessionExerciseRow';
 import { ChevronDown, ChevronUp, Plus, Trash2, BookmarkPlus, FolderOpen, Pencil } from 'lucide-react';
@@ -71,8 +71,19 @@ export function SessionEditor({ session, program }: Props) {
     setShowSaveTemplate(false);
   }
 
-  function handleApplyTemplate(templateId: string) {
-    applyTemplate(session.id, templateId);
+  // limelog#355 (LL-1): loading replaces every exercise, so a session that has
+  // some is asked about first.
+  async function handleApplyTemplate(tpl: WorkoutTemplate) {
+    if (sortedExercises.length > 0) {
+      const names = { session: shownName(session), template: tpl.name, to: tpl.exercises.length };
+      const ok = await confirm({
+        title: t('program.loadTemplateTitle', names),
+        message: t('program.loadTemplateBody', { ...names, count: sortedExercises.length }),
+        confirmLabel: t('program.load'),
+      });
+      if (!ok) return;
+    }
+    applyTemplate(session.id, tpl.id);
     setShowLoadTemplate(false);
   }
 
@@ -184,7 +195,7 @@ export function SessionEditor({ session, program }: Props) {
                     <div className="session-editor__tpl-item-actions">
                       <button
                         className="session-editor__tpl-load"
-                        onClick={() => handleApplyTemplate(tpl.id)}
+                        onClick={() => void handleApplyTemplate(tpl)}
                         title={t('program.loadTemplate')}
                       >
                         {t('program.load')}

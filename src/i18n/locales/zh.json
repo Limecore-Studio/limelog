@@ -435,7 +435,9 @@
     "renamePhase": "重命名阶段",
     "phaseName": "阶段名称",
     "phaseNameRequired": "请为阶段命名",
-    "phaseActions": "{{name}} 的操作"
+    "phaseActions": "{{name}} 的操作",
+    "loadTemplateTitle": "载入{{template}}？",
+    "loadTemplateBody_other": "{{session}}中的 {{count}} 个动作将替换为{{template}}中的 {{to}} 个动作。此操作无法撤销。"
   },
   "library": {
     "tabMy": "我的动作库",

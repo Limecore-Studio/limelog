@@ -442,7 +442,10 @@
     "renamePhase": "Rename phase",
     "phaseName": "Phase name",
     "phaseNameRequired": "Name the phase",
-    "phaseActions": "Actions for {{name}}"
+    "phaseActions": "Actions for {{name}}",
+    "loadTemplateTitle": "Load {{template}}?",
+    "loadTemplateBody_one": "The exercise in {{session}} is replaced by the {{to}} in {{template}}. This can’t be undone.",
+    "loadTemplateBody_other": "The {{count}} exercises in {{session}} are replaced by the {{to}} in {{template}}. This can’t be undone."
   },
   "library": {
     "tabMy": "My Library",

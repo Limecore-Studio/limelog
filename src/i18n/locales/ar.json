@@ -613,7 +613,14 @@
     "renamePhase": "إعادة تسمية المرحلة",
     "phaseName": "اسم المرحلة",
     "phaseNameRequired": "سمِّ المرحلة",
-    "phaseActions": "إجراءات {{name}}"
+    "phaseActions": "إجراءات {{name}}",
+    "loadTemplateTitle": "تحميل {{template}}؟",
+    "loadTemplateBody_zero": "ستُستبدل تمارين {{session}} ({{count}}) بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_one": "سيُستبدل تمرين {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_two": "سيُستبدل تمرينا {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_few": "ستُستبدل {{count}} تمارين في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_many": "سيُستبدل {{count}} تمرينًا في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_other": "سيُستبدل {{count}} تمرين في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا."
   },
   "library": {
     "tabMy": "مكتبتي",

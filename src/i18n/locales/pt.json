@@ -574,7 +574,11 @@
     "renamePhase": "Renomear fase",
     "phaseName": "Nome da fase",
     "phaseNameRequired": "Dê um nome à fase",
-    "phaseActions": "Ações para {{name}}"
+    "phaseActions": "Ações para {{name}}",
+    "loadTemplateTitle": "Carregar {{template}}?",
+    "loadTemplateBody_one": "O exercício de {{session}} é substituído pelos de {{template}} ({{to}}). Isso não pode ser desfeito.",
+    "loadTemplateBody_many": "Os {{count}} exercícios de {{session}} são substituídos pelos de {{template}} ({{to}}). Isso não pode ser desfeito.",
+    "loadTemplateBody_other": "Os {{count}} exercícios de {{session}} são substituídos pelos de {{template}} ({{to}}). Isso não pode ser desfeito."
   },
   "library": {
     "tabMy": "Minha biblioteca",

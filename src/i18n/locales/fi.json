@@ -442,7 +442,10 @@
     "renamePhase": "Nimeä vaihe uudelleen",
     "phaseName": "Vaiheen nimi",
     "phaseNameRequired": "Anna vaiheelle nimi",
-    "phaseActions": "Toiminnot: {{name}}"
+    "phaseActions": "Toiminnot: {{name}}",
+    "loadTemplateTitle": "Ladataanko {{template}}?",
+    "loadTemplateBody_one": "Treenin {{session}} liike korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua.",
+    "loadTemplateBody_other": "Treenin {{session}} {{count}} liikettä korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua."
   },
   "library": {
     "tabMy": "Oma kirjasto",

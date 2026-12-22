@@ -455,7 +455,11 @@
     "renamePhase": "Renommer la phase",
     "phaseName": "Nom de la phase",
     "phaseNameRequired": "Nommez la phase",
-    "phaseActions": "Actions pour {{name}}"
+    "phaseActions": "Actions pour {{name}}",
+    "loadTemplateTitle": "Charger {{template}} ?",
+    "loadTemplateBody_one": "L’exercice de {{session}} est remplacé par ceux de {{template}} ({{to}}). Cette action est irréversible.",
+    "loadTemplateBody_many": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible.",
+    "loadTemplateBody_other": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible."
   },
   "library": {
     "tabMy": "Ma bibliothèque",

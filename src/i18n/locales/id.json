@@ -550,7 +550,9 @@
     "renamePhase": "Ganti nama fase",
     "phaseName": "Nama fase",
     "phaseNameRequired": "Beri nama fase",
-    "phaseActions": "Tindakan untuk {{name}}"
+    "phaseActions": "Tindakan untuk {{name}}",
+    "loadTemplateTitle": "Muat {{template}}?",
+    "loadTemplateBody_other": "{{count}} gerakan di {{session}} diganti dengan {{to}} gerakan dari {{template}}. Ini tidak dapat dibatalkan."
   },
   "library": {
     "tabMy": "Pustakaku",

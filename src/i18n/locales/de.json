@@ -442,7 +442,10 @@
     "renamePhase": "Phase umbenennen",
     "phaseName": "Name der Phase",
     "phaseNameRequired": "Gib der Phase einen Namen",
-    "phaseActions": "Aktionen für {{name}}"
+    "phaseActions": "Aktionen für {{name}}",
+    "loadTemplateTitle": "{{template}} laden?",
+    "loadTemplateBody_one": "Die Übung in {{session}} wird durch die Übungen aus {{template}} ({{to}}) ersetzt. Das lässt sich nicht rückgängig machen.",
+    "loadTemplateBody_other": "Die {{count}} Übungen in {{session}} werden durch die Übungen aus {{template}} ({{to}}) ersetzt. Das lässt sich nicht rückgängig machen."
   },
   "library": {
     "tabMy": "Meine Bibliothek",

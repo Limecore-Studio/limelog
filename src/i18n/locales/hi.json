@@ -561,7 +561,10 @@
     "renamePhase": "चरण का नाम बदलें",
     "phaseName": "चरण का नाम",
     "phaseNameRequired": "चरण को नाम दें",
-    "phaseActions": "{{name}} के लिए कार्रवाइयाँ"
+    "phaseActions": "{{name}} के लिए कार्रवाइयाँ",
+    "loadTemplateTitle": "{{template}} लोड करें?",
+    "loadTemplateBody_one": "{{session}} का व्यायाम {{template}} के व्यायामों ({{to}}) से बदल दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।",
+    "loadTemplateBody_other": "{{session}} के {{count}} व्यायाम {{template}} के व्यायामों ({{to}}) से बदल दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।"
   },
   "library": {
     "tabMy": "मेरी लाइब्रेरी",
