@@ -30,8 +30,10 @@
 
 .today-session__header {
   display: flex;
+  flex-wrap: wrap; /* the buttons go under a name that needs the width */
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 14px 16px;
   border-bottom: 1px solid var(--border-subtle);
 }
@@ -65,9 +67,11 @@
 
 .today-session__title-block {
   display: flex;
+  flex: 1 1 180px;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  overflow-wrap: anywhere;
 }
 .today-session__sub {
   font-size: 11px;
@@ -78,8 +82,11 @@
 
 .today-session__active-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 10px;
+  margin-inline-start: auto;
 }
 .today-session__discard {
   background: none;
