@@ -20,7 +20,7 @@
       transparent 1px,
       transparent 8px
     );
-  scroll-padding-top: calc(140px + var(--pdl-reserve, 0px));
+  scroll-padding-top: calc(140px + max(env(safe-area-inset-top, 0px), var(--pdl-reserve, 0px)));
 }
 
 .workout-page--missing {
@@ -53,13 +53,14 @@
   -webkit-backdrop-filter: blur(12px);
   padding-bottom: 6px;
   /* LimeLog#207: below the pending-deletion card while it shows (see
-     Layout.css .app-topbar). 0 otherwise, as before. */
-  padding-top: var(--pdl-reserve, 0px);
+     Layout.css .app-topbar), and never under the status bar (as
+     .kit-header). */
+  padding-top: max(env(safe-area-inset-top, 0px), var(--pdl-reserve, 0px));
 }
 
 .workout-top__bar {
   display: grid;
-  grid-template-columns: 40px 1fr 40px;
+  grid-template-columns: 48px 1fr 48px;
   align-items: center;
   padding: 14px 12px 10px;
   gap: 8px;
@@ -67,8 +68,8 @@
 
 .workout-top__back,
 .workout-top__discard {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -232,7 +233,7 @@
   gap: 6px;
 }
 .rest-bar__actions button {
-  height: 36px;
+  height: 48px;
   min-width: 44px;
   padding: 0 10px;
   background: var(--bg-overlay);
@@ -251,8 +252,8 @@
   border-color: var(--border-strong);
 }
 .rest-bar__skip {
-  width: 36px !important;
-  min-width: 36px !important;
+  width: 48px !important;
+  min-width: 48px !important;
   padding: 0 !important;
   display: inline-flex;
   align-items: center;
@@ -272,7 +273,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 40px;
+  height: 48px;
   padding: 0 16px;
   background: var(--accent);
   color: var(--bg-base);
@@ -407,7 +408,6 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  min-height: 32px;
   padding: 0 10px;
   background: transparent;
   border: 1px solid var(--border-default);

@@ -1,15 +1,17 @@
 // v1.16 (limecore#16, NCC#50) — "the privacy policy changed", shown once.
 //
 // The policy's own "Changes" section promises that a material change is
-// announced in the app. v1.16's change is error reports (opt-in) and the
-// Android F-Droid update check. The note is for people who were already using
-// LimeLog under the old text; someone installing now meets the new policy at
-// sign-up, so a fresh install is marked as having seen it.
+// announced in the app. v2.0's change: with the user's permission, the Body
+// page reads last night's sleep and resting heart rate from Health Connect,
+// on the device only. (v1.16 announced error reports and the F-Droid update
+// check.) The note is for people who were already using LimeLog under the old
+// text; someone installing now meets the new policy at sign-up, so a fresh
+// install is marked as having seen it.
 //
 // Bump POLICY_VERSION only for a material change, and announce it once.
 import { isOnboarded } from './onboarding';
 
-export const POLICY_VERSION = '2026-09-v1.16';
+export const POLICY_VERSION = '2026-12-v2.0';
 // v1.17 (limecore#32): moved off GitHub Pages. Not a material change, so the
 // version stays; the old Pages URL is a permanent stub pointing here.
 export const POLICY_URL = 'https://limecore.dev/privacy';

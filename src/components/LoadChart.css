@@ -23,3 +23,9 @@
   text-align: end;
   margin-top: 4px;
 }
+
+/* The chart itself, shared with OneRMChart: theme colours, readable axis. */
+.load-chart__line { stroke: var(--accent); }
+.load-chart__dot { fill: var(--accent); }
+.load-chart__stop { stop-color: var(--accent); }
+.load-chart__axis { fill: var(--text-secondary); font-size: 11px; }

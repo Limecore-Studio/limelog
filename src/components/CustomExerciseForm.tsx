@@ -74,7 +74,8 @@ export function CustomExerciseForm({ onClose, editing }: Props) {
   const [tried, setTried] = useState(false);
   const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => setF((x) => ({ ...x, [k]: v }));
   const dirty = (Object.keys(f) as (keyof typeof f)[]).some((k) => f[k] !== start[k]);
-  const inUse = editing ? exerciseInUse(editing.id, useProgramStore.getState().programs, useLogStore.getState().sessionLogs) : false;
+  const { programs, workoutTemplates } = useProgramStore.getState();
+  const inUse = editing ? exerciseInUse(editing.id, programs, useLogStore.getState().sessionLogs, workoutTemplates) : false;
 
   const errors = {
     name: tried && !f.name.trim() ? t('library.nameRequired') : null,

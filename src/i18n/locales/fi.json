@@ -43,7 +43,7 @@
   },
   "policy": {
     "eyebrow": "Tietosuojaseloste päivitetty",
-    "body": "Se kattaa nyt virheraportit, jotka ovat pois päältä, ellet kytke niitä päälle, sekä Androidin päivitystarkistuksen F-Droidista.",
+    "body": "Jos sallit sen, Keho-sivu lukee viime yön unen ja leposykkeen Health Connectista. Ne pysyvät tällä laitteella.",
     "read": "Lue se",
     "ok": "OK"
   },

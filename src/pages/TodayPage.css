@@ -139,8 +139,8 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  background: var(--bg-elevated, #181c22);
-  border: 1px solid var(--surface-border, #2a2f37);
+  background: var(--bg-raised);
+  border: 1px solid var(--border-default);
   border-radius: 6px;
 }
 .today-phase-advance__copy {
@@ -206,8 +206,8 @@
 .today-strip:has(> .hc-strip:not(.hc-strip--connect)) {
   justify-content: space-between;
   padding: 12px 14px;
-  background: var(--surface, #16181a);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-md, 8px);
 }
 .today-strip > .hc-strip:not(.hc-strip--connect) {

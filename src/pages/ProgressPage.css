@@ -119,7 +119,7 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  background: var(--surface-border, #2a2f37);
+  background: var(--border-default);
   border-radius: 6px;
   overflow: hidden;
 }
@@ -131,14 +131,14 @@
   color: var(--text-tertiary);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: var(--bg-elevated, #181c22);
+  background: var(--bg-raised);
 }
 .progress-orm-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   padding: 10px 12px;
-  background: var(--bg-elevated, #181c22);
+  background: var(--bg-raised);
   font-size: 13px;
 }
 .progress-orm-row__name {
@@ -156,7 +156,7 @@
 /* v1.2 — strength-to-bodyweight ratio suffix on the leaderboard row. Renders
    in a muted tone so the 1RM stays the row's hero metric. */
 .progress-orm-row__ratio {
-  color: var(--text-tertiary, var(--text-muted));
+  color: var(--text-tertiary);
   font-size: 12px;
   font-weight: 500;
   margin-inline-start: 4px;

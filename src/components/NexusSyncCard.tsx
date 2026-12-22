@@ -15,8 +15,14 @@ import './NexusSyncCard.css';
 import { translateAuthError } from '@/lib/authErrors';
 import { meetsPasswordRule, PASSWORD_MIN_LENGTH } from '@/lib/passwordPolicy';
 import { PasswordChecklist } from '@/components/PasswordChecklist';
+import { AgeNote } from '@/components/signin/SignInUI';
 import { useUserStore } from '@/store/userStore';
 import { Switch } from '@/components/kit/Form';
+import { supabase } from '@/lib/supabase';
+import { withCaptcha } from '@/lib/captcha';
+import { setGuestMode } from '@/lib/guestMode';
+import { onBack } from '@/lib/backStack';
+import '@/i18n/signinStrings'; // the si.* strings (loaded on demand)
 
 // Inline plugin handle for the "is NCC session available?" probe. We can't
 // call inheritFromNexus to probe because that would actually set the
@@ -25,6 +31,11 @@ import { Switch } from '@/components/kit/Form';
 const SuiteSsoProbe = registerPlugin<{
   getNexusSession(): Promise<{ available: boolean; reason?: string }>;
 }>('SuiteSso');
+
+// The emailed code, as on the sign-in screens: Supabase allows 6 to 10 digits.
+const OTP_MIN = 6;
+const OTP_MAX = 10;
+const RESEND_COOLDOWN_S = 60;
 
 export function NexusSyncCard() {
   const { t } = useTranslation();
@@ -61,6 +72,12 @@ export function NexusSyncCard() {
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
   const [localError, setLocalError] = useState<string | null>(null);
   const [pwFlag, setPwFlag] = useState(false); // limecore#73: a submit failed on the rule
+  // A sign-up waiting for the emailed code (AUTH-2): the address it went to.
+  const [confirming, setConfirming] = useState<string | null>(null);
+  const [code, setCode] = useState('');
+  const [codeSent, setCodeSent] = useState(false); // "sent a new code"
+  const [codeBusy, setCodeBusy] = useState(false);
+  const [resendIn, setResendIn] = useState(0);
   const [retryStatus, setRetryStatus] = useState<string | null>(null);
   const [nexusAvailable, setNexusAvailable] = useState(false);
   // limecore#101: NCC's published session has expired; it needs one launch.
@@ -134,13 +151,72 @@ export function NexusSyncCard() {
       if (mode === 'signin') {
         await signIn(email.trim(), password);
       } else {
-        await signUp(email.trim(), password);
+        const { needsConfirmation } = await signUp(email.trim(), password);
+        // No session yet, so nothing else would happen: ask for the code.
+        if (needsConfirmation) setConfirming(email.trim());
       }
       setPassword('');
     } catch (err) {
       // limecore#73 — translated, and a refused password says why (this used
       // to show GoTrue's English text as-is).
       setLocalError(translateAuthError(err as Error, t) ?? String(err));
+    }
+  }
+
+  function leaveCode() {
+    setConfirming(null);
+    setCode('');
+    setCodeSent(false);
+    setLocalError(null);
+  }
+
+  // Android Back returns to the form, as on the sign-in screens.
+  const awaitingCode = !signedInAs && !!confirming;
+  useEffect(() => {
+    if (awaitingCode) return onBack(leaveCode);
+  }, [awaitingCode]);
+
+  useEffect(() => {
+    if (resendIn <= 0) return;
+    const id = setTimeout(() => setResendIn(resendIn - 1), 1000);
+    return () => clearTimeout(id);
+  }, [resendIn]);
+
+  async function handleVerify(e: React.FormEvent) {
+    e.preventDefault();
+    setLocalError(null);
+    setCodeSent(false);
+    if (code.length < OTP_MIN) {
+      setLocalError(t('auth.errOtpLength'));
+      return;
+    }
+    setCodeBusy(true);
+    try {
+      const { error } = await supabase.auth.verifyOtp({ email: confirming!, token: code, type: 'signup' });
+      if (error) throw error;
+      await setGuestMode(false);
+      leaveCode(); // the auth listener shows the signed-in card
+    } catch (err) {
+      setLocalError(translateAuthError(err as Error, t) ?? t('auth.errOtp'));
+    } finally {
+      setCodeBusy(false);
+    }
+  }
+
+  async function handleResend() {
+    setLocalError(null);
+    setCodeSent(false);
+    setCodeBusy(true);
+    try {
+      const { error } = await withCaptcha((captchaToken) =>
+        supabase.auth.resend({ type: 'signup', email: confirming!, options: { captchaToken } }));
+      if (error) throw error;
+      setCodeSent(true);
+    } catch (err) {
+      setLocalError(translateAuthError(err as Error, t) ?? t('auth.errOtpResend'));
+    } finally {
+      setResendIn(RESEND_COOLDOWN_S);
+      setCodeBusy(false);
     }
   }
 
@@ -258,6 +334,32 @@ export function NexusSyncCard() {
             {t('sync.signOut')}
           </Button>
         </>
+      ) : confirming ? (
+        <form onSubmit={handleVerify} className="nexus-card__form" noValidate>
+          <p className="nexus-card__signed-in">{t('si.codeSent', { email: confirming })}</p>
+          <label className="settings-field">
+            <span className="settings-field__sublabel">{t('si.codeLabel')}</span>
+            <input
+              type="text"
+              name="code"
+              inputMode="numeric"
+              autoComplete="one-time-code"
+              dir="ltr"
+              value={code}
+              onChange={(e) => setCode(e.target.value.replace(/\D/g, '').slice(0, OTP_MAX))}
+            />
+          </label>
+          <p className="nexus-card__meta">{t('si.codeValid')}</p>
+          {localError && <p className="nexus-card__error" role="alert">{localError}</p>}
+          {codeSent && <p className="nexus-card__status" role="status">{t('si.codeResent')}</p>}
+          <div className="nexus-card__actions">
+            <Button type="submit" variant="primary" size="sm" disabled={codeBusy}>{t('si.confirm')}</Button>
+            <button type="button" className="nexus-card__toggle" onClick={() => void handleResend()} disabled={codeBusy || resendIn > 0}>
+              {resendIn > 0 ? t('si.resendIn', { secs: resendIn }) : t('si.resend')}
+            </button>
+          </div>
+          <button type="button" className="nexus-card__toggle" onClick={leaveCode}>{t('si.back')}</button>
+        </form>
       ) : (
         <form onSubmit={handleSubmit} className="nexus-card__form">
           {nexusAvailable && (
@@ -330,6 +432,8 @@ export function NexusSyncCard() {
           {mode === 'signup' && (
             <PasswordChecklist id="nexus-pw-rules" password={password} flagMissing={pwFlag} />
           )}
+          {/* The age limit and privacy link, wherever an account can start. */}
+          {mode === 'signup' && <div className="nexus-card__meta"><AgeNote /></div>}
 
           {(localError ?? lastError) && (
             <p className="nexus-card__error">{localError ?? lastError}</p>

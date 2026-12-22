@@ -43,7 +43,7 @@
   },
   "policy": {
     "eyebrow": "Política de privacidad actualizada",
-    "body": "Ahora incluye los informes de errores, desactivados salvo que los actives, y la comprobación de actualizaciones de F-Droid en Android.",
+    "body": "Si lo permites, la página Cuerpo lee de Health Connect el sueño de anoche y tu frecuencia cardíaca en reposo. No salen de este dispositivo.",
     "read": "Leerla",
     "ok": "Aceptar"
   },

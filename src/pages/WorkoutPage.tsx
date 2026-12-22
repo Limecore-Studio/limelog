@@ -3,6 +3,7 @@ import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
+import { useShallow } from 'zustand/react/shallow';
 import { useUserStore } from '@/store/userStore';
 import { formatWeight, toDisplayWeight, fromDisplayWeight } from '@/utils/helpers';
 import { playRestComplete } from '@/utils/audio';
@@ -15,7 +16,7 @@ import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
 import { nextSetNumber, slotHistory, slotSets } from '@/lib/slotSets';
 import { finishOffer } from '@/lib/finishProgression';
-import type { SetLog, ExercisePR } from '@/types/logging';
+import type { SetLog, SessionLog, ExercisePR } from '@/types/logging';
 import { WeightUpModal, type QualifyingExercise } from '@/components/WeightUpModal';
 import { FatigueRating } from '@/components/FatigueRating';
 import { DebriefSection } from '@/components/DebriefSection';
@@ -81,6 +82,44 @@ export function WorkoutPage() {
     () => programs.flatMap((p) => p.sessions).find((s) => s.id === log?.sessionTemplateId) ?? null,
     [programs, log?.sessionTemplateId]
   );
+
+  // LAST and Coach read the whole history, and this page renders once a second
+  // while resting and on every keystroke. So they are worked out from what they
+  // depend on: the other workouts, and of this one only which exercise and slot
+  // each set is in, never what is typed into it.
+  const otherLogs = useLogStore(useShallow((s) => s.sessionLogs.filter((l) => l.id !== logId)));
+  const shape = JSON.stringify(log && [
+    log.sessionTemplateId, log.exerciseSwaps,
+    log.sets.map((s) => [s.exerciseId, s.slotId, s.setNumber]),
+  ]);
+  const deloads = useMemo(() => deloadTemplates(programs), [programs]);
+  const unit = profile.unitPreference;
+  const today = localDateKey(new Date());
+  const slotInfo = useMemo(() => {
+    const out = new Map<string, { lastSession: LastSessionRef | null; coach: CoachResult | null }>();
+    const parsed = JSON.parse(shape) as [string, Record<string, string> | null, [string, string | null, number][]] | null;
+    if (!parsed || !session) return out;
+    const [sessionTemplateId, swaps, slots] = parsed;
+    const current = {
+      id: logId, sessionTemplateId, exerciseSwaps: swaps ?? undefined,
+      sets: slots.map(([exerciseId, slotId, setNumber]) => ({ exerciseId, slotId: slotId ?? undefined, setNumber })),
+    } as SessionLog;
+    const logs = [...otherLogs, current];
+    const ordered = [...session.exercises].sort((a, b) => a.orderIndex - b.orderIndex);
+    for (const se of ordered) {
+      const exercise = exercises.find((e) => e.id === effectiveExerciseId(current, se));
+      if (!exercise) continue;
+      // limelog#320: with the exercise planned twice, each slot's own history.
+      const history = slotHistory(logs, ordered, se, exercise.id);
+      out.set(se.id, {
+        lastSession: getLastSessionSets(history, exercise.id, logId),
+        // v2 (limelog#256): next time's weight and reps, from finished workouts only.
+        // None in a deload phase: a next weight there invites lifting heavy.
+        coach: deloads.has(session.id) ? null : coachFor(history, exercise, se, unit, today, deloads),
+      });
+    }
+    return out;
+  }, [otherLogs, shape, session, exercises, deloads, unit, today, logId]);
 
   // limelog#232: "Add to program (every <weekday>)" for a one-off workout.
   const [addToProgram, setAddToProgram] = useState(false);
@@ -195,8 +234,6 @@ export function WorkoutPage() {
   const idleRestSecs = currentExercise?.restSeconds ?? DEFAULT_REST_SECONDS;
   // v1.18.1 (LimeLog#77) — shown in the rest bar, so it is translated.
   const idleRestLabel = currentExerciseObj ? exerciseLabel(currentExerciseObj.name) : t('workout.workout');
-
-  const deloads = deloadTemplates(programs);
 
   function computeQualifying(): QualifyingExercise[] {
     if (!log || !session) return [];
@@ -361,14 +398,7 @@ export function WorkoutPage() {
           const mySets = slotSets(log, orderedExercises, se);
           const doneSets = mySets.filter((s) => s.completed).length;
           const allDone = doneSets >= se.targetSets;
-          // limelog#320: with the exercise planned twice, each slot's own history.
-          const history = slotHistory(sessionLogs, orderedExercises, se, exercise.id);
-          const lastSession = getLastSessionSets(history, exercise.id, log.id);
-          // v2 (limelog#256): next time's weight and reps, from finished workouts only.
-          // None in a deload phase: a next weight there invites lifting heavy.
-          const coach = deloads.has(session.id)
-            ? null
-            : coachFor(history, exercise, se, profile.unitPreference, localDateKey(new Date()), deloads);
+          const { lastSession = null, coach = null } = slotInfo.get(se.id) ?? {};
           const pr = currentPRFor(exercise.id);
 
           return (
