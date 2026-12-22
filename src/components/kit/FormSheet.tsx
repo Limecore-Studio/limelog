@@ -69,7 +69,7 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
     const first = body.current?.querySelector<HTMLElement>('[data-autofocus]') ?? body.current?.querySelector<HTMLElement>('input, textarea, button');
     first?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !document.querySelector('.kit-scrim, .cfd-backdrop')) {
+      if (e.key === 'Escape' && !document.querySelector('.kit-scrim:not(.kit-form-scrim), .cfd-backdrop')) {
         e.preventDefault();
         void tryCloseRef.current();
       }
@@ -85,6 +85,10 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
     };
   }, []);
 
+  // A press that began inside the form and ended outside it (selecting text)
+  // is not a tap on the scrim.
+  const pressedOutside = useRef(false);
+
   const submit = async () => {
     if (await onSubmit()) return;
     // Let the error messages render, then take the user to the first one.
@@ -95,13 +99,19 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
     });
   };
 
+  // limelog#355 (LL-7): full screen on the phone, a dialog from 769 px.
   return createPortal(
+    <div
+      className="kit-scrim kit-scrim--center kit-form-scrim"
+      onPointerDown={(e) => { pressedOutside.current = e.target === e.currentTarget; }}
+      onClick={(e) => { if (e.target === e.currentTarget && pressedOutside.current) void tryClose(); }}
+    >
     <div className="kit-form" role="dialog" aria-modal="true" aria-labelledby={titleId}>
       <div className="kit-form__top">
+        <h1 id={titleId} className="kit-form__title">{title}</h1>
         <button type="button" className="kit-icon-btn" aria-label={t('common.close')} title={t('common.close')} onClick={() => void tryClose()}>
           <X size={22} aria-hidden="true" />
         </button>
-        <h1 id={titleId} className="kit-form__title">{title}</h1>
       </div>
       <form
         className="kit-form__body"
@@ -131,6 +141,7 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
           <button type="submit" className="kit-btn kit-btn--primary">{submitLabel}</button>
         </div>
       </form>
+    </div>
     </div>,
     document.body,
   );

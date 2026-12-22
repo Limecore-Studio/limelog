@@ -580,10 +580,11 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
   gap: 4px;
   min-block-size: 64px;
   padding-block-start: env(safe-area-inset-top, 0px);
-  padding-inline: 4px 16px;
+  padding-inline: 20px 4px;
   border-block-end: 1px solid var(--border-default);
 }
 .kit-form__title {
+  flex: 1;
   margin: 0;
   font-family: var(--font-display);
   font-size: 22px;
@@ -633,4 +634,17 @@ body[data-overlays] .app-nav { display: none; }
 @keyframes kit-pulse { to { opacity: 0.5; } }
 @media (prefers-reduced-motion: reduce) { .kit-skeleton span { animation: none; } }
 .kit-scrim--center { align-items: center; padding: 20px; }
+/* The form's own backdrop sits under the sheets its pickers open. */
+.kit-form-scrim { z-index: 250; }
+@media (min-width: 769px) {
+  .kit-form {
+    position: relative;
+    inset: auto;
+    inline-size: 560px;
+    max-block-size: 85dvh;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-dialog, 18px);
+    overflow: hidden;
+  }
+}
 .kit-sheet--dialog { inline-size: min(100%, 400px); border-radius: var(--radius-dialog, 18px); border-block-end: 1px solid var(--border-strong); }
