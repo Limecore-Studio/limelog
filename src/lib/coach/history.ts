@@ -5,6 +5,7 @@
 // never written into a set, and the logged sets stay the record.
 
 import type { SessionLog } from '@/types/logging';
+import type { Program } from '@/types/program';
 import { sessionMoment } from '@/lib/sessionMoment';
 import { localDateKey } from '@/utils/localDate';
 
@@ -27,6 +28,21 @@ export interface ExerciseSession {
    *  "all planned sets done" is measured against (limelog#274). Defaults to
    *  `sets.length`. */
   doneSets?: number;
+  /** Reps of the sets done after the top weight but too light to count here:
+   *  a failed set dropped far is still a set that was not made (#325). */
+  lightAfterTop?: number[];
+  /** Logged in a deload phase: trained, but says nothing about the next
+   *  weight (limelog#338). */
+  deload?: boolean;
+}
+
+/** The session templates in a deload phase. A log whose template is gone is
+ *  not known to be one. */
+export function deloadTemplates(programs: readonly Pick<Program, 'phases' | 'sessions'>[]): Set<string> {
+  return new Set(programs.flatMap((p) => {
+    const phases = new Set(p.phases.filter((ph) => ph.type === 'deload').map((ph) => ph.id));
+    return p.sessions.filter((s) => phases.has(s.phaseId)).map((s) => s.id);
+  }));
 }
 
 /** A set lighter than this share of the exercise's heaviest set that day is
@@ -56,16 +72,28 @@ export function finishedStrength(logs: readonly SessionLog[]): SessionLog[] {
 }
 
 /** The sessions that counted for an exercise, oldest first. */
-export function exerciseSessions(logs: readonly SessionLog[], exerciseId: string): ExerciseSession[] {
+export function exerciseSessions(
+  logs: readonly SessionLog[],
+  exerciseId: string,
+  deloads?: ReadonlySet<string>,
+): ExerciseSession[] {
   const out: ExerciseSession[] = [];
   for (const l of finishedStrength(logs)) {
     const sets = countingSets(l, exerciseId);
     if (sets.length === 0) continue;
     const at = sessionMoment(l);
-    const doneSets = l.sets.filter(
-      (s) => s.exerciseId === exerciseId && s.completed && s.reps != null && s.reps > 0,
-    ).length;
-    out.push({ logId: l.id, date: localDateKey(at), moment: new Date(at).getTime(), sets, doneSets });
+    const all = l.sets
+      .filter((s) => s.exerciseId === exerciseId && s.completed && s.reps != null && s.reps > 0)
+      .sort((a, b) => a.setNumber - b.setNumber);
+    const heaviest = Math.max(0, ...all.map((s) => s.weightKg ?? 0));
+    const top = all.findIndex((s) => (s.weightKg ?? 0) >= heaviest * 0.97);
+    const lightAfterTop = all.slice(top + 1)
+      .filter((s) => (s.weightKg ?? 0) < heaviest * WARMUP_SHARE)
+      .map((s) => s.reps!);
+    out.push({
+      logId: l.id, date: localDateKey(at), moment: new Date(at).getTime(), sets, doneSets: all.length, lightAfterTop,
+      deload: deloads?.has(l.sessionTemplateId ?? '') ?? false,
+    });
   }
   return out.sort((a, b) => a.moment - b.moment);
 }
@@ -83,9 +111,11 @@ export function topWeightKg(s: ExerciseSession): number | null {
  * bodyweight exercise, or one that never had a weight, keeps them all.
  */
 export function loadedSessions(sessions: ExerciseSession[], equipment: string): ExerciseSession[] {
-  if (equipment === 'bodyweight') return sessions;
-  const weighted = sessions.filter((s) => topWeightKg(s) != null);
-  return weighted.length > 0 ? weighted : sessions;
+  const weighted = equipment === 'bodyweight' ? [] : sessions.filter((s) => topWeightKg(s) != null);
+  const pool = weighted.length > 0 ? weighted : sessions;
+  // limelog#338: deload sessions are left out too, unless there is nothing else.
+  const normal = pool.filter((s) => !s.deload);
+  return normal.length > 0 ? normal : pool;
 }
 
 /** The sets at (within 3% of) the session's top weight: what the lift was

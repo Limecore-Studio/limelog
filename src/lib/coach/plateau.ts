@@ -50,6 +50,8 @@ function mark(s: ExerciseSession): Mark {
 /** Whether `cur`, after `prev`, is a fresh start rather than a step on from it. */
 function restarts(prev: ExerciseSession, cur: ExerciseSession, all: ExerciseSession[]): boolean {
   if (awayFor(all, prev.date, cur.date, BREAK_DAYS)) return true;
+  // A deload phase in between.
+  if (all.some((s) => s.deload && s.moment > prev.moment && s.moment < cur.moment)) return true;
   const a = mark(prev);
   const b = mark(cur);
   if (b.weight > 0 && b.weight <= a.weight * LIGHTER) return true;
@@ -82,7 +84,9 @@ export function detectPlateau(
   const n = sessions.length;
   if (n < MIN_SESSIONS) return null;
   const last = sessions[n - 1];
-  if (opts.today && daysBetween(history[history.length - 1].date, opts.today) >= BREAK_DAYS) return null;
+  if (opts.today && awayFor(history, last.date, opts.today, BREAK_DAYS)) return null;
+  // Deloaded since: not the moment to call for another (limelog#338).
+  if (history.some((s) => s.deload && s.moment > last.moment)) return null;
 
   let progress = 0;
   let marks = [mark(sessions[0])];

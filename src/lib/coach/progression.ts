@@ -77,6 +77,7 @@ export type ReasonCode =
   | 'repeat' // missed the floor: repeat the weight
   | 'backOff' // missed the floor twice at this weight
   | 'afterBreak' // 3+ weeks since the last time
+  | 'afterBreakUnlogged' // trained since a break, but at no weight to go by
   | 'rebuild' // the session after a deload: back to the earlier weight
   | 'repsOnly'; // bodyweight: one more rep
 
@@ -147,9 +148,11 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
 
   const inc = incrementKg(equipment, unit, W);
 
-  // Away for three weeks or more: come back lighter.
-  if (days >= BREAK_DAYS) {
-    return make(lighterKg(W, 10, inc), clamp(minR), 'afterBreak', { days, pct: 10, incKg: inc });
+  // Away for three weeks or more since that weight was lifted: come back
+  // lighter, also when the lift has been done without one since (limelog#337).
+  if (awayFor(input.sessions, last.date, today, BREAK_DAYS)) {
+    const code = days >= BREAK_DAYS ? 'afterBreak' : 'afterBreakUnlogged';
+    return make(lighterKg(W, 10, inc), clamp(minR), code, { days, pct: 10, incKg: inc });
   }
 
   // The session after a deload goes back to the weight before it. Not when the
@@ -179,7 +182,9 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
   // was not done. One that reached them is a back-off; lighter sets before the
   // top weight are the ramp up to it.
   const fromTop = last.sets.slice(last.sets.indexOf(tops[0]) + 1);
-  const held = done - fromTop.filter((s) => !tops.includes(s) && s.reps < range.min).length;
+  const short = fromTop.filter((s) => !tops.includes(s) && s.reps < range.min).length
+    + (last.lightAfterTop ?? []).filter((r) => r < range.min).length;
+  const held = done - short;
 
   // Everything at the top of the range.
   if (minR >= range.max) {

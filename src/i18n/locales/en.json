@@ -1070,6 +1070,7 @@
       "repeat": "A set fell short of {{min}} reps at {{weight}}. Repeat the weight and aim for {{min}} reps on every set.",
       "backOff": "Under {{min}} reps at {{weight}} two sessions in a row. Drop about {{pct}}% and build back up.",
       "afterBreak": "It has been {{days}} days since you last did this. Start about {{pct}}% lighter and work back up.",
+      "afterBreakUnlogged": "There has been a long break since your last working weight. Start about {{pct}}% lighter and work back up.",
       "rebuild": "Your last session was a lighter one. Go back to {{weight}} for {{min}} reps a set.",
       "repsOnly": "Your weakest set was {{lastReps}} reps. Add one rep to each set."
     },

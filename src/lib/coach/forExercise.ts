@@ -24,8 +24,10 @@ export function coachFor(
   planned: { targetReps?: string; targetSets?: number; targetRpe?: number } | null,
   unit: 'kg' | 'lb',
   today: string,
+  /** history.deloadTemplates(programs). */
+  deloads?: ReadonlySet<string>,
 ): CoachResult | null {
-  const sessions = exerciseSessions(logs, exercise.id);
+  const sessions = exerciseSessions(logs, exercise.id, deloads);
   if (sessions.length === 0) return null;
   const plannedSets = planned?.targetSets && planned.targetSets > 0 ? planned.targetSets : null;
   const range = parseRepRange(planned?.targetReps);

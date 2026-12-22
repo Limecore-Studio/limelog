@@ -8,6 +8,7 @@ import { formatWeight, toDisplayWeight, fromDisplayWeight } from '@/utils/helper
 import { playRestComplete } from '@/utils/audio';
 import { getLastSessionSets, type LastSessionRef } from '@/lib/lastSessionSets';
 import { coachFor, type CoachResult } from '@/lib/coach/forExercise';
+import { deloadTemplates } from '@/lib/coach/history';
 import { CoachHint } from '@/components/CoachHint';
 import { localDateKey } from '@/utils/localDate';
 import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
@@ -203,7 +204,9 @@ export function WorkoutPage() {
     for (const se of session.exercises) {
       const exercise = exercises.find((e) => e.id === se.exerciseId);
       if (!exercise) continue;
-      const offer = finishOffer(log, sessionLogs, session.exercises, se, exercise, profile.unitPreference);
+      const offer = finishOffer(
+        log, sessionLogs, session.exercises, se, exercise, profile.unitPreference, deloadTemplates(programs),
+      );
       if (offer) result.push({ se, exercise, ...offer, sessionId: session.id });
     }
     return result;
@@ -362,7 +365,9 @@ export function WorkoutPage() {
           const history = slotHistory(sessionLogs, orderedExercises, se, exercise.id);
           const lastSession = getLastSessionSets(history, exercise.id, log.id);
           // v2 (limelog#256): next time's weight and reps, from finished workouts only.
-          const coach = coachFor(history, exercise, se, profile.unitPreference, localDateKey(new Date()));
+          const coach = coachFor(
+            history, exercise, se, profile.unitPreference, localDateKey(new Date()), deloadTemplates(programs),
+          );
           const pr = currentPRFor(exercise.id);
 
           return (

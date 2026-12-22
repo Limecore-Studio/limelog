@@ -1092,6 +1092,7 @@
       "repeat": "Una serie se quedó por debajo de {{min}} repeticiones con {{weight}}. Repite el peso y busca {{min}} repeticiones en cada serie.",
       "backOff": "Menos de {{min}} repeticiones con {{weight}} dos sesiones seguidas. Baja un {{pct}} % aproximadamente y vuelve a subir.",
       "afterBreak": "Hace {{days}} días que no lo haces. Empieza un {{pct}} % más ligero y vuelve a subir.",
+      "afterBreakUnlogged": "Ha habido una pausa larga desde tu último peso de trabajo. Empieza un {{pct}} % más ligero y vuelve a subir.",
       "rebuild": "Tu última sesión fue más ligera. Vuelve a {{weight}} con {{min}} repeticiones por serie.",
       "repsOnly": "Tu serie más floja fue de {{lastReps}} repeticiones. Suma una repetición a cada serie."
     },
