@@ -22,13 +22,6 @@
   gap: 8px;
 }
 
-.session-editor__header-right {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--text-tertiary);
-}
-
 .session-editor__name {
   font-size: 14px;
   font-weight: 500;

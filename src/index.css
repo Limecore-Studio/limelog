@@ -92,7 +92,6 @@
   --danger-fill: #d93636;   /* destructive button fill, white text 4.6:1 */
   --on-danger: #ffffff;
   --on-accent: #0d0f11;
-  --sel-bg: var(--accent-dim);
   --press: rgba(255, 255, 255, 0.06);
   --surface-2: #1d2227;
   --field-border: #60676e;   /* 3.05:1 on --bg-surface */
@@ -110,14 +109,12 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --radius-xl: 12px;
 
   --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
   --ease-strike: cubic-bezier(0.4, 0, 0.1, 1);
   --ease-rise: cubic-bezier(0.16, 1, 0.3, 1);
 
   --nav-height: 64px;
-  --header-height: 56px;
 }
 
 *, *::before, *::after {

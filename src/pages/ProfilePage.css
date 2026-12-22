@@ -4,71 +4,13 @@
   flex-direction: column;
   gap: 14px;
 }
-.profile-page__title {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1;
-}
-.profile-page__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
+
 .profile-section {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
-.profile-section__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-}
-.profile-section__label {
-  font-size: 12px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-tertiary);
-}
-.profile-section__sublabel {
-  font-size: 11px;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-top: 4px;
-}
-.restriction-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-.restriction-row__left {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.restriction-row__label {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--text-primary);
-}
-.restriction-row__actions {
-  display: flex;
-  gap: 6px;
-}
-.restriction-row__patterns {
-  font-size: 12px;
-  color: var(--text-tertiary);
-  margin-top: 6px;
-}
-.restriction-row--resolved {
-  opacity: 0.5;
-}
+
 .settings-field {
   display: flex;
   flex-direction: column;
@@ -93,11 +35,7 @@
   gap: 8px;
   align-items: center;
 }
-.settings-toggle {
-  display: flex;
-  gap: 6px;
-  margin-top: 10px;
-}
+
 .settings-toggle__btn {
   flex: 1;
   padding: 10px;
@@ -111,32 +49,7 @@
   cursor: pointer;
   transition: background 0.1s, color 0.1s, border-color 0.1s;
 }
-.settings-toggle__btn--active {
-  background: var(--accent-dim);
-  border-color: var(--accent-border);
-  color: var(--accent);
-}
 
-/* v1.7.1 — language switcher grid in Settings */
-.settings-lang-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-  margin-top: 8px;
-  /* v1.8 — see .onb-langs; same cap so Settings doesn't grow unboundedly. */
-  max-height: 184px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-/* Privacy & AI card — link out to the suite policy. Styled as a quiet row
-   rather than a button so it reads as reference, not an action. */
-.settings-privacy-link {
-  display: block;
-  margin-top: 14px;
-  color: var(--accent, var(--text-secondary));
-  text-decoration: none;
-}
 .settings-ai-note {
   display: block;
   margin-top: 12px;
@@ -157,47 +70,6 @@
 }
 .settings-ai-warn {
   color: var(--warning, #f5a524);
-}
-
-/* Your data card — export / delete buttons (GDPR Art. 17 / 20). */
-.settings-data-btn {
-  display: block;
-  width: 100%;
-  margin-top: 12px;
-  padding: 11px 14px;
-  background: transparent;
-  border: 1px solid var(--border-default);
-  border-radius: 8px;
-  color: var(--text-primary);
-  font-size: 13px;
-  cursor: pointer;
-}
-.settings-data-btn:disabled { opacity: 0.55; cursor: default; }
-.settings-data-btn--danger {
-  color: var(--danger, #e5484d);
-  border-color: var(--danger, #e5484d);
-}
-.settings-data-msg {
-  margin-top: 10px;
-  font-size: 12px;
-  color: var(--warning, var(--text-secondary));
-}
-
-/* About row. `.settings-field` is a column, so the version would stack under
-   the app name; this one wants them opposite, the way NCC's ListRow and
-   StudyDesk's `.sv2-row` both render it. Monospaced, so a version reads as an
-   identifier rather than prose. Tokenised — this app ships two palettes now,
-   and a literal colour is the one thing a theme cannot follow. */
-.settings-version-row {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-}
-.settings-version {
-  font-family: ui-monospace, monospace;
-  font-size: 12px;
-  color: var(--text-secondary);
 }
 
 /* v1.24 polish (limelog#231): Injury restrictions on the kit rows. */

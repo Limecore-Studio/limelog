@@ -36,7 +36,6 @@ interface ProgramStore {
 
   // Program CRUD
   createProgram: (p: Omit<Program, 'id' | 'createdAt' | 'phases' | 'sessions' | 'userId'>) => Program;
-  updateProgram: (id: string, updates: Partial<Pick<Program, 'name' | 'description' | 'status'>>) => void;
   deleteProgram: (id: string) => void;
   setActiveProgram: (id: string) => void;
   /** Archive the active program, leaving none active. The only way back out of
@@ -71,7 +70,6 @@ interface ProgramStore {
   addSessionExercise: (sessionId: string, e: Omit<SessionExercise, 'id' | 'sessionId'>) => void;
   updateSessionExercise: (sessionId: string, exId: string, updates: Partial<SessionExercise>) => void;
   removeSessionExercise: (sessionId: string, exId: string) => void;
-  reorderSessionExercises: (sessionId: string, orderedIds: string[]) => void;
 
   // Workout Template CRUD
   saveAsTemplate: (name: string, session: SessionTemplate) => WorkoutTemplate;
@@ -130,13 +128,6 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     storage.setPrograms(programs);
     set({ programs });
     return program;
-  },
-
-  updateProgram: (id, updates) => {
-    const programs = get().programs.map((p) => (p.id === id ? { ...p, ...updates } : p));
-    storage.setPrograms(programs);
-    const activeProgram = programs.find((p) => p.status === 'active') ?? null;
-    set({ programs, activeProgram });
   },
 
   deleteProgram: (id) => {
@@ -299,24 +290,6 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
       sessions: prog.sessions.map((s) =>
         s.id === sessionId ? { ...s, exercises: s.exercises.filter((e) => e.id !== exId) } : s
       ),
-    }));
-    storage.setPrograms(programs);
-    set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
-  },
-
-  reorderSessionExercises: (sessionId, orderedIds) => {
-    const programs = get().programs.map((prog) => ({
-      ...prog,
-      sessions: prog.sessions.map((s) => {
-        if (s.id !== sessionId) return s;
-        const reordered = orderedIds
-          .map((id, i) => {
-            const ex = s.exercises.find((e) => e.id === id);
-            return ex ? { ...ex, orderIndex: i } : null;
-          })
-          .filter(Boolean) as SessionExercise[];
-        return { ...s, exercises: reordered };
-      }),
     }));
     storage.setPrograms(programs);
     set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });

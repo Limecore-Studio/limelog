@@ -22,7 +22,6 @@
 .kit-section__action:focus-visible,
 .kit-btn:focus-visible,
 .kit-chip:focus-visible,
-.kit-seg__opt:focus-visible,
 .kit-stepper__btn:focus-visible,
 .kit-switch-row:focus-visible,
 .kit-row__hit:focus-visible,
@@ -376,29 +375,6 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
 .kit-chip--multi { border-radius: 8px; }
 .kit-chip--multi.kit-chip--on { background: var(--surface-2); border-color: var(--text-primary); color: var(--text-primary); }
 [data-theme='cast-iron'] .kit-chip, [data-theme='cast-iron'] .kit-chip--multi { border-radius: 2px; }
-
-.kit-seg {
-  display: flex;
-  padding: 2px;
-  gap: 2px;
-  border: 1px solid var(--field-border);
-  border-radius: var(--radius-field, 10px);
-}
-.kit-seg__opt {
-  flex: 1;
-  min-block-size: 44px;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: calc(var(--radius-field, 10px) - 2px);
-  background: transparent;
-  color: var(--text-secondary);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-.kit-seg__opt--on { background: var(--accent); color: var(--on-accent); }
 
 .kit-stepper { display: inline-flex; align-items: center; gap: 4px; }
 .kit-stepper__btn {
