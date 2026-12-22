@@ -50,7 +50,9 @@ function Bar({ offer, bare }: { offer: UndoOffer; bare: boolean }) {
           </>
         )}
       </span>
-      <button type="button" onClick={() => { offer.restore(); dismissUndo(); }}>{t('common.undo')}</button>
+      {offer.restore && (
+        <button type="button" onClick={() => { offer.restore?.(); dismissUndo(); }}>{t('common.undo')}</button>
+      )}
     </div>
   );
 }

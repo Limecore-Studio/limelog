@@ -756,7 +756,9 @@
     "notesPh": "Superfície, aquecimento, contexto...",
     "condFresh": "Descansado",
     "condMorning": "Manhã",
-    "condPost": "Pós-treino"
+    "condPost": "Pós-treino",
+    "enterHeight": "Informe a altura.",
+    "added": "Salto adicionado"
   },
   "debrief": {
     "title": "Balanço",
@@ -799,19 +801,22 @@
     },
     "duration": "Duração (minutos)",
     "durationPh": "p. ex. 35",
-    "distance": "Distância ({{unit}})",
-    "distancePh": "opcional",
-    "notes": "Notas",
+    "distance": "Distância ({{unit}}, opcional)",
+    "notes": "Notas (opcional)",
     "notesPh": "Como correu?",
     "activityLabel": "Atividade",
     "group": {
       "cardio": "Cardio",
       "training": "Treino"
     },
-    "when": "Quando",
     "whenDate": "Data",
     "whenTime": "Hora",
-    "whenFuture": "Esse horário ainda não chegou."
+    "whenFuture": "Esse horário ainda não chegou.",
+    "type": "Tipo",
+    "save": "Salvar atividade",
+    "added": "Atividade adicionada",
+    "enterDuration": "Informe a duração.",
+    "enterTime": "Informe o horário."
   },
   "referral": {
     "eyebrow": "UMA PERGUNTA",

@@ -734,7 +734,9 @@
     "notesPh": "Alusta, lämmittely, konteksti...",
     "condFresh": "Levänneenä",
     "condMorning": "Aamulla",
-    "condPost": "Treenin jälkeen"
+    "condPost": "Treenin jälkeen",
+    "enterHeight": "Anna korkeus.",
+    "added": "Hyppy lisätty"
   },
   "debrief": {
     "title": "Purku",
@@ -777,19 +779,22 @@
     },
     "duration": "Kesto (minuuttia)",
     "durationPh": "esim. 35",
-    "distance": "Matka ({{unit}})",
-    "distancePh": "valinnainen",
-    "notes": "Muistiinpanot",
+    "distance": "Matka ({{unit}}, valinnainen)",
+    "notes": "Muistiinpanot (valinnainen)",
     "notesPh": "Miltä tuntui?",
     "activityLabel": "Laji",
     "group": {
       "cardio": "Kestävyys",
       "training": "Harjoitus"
     },
-    "when": "Milloin",
     "whenDate": "Päivämäärä",
     "whenTime": "Kellonaika",
-    "whenFuture": "Se hetki ei ole vielä tullut."
+    "whenFuture": "Se hetki ei ole vielä tullut.",
+    "type": "Tyyppi",
+    "save": "Tallenna suoritus",
+    "added": "Suoritus lisätty",
+    "enterDuration": "Anna kesto.",
+    "enterTime": "Anna kellonaika."
   },
   "referral": {
     "eyebrow": "YKSI KYSYMYS",

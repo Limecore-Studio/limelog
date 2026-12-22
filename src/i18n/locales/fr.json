@@ -756,7 +756,9 @@
     "notesPh": "Surface, échauffement, contexte...",
     "condFresh": "Frais",
     "condMorning": "Matin",
-    "condPost": "Après séance"
+    "condPost": "Après séance",
+    "enterHeight": "Saisissez une hauteur.",
+    "added": "Saut ajouté"
   },
   "debrief": {
     "title": "Débriefing",
@@ -799,19 +801,22 @@
     },
     "duration": "Durée (minutes)",
     "durationPh": "ex. 35",
-    "distance": "Distance ({{unit}})",
-    "distancePh": "facultatif",
-    "notes": "Notes",
+    "distance": "Distance ({{unit}}, facultatif)",
+    "notes": "Notes (facultatif)",
     "notesPh": "Comment c’était ?",
     "activityLabel": "Activité",
     "group": {
       "cardio": "Cardio",
       "training": "Entraînement"
     },
-    "when": "Quand",
     "whenDate": "Date",
     "whenTime": "Heure",
-    "whenFuture": "Ce moment n'est pas encore arrivé."
+    "whenFuture": "Ce moment n'est pas encore arrivé.",
+    "type": "Type",
+    "save": "Enregistrer l’activité",
+    "added": "Activité ajoutée",
+    "enterDuration": "Saisissez une durée.",
+    "enterTime": "Saisissez une heure."
   },
   "referral": {
     "eyebrow": "UNE QUESTION",

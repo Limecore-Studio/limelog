@@ -66,7 +66,8 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
 
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null;
-    body.current?.querySelector<HTMLElement>('input, textarea, button')?.focus({ preventScroll: true });
+    const first = body.current?.querySelector<HTMLElement>('[data-autofocus]') ?? body.current?.querySelector<HTMLElement>('input, textarea, button');
+    first?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape' && !document.querySelector('.kit-scrim, .cfd-backdrop')) {
         e.preventDefault();

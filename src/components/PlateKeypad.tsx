@@ -30,8 +30,8 @@
 
 import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { X, Undo2 } from 'lucide-react';
-import { Button } from '@/components/ui';
+import { Undo2 } from 'lucide-react';
+import { Sheet } from '@/components/kit/Sheet';
 import { PlateBar } from '@/components/PlateBar';
 import {
   BAR_WEIGHT, PLATE_INVENTORY, pairLoad, solvePlates, type Unit,
@@ -78,68 +78,66 @@ export function PlateKeypad({ initial, unit, drawBar, onDone, onClose }: Props) 
   const clear = () => setStack([]);
 
   return (
-    <div className="plate-keypad__overlay" role="dialog" aria-modal="true" aria-label={t('log.plateKeypad')}>
-      <div className="plate-keypad">
-        <div className="plate-keypad__header">
-          <span className="plate-keypad__title">{t('log.plateKeypad')}</span>
-          <button className="plate-keypad__close" onClick={onClose} aria-label={t('common.close')}>
-            <X size={16} />
+    <Sheet
+      open
+      title={t('log.plateKeypad')}
+      onClose={onClose}
+      actions={
+        <>
+          <button type="button" className="kit-btn kit-btn--text" onClick={undo} disabled={stack.length === 0}>
+            <Undo2 size={16} aria-hidden="true" /> {t('common.undo')}
           </button>
-        </div>
-
-        {/* The bay IS the readout. It carries the total as real text and an
-            aria-label, so this is not a picture standing in for a number. */}
-        {drawBar ? (
-          <PlateBar total={total} unit={unit} size="lg" />
-        ) : (
-          <div className="plate-keypad__readout">
-            <span className="plate-keypad__readout-total">{total}</span>
-            <span className="plate-keypad__readout-unit">{unit.toUpperCase()}</span>
-          </div>
-        )}
-
-        {seedLost > 0 && stack.length > 0 && (
-          <div className="plate-keypad__note">
-            {t('log.plateSeedRounded', { from: seededFrom, to: total, unit: unit.toUpperCase() })}
-          </div>
-        )}
-
-        <div className="plate-keypad__grid">
-          {inventory.map((p) => (
-            <button
-              key={p.weight}
-              type="button"
-              className="plate-keypad__plate"
-              onClick={() => add(p.weight)}
-              // The pair total is on the face of the button because that is
-              // what pressing it does. The plate's own weight is the smaller
-              // line, because that is what you pick up.
-              aria-label={t('log.addPlatePair', { weight: p.weight, unit: unit.toUpperCase() })}
-            >
-              <span className="plate-keypad__plate-weight">{p.weight}</span>
-              <span className="plate-keypad__plate-pair">+{pairLoad([p.weight])}</span>
-            </button>
-          ))}
-        </div>
-
-        <div className="plate-keypad__stack" aria-live="polite">
-          {stack.length === 0
-            ? <span className="plate-keypad__stack-empty">{t('log.barOnly', { weight: bar, unit: unit.toUpperCase() })}</span>
-            : <span className="plate-keypad__stack-list">{stack.join(' · ')}<span className="plate-keypad__stack-side"> {t('log.perSide')}</span></span>}
-        </div>
-
-        <div className="plate-keypad__actions">
-          <Button variant="secondary" size="sm" onClick={undo} disabled={stack.length === 0}>
-            <Undo2 size={14} aria-hidden="true" /> {t('common.undo')}
-          </Button>
-          <Button variant="secondary" size="sm" onClick={clear} disabled={stack.length === 0}>
+          <button type="button" className="kit-btn kit-btn--text" onClick={clear} disabled={stack.length === 0}>
             {t('common.clear')}
-          </Button>
-          <Button variant="primary" size="sm" onClick={() => onDone(total)}>
+          </button>
+          <button type="button" className="kit-btn kit-btn--primary" onClick={() => onDone(total)}>
             {t('log.useWeight', { weight: total, unit: unit.toUpperCase() })}
-          </Button>
+          </button>
+        </>
+      }
+    >
+      <div className="plate-keypad">
+      {/* The bay IS the readout. It carries the total as real text and an
+          aria-label, so this is not a picture standing in for a number. */}
+      {drawBar ? (
+        <PlateBar total={total} unit={unit} size="lg" />
+      ) : (
+        <div className="plate-keypad__readout">
+          <span className="plate-keypad__readout-total">{total}</span>
+          <span className="plate-keypad__readout-unit">{unit.toUpperCase()}</span>
         </div>
+      )}
+
+      {seedLost > 0 && stack.length > 0 && (
+        <div className="plate-keypad__note">
+          {t('log.plateSeedRounded', { from: seededFrom, to: total, unit: unit.toUpperCase() })}
+        </div>
+      )}
+
+      <div className="plate-keypad__grid">
+        {inventory.map((p) => (
+          <button
+            key={p.weight}
+            type="button"
+            className="plate-keypad__plate"
+            onClick={() => add(p.weight)}
+            // The pair total is on the face of the button because that is
+            // what pressing it does. The plate's own weight is the smaller
+            // line, because that is what you pick up.
+            aria-label={t('log.addPlatePair', { weight: p.weight, unit: unit.toUpperCase() })}
+          >
+            <span className="plate-keypad__plate-weight">{p.weight}</span>
+            <span className="plate-keypad__plate-pair">+{pairLoad([p.weight])}</span>
+          </button>
+        ))}
       </div>
-    </div>
+
+      <div className="plate-keypad__stack" aria-live="polite">
+        {stack.length === 0
+          ? <span className="plate-keypad__stack-empty">{t('log.barOnly', { weight: bar, unit: unit.toUpperCase() })}</span>
+          : <span className="plate-keypad__stack-list">{stack.join(' · ')}<span className="plate-keypad__stack-side"> {t('log.perSide')}</span></span>}
+      </div>
+      </div>
+    </Sheet>
   );
 }

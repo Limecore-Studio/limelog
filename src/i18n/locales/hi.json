@@ -734,7 +734,9 @@
     "notesPh": "सतह, वार्म-अप, संदर्भ...",
     "condFresh": "तरोताज़ा",
     "condMorning": "सुबह",
-    "condPost": "सत्र के बाद"
+    "condPost": "सत्र के बाद",
+    "enterHeight": "ऊँचाई डालें।",
+    "added": "जंप जोड़ी गई"
   },
   "debrief": {
     "title": "समीक्षा",
@@ -777,19 +779,22 @@
     },
     "duration": "अवधि (मिनट)",
     "durationPh": "जैसे 35",
-    "distance": "दूरी ({{unit}})",
-    "distancePh": "वैकल्पिक",
-    "notes": "नोट्स",
+    "distance": "दूरी ({{unit}}, वैकल्पिक)",
+    "notes": "नोट्स (वैकल्पिक)",
     "notesPh": "कैसा लगा?",
     "activityLabel": "गतिविधि",
     "group": {
       "cardio": "कार्डियो",
       "training": "ट्रेनिंग"
     },
-    "when": "कब",
     "whenDate": "तारीख",
     "whenTime": "समय",
-    "whenFuture": "वह समय अभी आया नहीं है।"
+    "whenFuture": "वह समय अभी आया नहीं है।",
+    "type": "प्रकार",
+    "save": "गतिविधि सहेजें",
+    "added": "गतिविधि जोड़ी गई",
+    "enterDuration": "अवधि डालें।",
+    "enterTime": "समय डालें।"
   },
   "referral": {
     "eyebrow": "एक सवाल",

@@ -719,7 +719,9 @@
     "notesPh": "场地、热身、情境……",
     "condFresh": "状态良好",
     "condMorning": "早晨",
-    "condPost": "训练后"
+    "condPost": "训练后",
+    "enterHeight": "请输入高度。",
+    "added": "已添加跳跃记录"
   },
   "debrief": {
     "title": "复盘",
@@ -762,19 +764,22 @@
     },
     "duration": "时长（分钟）",
     "durationPh": "例如 35",
-    "distance": "距离（{{unit}}）",
-    "distancePh": "可选",
-    "notes": "备注",
+    "distance": "距离（{{unit}}，选填）",
+    "notes": "备注（选填）",
     "notesPh": "感觉如何？",
     "activityLabel": "运动类型",
     "group": {
       "cardio": "有氧",
       "training": "训练"
     },
-    "when": "时间",
     "whenDate": "日期",
     "whenTime": "时刻",
-    "whenFuture": "这个时间还没到。"
+    "whenFuture": "这个时间还没到。",
+    "type": "类型",
+    "save": "保存活动",
+    "added": "已添加活动",
+    "enterDuration": "请输入时长。",
+    "enterTime": "请输入时间。"
   },
   "referral": {
     "eyebrow": "一个问题",

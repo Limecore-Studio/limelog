@@ -539,6 +539,7 @@ export function WorkoutPage() {
           showBay={pageTheme === 'cast-iron'}
           onConfirm={handleModalConfirm}
           onSkip={handleModalSkip}
+          onClose={() => setModal(null)}
         />
       )}
     </div>

@@ -10,7 +10,8 @@ export interface UndoOffer {
   /** An `undo.*` string. `{{name}}` in it is the part that may be cut short. */
   textKey: string;
   params: Record<string, string | number>;
-  restore: () => void;
+  /** Without it the bar only says what happened. */
+  restore?: () => void;
 }
 
 export const useUndoStore = create<{ offer: UndoOffer | null }>(() => ({ offer: null }));
@@ -20,6 +21,11 @@ let next = 0;
 /** A second delete replaces the offer, which makes the first one final. */
 export function offerUndo(textKey: string, params: UndoOffer['params'], restore: () => void): void {
   useUndoStore.setState({ offer: { id: ++next, textKey, params, restore } });
+}
+
+/** `Activity added`: the same bar, nothing to take back. */
+export function showMessage(textKey: string): void {
+  useUndoStore.setState({ offer: { id: ++next, textKey, params: {} } });
 }
 
 export function dismissUndo(): void {

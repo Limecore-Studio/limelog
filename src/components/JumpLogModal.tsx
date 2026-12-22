@@ -2,11 +2,11 @@ import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLogStore } from '@/store/logStore';
 import type { JumpCondition } from '@/types/logging';
-import { Button } from '@/components/ui';
+import { FormSheet } from '@/components/kit/FormSheet';
+import { ChipGroup, Field, TextField } from '@/components/kit/Form';
 import { NumberTextInput } from '@/components/NumberInput';
+import { showMessage } from '@/components/undo';
 import { parseNumberText } from '@/utils/numberText';
-import { X } from 'lucide-react';
-import './JumpLogModal.css';
 
 interface Props {
   onClose: () => void;
@@ -25,9 +25,13 @@ export function JumpLogModal({ onClose }: Props) {
   const [condition, setCondition] = useState<JumpCondition>('fresh');
   const [notes, setNotes] = useState('');
 
+  const [tried, setTried] = useState(false);
+  const noHeight = tried && (parseNumberText(heightCm) ?? 0) <= 0;
+
   function handleSave() {
+    setTried(true);
     const h = parseNumberText(heightCm);
-    if (h === null || h <= 0) return;
+    if (h === null || h <= 0) return false;
     logJump({
       userId: 'local',
       loggedAt: new Date().toISOString(),
@@ -36,66 +40,37 @@ export function JumpLogModal({ onClose }: Props) {
       notes: notes.trim() || undefined,
     });
     onClose();
+    showMessage('jump.added');
+    return true;
   }
 
   return (
-    <div className="jump-modal-backdrop" onClick={onClose}>
-      <div className="jump-modal" onClick={(e) => e.stopPropagation()}>
-        <div className="jump-modal__header">
-          <span className="jump-modal__title">{t('jump.title')}</span>
-          <button className="jump-modal__close" onClick={onClose}>
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className="jump-modal__body">
-          <label className="jump-modal__label">
-            {t('jump.height')}
-            <NumberTextInput
-              step={0.5}
-              value={heightCm}
-              onText={setHeightCm}
-              placeholder={t('jump.heightPh')}
-              autoFocus
-            />
-          </label>
-
-          <label className="jump-modal__label">{t('jump.condition')}</label>
-          <div className="jump-modal__conditions">
-            {CONDITIONS.map((c) => (
-              <button
-                key={c.value}
-                className={`jump-modal__cond${condition === c.value ? ' jump-modal__cond--active' : ''}`}
-                onClick={() => setCondition(c.value)}
-              >
-                {t(c.labelKey)}
-              </button>
-            ))}
-          </div>
-
-          <label className="jump-modal__label">
-            {t('jump.notes')}
-            <textarea
-              rows={2}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder={t('jump.notesPh')}
-            />
-          </label>
-        </div>
-
-        <div className="jump-modal__footer">
-          <Button variant="ghost" size="sm" onClick={onClose}>{t('common.cancel')}</Button>
-          <Button
-            variant="primary"
-            size="sm"
-            onClick={handleSave}
-            disabled={(parseNumberText(heightCm) ?? 0) <= 0}
-          >
-            {t('common.save')}
-          </Button>
-        </div>
-      </div>
-    </div>
+    <FormSheet
+      title={t('jump.title')}
+      dirty={Boolean(heightCm || notes) || condition !== 'fresh'}
+      onClose={onClose}
+      onSubmit={handleSave}
+      submitLabel={t('common.save')}
+    >
+      <Field label={t('jump.height')} htmlFor="jump-height" error={noHeight ? t('jump.enterHeight') : null}>
+        <NumberTextInput
+          id="jump-height"
+          className="kit-input"
+          step={0.5}
+          value={heightCm}
+          onText={setHeightCm}
+          placeholder={t('jump.heightPh')}
+          aria-invalid={noHeight || undefined}
+          data-autofocus
+        />
+      </Field>
+      <ChipGroup
+        label={t('jump.condition')}
+        value={condition}
+        onChange={setCondition}
+        options={CONDITIONS.map((c) => ({ value: c.value, label: t(c.labelKey) }))}
+      />
+      <TextField multiline label={t('jump.notes')} value={notes} onChange={setNotes} placeholder={t('jump.notesPh')} />
+    </FormSheet>
   );
 }

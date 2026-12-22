@@ -822,7 +822,9 @@
     "notesPh": "الأرضية، الإحماء، السياق...",
     "condFresh": "مرتاح",
     "condMorning": "صباحًا",
-    "condPost": "بعد التمرين"
+    "condPost": "بعد التمرين",
+    "enterHeight": "أدخل الارتفاع.",
+    "added": "أُضيفت القفزة"
   },
   "debrief": {
     "title": "مراجعة",
@@ -865,19 +867,22 @@
     },
     "duration": "المدة (دقائق)",
     "durationPh": "مثال 35",
-    "distance": "المسافة ({{unit}})",
-    "distancePh": "اختياري",
-    "notes": "ملاحظات",
+    "distance": "المسافة ({{unit}}، اختياري)",
+    "notes": "ملاحظات (اختياري)",
     "notesPh": "كيف كان؟",
     "activityLabel": "النشاط",
     "group": {
       "cardio": "كارديو",
       "training": "تدريب"
     },
-    "when": "متى",
     "whenDate": "التاريخ",
     "whenTime": "الوقت",
-    "whenFuture": "هذا الوقت لم يأتِ بعد."
+    "whenFuture": "هذا الوقت لم يأتِ بعد.",
+    "type": "النوع",
+    "save": "حفظ النشاط",
+    "added": "أُضيف النشاط",
+    "enterDuration": "أدخل المدة.",
+    "enterTime": "أدخل الوقت."
   },
   "referral": {
     "eyebrow": "سؤال واحد",

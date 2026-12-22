@@ -734,7 +734,9 @@
     "notesPh": "Surface, warm-up, context...",
     "condFresh": "Fresh",
     "condMorning": "Morning",
-    "condPost": "Post-session"
+    "condPost": "Post-session",
+    "enterHeight": "Enter a height.",
+    "added": "Jump added"
   },
   "debrief": {
     "title": "Debrief",
@@ -777,19 +779,22 @@
     },
     "duration": "Duration (minutes)",
     "durationPh": "e.g. 35",
-    "distance": "Distance ({{unit}})",
-    "distancePh": "optional",
-    "notes": "Notes",
+    "distance": "Distance ({{unit}}, optional)",
+    "notes": "Notes (optional)",
     "notesPh": "How did it feel?",
     "activityLabel": "Activity",
     "group": {
       "cardio": "Cardio",
       "training": "Training"
     },
-    "when": "When",
     "whenDate": "Date",
     "whenTime": "Time",
-    "whenFuture": "That time hasn't happened yet."
+    "whenFuture": "That time hasn't happened yet.",
+    "type": "Type",
+    "save": "Save activity",
+    "added": "Activity added",
+    "enterDuration": "Enter a duration.",
+    "enterTime": "Enter a time."
   },
   "referral": {
     "eyebrow": "ONE QUESTION",

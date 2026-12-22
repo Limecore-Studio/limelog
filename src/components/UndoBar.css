@@ -19,6 +19,8 @@
   font-size: 15px;
 }
 .undo-bar--bare { inset-block-end: calc(env(safe-area-inset-bottom, 0px) + 16px); }
+/* A sheet or a form is open: stay clear of its bottom bar. */
+body[data-overlays] .undo-bar { inset-block-end: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 16px); }
 .undo-bar__text { display: flex; min-inline-size: 0; white-space: pre; }
 .undo-bar__fixed { flex: none; }
 .undo-bar__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -37,6 +39,8 @@
   text-transform: uppercase;
   cursor: pointer;
 }
+/* A message with no button keeps an even edge. */
+.undo-bar__text:last-child { padding-inline-end: 14px; }
 [data-theme='cast-iron'] .undo-bar button {
   color: var(--text-primary);
   text-decoration: underline;

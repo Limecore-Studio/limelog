@@ -293,6 +293,7 @@ button.kit-row__hit:hover { background: var(--press); }
   text-transform: uppercase;
   cursor: pointer;
 }
+.kit-btn:disabled { opacity: 0.4; cursor: default; }
 .kit-btn--outline { border-color: var(--field-border); }
 .kit-btn--outline:hover, .kit-btn--text:hover { background: var(--press); }
 .kit-btn--primary { background: var(--accent); color: var(--on-accent); }
@@ -554,6 +555,8 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
 /* ── Form container and action bar ──────────────────────────────────── */
 .kit-actionbar {
   display: flex;
+  /* Long labels in some languages: the main button takes a row of its own. */
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   min-block-size: 72px;
