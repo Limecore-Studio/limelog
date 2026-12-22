@@ -68,3 +68,12 @@
   color: var(--text-primary);
   padding: 4px 0;
 }
+
+/* limelog#355 (LL-13): a 44 px text button. */
+.ref-dismiss {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}

@@ -1060,7 +1060,12 @@
     },
     "stalledTitle": "Exercices en stagnation",
     "stalledNone": "Aucun exercice en stagnation. Tout ce que vous faites régulièrement progresse encore ou manque d’historique.",
-    "note": "Le coach fait des suggestions à partir de votre propre historique, sur cet appareil. Elles ne modifient jamais ce que vous enregistrez."
+    "note": "Le coach fait des suggestions à partir de votre propre historique, sur cet appareil. Elles ne modifient jamais ce que vous enregistrez.",
+    "statusShort": {
+      "low": "Peu",
+      "in": "Bon",
+      "high": "Haut"
+    }
   },
   "undo": {
     "set": "Série {{n}} supprimée",

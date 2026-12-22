@@ -1038,7 +1038,12 @@
     },
     "stalledTitle": "Stagnierende Übungen",
     "stalledNone": "Keine stagnierenden Übungen. Alles, was du regelmäßig trainierst, geht voran oder hat noch zu wenig Verlauf.",
-    "note": "Der Coach macht Vorschläge aus deinem eigenen Verlauf, auf diesem Gerät. Sie ändern nie, was du einträgst."
+    "note": "Der Coach macht Vorschläge aus deinem eigenen Verlauf, auf diesem Gerät. Sie ändern nie, was du einträgst.",
+    "statusShort": {
+      "low": "Wenig",
+      "in": "Gut",
+      "high": "Viel"
+    }
   },
   "undo": {
     "set": "Satz {{n}} gelöscht",

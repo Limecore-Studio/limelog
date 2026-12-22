@@ -126,7 +126,7 @@
 /* v1.2 — deload variant of today-alert. Same shape as the stall-flag
    alert, slightly different accent so the two can coexist visually. */
 .today-alert--warn {
-  border-left-color: var(--accent);
+  border-inline-start-color: var(--accent);
 }
 
 /* v1.2 — phase advance card. Compact horizontal row above today's
@@ -221,3 +221,13 @@
 }
 .today-strip > .hc-strip--connect { flex: 1 1 12rem; }
 .today-strip > .badge { flex-shrink: 0; }
+
+/* limelog#355 (LL-13): Undo and Discard are 44 px text buttons. */
+.today-session__undo,
+.today-session__discard {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}

@@ -1060,7 +1060,12 @@
     },
     "stalledTitle": "Ejercicios estancados",
     "stalledNone": "No hay ejercicios estancados. Todo lo que entrenas con regularidad sigue avanzando o aún tiene poco historial.",
-    "note": "El coach da sugerencias a partir de tu propio historial, en este dispositivo. Nunca cambian lo que registras."
+    "note": "El coach da sugerencias a partir de tu propio historial, en este dispositivo. Nunca cambian lo que registras.",
+    "statusShort": {
+      "low": "Poco",
+      "in": "Bien",
+      "high": "Alto"
+    }
   },
   "undo": {
     "set": "Serie {{n}} eliminada",

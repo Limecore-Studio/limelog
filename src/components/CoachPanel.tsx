@@ -77,6 +77,8 @@ export function CoachPanel() {
                           aria-label={t('coach.cellAria', { muscle: muscleLabel(GROUP_LABEL[g]), sets: formatNumber(sets, 1), min: range.min, max: range.max, status: t(`coach.status.${status}`) })}
                         >
                           {sets > 0 ? formatNumber(sets, Number.isInteger(sets) ? 0 : 1) : ''}
+                          {/* limelog#355 (LL-13): a word, so colour is not the only sign. */}
+                          {status !== 'none' && <span className="coach-heat__state">{t(`coach.statusShort.${status}`)}</span>}
                         </span>
                       );
                     })}
@@ -87,7 +89,9 @@ export function CoachPanel() {
             <ul className="coach-legend">
               {(['low', 'in', 'high'] as const).map((s) => (
                 <li key={s}>
-                  <span className={`coach-heat__cell coach-heat__cell--${s} coach-legend__swatch`} aria-hidden="true" />
+                  <span className={`coach-heat__cell coach-heat__cell--${s} coach-legend__swatch`} aria-hidden="true">
+                    <span className="coach-heat__state">{t(`coach.statusShort.${s}`)}</span>
+                  </span>
                   {t(`coach.status.${s}`)}
                 </li>
               ))}

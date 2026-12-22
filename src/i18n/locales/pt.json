@@ -1060,7 +1060,12 @@
     },
     "stalledTitle": "Exercícios estagnados",
     "stalledNone": "Nenhum exercício estagnado. Tudo o que você treina com regularidade continua evoluindo ou ainda tem pouco histórico.",
-    "note": "O coach dá sugestões a partir do seu próprio histórico, neste dispositivo. Elas nunca alteram o que você registra."
+    "note": "O coach dá sugestões a partir do seu próprio histórico, neste dispositivo. Elas nunca alteram o que você registra.",
+    "statusShort": {
+      "low": "Baixo",
+      "in": "Bom",
+      "high": "Alto"
+    }
   },
   "undo": {
     "set": "Série {{n}} excluída",

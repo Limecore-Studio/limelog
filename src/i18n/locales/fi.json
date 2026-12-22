@@ -1038,7 +1038,12 @@
     },
     "stalledTitle": "Junnaavat liikkeet",
     "stalledNone": "Ei junnaavia liikkeitä. Kaikki säännöllisesti tekemäsi liikkeet etenevät tai niistä ei ole vielä tarpeeksi historiaa.",
-    "note": "Valmentaja antaa ehdotuksia omasta historiastasi tällä laitteella. Ne eivät koskaan muuta kirjaamaasi."
+    "note": "Valmentaja antaa ehdotuksia omasta historiastasi tällä laitteella. Ne eivät koskaan muuta kirjaamaasi.",
+    "statusShort": {
+      "low": "Vähän",
+      "in": "Hyvä",
+      "high": "Paljon"
+    }
   },
   "undo": {
     "set": "Sarja {{n}} poistettu",

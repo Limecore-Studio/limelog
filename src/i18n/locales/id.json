@@ -1019,7 +1019,12 @@
     },
     "stalledTitle": "Latihan yang macet",
     "stalledNone": "Tidak ada latihan yang macet. Semua yang rutin kamu latih masih naik, atau riwayatnya belum cukup.",
-    "note": "Pelatih memberi saran dari riwayatmu sendiri, di perangkat ini. Saran itu tidak pernah mengubah apa yang kamu catat."
+    "note": "Pelatih memberi saran dari riwayatmu sendiri, di perangkat ini. Saran itu tidak pernah mengubah apa yang kamu catat.",
+    "statusShort": {
+      "low": "Kurang",
+      "in": "Pas",
+      "high": "Lebih"
+    }
   },
   "undo": {
     "set": "Set {{n}} dihapus",

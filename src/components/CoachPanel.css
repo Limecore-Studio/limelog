@@ -23,7 +23,7 @@
   align-items: stretch;
 }
 .coach-heat__week {
-  font-size: 9px;
+  font-size: 11px;
   text-align: center;
   color: var(--text-tertiary);
   letter-spacing: 0.02em;
@@ -37,7 +37,7 @@
   font-weight: 600;
   line-height: 1.15;
 }
-.coach-heat__range { font-size: 9px; font-weight: 400; color: var(--text-tertiary); }
+.coach-heat__range { font-size: 11px; font-weight: 400; color: var(--text-tertiary); }
 .coach-heat__cell {
   display: flex;
   align-items: center;
@@ -51,12 +51,14 @@
 }
 .coach-heat__cell--low { background: var(--warning-dim); color: var(--warning); }
 .coach-heat__cell--in { background: var(--accent-dim); color: var(--accent-ink); }
-.coach-heat__cell--high { background: var(--danger-dim); color: var(--danger); }
+.coach-heat__cell--high { background: var(--warning-dim); color: var(--warning); }
+.coach-heat__cell { flex-direction: column; line-height: 1.2; min-inline-size: 0; }
+.coach-heat__state { font-size: 11px; font-weight: 500; overflow-wrap: anywhere; text-align: center; }
 .coach-heat__cell.is-now { outline: 1px solid var(--border-strong); }
 
 .coach-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 11px; color: var(--text-secondary); }
 .coach-legend li { display: flex; align-items: center; gap: 6px; }
-.coach-legend__swatch { width: 14px; min-height: 14px; }
+.coach-legend__swatch { min-inline-size: 40px; min-height: 22px; padding-inline: 4px; }
 
 .coach-stalled { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
 .coach-stalled__item { display: flex; flex-direction: column; gap: 2px; }

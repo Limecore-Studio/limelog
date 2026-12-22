@@ -101,7 +101,8 @@ export function ReadinessCard() {
           {week.map((m, i) => (
             <div key={weekDays[i]} className="hc-bars__col">
               <div className="hc-bars__track">
-                <div className="hc-bars__fill" style={{ height: `${((m ?? 0) / maxMin) * 100}%` }} />
+                {/* limelog#355 (LL-13): no data is no bar, not a very short night. */}
+                {m != null && <div className="hc-bars__fill" style={{ height: `${(m / maxMin) * 100}%` }} />}
               </div>
               <span className="hc-bars__label">{narrow[new Date(`${weekDays[i]}T12:00:00`).getDay()]}</span>
             </div>

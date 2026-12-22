@@ -145,7 +145,7 @@
 }
 
 .bm-summary--empty {
-  border-left-color: var(--border-strong);
+  border-inline-start-color: var(--border-strong);
 }
 .bm-summary__empty-text {
   margin: 4px 0 0;
