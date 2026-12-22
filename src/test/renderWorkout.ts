@@ -9,7 +9,7 @@ import { ConfirmContext } from '@/components/confirmContext';
 import { WorkoutPage } from '@/pages/WorkoutPage';
 import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
-import type { Exercise, Program, SessionExercise } from '@/types/program';
+import type { Exercise, PhaseType, Program, SessionExercise } from '@/types/program';
 import type { SessionLog } from '@/types/logging';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -35,12 +35,15 @@ export async function renderWorkout(opts: {
   exercises?: SessionExercise[];
   logs?: SessionLog[];
   library?: Exercise[];
+  /** The session is in a phase of this type. */
+  phase?: PhaseType;
 } = {}): Promise<HTMLElement> {
   await i18nReady;
   await i18n.changeLanguage('en');
   const program = {
     id: 'p-1', name: 'Program',
-    sessions: [{ id: 's-1', programId: 'p-1', name: 'Day A', dayOfWeek: 1, exercises: opts.exercises ?? [planned()] }],
+    phases: [{ id: 'ph-1', programId: 'p-1', name: 'Phase', type: opts.phase ?? 'accumulation', orderIndex: 0, weekStart: 1, weekEnd: 4 }],
+    sessions: [{ id: 's-1', programId: 'p-1', phaseId: 'ph-1', name: 'Day A', dayOfWeek: 1, exercises: opts.exercises ?? [planned()] }],
   } as unknown as Program;
   useProgramStore.setState({ programs: [program], exercises: opts.library ?? [SQUAT] });
   useLogStore.setState({ sessionLogs: opts.logs ?? [logged()], exercisePRs: [], stallFlags: [] });

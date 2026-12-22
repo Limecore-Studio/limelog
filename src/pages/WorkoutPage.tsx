@@ -197,6 +197,8 @@ export function WorkoutPage() {
 
   function computeQualifying(): QualifyingExercise[] {
     if (!log || !session) return [];
+    // limelog#331: a deload phase is lifted lighter on purpose.
+    if (programs.some((p) => p.phases.some((ph) => ph.id === session.phaseId && ph.type === 'deload'))) return [];
     const result: QualifyingExercise[] = [];
     for (const se of session.exercises) {
       const exercise = exercises.find((e) => e.id === se.exerciseId);
