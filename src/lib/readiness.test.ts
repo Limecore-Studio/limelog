@@ -1,3 +1,4 @@
+import { localDateKey } from '@/utils/localDate';
 import { describe, it, expect } from 'vitest';
 import { asleepMinutes, readiness, restingHrPerDay, sleepPerNight, SAMSUNG_HEALTH } from './readiness';
 
@@ -146,5 +147,38 @@ describe('a day with only a nap (limelog#324)', () => {
 
   it('and a nap from the preferred source does not hide another one’s night', () => {
     expect(night(at('02T14:00', '02T14:40'), at('01T23:00', '02T06:00', 'other'))).toBe(420);
+  });
+});
+
+describe('a short night against a nap, by the time of day (limelog#336)', () => {
+  const at = (from: string, to: string) => ({
+    startTime: `2026-12-${from}:00`, endTime: `2026-12-${to}:00`, metadata: { dataOrigin: SAMSUNG_HEALTH },
+  });
+  const night = (...sessions: ReturnType<typeof at>[]) => sleepPerNight(sessions, ['2026-12-02'])[0];
+
+  it('two naps are not a night', () => {
+    expect(night(at('02T10:00', '02T10:30'), at('02T15:00', '02T15:40'))).toBeNull();
+  });
+
+  it('a short night is one, begun in the evening or at night', () => {
+    expect(night(at('02T03:00', '02T05:50'))).toBe(170);
+    expect(night(at('02T05:30', '02T06:30'))).toBe(60);
+    expect(night(at('01T23:00', '02T00:30'))).toBe(90);
+  });
+
+  it('a longer daytime nap does not stand in for it', () => {
+    expect(night(at('02T03:00', '02T04:00'), at('02T14:00', '02T16:00'))).toBe(60);
+  });
+
+  it('a long daytime sleep is still the night, for someone who works nights', () => {
+    expect(night(at('02T09:00', '02T14:00'))).toBe(300);
+  });
+
+  it('goes by the clock where the sleeper was, when the record says', () => {
+    // 12:00 UTC is midnight at +12 and early afternoon at +01.
+    const nap = (startZoneOffset: string) => sleepPerNight([{
+      startTime: '2026-12-02T12:00:00Z', endTime: '2026-12-02T12:50:00Z', startZoneOffset,
+    }], [localDateKey('2026-12-02T12:50:00Z')])[0];
+    expect([nap('+12:00'), nap('+01:00'), nap('-09:30')]).toEqual([50, null, 50]);
   });
 });
