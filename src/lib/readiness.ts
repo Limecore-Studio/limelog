@@ -81,6 +81,8 @@ function asleepUnion(sessions: SleepRecord[]): number {
   return unionMinutes([...asleep, ...outside(plain, staged.map((r) => span(r.startTime, r.endTime)))]);
 }
 
+/** A day's only sleep has to be this long to count as its night. */
+const MIN_NIGHT_MIN = 3 * 60;
 /** Sleep this far from the rest of the day's is its own block: a nap. */
 const NAP_GAP_MS = 3 * 60 * 60_000;
 
@@ -96,7 +98,10 @@ function mainSleep(sessions: SleepRecord[]): number {
     blocks[blocks.length - 1].push(r);
     end = Math.max(end, to);
   }
-  return Math.max(0, ...blocks.map(asleepUnion));
+  const night = Math.max(0, ...blocks.map(asleepUnion));
+  // limelog#324: one short block and nothing else is a nap on a day whose
+  // night was not recorded, not a very short night.
+  return blocks.length === 1 && night < MIN_NIGHT_MIN ? 0 : night;
 }
 
 function pickSource(bySource: Map<string, number>): number {

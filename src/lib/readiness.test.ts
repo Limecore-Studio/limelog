@@ -127,3 +127,24 @@ describe('naps (limelog#278)', () => {
     expect(sleepPerNight([at('01T23:00', '02T03:00'), at('02T05:00', '02T07:00')], ['2026-12-02'])).toEqual([360]);
   });
 });
+
+describe('a day with only a nap (limelog#324)', () => {
+  const at = (from: string, to: string, origin = SAMSUNG_HEALTH) => ({
+    startTime: `2026-12-${from}:00`, endTime: `2026-12-${to}:00`, metadata: { dataOrigin: origin },
+  });
+  const night = (...sessions: ReturnType<typeof at>[]) => sleepPerNight(sessions, ['2026-12-02'])[0];
+
+  it('has no night recorded', () => {
+    expect(night(at('02T14:00', '02T14:40'))).toBeNull();
+    expect(night(at('02T14:00', '02T16:59'))).toBeNull();
+    expect(night(at('02T12:00', '02T15:00'))).toBe(180);
+  });
+
+  it('but a broken night with other sleep that day still counts', () => {
+    expect(night(at('02T00:00', '02T02:00'), at('02T06:00', '02T07:00'))).toBe(120);
+  });
+
+  it('and a nap from the preferred source does not hide another one’s night', () => {
+    expect(night(at('02T14:00', '02T14:40'), at('01T23:00', '02T06:00', 'other'))).toBe(420);
+  });
+});
