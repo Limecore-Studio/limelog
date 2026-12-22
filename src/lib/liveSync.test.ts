@@ -57,6 +57,7 @@ vi.stubGlobal('document', doc);
 const engine = await import('./liveEngine');
 const { createLiveSync } = await import('./liveSync');
 const { DEVICE_ID } = await import('./liveHints');
+const { markPulled } = await import('./pullStamp');
 
 const signedIn: RecoveryAuthState = {
   configured: true, userId: 'u-1', sessionUnverified: false, signingOut: false, signOutPending: false,
@@ -214,6 +215,25 @@ describe('channel lifecycle', () => {
     expect(h.tokens).toEqual(['tok-2']);
     last().cb!('SUBSCRIBED');
     await vi.advanceTimersByTimeAsync(0);
+    expect(s.pulls).toEqual(['u-1']);
+  });
+
+  it('does not pull again on a rejoin right after a pull, and does five minutes on', async () => {
+    const s = setup();
+    s.live.evaluate();
+    await vi.advanceTimersByTimeAsync(0);
+    last().cb!('SUBSCRIBED');
+    const rejoin = async () => {
+      last().cb!('CHANNEL_ERROR', new Error('socket closed'));
+      await vi.advanceTimersByTimeAsync(60_000);
+      last().cb!('SUBSCRIBED');
+      await vi.advanceTimersByTimeAsync(0);
+    };
+    markPulled('u-1');
+    await rejoin();
+    expect(s.pulls).toEqual([]);
+    await vi.advanceTimersByTimeAsync(5 * 60_000);
+    await rejoin();
     expect(s.pulls).toEqual(['u-1']);
   });
 

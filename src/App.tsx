@@ -17,6 +17,7 @@ import { isGuestMode } from '@/lib/guestMode';
 import { isOnboarded, setOnboarded, hydrateOnboardedFromCloud, markOnboardedCloud, canAnswerLocallyNow } from '@/lib/onboarding';
 import { phaseSessions, resolvePhase } from '@/lib/todaySessions';
 import { createRecoveryGate } from '@/lib/recoveryGate';
+import { markPulled } from '@/lib/pullStamp';
 import { createLiveSync } from '@/lib/liveSync';
 import { isRecoveryPending, subscribeRecovery } from '@/lib/passwordRecovery';
 import { onPushed } from '@/lib/outbox';
@@ -67,7 +68,8 @@ const PendingDeletionBanner = lazy(() => import('@/components/PendingDeletionBan
 // v1.20 — the workout pull loads on demand: it runs after sign-in, never on the
 // way to the first screen, and the startup bundle needed the room (LimeLog#110).
 const pullWorkouts = (userId: string) =>
-  import('@/lib/nexusRecovery').then((m) => m.pullWorkoutsFromCloud(useProgramStore.getState().exercises, userId));
+  import('@/lib/nexusRecovery').then((m) => m.pullWorkoutsFromCloud(useProgramStore.getState().exercises, userId))
+    .then((logs) => { markPulled(userId); return logs; });
 
 // v1.18.1 (LimeLog#85) — the recovery pull, once per sign-in rather than once
 // per launch (see lib/recoveryGate.ts). Module scope, not a ref, so the dev

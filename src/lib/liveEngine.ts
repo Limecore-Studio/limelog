@@ -16,6 +16,7 @@
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import type { SessionLog } from '@/types/logging';
 import { supabase } from './supabase';
+import { pulledRecently } from './pullStamp';
 import { HINT_APP, HINT_EVENT, DEVICE_ID, hintTopic, tablesFromHint, backoffMs } from './liveHints';
 
 export interface LiveOptions {
@@ -136,7 +137,8 @@ function join(session: Live): void {
     if (status === 'SUBSCRIBED') {
       session.attempt = 0;
       session.joined = true;
-      if (session.joinedOnce) void refresh(session);
+      // limelog#352: not again right after a pull that succeeded.
+      if (session.joinedOnce && !pulledRecently(session.userId)) void refresh(session);
       session.joinedOnce = true;
       return;
     }
