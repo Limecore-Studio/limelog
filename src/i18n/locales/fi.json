@@ -1070,6 +1070,7 @@
       "repeat": "Yksi sarja jäi alle {{min}} toiston painolla {{weight}}. Toista paino ja tähtää {{min}} toistoon joka sarjassa.",
       "backOff": "Alle {{min}} toistoa painolla {{weight}} kahdessa treenissä peräkkäin. Pudota noin {{pct}} % ja nouse takaisin.",
       "afterBreak": "Edellisestä kerrasta on {{days}} päivää. Aloita noin {{pct}} % kevyemmällä ja nouse takaisin.",
+      "afterBreakUnlogged": "Viimeisimmästä työpainostasi on pitkä tauko. Aloita noin {{pct}} % kevyemmällä ja nouse takaisin.",
       "rebuild": "Edellinen treenisi oli kevyempi. Palaa painoon {{weight}}, {{min}} toistoa per sarja.",
       "repsOnly": "Heikoin sarjasi oli {{lastReps}} toistoa. Lisää jokaiseen sarjaan yksi toisto."
     },

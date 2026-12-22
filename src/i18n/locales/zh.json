@@ -1056,6 +1056,7 @@
       "repeat": "有一组在 {{weight}} 时不足 {{min}} 次。重复这个重量，每组争取 {{min}} 次。",
       "backOff": "连续两次训练在 {{weight}} 时不足 {{min}} 次。降低约 {{pct}}%，再逐步加回来。",
       "afterBreak": "距离上次已有 {{days}} 天。从轻约 {{pct}}% 的重量开始，再逐步加回来。",
+      "afterBreakUnlogged": "自上次正式训练重量以来已间隔很久。从轻约 {{pct}}% 的重量开始，再逐步加回来。",
       "rebuild": "你上次训练较轻。回到 {{weight}}，每组 {{min}} 次。",
       "repsOnly": "你最弱的一组是 {{lastReps}} 次。每组多做一次。"
     },
