@@ -304,12 +304,7 @@
 .ex-section {
   padding: 18px 16px;
   border-bottom: 1px solid var(--border-subtle);
-  transition: opacity 0.25s;
 }
-.ex-section--done {
-  opacity: 0.4;
-}
-.ex-section--done:hover { opacity: 1; }
 
 .ex-section__head {
   display: grid;
@@ -465,33 +460,32 @@
   gap: 6px !important;
 }
 
+/* limelog#355 (LL-3): 48 px check and fields; the bin is 44 px and 10 px clear
+   of RPE. Nothing is dimmed: a done set says so with its filled check. */
 .ex-section__set-grid {
   display: grid;
-  grid-template-columns: 46px 1fr 1fr 1fr 32px;
+  grid-template-columns: 48px repeat(3, minmax(0, 1fr)) 48px;
   gap: 6px;
   align-items: center;
 }
 .ex-section__set-grid--head {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   padding: 2px 2px 4px;
 }
 .ex-section__set-grid--head span:first-child {
   text-align: center;
 }
 
-.ex-section__set-row { transition: opacity 0.2s; }
-.ex-section__set-row--done { opacity: 0.45; }
-
 .ex-section__set-check {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
-  border: 2px dashed var(--border-strong);
+  border: 1.5px solid var(--field-border);
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 700;
@@ -499,20 +493,6 @@
   cursor: pointer;
   position: relative;
   transition: background 0.12s, color 0.12s, border-color 0.12s, transform 0.05s;
-}
-.ex-section__set-check::after {
-  content: 'TAP';
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-display);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--text-tertiary);
-  pointer-events: none;
-  opacity: 0.7;
 }
 .ex-section__set-check:hover {
   border-color: var(--accent);
@@ -524,13 +504,14 @@
   border: 2px solid var(--accent);
   color: var(--bg-base);
 }
-.ex-section__set-row--done .ex-section__set-check::after { content: none; }
+.ex-section__set-check:disabled { cursor: default; }
 
 .ex-section__sets input {
-  height: 46px;
-  padding: 0 8px;
+  height: 48px;
+  min-width: 0;
+  padding: 0 6px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
   font-size: 17px;
@@ -541,7 +522,7 @@
   letter-spacing: -0.01em;
 }
 .ex-section__sets input::placeholder {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font-weight: 500;
   font-size: 14px;
 }
@@ -558,13 +539,20 @@
   box-shadow: 0 0 0 1px var(--danger);
 }
 
+.ex-section__set-row--done input {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
 .ex-section__set-del {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 48px;
+  margin-inline-start: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   border-radius: var(--radius-sm);
   background: none;
   border: none;
@@ -687,16 +675,12 @@
   font-style: italic;
 }
 
-/* v1.22 (limelog#151) — planned sets not logged yet. Dimmed, dashed like an
-   open check, and the later ones inert until their turn. */
-.ex-section__set-row--ghost { opacity: 0.6; }
-.ex-section__set-row--later { opacity: 0.32; }
+/* v1.22 (limelog#151) — planned sets not logged yet: dashed fields, and the
+   later ones inert until their turn. */
 .ex-section__set-row--ghost input { border-style: dashed; }
 .ex-section__set-del--ghost { visibility: hidden; }
 
-/* v1.22 (limelog#148) — the set that beats the record, badged as it happens.
-   It stays at full strength while the other done sets dim. */
-.ex-section__set-row--pr { opacity: 1; }
+/* v1.22 (limelog#148) — the set that beats the record, badged as it happens. */
 .ex-section__set-check { position: relative; }
 .ex-section__pr-badge {
   position: absolute;

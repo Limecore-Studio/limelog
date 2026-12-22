@@ -638,7 +638,6 @@
     "colDone": "Fait",
     "colReps2": "Reps",
     "setDone": "Série {{n}} faite",
-    "markSetDone": "Marquer la série {{n}} comme faite",
     "deleteSetN": "Supprimer la série {{n}}",
     "currentPr": "Record personnel actuel",
     "setsProgress": "{{done}}/{{total}} séries",
@@ -655,7 +654,10 @@
     "restrictionModify": "{{label}} — adapter la charge ou l’amplitude",
     "secondsShort": "{{secs}} s",
     "addToProgram": "Ajouter au programme (chaque {{day}})",
-    "addToProgramHelp": "Désactivé : cette séance reste ponctuelle. Activé : elle est proposée chaque {{day}} avec ces exercices."
+    "addToProgramHelp": "Désactivé : cette séance reste ponctuelle. Activé : elle est proposée chaque {{day}} avec ces exercices.",
+    "setWeightAria": "Série {{n}}, charge en {{unit}}",
+    "setRepsAria": "Série {{n}}, répétitions",
+    "setRpeAria": "Série {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "Séance du {{day}}",

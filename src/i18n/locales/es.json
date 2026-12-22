@@ -638,7 +638,6 @@
     "colDone": "Hecho",
     "colReps2": "Reps",
     "setDone": "Serie {{n}} hecha",
-    "markSetDone": "Marcar serie {{n}} como hecha",
     "deleteSetN": "Eliminar serie {{n}}",
     "currentPr": "Récord personal actual",
     "setsProgress": "{{done}}/{{total}} series",
@@ -655,7 +654,10 @@
     "restrictionModify": "{{label}} — ajusta la carga o el recorrido",
     "secondsShort": "{{secs}} s",
     "addToProgram": "Añadir al programa (cada {{day}})",
-    "addToProgramHelp": "Desactivado: queda como entrenamiento puntual. Activado: se ofrece cada {{day}} con estos ejercicios."
+    "addToProgramHelp": "Desactivado: queda como entrenamiento puntual. Activado: se ofrece cada {{day}} con estos ejercicios.",
+    "setWeightAria": "Serie {{n}}, peso en {{unit}}",
+    "setRepsAria": "Serie {{n}}, repeticiones",
+    "setRpeAria": "Serie {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "Sesión del {{day}}",

@@ -615,7 +615,6 @@
     "colDone": "完成",
     "colReps2": "次数",
     "setDone": "第 {{n}} 组已完成",
-    "markSetDone": "将第 {{n}} 组标记为完成",
     "deleteSetN": "删除第 {{n}} 组",
     "currentPr": "当前个人纪录",
     "setsProgress": "{{done}}/{{total}} 组",
@@ -632,7 +631,10 @@
     "restrictionModify": "{{label}} —— 调整负荷或动作幅度",
     "secondsShort": "{{secs}} 秒",
     "addToProgram": "加入计划（每个{{day}}）",
-    "addToProgramHelp": "关闭：这次训练只算一次。开启：每个{{day}}都会用这些动作安排这次训练。"
+    "addToProgramHelp": "关闭：这次训练只算一次。开启：每个{{day}}都会用这些动作安排这次训练。",
+    "setWeightAria": "第 {{n}} 组，重量（{{unit}}）",
+    "setRepsAria": "第 {{n}} 组，次数",
+    "setRpeAria": "第 {{n}} 组，RPE"
   },
   "notif": {
     "sessionTitle": "{{day}}的训练",

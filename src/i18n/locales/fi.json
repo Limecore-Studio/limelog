@@ -623,7 +623,6 @@
     "colDone": "Valmis",
     "colReps2": "Toistot",
     "setDone": "Sarja {{n}} tehty",
-    "markSetDone": "Merkitse sarja {{n}} tehdyksi",
     "deleteSetN": "Poista sarja {{n}}",
     "currentPr": "Nykyinen ennätys",
     "setsProgress": "{{done}}/{{total}} sarjaa",
@@ -640,7 +639,10 @@
     "restrictionModify": "{{label}} — muokkaa kuormaa tai liikerataa",
     "secondsShort": "{{secs}} s",
     "addToProgram": "Lisää ohjelmaan (joka {{day}})",
-    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä."
+    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä.",
+    "setWeightAria": "Sarja {{n}}, paino ({{unit}})",
+    "setRepsAria": "Sarja {{n}}, toistot",
+    "setRpeAria": "Sarja {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "{{day}}n treeni",

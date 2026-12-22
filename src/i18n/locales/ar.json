@@ -524,7 +524,6 @@
     "colDone": "تم",
     "colReps2": "التكرارات",
     "setDone": "المجموعة {{n}} تمت",
-    "markSetDone": "وضع علامة على المجموعة {{n}} كمكتملة",
     "deleteSetN": "حذف المجموعة {{n}}",
     "currentPr": "الرقم الشخصي الحالي",
     "setsProgress": "{{done}}/{{total}} مجموعة",
@@ -541,7 +540,10 @@
     "restrictionModify": "{{label}} — عدّل الحمل أو المدى",
     "secondsShort": "{{secs}} ث",
     "addToProgram": "أضِفه إلى البرنامج (كل {{day}})",
-    "addToProgramHelp": "إيقاف: يبقى هذا تمرينًا لمرة واحدة. تشغيل: يُعرض كل {{day}} بهذه التمارين."
+    "addToProgramHelp": "إيقاف: يبقى هذا تمرينًا لمرة واحدة. تشغيل: يُعرض كل {{day}} بهذه التمارين.",
+    "setWeightAria": "المجموعة {{n}}، الوزن بوحدة {{unit}}",
+    "setRepsAria": "المجموعة {{n}}، التكرارات",
+    "setRpeAria": "المجموعة {{n}}، RPE"
   },
   "program": {
     "defaultPhaseName": "الأساس",

@@ -813,8 +813,8 @@ function ExerciseSection({
               <button
                 className="ex-section__set-check"
                 onClick={() => tapDone(s, i)}
-                aria-label={(s.completed ? t('log.setDone', { n: i + 1 }) : t('log.markSetDone', { n: i + 1 }))
-                  + (s.id === prSet ? `, ${t('workout.personalRecord')}` : '')}
+                aria-pressed={s.completed}
+                aria-label={t('log.setDone', { n: i + 1 }) + (s.id === prSet ? `, ${t('workout.personalRecord')}` : '')}
               >
                 {s.completed ? '✓' : i + 1}
                 {s.id === prSet && (
@@ -827,7 +827,7 @@ function ExerciseSection({
               <WeightInput
                 weightKg={s.weightKg}
                 unit={unit}
-                ariaLabel={unit}
+                ariaLabel={t('log.setWeightAria', { n: i + 1, unit })}
                 placeholder={offeredKg(i) !== undefined ? String(toDisplayWeight(offeredKg(i)!, unit)) : '—'}
                 onChange={(weightKg) => onUpdateSet(s.id, { weightKg })}
               />
@@ -835,7 +835,7 @@ function ExerciseSection({
                 whole step={1}
                 id={`reps-${s.id}`}
                 aria-invalid={repsNeeded === s.id || undefined}
-                aria-label={t('log.colReps2')}
+                aria-label={t('log.setRepsAria', { n: i + 1 })}
                 value={s.reps} placeholder={targetReps}
                 onValue={(reps) => {
                   if (repsNeeded === s.id) setRepsNeeded(null);
@@ -844,7 +844,7 @@ function ExerciseSection({
               />
               <NumberInput
                 min={6} max={10} step={0.5}
-                aria-label={t('log.colRpe')}
+                aria-label={t('log.setRpeAria', { n: i + 1 })}
                 value={s.rpe} placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
                 onValue={(rpe) => onUpdateSet(s.id, { rpe })}
               />
@@ -873,14 +873,15 @@ function ExerciseSection({
                   className="ex-section__set-check"
                   onClick={tapGhostDone}
                   disabled={!live}
-                  aria-label={t('log.markSetDone', { n })}
+                  aria-pressed={false}
+                  aria-label={t('log.setDone', { n })}
                 >
                   {n}
                 </button>
                 <WeightInput
                   weightKg={null}
                   unit={unit}
-                  ariaLabel={unit}
+                  ariaLabel={t('log.setWeightAria', { n, unit })}
                   disabled={!live}
                   placeholder={w !== undefined ? String(toDisplayWeight(w, unit)) : '—'}
                   onChange={(weightKg) => weightKg != null && ghostEdit({ weightKg })}
@@ -889,7 +890,7 @@ function ExerciseSection({
                   whole step={1}
                   id={live ? 'reps-ghost' : undefined}
                   aria-invalid={(live && repsNeeded === 'ghost') || undefined}
-                  aria-label={t('log.colReps2')}
+                  aria-label={t('log.setRepsAria', { n })}
                   disabled={!live}
                   value="" placeholder={targetReps}
                   onValue={(reps) => {
@@ -900,7 +901,7 @@ function ExerciseSection({
                 />
                 <NumberInput
                   min={6} max={10} step={0.5}
-                  aria-label={t('log.colRpe')}
+                  aria-label={t('log.setRpeAria', { n })}
                   disabled={!live}
                   value="" placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
                   onValue={(rpe) => rpe !== null && ghostEdit({ rpe })}

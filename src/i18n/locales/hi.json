@@ -484,7 +484,6 @@
     "colDone": "पूर्ण",
     "colReps2": "दोहराव",
     "setDone": "सेट {{n}} पूर्ण",
-    "markSetDone": "सेट {{n}} को पूर्ण चिह्नित करें",
     "deleteSetN": "सेट {{n}} हटाएँ",
     "currentPr": "वर्तमान व्यक्तिगत रिकॉर्ड",
     "setsProgress": "{{done}}/{{total}} सेट",
@@ -501,7 +500,10 @@
     "restrictionModify": "{{label}} — भार या रेंज बदलें",
     "secondsShort": "{{secs}} से.",
     "addToProgram": "प्रोग्राम में जोड़ें (हर {{day}})",
-    "addToProgramHelp": "बंद: यह एक बार का वर्कआउट रहेगा। चालू: यह हर {{day}} इन एक्सरसाइज़ के साथ दिखेगा।"
+    "addToProgramHelp": "बंद: यह एक बार का वर्कआउट रहेगा। चालू: यह हर {{day}} इन एक्सरसाइज़ के साथ दिखेगा।",
+    "setWeightAria": "सेट {{n}}, वज़न ({{unit}} में)",
+    "setRepsAria": "सेट {{n}}, दोहराव",
+    "setRpeAria": "सेट {{n}}, RPE"
   },
   "program": {
     "defaultPhaseName": "आधार",

@@ -494,7 +494,6 @@
     "colDone": "Feito",
     "colReps2": "Reps",
     "setDone": "Série {{n}} feita",
-    "markSetDone": "Marcar série {{n}} como feita",
     "deleteSetN": "Excluir série {{n}}",
     "currentPr": "Recorde pessoal atual",
     "setsProgress": "{{done}}/{{total}} séries",
@@ -511,7 +510,10 @@
     "restrictionModify": "{{label}} — ajuste a carga ou a amplitude",
     "secondsShort": "{{secs}} s",
     "addToProgram": "Adicionar ao programa ({{day}}, toda semana)",
-    "addToProgramHelp": "Desligado: fica como um treino avulso. Ligado: ele aparece toda semana ({{day}}) com estes exercícios."
+    "addToProgramHelp": "Desligado: fica como um treino avulso. Ligado: ele aparece toda semana ({{day}}) com estes exercícios.",
+    "setWeightAria": "Série {{n}}, peso em {{unit}}",
+    "setRepsAria": "Série {{n}}, repetições",
+    "setRpeAria": "Série {{n}}, RPE"
   },
   "program": {
     "defaultPhaseName": "Base",

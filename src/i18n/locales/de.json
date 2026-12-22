@@ -623,7 +623,6 @@
     "colDone": "Fertig",
     "colReps2": "Wdh.",
     "setDone": "Satz {{n}} erledigt",
-    "markSetDone": "Satz {{n}} als erledigt markieren",
     "deleteSetN": "Satz {{n}} löschen",
     "currentPr": "Aktueller persönlicher Rekord",
     "setsProgress": "{{done}}/{{total}} Sätze",
@@ -640,7 +639,10 @@
     "restrictionModify": "{{label}} — Last oder Bewegungsumfang anpassen",
     "secondsShort": "{{secs}} s",
     "addToProgram": "Zum Programm hinzufügen (jeden {{day}})",
-    "addToProgramHelp": "Aus: Das bleibt ein einmaliges Workout. An: Es wird jeden {{day}} mit diesen Übungen angeboten."
+    "addToProgramHelp": "Aus: Das bleibt ein einmaliges Workout. An: Es wird jeden {{day}} mit diesen Übungen angeboten.",
+    "setWeightAria": "Satz {{n}}, Gewicht in {{unit}}",
+    "setRepsAria": "Satz {{n}}, Wiederholungen",
+    "setRpeAria": "Satz {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "Training am {{day}}",

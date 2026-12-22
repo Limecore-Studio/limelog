@@ -623,7 +623,6 @@
     "colDone": "Done",
     "colReps2": "Reps",
     "setDone": "Set {{n}} done",
-    "markSetDone": "Mark set {{n}} done",
     "deleteSetN": "Delete set {{n}}",
     "currentPr": "Current personal record",
     "setsProgress": "{{done}}/{{total}} sets",
@@ -640,7 +639,10 @@
     "restrictionModify": "{{label}} — modify load/range",
     "secondsShort": "{{secs}}s",
     "addToProgram": "Add to program (every {{day}})",
-    "addToProgramHelp": "Off: this stays a one-off workout. On: it's offered every {{day}} with these exercises."
+    "addToProgramHelp": "Off: this stays a one-off workout. On: it's offered every {{day}} with these exercises.",
+    "setWeightAria": "Set {{n}}, weight in {{unit}}",
+    "setRepsAria": "Set {{n}}, reps",
+    "setRpeAria": "Set {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "{{day}} session",
