@@ -36,6 +36,14 @@ export function SessionForm({ session, onClose }: { session: SessionTemplate; on
   const [panel, setPanel] = useState<'load' | 'save' | null>(null);
   const [templateName, setTemplateName] = useState('');
   const list = useRef<HTMLDivElement>(null);
+  const loadButton = useRef<HTMLButtonElement>(null);
+  const saveButton = useRef<HTMLButtonElement>(null);
+
+  // A panel that closes takes the focus with it: give it back to its button.
+  const closePanel = () => {
+    (panel === 'load' ? loadButton : saveButton).current?.focus();
+    setPanel(null);
+  };
 
   // An offer to put a row back into this draft ends with it. A deleted
   // template's offer outlives the form: that delete is already saved.
@@ -83,7 +91,7 @@ export function SessionForm({ session, onClose }: { session: SessionTemplate; on
     if (!templateName.trim()) return;
     saveAsTemplate(templateName.trim(), { ...session, exercises: rows });
     setTemplateName('');
-    setPanel(null);
+    closePanel();
     showMessage('program.templateSaved');
   }
 
@@ -100,7 +108,7 @@ export function SessionForm({ session, onClose }: { session: SessionTemplate; on
       if (!ok) return;
     }
     setRows(tpl.exercises.map((te) => ({ ...te, id: generateId(), sessionId: session.id })));
-    setPanel(null);
+    closePanel();
   }
 
   // limelog#355 (LL-2): at once, with a way back.
@@ -140,11 +148,11 @@ export function SessionForm({ session, onClose }: { session: SessionTemplate; on
       </div>
 
       <div className="session-form__templates">
-        <button type="button" className="kit-btn kit-btn--outline" aria-expanded={panel === 'load'}
+        <button ref={loadButton} type="button" className="kit-btn kit-btn--outline" aria-expanded={panel === 'load'}
           onClick={() => setPanel(panel === 'load' ? null : 'load')}>
           {t('program.loadTemplate')}
         </button>
-        <button type="button" className="kit-btn kit-btn--text" aria-expanded={panel === 'save'}
+        <button ref={saveButton} type="button" className="kit-btn kit-btn--text" aria-expanded={panel === 'save'}
           onClick={() => { setTemplateName(name.trim() || start.name); setPanel(panel === 'save' ? null : 'save'); }}>
           {t('program.saveAsTemplate')}
         </button>
@@ -162,7 +170,7 @@ export function SessionForm({ session, onClose }: { session: SessionTemplate; on
             {...enterSubmit((e) => { e.preventDefault(); saveTemplate(); })}
           />
           <div className="session-form__templates">
-            <button type="button" className="kit-btn kit-btn--text" onClick={() => setPanel(null)}>{t('common.cancel')}</button>
+            <button type="button" className="kit-btn kit-btn--text" onClick={closePanel}>{t('common.cancel')}</button>
             <button type="button" className="kit-btn kit-btn--primary" onClick={saveTemplate} disabled={!templateName.trim()}>{t('common.save')}</button>
           </div>
         </div>
@@ -191,7 +199,7 @@ export function SessionForm({ session, onClose }: { session: SessionTemplate; on
               </button>
             </div>
           ))}
-          <button type="button" className="kit-btn kit-btn--text" onClick={() => setPanel(null)}>{t('common.close')}</button>
+          <button type="button" className="kit-btn kit-btn--text" onClick={closePanel}>{t('common.close')}</button>
         </div>
       )}
     </FormSheet>

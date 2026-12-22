@@ -128,6 +128,15 @@ it('asks before deleting a session from its menu', async () => {
   expect(useProgramStore.getState().programs[0].sessions.filter((s) => !s.retired)).toEqual([]);
 });
 
+it('saves a template without closing the form, and keeps the focus', async () => {
+  await open([slot('x', 3)]);
+  await click(button(i18n.t('program.saveAsTemplate')));
+  await act(async () => { document.activeElement!.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', keyCode: 13, bubbles: true, cancelable: true })); });
+  expect(useProgramStore.getState().workoutTemplates.map((w) => w.name)).toEqual(['Push', 'Legs']);
+  expect(form()).not.toBeNull();
+  expect(document.activeElement?.textContent).toBe(i18n.t('program.saveAsTemplate'));
+});
+
 // limelog#355 (LL-2): a deleted template is its own record, undone in the store.
 it('puts a deleted template back where it was', () => {
   root = createRoot(document.body.appendChild(document.createElement('div')));
