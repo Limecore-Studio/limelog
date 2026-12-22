@@ -71,11 +71,16 @@ function setup(over: Partial<RecoveryAuthState> = {}) {
   const applied: SessionLog[][] = [];
   let release: (() => void) | null = null;
   let holdPull = false;
+  let failPull = false;
   const live = createLiveSync({
     read: () => auth,
     ready: (uid) => owner === uid,
     pull: async (uid) => {
       pulls.push(uid);
+      if (failPull) {
+        failPull = false;
+        throw new Error('offline');
+      }
       if (holdPull) await new Promise<void>((r) => { release = r; });
       return [{ id: 'w-1' } as SessionLog];
     },
@@ -92,6 +97,7 @@ function setup(over: Partial<RecoveryAuthState> = {}) {
     push: (t: string[]) => pushed!(t),
     hold: () => { holdPull = true; },
     release: () => release?.(),
+    failNext: () => { failPull = true; },
   };
 }
 
@@ -218,23 +224,79 @@ describe('channel lifecycle', () => {
     expect(s.pulls).toEqual(['u-1']);
   });
 
-  it('does not pull again on a rejoin right after a pull, and does five minutes on', async () => {
-    const s = setup();
-    s.live.evaluate();
-    await vi.advanceTimersByTimeAsync(0);
-    last().cb!('SUBSCRIBED');
-    const rejoin = async () => {
+  describe('a rejoin right after a full pull (limelog#352)', () => {
+    const minute = 60_000;
+
+    /** Joined at 0:00, with a full pull just done. */
+    async function joined() {
+      // The stamp outlives a test: start past any earlier one.
+      vi.setSystemTime(Date.now() + 60 * minute);
+      const s = setup();
+      s.live.evaluate();
+      await vi.advanceTimersByTimeAsync(0);
+      last().cb!('SUBSCRIBED');
+      markPulled('u-1');
+      return s;
+    }
+    /** The channel errors, and is back after the backoff. */
+    async function rejoin() {
       last().cb!('CHANNEL_ERROR', new Error('socket closed'));
-      await vi.advanceTimersByTimeAsync(60_000);
+      await vi.advanceTimersByTimeAsync(30_000);
       last().cb!('SUBSCRIBED');
       await vi.advanceTimersByTimeAsync(0);
-    };
-    markPulled('u-1');
-    await rejoin();
-    expect(s.pulls).toEqual([]);
-    await vi.advanceTimersByTimeAsync(5 * 60_000);
-    await rejoin();
-    expect(s.pulls).toEqual(['u-1']);
+    }
+
+    it('pulls at the end of the five minutes: drop at 1:00, missed hint at 2:00, back at 3:00', async () => {
+      const s = await joined();
+      await vi.advanceTimersByTimeAsync(1 * minute);
+      last().cb!('CHANNEL_ERROR', new Error('socket closed'));
+      // 2:00, another device logs a workout: its broadcast reaches no channel.
+      await vi.advanceTimersByTimeAsync(2 * minute);
+      last().cb!('SUBSCRIBED');
+      await vi.advanceTimersByTimeAsync(0);
+      expect(s.pulls).toEqual([]);
+      await vi.advanceTimersByTimeAsync(2 * minute - 1);
+      expect(s.pulls).toEqual([]);
+      await vi.advanceTimersByTimeAsync(1);
+      expect(s.pulls).toEqual(['u-1']);
+    });
+
+    it('owes one pull however often it drops', async () => {
+      const s = await joined();
+      for (let i = 0; i < 4; i++) await rejoin();
+      await vi.advanceTimersByTimeAsync(10 * minute);
+      expect(s.pulls).toEqual(['u-1']);
+    });
+
+    it('owes nothing once a hint has pulled in between', async () => {
+      const s = await joined();
+      await rejoin();
+      deliver({ app: 'limelog', table: 'workout_sessions', device: 'phone-2' });
+      await vi.advanceTimersByTimeAsync(300);
+      expect(s.pulls).toEqual(['u-1']);
+      await vi.advanceTimersByTimeAsync(10 * minute);
+      expect(s.pulls).toEqual(['u-1']);
+    });
+
+    it('still owes it after a pull that failed', async () => {
+      const s = await joined();
+      await rejoin();
+      vi.spyOn(console, 'warn').mockImplementation(() => {});
+      s.failNext();
+      deliver({ app: 'limelog', table: 'workout_sessions', device: 'phone-2' });
+      await vi.advanceTimersByTimeAsync(300);
+      await vi.advanceTimersByTimeAsync(10 * minute);
+      expect(s.pulls).toEqual(['u-1', 'u-1']);
+    });
+
+    it('is dropped with the account', async () => {
+      const s = await joined();
+      await rejoin();
+      engine.stopLive();
+      expect(vi.getTimerCount()).toBe(0);
+      await vi.advanceTimersByTimeAsync(10 * minute);
+      expect(s.pulls).toEqual([]);
+    });
   });
 
   it.each(['resume', 'visibilitychange', 'online'])('rejoins at once on %s', async (event) => {

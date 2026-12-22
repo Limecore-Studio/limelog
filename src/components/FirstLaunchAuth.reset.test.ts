@@ -29,6 +29,7 @@ vi.mock('@/lib/supabase', async (original) => ({
 // Left by the process Android closed.
 localStorage.setItem('limelog-password-recovery', '1');
 const recovery = await import('@/lib/passwordRecovery');
+const { useNexusStore } = await import('@/store/nexusStore');
 const { initOAuthDeepLinkListener } = await import('@/lib/oauth');
 const { FirstLaunchAuth } = await import('./FirstLaunchAuth');
 
@@ -53,6 +54,15 @@ async function welcome(): Promise<string> {
 
 it('still asks for the new password after a restart', () => {
   expect(recovery.isRecoveryPending()).toBe(true);
+});
+
+// These screens can show while a stored session is unverified: at /signin, and
+// at the start when the local data is held.
+it('keeps the reset while the session cannot be verified', async () => {
+  useNexusStore.setState({ userId: null, sessionUnverified: true });
+  await welcome();
+  expect(recovery.isRecoveryPending()).toBe(true);
+  useNexusStore.setState({ sessionUnverified: false });
 });
 
 it('drops an open reset when the sign-in screens show with nobody signed in', async () => {
