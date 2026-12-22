@@ -7,7 +7,9 @@
     "supportSummary": "Feedback, Ko-fi, Discord",
     "groupYou": "You",
     "groupData": "Data",
-    "groupMore": "More"
+    "groupMore": "More",
+    "signedOutLine": "Sign in to back up your workouts and use them in Nexus.",
+    "signInOrCreate": "Sign in or create account"
   },
   "fi": {
     "guest": "Ei kirjautunut · vain tällä laitteella",
@@ -17,7 +19,9 @@
     "supportSummary": "Palaute, Ko-fi, Discord",
     "groupYou": "Sinä",
     "groupData": "Tiedot",
-    "groupMore": "Lisää"
+    "groupMore": "Lisää",
+    "signedOutLine": "Kirjaudu, niin treenisi varmuuskopioidaan ja saat ne käyttöön Nexuksessa.",
+    "signInOrCreate": "Kirjaudu tai luo tili"
   },
   "fr": {
     "guest": "Non connecté · cet appareil uniquement",
@@ -27,7 +31,9 @@
     "supportSummary": "Commentaires, Ko-fi, Discord",
     "groupYou": "Vous",
     "groupData": "Données",
-    "groupMore": "Plus"
+    "groupMore": "Plus",
+    "signedOutLine": "Connectez-vous pour sauvegarder vos entraînements et les utiliser dans Nexus.",
+    "signInOrCreate": "Se connecter ou créer un compte"
   },
   "de": {
     "guest": "Nicht angemeldet · nur dieses Gerät",
@@ -37,7 +43,9 @@
     "supportSummary": "Feedback, Ko-fi, Discord",
     "groupYou": "Du",
     "groupData": "Daten",
-    "groupMore": "Mehr"
+    "groupMore": "Mehr",
+    "signedOutLine": "Melde dich an, um deine Workouts zu sichern und in Nexus zu nutzen.",
+    "signInOrCreate": "Anmelden oder Konto erstellen"
   },
   "es": {
     "guest": "Sin sesión · solo este dispositivo",
@@ -47,7 +55,9 @@
     "supportSummary": "Comentarios, Ko-fi, Discord",
     "groupYou": "Tú",
     "groupData": "Datos",
-    "groupMore": "Más"
+    "groupMore": "Más",
+    "signedOutLine": "Inicia sesión para guardar una copia de tus entrenamientos y usarlos en Nexus.",
+    "signInOrCreate": "Iniciar sesión o crear cuenta"
   },
   "zh": {
     "guest": "未登录 · 仅此设备",
@@ -57,7 +67,9 @@
     "supportSummary": "反馈、Ko-fi、Discord",
     "groupYou": "你",
     "groupData": "数据",
-    "groupMore": "更多"
+    "groupMore": "更多",
+    "signedOutLine": "登录即可备份你的训练并在 Nexus 中使用。",
+    "signInOrCreate": "登录或创建账户"
   },
   "hi": {
     "guest": "साइन इन नहीं · केवल यह डिवाइस",
@@ -67,7 +79,9 @@
     "supportSummary": "प्रतिक्रिया, Ko-fi, Discord",
     "groupYou": "आप",
     "groupData": "डेटा",
-    "groupMore": "अन्य"
+    "groupMore": "अन्य",
+    "signedOutLine": "अपने वर्कआउट का बैकअप लेने और उन्हें Nexus में इस्तेमाल करने के लिए साइन इन करें।",
+    "signInOrCreate": "साइन इन करें या खाता बनाएँ"
   },
   "pt": {
     "guest": "Sem conta · só neste dispositivo",
@@ -77,7 +91,9 @@
     "supportSummary": "Comentários, Ko-fi, Discord",
     "groupYou": "Você",
     "groupData": "Dados",
-    "groupMore": "Mais"
+    "groupMore": "Mais",
+    "signedOutLine": "Entre para fazer backup dos seus treinos e usá-los no Nexus.",
+    "signInOrCreate": "Entrar ou criar conta"
   },
   "id": {
     "guest": "Belum masuk · hanya perangkat ini",
@@ -87,7 +103,9 @@
     "supportSummary": "Masukan, Ko-fi, Discord",
     "groupYou": "Kamu",
     "groupData": "Data",
-    "groupMore": "Lainnya"
+    "groupMore": "Lainnya",
+    "signedOutLine": "Masuk untuk mencadangkan latihanmu dan memakainya di Nexus.",
+    "signInOrCreate": "Masuk atau buat akun"
   },
   "ar": {
     "guest": "لم تسجّل الدخول · هذا الجهاز فقط",
@@ -97,6 +115,8 @@
     "supportSummary": "الملاحظات، Ko-fi، Discord",
     "groupYou": "أنت",
     "groupData": "البيانات",
-    "groupMore": "المزيد"
+    "groupMore": "المزيد",
+    "signedOutLine": "سجّل الدخول لنسخ تمارينك احتياطيًا واستخدامها في Nexus.",
+    "signInOrCreate": "تسجيل الدخول أو إنشاء حساب"
   }
 }
