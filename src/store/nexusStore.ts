@@ -274,7 +274,8 @@ export const useNexusStore = create<NexusStore>((set, get) => ({
         // auto-inherit. Centralizing the clear here means every sign-in
         // path (email, Google, Nexus inherit, restored session) converges
         // to the same state.
-        if (event === 'SIGNED_IN') {
+        // limecore#147: a password reset signs in too, under its own name.
+        if (event === 'SIGNED_IN' || event === 'PASSWORD_RECOVERY') {
           void setGuestMode(false);
           window.dispatchEvent(new CustomEvent('limelog:guest-mode-changed'));
           // v1.18.1 (LimeLog#82) — record the new account's open now. Opens
