@@ -30,6 +30,34 @@ export function slotSets(
     .sort((a, b) => a.setNumber - b.setNumber);
 }
 
+/**
+ * limelog#320 — the history of one planned slot, for what is offered in it
+ * (LAST, the ghost weights, Coach). With the exercise planned once, all of it.
+ * Planned twice, each slot sees its own sets; a workout logged before sets
+ * carried their slot is split in planned order. With nothing of its own yet,
+ * the slot sees everything.
+ */
+export function slotHistory(
+  logs: readonly SessionLog[],
+  slots: readonly SessionExercise[],
+  se: SessionExercise,
+  exerciseId: string,
+): readonly SessionLog[] {
+  const same = [...slots].sort((a, b) => a.orderIndex - b.orderIndex).filter((s) => s.exerciseId === se.exerciseId);
+  if (same.length < 2) return logs;
+  const before = same.slice(0, same.findIndex((s) => s.id === se.id)).reduce((n, s) => n + s.targetSets, 0);
+  const own = logs.map((l) => {
+    const sets = l.sets.filter((s) => s.exerciseId === exerciseId);
+    let mine = sets.filter((s) => s.slotId === se.id);
+    if (mine.length === 0 && l.sessionTemplateId === se.sessionId && !sets.some((s) => same.some((x) => x.id === s.slotId))) {
+      const end = same[same.length - 1].id === se.id ? undefined : before + se.targetSets;
+      mine = [...sets].sort((a, b) => a.setNumber - b.setNumber).slice(before, end);
+    }
+    return { ...l, sets: mine };
+  });
+  return own.some((l) => l.sets.length > 0) ? own : logs;
+}
+
 /** The number for a new set: unique per exercise, across its slots and after
  *  deletions. */
 export function nextSetNumber(sets: readonly SetLog[], exerciseId: string): number {

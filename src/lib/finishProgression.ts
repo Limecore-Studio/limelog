@@ -4,7 +4,7 @@
 // next suggestion would add weight, and at that weight.
 import type { Exercise, SessionExercise } from '@/types/program';
 import type { SessionLog } from '@/types/logging';
-import { slotSets } from '@/lib/slotSets';
+import { slotHistory, slotSets } from '@/lib/slotSets';
 import { sessionMoment } from '@/lib/sessionMoment';
 import { localDateKey } from '@/utils/localDate';
 import { coachFor } from '@/lib/coach/forExercise';
@@ -30,7 +30,7 @@ export function finishOffer(
   if (top <= 0) return null;
   const finished: SessionLog = { ...log, sets: done, finalizedAt: log.finalizedAt ?? new Date().toISOString() };
   const coach = coachFor(
-    [...history.filter((l) => l.id !== log.id), finished],
+    [...slotHistory(history.filter((l) => l.id !== log.id), slots, se, exercise.id), finished],
     exercise, se, unit, localDateKey(sessionMoment(finished)),
   );
   const next = coach && !coach.plateau ? coach.suggestion : null;
