@@ -43,7 +43,7 @@
   },
   "policy": {
     "eyebrow": "Politique de confidentialité mise à jour",
-    "body": "Elle couvre désormais les rapports d’erreur, désactivés sauf si vous les activez, et la vérification des mises à jour sur F-Droid sous Android.",
+    "body": "Si vous l’autorisez, la page Corps lit dans Health Connect le sommeil de la nuit dernière et votre fréquence cardiaque au repos. Ils restent sur cet appareil.",
     "read": "La lire",
     "ok": "OK"
   },

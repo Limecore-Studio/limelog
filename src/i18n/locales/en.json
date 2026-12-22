@@ -43,7 +43,7 @@
   },
   "policy": {
     "eyebrow": "Privacy policy updated",
-    "body": "It now covers error reports, which stay off unless you switch them on, and the Android check for updates on F-Droid.",
+    "body": "If you allow it, the Body page reads last night's sleep and resting heart rate from Health Connect. They stay on this device.",
     "read": "Read it",
     "ok": "OK"
   },

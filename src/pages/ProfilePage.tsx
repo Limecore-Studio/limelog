@@ -10,7 +10,9 @@ import { downloadExport, deleteAccount, wipeAllLocalData } from '@/lib/dataRight
 // in the on-demand strings, not the startup en.json.
 import '@/i18n/passwordStrings';
 import { formatEraseDate } from '@/lib/pendingDeletion';
-import { supabase, isNexusConfigured } from '@/lib/supabase';
+import { supabase, isNexusConfigured, readStoredSession } from '@/lib/supabase';
+import { readOwner } from '@/lib/accountOwner';
+import { useNexusStore } from '@/store/nexusStore';
 import './ProfilePage.css';
 import { PageHeader } from '@/components/kit/PageHeader';
 import { SettingsView } from './SettingsView';
@@ -72,10 +74,18 @@ export function ProfilePage() {
   // signing in within them offers Cancel (PendingDeletionBanner).
   const onDeleteAccount = async () => {
     if (deleting) return;
-    // v1.24 polish (limelog#230): a question title and a verb naming the object.
-    const verb = { title: t('settings.deleteTitle'), confirmLabel: t('settings.deleteVerb') };
-    if (!(await confirm({ ...verb, message: t('settings.deleteAccountConfirm1') }))) return;
-    if (!(await confirm({ ...verb, message: t('settings.deleteAccountConfirm2') }))) return;
+    // A guest has no account: the device is erased at once, so none of the
+    // account's wording (7 days to cancel) is true for them.
+    const guest = !isNexusConfigured
+      || (!useNexusStore.getState().userId && !readOwner() && !(await readStoredSession()));
+    if (guest) {
+      if (!(await confirm({ title: t('guestData.removeTitle'), message: t('guestData.removeBody'), confirmLabel: t('common.delete') }))) return;
+    } else {
+      // v1.24 polish (limelog#230): a question title and a verb naming the object.
+      const verb = { title: t('settings.deleteTitle'), confirmLabel: t('settings.deleteVerb') };
+      if (!(await confirm({ ...verb, message: t('settings.deleteAccountConfirm1') }))) return;
+      if (!(await confirm({ ...verb, message: t('settings.deleteAccountConfirm2') }))) return;
+    }
     setDataMsg(null);
     setDeleting(true);
     try {

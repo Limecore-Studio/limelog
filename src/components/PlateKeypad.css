@@ -41,7 +41,8 @@
   gap: 10px;
 }
 .plate-keypad__title {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -85,7 +86,8 @@
 }
 
 .plate-keypad__note {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   line-height: 1.4;
   color: var(--accent);
@@ -120,14 +122,16 @@
 .plate-keypad__plate:active { transform: scale(0.98); }
 
 .plate-keypad__plate-weight {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 17px;
   font-weight: 600;
   line-height: 1;
 }
 /* What pressing it does, which is twice what it says above it. */
 .plate-keypad__plate-pair {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   letter-spacing: 0.04em;
   color: var(--text-secondary);
@@ -135,7 +139,8 @@
 
 .plate-keypad__stack {
   min-height: 18px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
   letter-spacing: 0.04em;
   color: var(--text-primary);

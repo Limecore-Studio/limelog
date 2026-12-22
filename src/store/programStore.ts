@@ -334,6 +334,7 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
         targetReps: se.targetReps,
         targetRpe: se.targetRpe,
         targetWeight: se.targetWeight,
+        restSeconds: se.restSeconds,
         notes: se.notes,
       })),
     };

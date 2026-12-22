@@ -5,8 +5,8 @@
   align-items: center;
   gap: 24px;
   padding: 12px 14px;
-  background: var(--surface, #16181a);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-md, 8px);
 }
 
@@ -139,5 +139,5 @@
 .hc-card__note {
   margin: 12px 0 0;
   font-size: 11px;
-  color: var(--text-muted, #6f6f6f);
+  color: var(--text-secondary);
 }

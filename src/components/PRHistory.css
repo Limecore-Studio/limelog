@@ -108,7 +108,8 @@
 }
 .pr-history__bay-label {
   flex: 0 0 auto;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;

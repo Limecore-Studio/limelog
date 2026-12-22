@@ -23,13 +23,13 @@
   flex: 1;
   overflow-y: auto;
   overflow-x: hidden;
-  padding-bottom: calc(var(--nav-height) + 8px);
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 8px);
   position: relative;
 }
 
 /* v1.22 (limelog#147): room for the workout pill above the nav. */
 .app-main--pill {
-  padding-bottom: calc(var(--nav-height) + 64px);
+  padding-bottom: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px) + 64px);
 }
 
 .app-main > * {
@@ -43,7 +43,8 @@
   transform: translateX(-50%);
   width: 100%;
   max-width: 430px;
-  height: var(--nav-height);
+  /* The inset is on top of the bar's height, not taken out of it. */
+  height: calc(var(--nav-height) + env(safe-area-inset-bottom, 0px));
   display: flex;
   align-items: stretch;
   background: var(--bg-base);

@@ -55,4 +55,11 @@ describe('deleting an entry', () => {
     useBodyMetricsStore.getState().remove(row.id);
     expect(enqueue).not.toHaveBeenCalled();
   });
+
+  it("drops a guest's queued save, so signing in does not upload it", () => {
+    owner = null;
+    const row = log();
+    useBodyMetricsStore.getState().remove(row.id);
+    expect(cancel).toHaveBeenCalledWith('upsert_body_metric', expect.any(Function));
+  });
 });

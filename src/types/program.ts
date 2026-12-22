@@ -120,6 +120,7 @@ export interface WorkoutTemplate {
     targetReps: string;
     targetRpe?: number;
     targetWeight?: number;
+    restSeconds?: number;
     notes?: string;
   }>;
 }
