@@ -191,7 +191,7 @@ describe('sessions that are not a straight set of work', () => {
 
   it('waits for the planned RPE before adding weight, as the finish screen does', () => {
     const log = sessionLog(day(0), [{ weight: 100, reps: 8 }]);
-    log.sets[0].rpe = 8;
+    log.sets[0].rpe = 8.5;
     const s = coachFor([log], bar, { targetReps: '5-8', targetSets: 1, targetRpe: 8 }, 'kg', day(4))!.suggestion!;
     expect(s.reason.code).toBe('grind');
   });
