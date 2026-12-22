@@ -16,6 +16,7 @@
 }
 
 .body-chip {
+  min-block-size: 44px;
   font-size: 12px;
   font-weight: 600;
   padding: 8px 12px;

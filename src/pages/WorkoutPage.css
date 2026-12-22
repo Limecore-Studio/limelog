@@ -172,10 +172,9 @@
   padding: 14px 16px;
   min-height: 76px;
 }
+/* One height, so the sets below do not move when a rest starts (limelog#355). */
 .rest-bar--idle .rest-bar__content {
   grid-template-columns: 1fr auto;
-  padding: 12px 16px;
-  min-height: 60px;
 }
 
 .rest-bar__label {
@@ -218,13 +217,6 @@
   letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-.rest-bar__seconds-unit {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 .rest-bar__actions {

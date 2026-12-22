@@ -78,6 +78,7 @@
 
 .tab {
   flex: 1;
+  min-block-size: 44px;
   padding: 8px 4px;
   font-family: var(--font-display);
   font-size: 12px;

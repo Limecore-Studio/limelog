@@ -90,11 +90,12 @@ export function formatDate(iso: string): string {
  *  the parts in local time, because new Date('2026-12-06') is UTC midnight
  *  and reads as the 5th west of UTC (LimeLog#196). Anything else is returned
  *  as it is. */
-export function formatDayKey(key: string): string {
+export function formatDayKey(key: string, year: 'always' | 'unlessThisOne' = 'always'): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(key);
   if (!m) return key;
+  const omit = year === 'unlessThisOne' && Number(m[1]) === new Date().getFullYear();
   return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])).toLocaleDateString(formatLocale(), {
-    day: 'numeric', month: 'short', year: 'numeric',
+    day: 'numeric', month: 'short', year: omit ? undefined : 'numeric',
   });
 }
 

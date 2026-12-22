@@ -91,7 +91,7 @@ describe('i18n keys', () => {
       'debrief.mood.great', 'debrief.mood.good', 'debrief.mood.neutral', 'debrief.mood.bad', 'debrief.mood.terrible',
       'progress.fatigueHint.fresh', 'progress.fatigueHint.moderate', 'progress.fatigueHint.hard', 'progress.fatigueHint.veryHigh',
       'progress.bwRatio', 'progress.jumpEntries_other', 'progress.setsCount_other', 'progress.ormPoint',
-      'body.daysShort', 'log.secondsShort',
+      'body.daysShort',
       'plate.barOnly', 'plate.stack', 'plate.unmade',
       'plate.ariaEmptyKg', 'plate.ariaEmptyLb', 'plate.ariaLoadedKg', 'plate.ariaLoadedLb',
     ];
