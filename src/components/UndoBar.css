@@ -8,7 +8,9 @@
   max-inline-size: calc(100vw - 32px);
   inset-block-end: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 16px);
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
+  justify-content: flex-end;
   gap: 4px;
   min-block-size: 52px;
   padding-inline: 18px 4px;
@@ -25,7 +27,9 @@ body:has(.workout-pill) .undo-bar { inset-block-end: calc(var(--nav-height, 64px
 body[data-overlays] .undo-bar { inset-block-end: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 16px); }
 .undo-bar__text { display: flex; min-inline-size: 0; white-space: pre; }
 .undo-bar__fixed { flex: none; }
-.undo-bar__name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* At large text the button goes to a second line before the name is cut to a
+   couple of letters. */
+.undo-bar__name { min-inline-size: 8ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .undo-bar button {
   flex: none;
   min-inline-size: 64px;
