@@ -60,9 +60,11 @@ interface FirstLaunchAuthProps {
    *  either a successful sign-in OR tapping Continue as Guest. The parent
    *  (App.tsx) re-evaluates its gate after this fires. */
   onContinue: () => void;
+  /** Opened from Settings (limelog#352): the welcome screen then has a back button. */
+  onClose?: () => void;
 }
 
-export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
+export function FirstLaunchAuth({ onContinue, onClose }: FirstLaunchAuthProps) {
   const { t } = useTranslation();
   const { signIn, signUp, signInWithGoogle, continueAsGuest, continueWithNexus, syncEnabled, configured, loading: storeLoading } =
     useNexusStore();
@@ -463,7 +465,7 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
   }
 
   return (
-    <SignInPage screen={screen} welcome returning={returning}>
+    <SignInPage screen={screen} welcome returning={returning} onBack={onClose}>
       <div className="si-ways">
         {messages}
         {!configured && <Msg kind="info">{t('auth.notConfigured')}</Msg>}

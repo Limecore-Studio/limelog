@@ -45,6 +45,7 @@ const WorkoutPage = lazy(() => import('@/pages/WorkoutPage').then((m) => ({ defa
 // launches are signed in and never show it, and the startup budget had 0.1 KiB
 // left for the password rule it now carries.
 const FirstLaunchAuth = lazy(() => import('@/components/FirstLaunchAuth').then((m) => ({ default: m.FirstLaunchAuth })));
+const SignInRoute = lazy(() => import('@/components/SignInRoute').then((m) => ({ default: m.SignInRoute })));
 const SetPasswordScreen = lazy(() => import('@/components/SetPasswordScreen').then((m) => ({ default: m.SetPasswordScreen })));
 const OnboardingFlow = lazy(() => import('@/components/OnboardingFlow').then((m) => ({ default: m.OnboardingFlow })));
 // v1.18.1 (LimeLog#70) — the two root overlays render nothing at launch (the
@@ -455,6 +456,7 @@ export default function App() {
         <Routes>
           {/* Fullscreen workout view — outside Layout so the bottom nav is hidden */}
           <Route path="/workout/:logId" element={<WorkoutPage />} />
+          <Route path="/signin" element={<SignInRoute />} />
 
           <Route element={<Layout />}>
             <Route index element={<Navigate to="/today" replace />} />
