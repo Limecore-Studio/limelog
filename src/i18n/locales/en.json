@@ -273,7 +273,7 @@
     "title": "Settings",
     "groupAccount": "Account",
     "groupTraining": "Training",
-    "groupSupport": "Support & feedback",
+    "groupSupport": "Help & feedback",
     "displayName": "Display name",
     "stallCount": "Stall count",
     "stallCountHelp": "Stalled sessions before a deload",

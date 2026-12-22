@@ -61,7 +61,7 @@ button.set-row:hover { background: var(--press); }
    value under it, chevron. At large text the value wraps rather than
    truncating, as the name does. */
 .set-row--group { min-block-size: 64px; padding-block: 10px; }
-.set-row__icon { display: flex; flex: none; color: var(--accent, var(--text-secondary)); }
+.set-row__icon { display: flex; flex: none; color: var(--text-secondary); }
 .set-row__icon svg { color: inherit; }
 .set-row__text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-inline-size: 0; }
 .set-row__summary {
@@ -69,3 +69,7 @@ button.set-row:hover { background: var(--press); }
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
+/* Capitals are not a thing in these scripts, and spacing breaks Arabic. */
+:lang(ar) .set-group__label,
+:lang(hi) .set-group__label,
+:lang(zh) .set-group__label { text-transform: none; letter-spacing: normal; }
