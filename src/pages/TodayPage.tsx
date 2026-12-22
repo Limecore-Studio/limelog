@@ -115,12 +115,16 @@ export function TodayPage() {
   ));
 
   // limelog#319 — Undo for a workout finished today that has no card below.
-  const doneCards = recentlyFinished(sessionLogs, todaySessions, now).map((l) => (
+  // Not one whose program was deleted: undone, it could not be opened (#334).
+  const planned = programs.flatMap((p) => p.sessions);
+  const undoable = recentlyFinished(sessionLogs, todaySessions, now)
+    .filter((l) => planned.some((s) => s.id === l.sessionTemplateId));
+  const doneCards = undoable.map((l) => (
     <div key={l.id} className="today-session">
       <div className="today-session__header">
         <div className="today-session__title-block">
           <span className="today-session__name">
-            {programs.flatMap((p) => p.sessions).find((s) => s.id === l.sessionTemplateId)?.name ?? t('progress.unknownSession')}
+            {planned.find((s) => s.id === l.sessionTemplateId)!.name}
           </span>
           <span className="today-session__sub">{t('today.startedOn', { date: formatDate(l.loggedAt) })}</span>
         </div>

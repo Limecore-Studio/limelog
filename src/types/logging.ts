@@ -114,6 +114,12 @@ export interface SessionLog {
   loggedAt: string;
   finalizedAt?: string;
   /**
+   * limelog#333 — when it was first finished, kept through Undo so that the
+   * next Finish leaves it on the day it was done. Local only. Also marks a
+   * workout the user reopened, which stays resumable until then (#334).
+   */
+  firstFinishedAt?: string;
+  /**
    * v1.20 (LimeLog#110 item 1) — 'cloud' on a workout this device got from a
    * pull rather than logged itself. Local only. Such a copy follows later pulls
    * (another device may still be adding sets to it); a workout made here, or

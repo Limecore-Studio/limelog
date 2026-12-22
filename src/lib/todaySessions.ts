@@ -118,7 +118,8 @@ export function todaysLog(logs: SessionLog[], sessionId: string, now: Date): Ses
  *
  * Only the last week's, and one with no set done only for a day: these used
  * to vanish at midnight, so every Start tapped by mistake would otherwise sit
- * on Today for good.
+ * on Today for good. One reopened with Undo stays whatever its age: it is out
+ * of History until it is finished or discarded (limelog#334).
  */
 export const RESUME_WINDOW_MS = 7 * 24 * 3600 * 1000;
 const EMPTY_LOG_WINDOW_MS = 24 * 3600 * 1000;
@@ -128,7 +129,8 @@ export function resumableLogs(logs: SessionLog[], todaySessions: SessionTemplate
   const age = (l: SessionLog) => now.getTime() - new Date(l.loggedAt).getTime();
   return logs
     .filter((l) => !l.finalizedAt && !l.activityType && !onCards.has(l.id))
-    .filter((l) => age(l) <= RESUME_WINDOW_MS && (age(l) <= EMPTY_LOG_WINDOW_MS || l.sets.some((s) => s.completed)))
+    .filter((l) => l.firstFinishedAt !== undefined
+      || (age(l) <= RESUME_WINDOW_MS && (age(l) <= EMPTY_LOG_WINDOW_MS || l.sets.some((s) => s.completed))))
     .sort((a, b) => new Date(b.loggedAt).getTime() - new Date(a.loggedAt).getTime());
 }
 
@@ -160,6 +162,8 @@ export function staleUnfinishedLogs(logs: SessionLog[], now: Date): SessionLog[]
   return logs.filter(
     (l) =>
       !l.finalizedAt &&
+      // Reopened with Undo: the user is correcting it (limelog#334).
+      !l.firstFinishedAt &&
       !l.activityType &&
       now.getTime() - new Date(l.loggedAt).getTime() > RESUME_WINDOW_MS &&
       l.sets.some((s) => s.completed),
