@@ -1070,6 +1070,7 @@
       "repeat": "Ein Satz blieb unter {{min}} Wiederholungen bei {{weight}}. Wiederhole das Gewicht und peile {{min}} Wiederholungen in jedem Satz an.",
       "backOff": "Zweimal hintereinander unter {{min}} Wiederholungen bei {{weight}}. Geh etwa {{pct}} % runter und baue wieder auf.",
       "afterBreak": "Das letzte Mal ist {{days}} Tage her. Starte etwa {{pct}} % leichter und arbeite dich wieder hoch.",
+      "afterBreakUnlogged": "Seit deinem letzten Arbeitsgewicht liegt eine lange Pause. Starte etwa {{pct}} % leichter und arbeite dich wieder hoch.",
       "rebuild": "Deine letzte Einheit war leichter. Geh zurück auf {{weight}} mit {{min}} Wiederholungen pro Satz.",
       "repsOnly": "Dein schwächster Satz hatte {{lastReps}} Wiederholungen. Füge jedem Satz eine Wiederholung hinzu."
     },

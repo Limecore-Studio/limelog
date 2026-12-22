@@ -1092,6 +1092,7 @@
       "repeat": "Uma série ficou abaixo de {{min}} repetições com {{weight}}. Repita a carga e procure {{min}} repetições em cada série.",
       "backOff": "Menos de {{min}} repetições com {{weight}} duas sessões seguidas. Reduza cerca de {{pct}}% e volte a subir.",
       "afterBreak": "Já passaram {{days}} dias desde a última vez. Comece cerca de {{pct}}% mais leve e volte a subir.",
+      "afterBreakUnlogged": "Houve uma pausa longa desde a sua última carga de trabalho. Comece cerca de {{pct}}% mais leve e volte a subir.",
       "rebuild": "A sua última sessão foi mais leve. Volte a {{weight}} com {{min}} repetições por série.",
       "repsOnly": "A sua série mais fraca foi de {{lastReps}} repetições. Some uma repetição a cada série."
     },

@@ -1092,6 +1092,7 @@
       "repeat": "Une série est restée sous {{min}} répétitions à {{weight}}. Refaites cette charge en visant {{min}} répétitions à chaque série.",
       "backOff": "Moins de {{min}} répétitions à {{weight}} deux séances de suite. Baissez d’environ {{pct}} % et remontez progressivement.",
       "afterBreak": "Cela fait {{days}} jours que vous ne l’avez pas fait. Repartez environ {{pct}} % plus léger et remontez.",
+      "afterBreakUnlogged": "Il y a eu une longue pause depuis votre dernière charge de travail. Repartez environ {{pct}} % plus léger et remontez.",
       "rebuild": "Votre dernière séance était plus légère. Revenez à {{weight}} pour {{min}} répétitions par série.",
       "repsOnly": "Votre série la plus faible était de {{lastReps}} répétitions. Ajoutez une répétition à chaque série."
     },

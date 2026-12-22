@@ -1051,6 +1051,7 @@
       "repeat": "Satu set kurang dari {{min}} repetisi dengan {{weight}}. Ulangi bebannya dan targetkan {{min}} repetisi di setiap set.",
       "backOff": "Kurang dari {{min}} repetisi dengan {{weight}} dua sesi berturut-turut. Turunkan sekitar {{pct}}% lalu naik lagi.",
       "afterBreak": "Sudah {{days}} hari sejak terakhir kali. Mulai sekitar {{pct}}% lebih ringan lalu naik lagi.",
+      "afterBreakUnlogged": "Sudah lama sejak beban kerja terakhir Anda. Mulai sekitar {{pct}}% lebih ringan lalu naik lagi.",
       "rebuild": "Sesi terakhirmu lebih ringan. Kembali ke {{weight}} untuk {{min}} repetisi per set.",
       "repsOnly": "Set terlemahmu {{lastReps}} repetisi. Tambah satu repetisi di tiap set."
     },
