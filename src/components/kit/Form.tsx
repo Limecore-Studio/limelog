@@ -212,19 +212,3 @@ export function ChipGroup<V extends string>(props: ChipGroupProps<V>) {
     </Field>
   );
 }
-
-/** Only for 2–3 modes that change the rest of the form. Labels wrap. */
-export function Segmented<V extends string>({ label, options, value, onChange }: { label: string; options: Option<V>[]; value: V; onChange: (v: V) => void }) {
-  const labelId = useId();
-  return (
-    <Field label={label} labelId={labelId}>
-      <div className="kit-seg" role="radiogroup" aria-labelledby={labelId}>
-        {options.map((o) => (
-          <button key={o.value} type="button" role="radio" aria-checked={o.value === value} className={`kit-seg__opt${o.value === value ? ' kit-seg__opt--on' : ''}`} onClick={() => onChange(o.value)}>
-            {o.label}
-          </button>
-        ))}
-      </div>
-    </Field>
-  );
-}

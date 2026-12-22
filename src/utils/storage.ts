@@ -1,6 +1,6 @@
 import type { Program, Exercise, WorkoutTemplate } from '@/types/program';
 import type { SessionLog, VerticalJumpLog, StallFlag, ExercisePR } from '@/types/logging';
-import type { UserProfile, InjuryRestriction } from '@/types/user';
+import type { UserProfile } from '@/types/user';
 import type { ThemeId } from '@/types/theme';
 import { estimate1RMRaw } from '@/utils/oneRepMax';
 import i18n from '@/i18n';
@@ -125,11 +125,6 @@ export const storage = {
 
   getWorkoutTemplates: (): WorkoutTemplate[] => get<WorkoutTemplate[]>(KEYS.workoutTemplates) ?? [],
   setWorkoutTemplates: (v: WorkoutTemplate[]) => set(KEYS.workoutTemplates, v),
-
-  getRestrictions: (): InjuryRestriction[] => {
-    const profile = get<UserProfile>(KEYS.profile);
-    return profile?.activeRestrictions ?? [];
-  },
 
   getSessionTombstones: (): string[] => get<string[]>(KEYS.sessionTombstones) ?? [],
   setSessionTombstones: (v: string[]) => set(KEYS.sessionTombstones, v),
