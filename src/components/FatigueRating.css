@@ -36,7 +36,7 @@
 .fatigue__dot--filled {
   background: var(--accent-dim);
   border-color: var(--accent-border);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .fatigue__dot--active {

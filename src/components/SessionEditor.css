@@ -39,7 +39,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--accent);
+  color: var(--accent-ink);
   background: var(--accent-dim);
   padding: 2px 7px;
   border-radius: 4px;

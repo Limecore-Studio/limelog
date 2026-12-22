@@ -33,7 +33,7 @@ body[data-overlays] .undo-bar { inset-block-end: calc(var(--nav-height, 64px) + 
   padding-inline: 14px;
   border: 0;
   background: none;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 15px;

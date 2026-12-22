@@ -74,7 +74,7 @@
   border-radius: 50%;
   border: 1px solid var(--accent-border);
   background: var(--bg-surface);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
@@ -136,7 +136,7 @@
   border: 0;
   border-radius: var(--radius-field, 10px);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
@@ -221,7 +221,7 @@ button.kit-row__hit:hover { background: var(--press); }
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--accent);
+  color: var(--accent-ink);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
   padding: 1px 6px;
@@ -528,7 +528,7 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
 }
 .kit-option:hover { background: var(--press); }
 .kit-option__label { flex: 1; }
-.kit-option--on { color: var(--accent); font-weight: 600; }
+.kit-option--on { color: var(--accent-ink); font-weight: 600; }
 .kit-options__none { color: var(--text-secondary); padding: 16px 8px; margin: 0; }
 
 .kit-cal__nav { display: flex; align-items: center; justify-content: space-between; }
@@ -548,7 +548,7 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
 }
 .kit-cal__day:hover { background: var(--press); }
 .kit-cal__day:disabled { opacity: 0.3; cursor: default; }
-.kit-cal__day--today { box-shadow: inset 0 0 0 1.5px var(--text-secondary); }
+.kit-cal__day--today { border: 1.5px solid var(--text-secondary); }
 .kit-cal__day--on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 [data-theme='cast-iron'] .kit-cal__day { border-radius: 2px; }
 

@@ -13,7 +13,7 @@
   line-height: 1;
 }
 .badge--md { font-size: 13px; padding: 5px 11px; letter-spacing: 0.08em; }
-.badge--accent  { background: var(--accent-dim);   color: var(--accent);   border: 1px solid var(--accent-border); }
+.badge--accent  { background: var(--accent-dim);   color: var(--accent-ink);   border: 1px solid var(--accent-border); }
 .badge--danger  { background: var(--danger-dim);   color: var(--danger);   border: 1px solid rgba(255,87,87,0.3); }
 .badge--warning { background: var(--warning-dim);  color: var(--warning);  border: 1px solid rgba(245,165,36,0.3); }
 .badge--success { background: var(--success-dim);  color: var(--success);  border: 1px solid rgba(74,222,128,0.3); }
@@ -45,7 +45,7 @@
 .btn--full { width: 100%; }
 
 .btn--primary   { background: var(--accent);   color: var(--text-inverse); }
-.btn--primary:hover   { background: #d4f547; }
+.btn--primary:hover   { background: var(--accent-hot); }
 .btn--secondary { background: var(--bg-overlay); color: var(--text-primary); border: 1px solid var(--border-default); }
 .btn--secondary:hover { background: var(--bg-raised); border-color: var(--border-strong); }
 .btn--ghost     { background: transparent; color: var(--text-secondary); }

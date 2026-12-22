@@ -32,7 +32,7 @@
   font-variant-numeric: tabular-nums;
   color: var(--text-tertiary);
 }
-.upd-note__new { color: var(--accent); }
+.upd-note__new { color: var(--accent-ink); }
 .upd-note__title {
   font-family: var(--font-display);
   font-size: 17px;

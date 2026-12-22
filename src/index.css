@@ -73,10 +73,12 @@
 
   --text-primary: var(--lime-ink);
   --text-secondary: #8a9099;
-  --text-tertiary: #76818c; /* lightened from #545c66 for WCAG AA contrast on dark bg */
+  --text-tertiary: #8a949e; /* 4.7:1 on --bg-overlay (limelog#355) */
   --text-inverse: #0d0f11;
 
   --accent: var(--lime-accent);
+  /* limelog#355 (LL-11): the accent as text. Cast Iron writes it in ink. */
+  --accent-ink: var(--accent);
   --accent-hot: #d6ff3d;
   --accent-dim: rgba(200, 241, 53, 0.12);
   --accent-border: rgba(200, 241, 53, 0.30);

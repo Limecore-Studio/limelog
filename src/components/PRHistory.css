@@ -9,7 +9,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-bottom: 8px;
 }
 .pr-history__item {
@@ -92,7 +92,7 @@
   color: var(--text-secondary);
 }
 .pr-history__detail-orm {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }

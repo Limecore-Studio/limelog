@@ -50,7 +50,7 @@
   color: var(--text-primary);
 }
 .coach-heat__cell--low { background: var(--warning-dim); color: var(--warning); }
-.coach-heat__cell--in { background: var(--accent-dim); color: var(--accent); }
+.coach-heat__cell--in { background: var(--accent-dim); color: var(--accent-ink); }
 .coach-heat__cell--high { background: var(--danger-dim); color: var(--danger); }
 .coach-heat__cell.is-now { outline: 1px solid var(--border-strong); }
 

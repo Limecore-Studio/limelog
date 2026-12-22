@@ -24,7 +24,7 @@
   background: var(--accent-dim);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;

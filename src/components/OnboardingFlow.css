@@ -37,7 +37,7 @@
   font-size: 40px;
   letter-spacing: -0.02em;
   line-height: 1;
-  color: var(--accent);
+  color: var(--accent-ink);
   text-transform: uppercase;
 }
 
@@ -76,7 +76,7 @@
   height: 52px;
   border-radius: 50%;
   background: var(--accent-dim);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .onb-title {
@@ -139,7 +139,7 @@
 .onb-goal.is-selected {
   background: var(--accent-dim);
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
 }
 
@@ -210,7 +210,7 @@
   font-family: 'Barlow Condensed', system-ui, sans-serif; line-height: 0.9;
 }
 .onb-count b {
-  font-size: 40px; font-weight: 700; color: var(--accent);
+  font-size: 40px; font-weight: 700; color: var(--accent-ink);
   font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
 }
 .onb-count-total {
