@@ -13,7 +13,7 @@ import { localDateKey } from '@/utils/localDate';
 import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
 import { wholeReps } from '@/lib/wholeReps';
-import { nextSetNumber, slotSets } from '@/lib/slotSets';
+import { nextSetNumber, slotHistory, slotSets } from '@/lib/slotSets';
 import { finishOffer } from '@/lib/finishProgression';
 import type { SetLog, ExercisePR } from '@/types/logging';
 import { WeightUpModal, type QualifyingExercise } from '@/components/WeightUpModal';
@@ -356,9 +356,11 @@ export function WorkoutPage() {
           const mySets = slotSets(log, orderedExercises, se);
           const doneSets = mySets.filter((s) => s.completed).length;
           const allDone = doneSets >= se.targetSets;
-          const lastSession = getLastSessionSets(sessionLogs, exercise.id, log.id);
+          // limelog#320: with the exercise planned twice, each slot's own history.
+          const history = slotHistory(sessionLogs, orderedExercises, se, exercise.id);
+          const lastSession = getLastSessionSets(history, exercise.id, log.id);
           // v2 (limelog#256): next time's weight and reps, from finished workouts only.
-          const coach = coachFor(sessionLogs, exercise, se, profile.unitPreference, localDateKey(new Date()));
+          const coach = coachFor(history, exercise, se, profile.unitPreference, localDateKey(new Date()));
           const pr = currentPRFor(exercise.id);
 
           return (
