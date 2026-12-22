@@ -12,7 +12,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { useNexusStore } from '@/store/nexusStore';
 import { supabase } from '@/lib/supabase';
-import { LINK_FAILED_EVENT, oauthRedirect } from '@/lib/oauth';
+import { LINK_FAILED_EVENT, oauthRedirect, takeExpiredLink } from '@/lib/oauth';
 import { isOnboarded } from '@/lib/onboarding';
 import { beginRecovery, endRecovery } from '@/lib/passwordRecovery';
 import { withCaptcha } from '@/lib/captcha';
@@ -60,9 +60,11 @@ interface FirstLaunchAuthProps {
    *  either a successful sign-in OR tapping Continue as Guest. The parent
    *  (App.tsx) re-evaluates its gate after this fires. */
   onContinue: () => void;
+  /** Opened from Settings (limelog#352): the welcome screen then has a back button. */
+  onClose?: () => void;
 }
 
-export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
+export function FirstLaunchAuth({ onContinue, onClose }: FirstLaunchAuthProps) {
   const { t } = useTranslation();
   const { signIn, signUp, signInWithGoogle, continueAsGuest, continueWithNexus, syncEnabled, configured, loading: storeLoading } =
     useNexusStore();
@@ -125,15 +127,26 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
     return () => { void sub.then((l) => l.remove()); };
   }, [probeNexus]);
 
-  // A reset link that brought no session. A cancelled Google sign-in fires this
-  // too, and needs no words: the welcome screen is still there.
+  // A link that brought no session. An expired one is named on any screen, also
+  // after a restart (limelog#352). A cancelled Google sign-in fires this too,
+  // and needs no words outside the reset screens.
   const resetting = screen === 'reset' || screen === 'resetcode';
   useEffect(() => {
-    if (!resetting) return;
-    const onFailed = () => setError(t('si.errLink'));
+    const onFailed = (event?: Event) => {
+      if (takeExpiredLink() || (event && resetting)) setError(t('si.errLink'));
+    };
+    onFailed();
     window.addEventListener(LINK_FAILED_EVENT, onFailed);
     return () => window.removeEventListener(LINK_FAILED_EVENT, onFailed);
   }, [resetting, t]);
+
+  // With nobody signed in, a reset left open earlier has no session to finish
+  // it, and must not catch the next ordinary sign-in. Not while the session is
+  // unverified: there may be one that could not be read for want of a network.
+  useEffect(() => {
+    const { userId, sessionUnverified } = useNexusStore.getState();
+    if (!userId && !sessionUnverified) endRecovery();
+  }, []);
 
   // AUTH-2 — resend cooldown. An interval rather than a timeout chain, so a
   // re-render can't orphan a pending tick; it clears itself when it hits 0.
@@ -463,7 +476,7 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
   }
 
   return (
-    <SignInPage screen={screen} welcome returning={returning}>
+    <SignInPage screen={screen} welcome returning={returning} onBack={onClose}>
       <div className="si-ways">
         {messages}
         {!configured && <Msg kind="info">{t('auth.notConfigured')}</Msg>}

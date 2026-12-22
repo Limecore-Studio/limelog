@@ -96,9 +96,9 @@
   },
   "pt": {
     "eyebrow": "Dados de saúde",
-    "title": "Guardar os seus dados de saúde no nosso servidor?",
-    "body": "As leituras de composição corporal (gordura, água, proteína, metabolismo basal, gordura visceral, massa óssea e muscular, idade corporal) e as notas sobre dor ou desconforto são dados de saúde. O LimeLog sincroniza-os com a sua conta, e envia uma nota ao seu fornecedor de IA, apenas se concordar. O peso e os perímetros sincronizam como antes.",
-    "later": "Se recusar, ficam neste dispositivo e tudo continua a funcionar. Pode alterar isto nas Definições a qualquer momento; retirar o consentimento apaga-os do nosso servidor e mantém-nos no seu dispositivo.",
+    "title": "Salvar seus dados de saúde no nosso servidor?",
+    "body": "As leituras de composição corporal (gordura, água, proteína, metabolismo basal, gordura visceral, massa óssea e muscular, idade corporal) e as notas sobre dor ou desconforto são dados de saúde. O LimeLog as sincroniza com a sua conta, e envia uma nota ao seu provedor de IA, somente se você concordar. O peso e as medidas corporais são sincronizados como antes.",
+    "later": "Se você recusar, elas ficam neste dispositivo e tudo continua funcionando. Você pode alterar isso nas Configurações a qualquer momento; retirar o consentimento as apaga do nosso servidor e as mantém no seu dispositivo.",
     "agree": "Concordo",
     "decline": "Manter neste dispositivo",
     "setting": "Dados de saúde no nosso servidor",
@@ -108,7 +108,7 @@
     "withdraw": "Retirar",
     "withdrawConfirm": "Retirar o consentimento? As suas leituras de composição corporal e notas de dor são apagadas do nosso servidor e mantidas neste dispositivo.",
     "debriefNeeds": "A nota pode mencionar dor, por isso analisá-la requer o seu consentimento para tratar dados de saúde.",
-    "debriefRefused": "Analisar a nota requer o seu consentimento para tratar dados de saúde. Pode dá-lo nas Definições.",
+    "debriefRefused": "Analisar a nota requer o seu consentimento para tratar dados de saúde. Você pode dá-lo nas Configurações.",
     "review": "Rever",
     "settingUnasked": "Ainda sem resposta: nada é sincronizado até escolher.",
     "settingDeclined": "Recusado a {{date}}: as leituras de composição corporal e as notas de dor ficam neste dispositivo."

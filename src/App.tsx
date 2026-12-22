@@ -17,6 +17,7 @@ import { isGuestMode } from '@/lib/guestMode';
 import { isOnboarded, setOnboarded, hydrateOnboardedFromCloud, markOnboardedCloud, canAnswerLocallyNow } from '@/lib/onboarding';
 import { phaseSessions, resolvePhase } from '@/lib/todaySessions';
 import { createRecoveryGate } from '@/lib/recoveryGate';
+import { markPulled } from '@/lib/pullStamp';
 import { createLiveSync } from '@/lib/liveSync';
 import { isRecoveryPending, subscribeRecovery } from '@/lib/passwordRecovery';
 import { onPushed } from '@/lib/outbox';
@@ -45,6 +46,7 @@ const WorkoutPage = lazy(() => import('@/pages/WorkoutPage').then((m) => ({ defa
 // launches are signed in and never show it, and the startup budget had 0.1 KiB
 // left for the password rule it now carries.
 const FirstLaunchAuth = lazy(() => import('@/components/FirstLaunchAuth').then((m) => ({ default: m.FirstLaunchAuth })));
+const SignInRoute = lazy(() => import('@/components/SignInRoute').then((m) => ({ default: m.SignInRoute })));
 const SetPasswordScreen = lazy(() => import('@/components/SetPasswordScreen').then((m) => ({ default: m.SetPasswordScreen })));
 const OnboardingFlow = lazy(() => import('@/components/OnboardingFlow').then((m) => ({ default: m.OnboardingFlow })));
 // v1.18.1 (LimeLog#70) — the two root overlays render nothing at launch (the
@@ -66,7 +68,8 @@ const PendingDeletionBanner = lazy(() => import('@/components/PendingDeletionBan
 // v1.20 — the workout pull loads on demand: it runs after sign-in, never on the
 // way to the first screen, and the startup bundle needed the room (LimeLog#110).
 const pullWorkouts = (userId: string) =>
-  import('@/lib/nexusRecovery').then((m) => m.pullWorkoutsFromCloud(useProgramStore.getState().exercises, userId));
+  import('@/lib/nexusRecovery').then((m) => m.pullWorkoutsFromCloud(useProgramStore.getState().exercises, userId))
+    .then((logs) => { markPulled(userId); return logs; });
 
 // v1.18.1 (LimeLog#85) — the recovery pull, once per sign-in rather than once
 // per launch (see lib/recoveryGate.ts). Module scope, not a ref, so the dev
@@ -455,6 +458,7 @@ export default function App() {
         <Routes>
           {/* Fullscreen workout view — outside Layout so the bottom nav is hidden */}
           <Route path="/workout/:logId" element={<WorkoutPage />} />
+          <Route path="/signin" element={<SignInRoute />} />
 
           <Route element={<Layout />}>
             <Route index element={<Navigate to="/today" replace />} />

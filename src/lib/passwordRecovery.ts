@@ -6,8 +6,10 @@
 // be locked out again on the next device. While it is set, App.tsx shows
 // SetPasswordScreen instead of the app. (StudyDesk: lib/passwordRecovery.js.)
 //
-// sessionStorage: it survives a reload in the middle of the flow and dies with
-// the app, so an abandoned reset cannot block a later launch.
+// limelog#352: localStorage, so that it is still asked after Android has closed
+// the app in the middle of the flow. It ends when the password is set, at a
+// sign-out, or when the sign-in screens open with nobody signed in. Only the
+// flag is stored, never the password or the code.
 import { supabase } from '@/lib/supabase';
 
 const KEY = 'limelog-password-recovery';
@@ -15,7 +17,7 @@ const listeners = new Set<() => void>();
 
 function read(): boolean {
   try {
-    return sessionStorage.getItem(KEY) === '1';
+    return localStorage.getItem(KEY) === '1';
   } catch {
     return false;
   }
@@ -26,8 +28,8 @@ function set(next: boolean): void {
   if (next === pending) return;
   pending = next;
   try {
-    if (next) sessionStorage.setItem(KEY, '1');
-    else sessionStorage.removeItem(KEY);
+    if (next) localStorage.setItem(KEY, '1');
+    else localStorage.removeItem(KEY);
   } catch {
     /* `pending` still carries the flow through this page */
   }

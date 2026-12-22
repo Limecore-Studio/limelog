@@ -90,9 +90,15 @@ export function detectPlateau(
 
   let progress = 0;
   let marks = [mark(sessions[0])];
+  // limelog#352: `restarts` is given only the sessions between the two, so a
+  // long history is not scanned from its start for every step.
+  let from = history.indexOf(sessions[0]);
   for (let i = 1; i < n; i++) {
     const m = mark(sessions[i]);
-    if (restarts(sessions[i - 1], sessions[i], history)) {
+    const to = history.indexOf(sessions[i], from);
+    const between = history.slice(from, to + 1);
+    from = to;
+    if (restarts(sessions[i - 1], sessions[i], between)) {
       progress = i;
       marks = [m];
       continue;
