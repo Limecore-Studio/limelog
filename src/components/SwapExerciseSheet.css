@@ -73,7 +73,7 @@
 
 .swap-sheet__item-name { font-size: 14px; font-weight: 600; }
 .swap-sheet__item-meta { font-size: 11px; color: var(--text-secondary); }
-.swap-sheet__item-flag { font-size: 11px; color: var(--danger-ink, var(--danger)); }
+.swap-sheet__item-flag { font-size: 11px; color: var(--danger-ink); }
 
 .swap-sheet__empty {
   padding: 16px 0;

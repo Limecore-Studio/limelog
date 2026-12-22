@@ -50,7 +50,7 @@ button.set-row:hover { background: var(--press); }
 .set-row svg { flex: none; color: var(--text-secondary); }
 [dir='rtl'] .set-row__chev { transform: scaleX(-1); }
 .set-row--danger,
-.set-row--danger svg { color: var(--danger); }
+.set-row--danger svg { color: var(--danger-ink); }
 .set-switch { display: flex; align-items: center; gap: 4px; }
 .set-switch > .kit-switch-row { flex: 1; min-inline-size: 0; }
 .set-info { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--text-secondary); white-space: pre-line; }

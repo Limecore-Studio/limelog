@@ -93,7 +93,7 @@
   padding: 6px 2px;
   transition: color 0.1s;
 }
-.today-session__discard:hover { color: var(--danger); }
+.today-session__discard:hover { color: var(--danger-ink); }
 
 .today-session__progress-row {
   display: flex;

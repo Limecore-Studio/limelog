@@ -178,7 +178,7 @@
   cursor: pointer;
 }
 .kit-menu__item:hover { background: var(--press); }
-.kit-menu__item--danger { color: var(--danger); }
+.kit-menu__item--danger { color: var(--danger-ink); }
 
 /* ── B5 rows, B6 empty, B7 section header ───────────────────────────── */
 .kit-row {
@@ -298,7 +298,7 @@ button.kit-row__hit:hover { background: var(--press); }
 .kit-btn--outline:hover, .kit-btn--text:hover { background: var(--press); }
 .kit-btn--primary { background: var(--accent); color: var(--on-accent); }
 .kit-btn--primary:hover { background: var(--accent-hot); }
-.kit-btn--danger-text { color: var(--danger); align-self: flex-start; padding-inline: 4px; margin-block-start: 8px; }
+.kit-btn--danger-text { color: var(--danger-ink); align-self: flex-start; padding-inline: 4px; margin-block-start: 8px; }
 
 /* ── B2 fields ──────────────────────────────────────────────────────── */
 .kit-field { display: flex; flex-direction: column; gap: 6px; }
@@ -319,7 +319,7 @@ button.kit-row__hit:hover { background: var(--press); }
   line-height: 1.4;
   color: var(--text-secondary);
 }
-.kit-field__error { color: var(--danger); }
+.kit-field__error { color: var(--danger-ink); }
 .kit-field__error svg { flex: none; margin-block-start: 1px; }
 .kit-input {
   inline-size: 100%;

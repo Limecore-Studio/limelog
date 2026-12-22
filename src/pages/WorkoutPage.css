@@ -85,7 +85,7 @@
   border-color: var(--border-default);
 }
 .workout-top__discard:hover {
-  color: var(--danger);
+  color: var(--danger-ink);
   border-color: rgba(255,87,87,0.3);
   background: var(--danger-dim);
 }
@@ -432,7 +432,7 @@
 .ex-section__flag--avoid {
   background: var(--danger-dim);
   border: 1px solid rgba(255,87,87,0.25);
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 .ex-section__flag--warn {
   background: var(--warning-dim);
@@ -560,7 +560,7 @@
   transition: color 0.12s, background 0.12s;
 }
 .ex-section__set-del:hover {
-  color: var(--danger);
+  color: var(--danger-ink);
   background: var(--danger-dim);
 }
 
