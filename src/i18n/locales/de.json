@@ -257,8 +257,6 @@
     "exportFailed": "Export fehlgeschlagen: {{msg}}",
     "deleteAccount": "Konto löschen",
     "deletingAccount": "Wird gelöscht…",
-    "deleteAccountConfirm1": "Dein Konto und alles darin in allen drei Apps löschen? Es wird nach 7 Tagen gelöscht, außer du meldest dich an und brichst ab.",
-    "deleteAccountConfirm2": "Letzte Prüfung — dies löscht auch deine Nexus Command Center- und StudyDesk-Daten. Fortfahren?",
     "deleteAccountFailed": "Löschen fehlgeschlagen: {{msg}}",
     "supportDev": "Entwicklung unterstützen",
     "discord": "Discord-Community",
@@ -289,7 +287,6 @@
     "aiDebrief": "KI-Auswertung",
     "moreInfo": "Mehr zu {{label}}",
     "deleteTitle": "Konto löschen?",
-    "deleteVerb": "Konto löschen",
     "kofi": "Ko-fi"
   },
   "body": {

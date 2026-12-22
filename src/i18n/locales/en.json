@@ -257,8 +257,6 @@
     "exportFailed": "Export failed: {{msg}}",
     "deleteAccount": "Delete my account",
     "deletingAccount": "Deleting…",
-    "deleteAccountConfirm1": "Delete your account and everything in it, in all three apps? It is erased after 7 days unless you sign in and cancel.",
-    "deleteAccountConfirm2": "Last check — this also erases your Nexus Command Center and StudyDesk data. Continue?",
     "deleteAccountFailed": "Deletion failed: {{msg}}",
     "supportDev": "Support development",
     "discord": "Discord community",
@@ -289,7 +287,6 @@
     "aiDebrief": "AI debrief",
     "moreInfo": "About {{label}}",
     "deleteTitle": "Delete your account?",
-    "deleteVerb": "Delete account",
     "kofi": "Ko-fi"
   },
   "body": {

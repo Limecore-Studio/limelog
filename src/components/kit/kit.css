@@ -298,6 +298,7 @@ button.kit-row__hit:hover { background: var(--press); }
 .kit-btn--outline:hover, .kit-btn--text:hover { background: var(--press); }
 .kit-btn--primary { background: var(--accent); color: var(--on-accent); }
 .kit-btn--primary:hover { background: var(--accent-hot); }
+.kit-btn--danger { background: var(--danger-fill); color: var(--on-danger, #fff); }
 .kit-btn--danger-text { color: var(--danger-ink); align-self: flex-start; padding-inline: 4px; margin-block-start: 8px; }
 
 /* ── B2 fields ──────────────────────────────────────────────────────── */

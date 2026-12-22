@@ -251,8 +251,6 @@
     "exportFailed": "导出失败：{{msg}}",
     "deleteAccount": "删除我的账户",
     "deletingAccount": "正在删除…",
-    "deleteAccountConfirm1": "删除你在三款应用中的账户及其全部内容？除非你登录并取消，否则将在 7 天后抹除。",
-    "deleteAccountConfirm2": "最后确认 — 这同时会抹除你的 Nexus Command Center 和 StudyDesk 数据。继续吗？",
     "deleteAccountFailed": "删除失败：{{msg}}",
     "supportDev": "支持开发",
     "discord": "Discord 社区",
@@ -283,7 +281,6 @@
     "aiDebrief": "AI 复盘",
     "moreInfo": "关于{{label}}",
     "deleteTitle": "删除你的账户？",
-    "deleteVerb": "删除账户",
     "kofi": "Ko-fi"
   },
   "body": {

@@ -264,8 +264,6 @@
     "exportFailed": "Error al exportar: {{msg}}",
     "deleteAccount": "Eliminar mi cuenta",
     "deletingAccount": "Eliminando…",
-    "deleteAccountConfirm1": "¿Eliminar tu cuenta y todo su contenido, en las tres apps? Se borrará a los 7 días, salvo que inicies sesión y lo canceles.",
-    "deleteAccountConfirm2": "Última comprobación: esto también borra tus datos de Nexus Command Center y StudyDesk. ¿Continuar?",
     "deleteAccountFailed": "Error al eliminar: {{msg}}",
     "supportDev": "Apoya el desarrollo",
     "discord": "Comunidad de Discord",
@@ -296,7 +294,6 @@
     "aiDebrief": "Resumen con IA",
     "moreInfo": "Acerca de {{label}}",
     "deleteTitle": "¿Eliminar tu cuenta?",
-    "deleteVerb": "Eliminar cuenta",
     "kofi": "Ko-fi",
     "activeCount_many": "{{count}} activas",
     "inLibrary_many": "{{count}} en la biblioteca"

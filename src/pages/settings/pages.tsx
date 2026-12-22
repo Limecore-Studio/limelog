@@ -189,19 +189,36 @@ export function PrivacyPage() {
 
 export interface DataPageProps {
   onExport: () => void;
-  onDeleteAccount: () => void;
+  /** `showPage`: an account holder is shown the delete page instead of the
+   *  question; a guest is asked at once. */
+  onDeleteAccount: (showPage?: () => void) => void;
   deleting: boolean;
   dataMsg: string | null;
 }
 
-export function DataPage({ onExport, onDeleteAccount, deleting, dataMsg }: DataPageProps) {
+export function DataPage({ onExport, onDeleteAccount, deleting, dataMsg, onDeletePage }: DataPageProps & { onDeletePage: () => void }) {
   const { t } = useTranslation();
   return (
     <Group>
       <NavRow label={t('settings.exportData')} onClick={onExport} />
-      <NavRow label={deleting ? t('settings.deletingAccount') : t('settings.deleteAccount')} onClick={onDeleteAccount} danger />
+      <NavRow label={deleting ? t('settings.deletingAccount') : t('settings.deleteAccount')} onClick={() => onDeleteAccount(onDeletePage)} danger />
       {dataMsg && <p className="set-msg" role="status">{dataMsg}</p>}
     </Group>
+  );
+}
+
+/** limelog#355 (LL-14): what goes, the export, then the delete. */
+export function DeleteAccountPage({ onExport, onDeleteAccount, deleting, dataMsg }: DataPageProps) {
+  const { t } = useTranslation();
+  return (
+    <div className="set-delete">
+      <p className="set-info">{t('setx.deletePageBody')}</p>
+      <button type="button" className="kit-btn kit-btn--outline" onClick={onExport}>{t('setx.exportFirst')}</button>
+      <button type="button" className="kit-btn kit-btn--danger" disabled={deleting} onClick={() => onDeleteAccount()}>
+        {deleting ? t('settings.deletingAccount') : t('settings.deleteAccount')}
+      </button>
+      {dataMsg && <p className="set-msg" role="status">{dataMsg}</p>}
+    </div>
   );
 }
 

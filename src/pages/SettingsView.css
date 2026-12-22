@@ -73,3 +73,5 @@ button.set-row:hover { background: var(--press); }
 :lang(ar) .set-group__label,
 :lang(hi) .set-group__label,
 :lang(zh) .set-group__label { text-transform: none; letter-spacing: normal; }
+/* limelog#355 (LL-14) */
+.set-delete { display: flex; flex-direction: column; gap: 12px; }

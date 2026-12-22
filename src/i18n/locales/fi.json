@@ -257,8 +257,6 @@
     "exportFailed": "Vienti epäonnistui: {{msg}}",
     "deleteAccount": "Poista tilini",
     "deletingAccount": "Poistetaan…",
-    "deleteAccountConfirm1": "Poistetaanko tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta? Ne poistetaan 7 päivän päästä, ellet kirjaudu sisään ja peru poistoa.",
-    "deleteAccountConfirm2": "Viimeinen varmistus — tämä poistaa myös Nexus Command Center- ja StudyDesk-tietosi. Jatketaanko?",
     "deleteAccountFailed": "Poisto epäonnistui: {{msg}}",
     "supportDev": "Tue kehitystä",
     "discord": "Discord-yhteisö",
@@ -289,7 +287,6 @@
     "aiDebrief": "AI-yhteenveto",
     "moreInfo": "Tietoa: {{label}}",
     "deleteTitle": "Poistetaanko tilisi?",
-    "deleteVerb": "Poista tili",
     "kofi": "Ko-fi"
   },
   "body": {

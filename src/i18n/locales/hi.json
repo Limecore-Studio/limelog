@@ -257,8 +257,6 @@
     "exportFailed": "निर्यात विफल: {{msg}}",
     "deleteAccount": "मेरा खाता हटाएँ",
     "deletingAccount": "हटाया जा रहा है…",
-    "deleteAccountConfirm1": "तीनों ऐप्स में अपना खाता और उसकी सारी सामग्री हटाएँ? जब तक आप साइन इन करके रद्द न करें, यह 7 दिन बाद मिटा दिया जाएगा।",
-    "deleteAccountConfirm2": "अंतिम पुष्टि — इससे आपका Nexus Command Center और StudyDesk डेटा भी मिट जाएगा। जारी रखें?",
     "deleteAccountFailed": "हटाना विफल: {{msg}}",
     "supportDev": "विकास में सहयोग करें",
     "discord": "Discord समुदाय",
@@ -289,7 +287,6 @@
     "aiDebrief": "AI समीक्षा",
     "moreInfo": "{{label}} के बारे में",
     "deleteTitle": "अपना खाता हटाएँ?",
-    "deleteVerb": "खाता हटाएँ",
     "kofi": "Ko-fi"
   },
   "injury": {

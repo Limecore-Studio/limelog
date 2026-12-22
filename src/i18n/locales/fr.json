@@ -264,8 +264,6 @@
     "exportFailed": "Échec de l'export : {{msg}}",
     "deleteAccount": "Supprimer mon compte",
     "deletingAccount": "Suppression…",
-    "deleteAccountConfirm1": "Supprimer votre compte et tout son contenu, dans les trois applications ? Il sera effacé après 7 jours, sauf si vous vous connectez pour annuler.",
-    "deleteAccountConfirm2": "Dernière vérification — cela efface aussi vos données Nexus Command Center et StudyDesk. Continuer ?",
     "deleteAccountFailed": "Échec de la suppression : {{msg}}",
     "supportDev": "Soutenir le développement",
     "discord": "Communauté Discord",
@@ -296,7 +294,6 @@
     "aiDebrief": "Bilan IA",
     "moreInfo": "À propos : {{label}}",
     "deleteTitle": "Supprimer votre compte ?",
-    "deleteVerb": "Supprimer le compte",
     "kofi": "Ko-fi",
     "activeCount_many": "{{count}} actives",
     "inLibrary_many": "{{count}} dans la bibliothèque"

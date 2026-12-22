@@ -26,11 +26,12 @@ const TrainingPage = lazy(() => load().then((m) => ({ default: m.TrainingPage })
 const AppearancePage = lazy(() => load().then((m) => ({ default: m.AppearancePage })));
 const PrivacyPage = lazy(() => load().then((m) => ({ default: m.PrivacyPage })));
 const DataPage = lazy(() => load().then((m) => ({ default: m.DataPage })));
+const DeleteAccountPage = lazy(() => load().then((m) => ({ default: m.DeleteAccountPage })));
 const SupportPage = lazy(() => load().then((m) => ({ default: m.SupportPage })));
 const AboutPage = lazy(() => load().then((m) => ({ default: m.AboutPage })));
 const LanguageSheet = lazy(() => load().then((m) => ({ default: m.LanguageSheet })));
 
-const SETTINGS_PAGES = ['account', 'training', 'appearance', 'privacy', 'data', 'support', 'about'] as const;
+const SETTINGS_PAGES = ['account', 'training', 'appearance', 'privacy', 'data', 'delete', 'support', 'about'] as const;
 type SettingsPageId = (typeof SETTINGS_PAGES)[number];
 const isPage = (v: string | null): v is SettingsPageId => !!v && (SETTINGS_PAGES as readonly string[]).includes(v);
 
@@ -90,6 +91,7 @@ export function SettingsView(data: DataPageProps) {
     appearance: t('settings.theme'),
     privacy: t('settings.privacy'),
     data: t('settings.yourData'),
+    delete: t('settings.deleteAccount'),
     support: t('settings.groupSupport'),
     about: t('settings.about'),
   };
@@ -100,7 +102,8 @@ export function SettingsView(data: DataPageProps) {
       training: <TrainingPage onInjuries={() => open('injuries')} />,
       appearance: <AppearancePage />,
       privacy: <PrivacyPage />,
-      data: <DataPage {...data} />,
+      data: <DataPage {...data} onDeletePage={() => open('delete')} />,
+      delete: <DeleteAccountPage {...data} />,
       support: <SupportPage />,
       about: <AboutPage />,
     };
