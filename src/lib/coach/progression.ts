@@ -129,13 +129,8 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
   const minR = Math.min(...reps);
   const rpes = tops.map((s) => s.rpe).filter((x): x is number => x != null);
   const avgRpe = rpes.length ? rpes.reduce((a, b) => a + b, 0) / rpes.length : null;
-  const logged = last.doneSets ?? last.sets.length;
-  const planned = input.plannedSets && input.plannedSets > 0 ? input.plannedSets : logged;
-  // A set made lighter after the top weight that still fell short of the reps
-  // was not done. One that reached them is a back-off; lighter sets before the
-  // top weight are the ramp up to it.
-  const fromTop = last.sets.slice(last.sets.indexOf(tops[0]) + 1);
-  const done = logged - fromTop.filter((s) => !tops.includes(s) && s.reps < range.min).length;
+  const done = last.doneSets ?? last.sets.length;
+  const planned = input.plannedSets && input.plannedSets > 0 ? input.plannedSets : done;
   const days = daysBetween(last.date, today);
   const base = { lastWeightKg: W, lastReps: minR, lastSets: done, range };
   const make = (weightKg: number | null, r: number, code: ReasonCode, extra: Partial<Suggestion['reason']['data']> = {}): Suggestion => ({
@@ -179,9 +174,15 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
     return make(W, range.min, 'repeat', { incKg: inc });
   }
 
+  // A set made lighter after the top weight that still fell short of the reps
+  // was not done. One that reached them is a back-off; lighter sets before the
+  // top weight are the ramp up to it.
+  const fromTop = last.sets.slice(last.sets.indexOf(tops[0]) + 1);
+  const held = done - fromTop.filter((s) => !tops.includes(s) && s.reps < range.min).length;
+
   // Everything at the top of the range.
   if (minR >= range.max) {
-    if (done < planned) return make(W, range.max, 'finishSets', { incKg: inc });
+    if (held < planned) return make(W, range.max, 'finishSets', { incKg: inc, lastSets: held });
     // limelog#318: at the planned RPE is as planned, so it counts.
     const hard = input.targetRpe !== undefined
       ? rpes.some((r) => r > input.targetRpe!)
@@ -194,6 +195,6 @@ export function suggestNext(input: SuggestInput): Suggestion | null {
   }
 
   // In between: one more rep per set, before any more weight.
-  if (done < planned) return make(W, clamp(minR + 1), 'finishSets', { incKg: inc });
+  if (held < planned) return make(W, clamp(minR + 1), 'finishSets', { incKg: inc, lastSets: held });
   return make(W, Math.min(range.max, minR + 1), 'addRep', { reps: Math.min(range.max, minR + 1), incKg: inc });
 }
