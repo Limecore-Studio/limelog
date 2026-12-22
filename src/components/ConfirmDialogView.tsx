@@ -3,6 +3,7 @@
 // centred card, focus starts on Cancel, Esc cancels, Tab stays on the two
 // buttons; the provider returns focus to the trigger.
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { onBack } from '@/lib/backStack';
 import type { ConfirmOptions } from './confirmContext';
@@ -14,7 +15,10 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
   // limelog#239: Android Back cancels, as Esc does. Mounted per dialog, so
   // each confirm sits above whatever opened it on the back stack.
   useEffect(() => onBack(() => settle(false)), [settle]);
-  return (
+  // On <body>, like the full-screen form and the kit sheet: inside #root (its
+  // own stacking context) no z-index gets above them, and the dialog raised
+  // from one was drawn behind it.
+  return createPortal(
     <div
       className="cfd-backdrop"
       role="dialog"
@@ -64,6 +68,7 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

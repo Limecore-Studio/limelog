@@ -43,7 +43,7 @@
   },
   "policy": {
     "eyebrow": "Política de privacidade atualizada",
-    "body": "Agora ela inclui os relatórios de erro, desativados a menos que você os ative, e a verificação de atualizações no F-Droid no Android.",
+    "body": "Se você permitir, a página Corpo lê do Health Connect o sono da noite passada e a frequência cardíaca em repouso. Eles ficam neste dispositivo.",
     "read": "Ler",
     "ok": "OK"
   },

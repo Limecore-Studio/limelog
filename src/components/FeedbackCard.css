@@ -23,12 +23,13 @@
 }
 
 .fb-card__cat {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 8px 13px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   background: transparent;
   color: var(--text-secondary);
   cursor: pointer;
@@ -59,7 +60,7 @@
   border: none;
   padding: 2px 3px;
   cursor: pointer;
-  color: var(--border);
+  color: var(--text-tertiary);
   transition: color 0.12s;
 }
 
@@ -72,7 +73,7 @@
   min-height: 98px;
   resize: vertical;
   padding: 10px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   background: transparent;
   color: var(--text-primary, inherit);
   font: inherit;
@@ -85,7 +86,8 @@
 }
 
 .fb-card__count {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 10px;
   color: var(--text-tertiary);
   text-align: end;

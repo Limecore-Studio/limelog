@@ -95,9 +95,22 @@ describe('deleteExercise (limelog#122)', () => {
     const { push } = setUp();
     store().addSessionExercise(push.id, { exerciseId: 'bench', orderIndex: 0, sets: 3, targetReps: '5' } as never);
     const programs = store().programs;
-    expect(exerciseInUse('bench', programs, [])).toBe(true);
-    expect(exerciseInUse('row', programs, [log({ sets: [{ exerciseId: 'row' }] as SessionLog['sets'] })])).toBe(true);
-    expect(exerciseInUse('dip', programs, [log({ exerciseSwaps: { x: 'dip' } })])).toBe(true);
-    expect(exerciseInUse('curl', programs, [log({})])).toBe(false);
+    expect(exerciseInUse('bench', programs, [], [])).toBe(true);
+    expect(exerciseInUse('row', programs, [log({ sets: [{ exerciseId: 'row' }] as SessionLog['sets'] })], [])).toBe(true);
+    expect(exerciseInUse('dip', programs, [log({ exerciseSwaps: { x: 'dip' } })], [])).toBe(true);
+    expect(exerciseInUse('curl', programs, [log({})], [])).toBe(false);
+    const template = { id: 't', name: 'T', createdAt: '', exercises: [{ exerciseId: 'fly', orderIndex: 0, targetSets: 3, targetReps: '8' }] };
+    expect(exerciseInUse('fly', programs, [], [template])).toBe(true);
+  });
+});
+
+describe('saving a session as a template', () => {
+  it('keeps the rest times, through to the session it is loaded into', () => {
+    const { push } = setUp();
+    store().addSessionExercise(push.id, { exerciseId: 'bench', orderIndex: 0, targetSets: 3, targetReps: '5', restSeconds: 180 });
+    const session = () => store().programs.flatMap((p) => p.sessions).find((s) => s.id === push.id)!;
+    const template = store().saveAsTemplate('Push', session());
+    store().applyTemplate(push.id, template.id);
+    expect(session().exercises.find((e) => e.exerciseId === 'bench')!.restSeconds).toBe(180);
   });
 });

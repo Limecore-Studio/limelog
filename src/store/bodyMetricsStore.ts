@@ -212,11 +212,13 @@ export const useBodyMetricsStore = create<BodyMetricsStore>((set, get) => ({
     set({ metrics: next });
     const deleted = loadDeleted();
     if (gone && !deleted.includes(gone.date)) saveDeleted([...deleted, gone.date]);
+    // A save still queued would only bring it back, so it is dropped for a
+    // guest too: it would be sent after signing in with "Keep".
+    if (gone) cancel('upsert_body_metric', (p) => p.date === gone.date);
     // limelog#293: signed in, whatever the sync setting, as for a discarded
     // workout (#127): a delete undoes what may already be upstream, and it
-    // sends nothing but the day. A save still queued would only bring it back.
+    // sends nothing but the day.
     if (!isNexusConfigured || !readOwner()) return;
-    if (gone) cancel('upsert_body_metric', (p) => p.date === gone.date);
     enqueue('delete_body_metric', { id, date: gone?.date });
   },
 

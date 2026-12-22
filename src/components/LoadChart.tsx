@@ -22,12 +22,12 @@ export function LoadChart({ exerciseId, sessionLogs, unit, empty }: Props) {
   const { t } = useTranslation();
   const data: DataPoint[] = useMemo(() => {
     return sessionLogs
-      .filter((l) => l.sets.some((s) => s.exerciseId === exerciseId && s.weightKg !== null))
+      .filter((l) => l.sets.some((s) => s.exerciseId === exerciseId && s.completed && s.weightKg !== null))
       .sort((a, b) => new Date(a.loggedAt).getTime() - new Date(b.loggedAt).getTime())
       .slice(-12)
       .map((l) => {
         const weights = l.sets
-          .filter((s) => s.exerciseId === exerciseId && s.weightKg !== null)
+          .filter((s) => s.exerciseId === exerciseId && s.completed && s.weightKg !== null)
           .map((s) => toDisplayWeight(s.weightKg!, unit));
         const top = Math.max(...weights);
         const d = new Date(l.loggedAt);
@@ -74,6 +74,9 @@ export function LoadChart({ exerciseId, sessionLogs, unit, empty }: Props) {
     'Z',
   ].join(' ');
 
+  // Every second date when crowded, always the last.
+  const labelStep = points.length > 6 ? 2 : 1;
+
   return (
     <div className="load-chart">
       <svg
@@ -84,8 +87,8 @@ export function LoadChart({ exerciseId, sessionLogs, unit, empty }: Props) {
       >
         <defs>
           <linearGradient id="lc-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#c8f135" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#c8f135" stopOpacity="0" />
+            <stop offset="0%" className="load-chart__stop" stopOpacity="0.18" />
+            <stop offset="100%" className="load-chart__stop" stopOpacity="0" />
           </linearGradient>
         </defs>
 
@@ -93,7 +96,7 @@ export function LoadChart({ exerciseId, sessionLogs, unit, empty }: Props) {
         <path
           d={pathD}
           fill="none"
-          stroke="#c8f135"
+          className="load-chart__line"
           strokeWidth="1.5"
           strokeLinejoin="round"
           strokeLinecap="round"
@@ -101,16 +104,12 @@ export function LoadChart({ exerciseId, sessionLogs, unit, empty }: Props) {
 
         {points.map((p, i) => (
           <g key={i}>
-            <circle cx={p.x} cy={p.y} r="3" fill="#c8f135" />
-            <text
-              x={p.x}
-              y={H - 6}
-              textAnchor="middle"
-              fontSize="9"
-              fill="#545c66"
-            >
-              {p.d.label}
-            </text>
+            <circle cx={p.x} cy={p.y} r="3" className="load-chart__dot" />
+            {(points.length - 1 - i) % labelStep === 0 && (
+              <text x={p.x} y={H - 6} textAnchor="middle" className="load-chart__axis">
+                {p.d.label}
+              </text>
+            )}
           </g>
         ))}
 
@@ -118,8 +117,7 @@ export function LoadChart({ exerciseId, sessionLogs, unit, empty }: Props) {
           x={padLeft - 4}
           y={padTop + 4}
           textAnchor="end"
-          fontSize="9"
-          fill="#545c66"
+          className="load-chart__axis"
         >
           {formatNumber(max, 1, true)}
         </text>
@@ -127,8 +125,7 @@ export function LoadChart({ exerciseId, sessionLogs, unit, empty }: Props) {
           x={padLeft - 4}
           y={padTop + chartH}
           textAnchor="end"
-          fontSize="9"
-          fill="#545c66"
+          className="load-chart__axis"
         >
           {formatNumber(min, 1, true)}
         </text>

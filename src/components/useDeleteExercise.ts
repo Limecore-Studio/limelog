@@ -17,8 +17,8 @@ export function useDeleteExercise(): (ex: Pick<Exercise, 'id' | 'name'>, mode?: 
   const { t } = useTranslation();
   const confirm = useConfirm();
   return async (ex, mode = 'remove') => {
-    const { programs, deleteExercise } = useProgramStore.getState();
-    const inUse = exerciseInUse(ex.id, programs, useLogStore.getState().sessionLogs);
+    const { programs, workoutTemplates, deleteExercise } = useProgramStore.getState();
+    const inUse = exerciseInUse(ex.id, programs, useLogStore.getState().sessionLogs, workoutTemplates);
     const name = exerciseLabel(ex.name);
     const ok = mode === 'remove'
       ? await confirm({ title: t('library.removeTitle'), message: t('library.removeBody', { name }), confirmLabel: t('library.remove') })
