@@ -60,6 +60,7 @@ it('offers Undo for a one-off, then Discard; the record goes with it', async () 
 it.each<[string, SessionLog]>([
   ['finished two days ago', finished(48)],
   ['pulled from the cloud', finished(1, { origin: 'cloud' })],
+  ['whose program was deleted', finished(1, { sessionTemplateId: 'gone' })],
 ])('no Undo for one %s', async (_, log) => {
   const { root, button } = await render(log);
   expect(button(i18n.t('today.undo'))).toBeUndefined();

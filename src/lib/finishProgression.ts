@@ -29,7 +29,7 @@ export function finishOffer(
   // Nothing weighed: no load to add to.
   const top = done.reduce((max, s) => (s.weightKg != null && s.weightKg > max ? s.weightKg : max), 0);
   if (top <= 0) return null;
-  const finished: SessionLog = { ...log, sets: done, finalizedAt: log.finalizedAt ?? new Date().toISOString() };
+  const finished: SessionLog = { ...log, sets: done, finalizedAt: log.finalizedAt ?? log.firstFinishedAt ?? new Date().toISOString() };
   const coach = coachFor(
     [...slotHistory(history.filter((l) => l.id !== log.id), slots, se, exercise.id), finished],
     exercise, se, unit, localDateKey(sessionMoment(finished)),
