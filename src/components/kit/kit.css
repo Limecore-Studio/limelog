@@ -343,6 +343,8 @@ textarea.kit-input { resize: vertical; }
   padding: 13px 15px;
 }
 .kit-input[aria-invalid='true'] { border: 2px solid var(--danger); padding: 13px 15px; }
+/* limelog#355 (LL-12): the red edge stays, so focus is drawn around it. */
+.kit-input[aria-invalid='true']:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
 .kit-input:disabled { background: var(--surface-2); opacity: 0.38; }
 input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], input.kit-input[type='number'] { direction: ltr; text-align: start; }
 [dir='rtl'] input.kit-input[inputmode='decimal'], [dir='rtl'] input.kit-input[inputmode='numeric'], [dir='rtl'] input.kit-input[type='number'] { text-align: end; }
