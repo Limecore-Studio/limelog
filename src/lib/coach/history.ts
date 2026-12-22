@@ -96,6 +96,20 @@ export function topSets(s: ExerciseSession): WorkingSet[] {
   return s.sets.filter((x) => (x.weightKg ?? 0) >= top * 0.97);
 }
 
+/** Whether the lifter stayed away from this lift for `minDays` or more at
+ *  some point from day `from` to day `to`. Takes every session, the ones
+ *  logged without a weight too: they say nothing about the load but show the
+ *  lift was trained (limelog#322). */
+export function awayFor(sessions: ExerciseSession[], from: string, to: string, minDays: number): boolean {
+  let last = from;
+  for (const s of sessions) {
+    if (s.date <= last || s.date > to) continue;
+    if (daysBetween(last, s.date) >= minDays) return true;
+    last = s.date;
+  }
+  return daysBetween(last, to) >= minDays;
+}
+
 /** Whole days between two local 'YYYY-MM-DD' days. */
 export function daysBetween(a: string, b: string): number {
   const n = (k: string) => {
