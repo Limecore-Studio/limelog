@@ -100,7 +100,8 @@
     "loading": "Memuat…",
     "undo": "Urungkan",
     "clear": "Kosongkan",
-    "storageFull": "Penyimpanan penuh, jadi perubahan ini tidak dapat disimpan. Kosongkan ruang (mis. hapus beberapa foto progres) lalu coba lagi."
+    "storageFull": "Penyimpanan penuh, jadi perubahan ini tidak dapat disimpan. Kosongkan ruang (mis. hapus beberapa foto progres) lalu coba lagi.",
+    "deleteDots": "Hapus…"
   },
   "nav": {
     "today": "Hari ini",
@@ -249,8 +250,6 @@
     "exportFailed": "Ekspor gagal: {{msg}}",
     "deleteAccount": "Hapus akun saya",
     "deletingAccount": "Menghapus…",
-    "deleteAccountConfirm1": "Hapus akunmu dan semua isinya, di ketiga aplikasi? Akun dihapus setelah 7 hari kecuali kamu masuk dan membatalkannya.",
-    "deleteAccountConfirm2": "Pemeriksaan terakhir — ini juga menghapus data Nexus Command Center dan StudyDesk-mu. Lanjutkan?",
     "deleteAccountFailed": "Penghapusan gagal: {{msg}}",
     "supportDev": "Dukung pengembangan",
     "discord": "Komunitas Discord",
@@ -265,7 +264,7 @@
     "title": "Pengaturan",
     "groupAccount": "Akun",
     "groupTraining": "Latihan",
-    "groupSupport": "Dukungan & masukan",
+    "groupSupport": "Bantuan & masukan",
     "displayName": "Nama tampilan",
     "stallCount": "Jumlah stagnan",
     "stallCountHelp": "Sesi stagnan sebelum deload",
@@ -281,7 +280,6 @@
     "aiDebrief": "Ringkasan AI",
     "moreInfo": "Tentang {{label}}",
     "deleteTitle": "Hapus akunmu?",
-    "deleteVerb": "Hapus akun",
     "kofi": "Ko-fi"
   },
   "injury": {
@@ -490,7 +488,6 @@
     "restSeconds": "Istirahat {{secs}} dtk",
     "restrictionAvoid": "{{label}} — ditandai untuk dihindari",
     "restrictionModify": "{{label}} — sesuaikan beban atau rentang gerak",
-    "secondsShort": "{{secs}} dtk",
     "addToProgram": "Tambahkan ke program (setiap {{day}})",
     "addToProgramHelp": "Mati: ini tetap latihan sekali saja. Nyala: ditawarkan setiap {{day}} dengan latihan ini.",
     "setWeightAria": "Set {{n}}, beban dalam {{unit}}",
@@ -523,7 +520,6 @@
     "weekRange": "Mgg {{start}}–{{end}}",
     "loadTemplate": "Muat templat",
     "saveAsTemplate": "Simpan sebagai templat",
-    "templateNamePlaceholder": "Nama templat…",
     "noTemplates": "Belum ada templat tersimpan. Susun satu sesi lalu simpan di atas.",
     "load": "Muat",
     "addExercise": "Tambah gerakan",
@@ -554,7 +550,13 @@
     "phaseNameRequired": "Beri nama fase",
     "phaseActions": "Tindakan untuk {{name}}",
     "loadTemplateTitle": "Muat {{template}}?",
-    "loadTemplateBody_other": "{{count}} gerakan di {{session}} diganti dengan {{to}} gerakan dari {{template}}. Ini tidak dapat dibatalkan."
+    "loadTemplateBody_other": "{{count}} gerakan di {{session}} diganti dengan {{to}} gerakan dari {{template}}. Ini tidak dapat dibatalkan.",
+    "editSession": "Edit sesi",
+    "day": "Hari",
+    "enterName": "Masukkan nama.",
+    "exercisesHeading": "Gerakan",
+    "templateName": "Nama templat",
+    "templateSaved": "Templat disimpan"
   },
   "library": {
     "tabMy": "Pustakaku",
@@ -1014,7 +1016,12 @@
     },
     "stalledTitle": "Latihan yang macet",
     "stalledNone": "Tidak ada latihan yang macet. Semua yang rutin kamu latih masih naik, atau riwayatnya belum cukup.",
-    "note": "Pelatih memberi saran dari riwayatmu sendiri, di perangkat ini. Saran itu tidak pernah mengubah apa yang kamu catat."
+    "note": "Pelatih memberi saran dari riwayatmu sendiri, di perangkat ini. Saran itu tidak pernah mengubah apa yang kamu catat.",
+    "statusShort": {
+      "low": "Kurang",
+      "in": "Pas",
+      "high": "Lebih"
+    }
   },
   "undo": {
     "set": "Set {{n}} dihapus",

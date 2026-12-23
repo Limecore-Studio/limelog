@@ -53,7 +53,7 @@
   font-family: var(--font-display);
   font-size: 13px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.02em;
 }

@@ -60,7 +60,8 @@ interface FirstLaunchAuthProps {
    *  either a successful sign-in OR tapping Continue as Guest. The parent
    *  (App.tsx) re-evaluates its gate after this fires. */
   onContinue: () => void;
-  /** Opened from Settings (limelog#352): the welcome screen then has a back button. */
+  /** Opened from Settings (limelog#352): the welcome screen then has a back
+   *  button and no "Continue as guest". */
   onClose?: () => void;
 }
 
@@ -491,7 +492,8 @@ export function FirstLaunchAuth({ onContinue, onClose }: FirstLaunchAuthProps) {
         <Way kind="google" quiet={nexusAvailable} label={t(busy === 'google' ? 'si.googleOpening' : 'auth.google')} onClick={() => void handleGoogle()} busy={busy === 'google'} disabled={waiting || !configured} />
         <Way kind="email" label={t('si.email')} onClick={() => go(returning ? 'signin' : 'create')} disabled={waiting || !configured} />
       </div>
-      <GuestRow label={t('auth.guest')} line={t('si.guestLine')} onClick={() => void handleGuest()} disabled={waiting} />
+      {/* limelog#355 (LL-10): from Settings there is no guest row; Back is that. */}
+      {!onClose && <GuestRow label={t('auth.guest')} line={t('si.guestLine')} onClick={() => void handleGuest()} disabled={waiting} />}
       <AgeNote />
     </SignInPage>
   );

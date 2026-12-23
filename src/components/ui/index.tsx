@@ -1,5 +1,6 @@
 import { cn } from '@/utils/helpers';
 import type { ButtonHTMLAttributes } from 'react';
+import { rovingKeys } from '@/lib/rovingKeys';
 
 interface BadgeProps {
   label: string;
@@ -113,7 +114,7 @@ interface TabsProps {
 
 export function Tabs({ tabs, activeKey, onChange, className }: TabsProps) {
   return (
-    <div role="tablist" className={cn('tabs', className)}>
+    <div role="tablist" className={cn('tabs', className)} onKeyDown={rovingKeys}>
       {tabs.map((tab) => (
         <button
           key={tab.key}
@@ -121,6 +122,7 @@ export function Tabs({ tabs, activeKey, onChange, className }: TabsProps) {
           role="tab"
           aria-selected={activeKey === tab.key}
           aria-controls={`tabpanel-${tab.key}`}
+          tabIndex={activeKey === tab.key ? 0 : -1}
           className={cn('tab', activeKey === tab.key && 'tab--active')}
           onClick={() => onChange(tab.key)}
         >

@@ -5,7 +5,7 @@ import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
 import { useShallow } from 'zustand/react/shallow';
 import { useUserStore } from '@/store/userStore';
-import { formatWeight, toDisplayWeight, fromDisplayWeight } from '@/utils/helpers';
+import { formatWeight, toDisplayWeight, fromDisplayWeight, formatDayKey } from '@/utils/helpers';
 import { playRestComplete } from '@/utils/audio';
 import { getLastSessionSets, type LastSessionRef } from '@/lib/lastSessionSets';
 import { coachFor, type CoachResult } from '@/lib/coach/forExercise';
@@ -63,6 +63,9 @@ function remainingSecs(rest: RestState | null, now: number): number {
 function weekdayName(day: number, lang: string): string {
   return new Date(2026, 10, 15 + day).toLocaleDateString(lang, { weekday: 'long' });
 }
+
+/** limelog#355 (LL-13): 150 seconds reads 2:30. */
+const restClock = (secs: number) => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
 
 export function WorkoutPage() {
   const { t, i18n } = useTranslation();
@@ -358,9 +361,8 @@ export function WorkoutPage() {
                   <span className="rest-bar__label-eyebrow">{t('log.restingEyebrow')}</span>
                   <span className="rest-bar__label-ex">{rest.exerciseName}</span>
                 </div>
-                <div className="rest-bar__seconds">
-                  <span className="rest-bar__seconds-num">{restRemaining}</span>
-                  <span className="rest-bar__seconds-unit">s</span>
+                <div className="rest-bar__seconds" dir="ltr">
+                  <span className="rest-bar__seconds-num">{restClock(restRemaining)}</span>
                 </div>
                 <div className="rest-bar__actions">
                   <button onClick={() => adjustRest(-15)} aria-label={t('log.subSeconds')}>−15</button>
@@ -374,7 +376,7 @@ export function WorkoutPage() {
               <>
                 <div className="rest-bar__label">
                   <span className="rest-bar__label-eyebrow"><Timer size={11} /> {t('log.restTimer')}</span>
-                  <span className="rest-bar__label-ex">{idleRestLabel} · {t('log.secondsShort', { secs: idleRestSecs })}</span>
+                  <span className="rest-bar__label-ex">{idleRestLabel} · <bdi dir="ltr">{restClock(idleRestSecs)}</bdi></span>
                 </div>
                 <button
                   className="rest-bar__start"
@@ -778,7 +780,7 @@ function ExerciseSection({
           {/* v1.6 — progressive overload reference: what you did last time. */}
           {lastSession ? (
             <div className="ex-section__last">
-              <span className="ex-section__last-label">{t('log.lastSession', { date: lastSession.date.slice(5) })}</span>
+              <span className="ex-section__last-label">{t('log.lastSession', { date: formatDayKey(lastSession.date.slice(0, 10), 'unlessThisOne') })}</span>
               <div className="ex-section__last-sets">
                 {lastSession.sets.map((s) => (
                   <span key={s.id} className="ex-section__last-set">

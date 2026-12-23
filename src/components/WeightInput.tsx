@@ -10,7 +10,7 @@ import { parseWeightInput, weightFieldValue } from '@/utils/helpers';
 //
 // v1.18.1 (LimeLog#78): moved out of WorkoutPage so the program editor's
 // target weight uses it too; that one was still entered and shown in kg.
-export function WeightInput({ weightKg, unit, placeholder, step = 0.5, ariaLabel, disabled, onChange }: {
+export function WeightInput({ weightKg, unit, placeholder, step = 0.5, ariaLabel, disabled, id, className, onChange }: {
   weightKg: number | null | undefined;
   unit: 'kg' | 'lb';
   placeholder?: string;
@@ -19,10 +19,14 @@ export function WeightInput({ weightKg, unit, placeholder, step = 0.5, ariaLabel
   ariaLabel?: string;
   /** v1.22 (limelog#151): a ghost row past the next one. */
   disabled?: boolean;
+  id?: string;
+  className?: string;
   onChange: (weightKg: number | null) => void;
 }) {
   return (
     <NumberInput
+      id={id}
+      className={className}
       step={step}
       value={weightFieldValue(weightKg, unit)}
       placeholder={placeholder}

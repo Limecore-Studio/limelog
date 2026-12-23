@@ -51,7 +51,7 @@
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-inline-end: 8px;
 }
 .jump-entry__condition {
@@ -99,7 +99,7 @@
   color: var(--text-secondary);
 }
 .history-entry__fatigue {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 500;
 }
 
@@ -141,7 +141,7 @@
 .progress-orm-row__value {
   font-family: var(--font-display);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
 }
 /* v1.2 — strength-to-bodyweight ratio suffix on the leaderboard row. Renders

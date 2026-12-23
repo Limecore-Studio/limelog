@@ -84,3 +84,12 @@
 }
 .pol-note__ok:active { color: var(--text-primary); }
 @media (prefers-reduced-motion: reduce) { .pol-note { animation: none; } }
+
+/* limelog#355 (LL-13): a 44 px text button. */
+.pol-note__ok {
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding-inline: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}

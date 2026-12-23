@@ -18,6 +18,7 @@ vi.mock('@/lib/supabase', async (original) => ({
 
 const { NexusSyncCard } = await import('./NexusSyncCard');
 const { SignInRoute } = await import('./SignInRoute');
+await import('@/i18n/settingsStrings'); // setx.*, which Settings loads
 
 it('opens the sign-in screens, creates an account and returns', async () => {
   await i18nReady;
@@ -43,12 +44,14 @@ it('opens the sign-in screens, creates an account and returns', async () => {
   const submit = () => click(host.querySelector('button[type="submit"]')!);
 
   expect(host.querySelector('input')).toBeNull();
-  await press(i18n.t('auth.signIn'));
+  await press(i18n.t('setx.signInOrCreate'));
+  // limelog#355 (LL-10): Back is the way out here, so there is no guest row.
+  expect(host.textContent).not.toContain(i18n.t('auth.guest'));
   // The welcome screen's back button leads to Settings again.
   await press(i18n.t('si.back'));
   expect(host.querySelector('.nexus-card__header')).not.toBeNull();
 
-  await press(i18n.t('auth.signIn'));
+  await press(i18n.t('setx.signInOrCreate'));
   await press(i18n.t('si.email'));
   await press(i18n.t('si.signIn'));
   expect(host.textContent).toContain(i18n.t('si.forgot'));

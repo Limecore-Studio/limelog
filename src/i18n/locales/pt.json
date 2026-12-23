@@ -100,7 +100,8 @@
     "loading": "Carregando…",
     "undo": "Desfazer",
     "clear": "Limpar",
-    "storageFull": "O armazenamento está cheio, então esta alteração não pôde ser salva. Libere espaço (por exemplo, exclua algumas fotos de progresso) e tente novamente."
+    "storageFull": "O armazenamento está cheio, então esta alteração não pôde ser salva. Libere espaço (por exemplo, exclua algumas fotos de progresso) e tente novamente.",
+    "deleteDots": "Excluir…"
   },
   "nav": {
     "today": "Hoje",
@@ -263,8 +264,6 @@
     "exportFailed": "Falha na exportação: {{msg}}",
     "deleteAccount": "Excluir minha conta",
     "deletingAccount": "Excluindo…",
-    "deleteAccountConfirm1": "Excluir sua conta e tudo nela, nos três aplicativos? Ela será apagada após 7 dias, a menos que você entre e cancele.",
-    "deleteAccountConfirm2": "Última verificação — isso também apaga seus dados do Nexus Command Center e do StudyDesk. Continuar?",
     "deleteAccountFailed": "Falha na exclusão: {{msg}}",
     "supportDev": "Apoiar o desenvolvimento",
     "discord": "Comunidade no Discord",
@@ -279,7 +278,7 @@
     "title": "Configurações",
     "groupAccount": "Conta",
     "groupTraining": "Treino",
-    "groupSupport": "Apoio e feedback",
+    "groupSupport": "Ajuda e feedback",
     "displayName": "Nome de exibição",
     "stallCount": "Estagnações",
     "stallCountHelp": "Sessões estagnadas antes de um deload",
@@ -295,7 +294,6 @@
     "aiDebrief": "Resumo com IA",
     "moreInfo": "Sobre {{label}}",
     "deleteTitle": "Excluir sua conta?",
-    "deleteVerb": "Excluir conta",
     "kofi": "Ko-fi",
     "activeCount_many": "{{count}} ativas",
     "inLibrary_many": "{{count}} na biblioteca"
@@ -508,7 +506,6 @@
     "restSeconds": "{{secs}} s de descanso",
     "restrictionAvoid": "{{label}} — marcado para evitar",
     "restrictionModify": "{{label}} — ajuste a carga ou a amplitude",
-    "secondsShort": "{{secs}} s",
     "addToProgram": "Adicionar ao programa ({{day}}, toda semana)",
     "addToProgramHelp": "Desligado: fica como um treino avulso. Ligado: ele aparece toda semana ({{day}}) com estes exercícios.",
     "setWeightAria": "Série {{n}}, peso em {{unit}}",
@@ -545,7 +542,6 @@
     "weekRange": "Sem {{start}}–{{end}}",
     "loadTemplate": "Carregar modelo",
     "saveAsTemplate": "Salvar como modelo",
-    "templateNamePlaceholder": "Nome do modelo…",
     "noTemplates": "Nenhum modelo salvo ainda. Monte um treino e salve-o acima.",
     "load": "Carregar",
     "addExercise": "Adicionar exercício",
@@ -580,7 +576,13 @@
     "loadTemplateTitle": "Carregar {{template}}?",
     "loadTemplateBody_one": "O exercício de {{session}} é substituído pelos de {{template}} ({{to}}). Isso não pode ser desfeito.",
     "loadTemplateBody_many": "Os {{count}} exercícios de {{session}} são substituídos pelos de {{template}} ({{to}}). Isso não pode ser desfeito.",
-    "loadTemplateBody_other": "Os {{count}} exercícios de {{session}} são substituídos pelos de {{template}} ({{to}}). Isso não pode ser desfeito."
+    "loadTemplateBody_other": "Os {{count}} exercícios de {{session}} são substituídos pelos de {{template}} ({{to}}). Isso não pode ser desfeito.",
+    "editSession": "Editar sessão",
+    "day": "Dia",
+    "enterName": "Informe um nome.",
+    "exercisesHeading": "Exercícios",
+    "templateName": "Nome do modelo",
+    "templateSaved": "Modelo salvo"
   },
   "library": {
     "tabMy": "Minha biblioteca",
@@ -1055,7 +1057,12 @@
     },
     "stalledTitle": "Exercícios estagnados",
     "stalledNone": "Nenhum exercício estagnado. Tudo o que você treina com regularidade continua evoluindo ou ainda tem pouco histórico.",
-    "note": "O coach dá sugestões a partir do seu próprio histórico, neste dispositivo. Elas nunca alteram o que você registra."
+    "note": "O coach dá sugestões a partir do seu próprio histórico, neste dispositivo. Elas nunca alteram o que você registra.",
+    "statusShort": {
+      "low": "Baixo",
+      "in": "Bom",
+      "high": "Alto"
+    }
   },
   "undo": {
     "set": "Série {{n}} excluída",

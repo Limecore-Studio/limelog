@@ -16,6 +16,7 @@
 }
 
 .body-chip {
+  min-block-size: 44px;
   font-size: 12px;
   font-weight: 600;
   padding: 8px 12px;
@@ -234,21 +235,24 @@
 }
 .body-metrics-photo__caption {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 8px;
   padding: 6px 8px;
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
   font-size: 11px;
   color: var(--text-secondary);
 }
+.body-metrics-photo__date { margin-inline-end: auto; }
 .body-metrics-photo__delete {
   background: transparent;
   border: none;
   color: var(--text-secondary);
   cursor: pointer;
-  min-width: 32px;
-  min-height: 32px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 /* ── v1.19 (LL#104) — height, smart-scale fields and trends ─────────── */

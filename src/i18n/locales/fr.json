@@ -63,7 +63,8 @@
     "loading": "Chargement…",
     "undo": "Annuler",
     "clear": "Effacer",
-    "storageFull": "Le stockage est plein : cette modification n’a pas pu être enregistrée. Libérez de l’espace (par ex. en supprimant des photos de progression) et réessayez."
+    "storageFull": "Le stockage est plein : cette modification n’a pas pu être enregistrée. Libérez de l’espace (par ex. en supprimant des photos de progression) et réessayez.",
+    "deleteDots": "Supprimer…"
   },
   "nav": {
     "today": "Aujourd'hui",
@@ -263,8 +264,6 @@
     "exportFailed": "Échec de l'export : {{msg}}",
     "deleteAccount": "Supprimer mon compte",
     "deletingAccount": "Suppression…",
-    "deleteAccountConfirm1": "Supprimer votre compte et tout son contenu, dans les trois applications ? Il sera effacé après 7 jours, sauf si vous vous connectez pour annuler.",
-    "deleteAccountConfirm2": "Dernière vérification — cela efface aussi vos données Nexus Command Center et StudyDesk. Continuer ?",
     "deleteAccountFailed": "Échec de la suppression : {{msg}}",
     "supportDev": "Soutenir le développement",
     "discord": "Communauté Discord",
@@ -279,7 +278,7 @@
     "title": "Réglages",
     "groupAccount": "Compte",
     "groupTraining": "Entraînement",
-    "groupSupport": "Soutien et avis",
+    "groupSupport": "Aide et commentaires",
     "displayName": "Nom affiché",
     "stallCount": "Stagnations",
     "stallCountHelp": "Séances stagnantes avant une décharge",
@@ -295,7 +294,6 @@
     "aiDebrief": "Bilan IA",
     "moreInfo": "À propos : {{label}}",
     "deleteTitle": "Supprimer votre compte ?",
-    "deleteVerb": "Supprimer le compte",
     "kofi": "Ko-fi",
     "activeCount_many": "{{count}} actives",
     "inLibrary_many": "{{count}} dans la bibliothèque"
@@ -422,7 +420,6 @@
     "weekRange": "Sem. {{start}}–{{end}}",
     "loadTemplate": "Charger un modèle",
     "saveAsTemplate": "Enregistrer comme modèle",
-    "templateNamePlaceholder": "Nom du modèle…",
     "noTemplates": "Aucun modèle enregistré. Construisez une séance et enregistrez-la ci-dessus.",
     "load": "Charger",
     "addExercise": "Ajouter un exercice",
@@ -459,7 +456,13 @@
     "loadTemplateTitle": "Charger {{template}} ?",
     "loadTemplateBody_one": "L’exercice de {{session}} est remplacé par ceux de {{template}} ({{to}}). Cette action est irréversible.",
     "loadTemplateBody_many": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible.",
-    "loadTemplateBody_other": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible."
+    "loadTemplateBody_other": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible.",
+    "editSession": "Modifier la séance",
+    "day": "Jour",
+    "enterName": "Saisissez un nom.",
+    "exercisesHeading": "Exercices",
+    "templateName": "Nom du modèle",
+    "templateSaved": "Modèle enregistré"
   },
   "library": {
     "tabMy": "Ma bibliothèque",
@@ -652,7 +655,6 @@
     "restSeconds": "{{secs}} s de repos",
     "restrictionAvoid": "{{label}} — à éviter",
     "restrictionModify": "{{label}} — adapter la charge ou l’amplitude",
-    "secondsShort": "{{secs}} s",
     "addToProgram": "Ajouter au programme (chaque {{day}})",
     "addToProgramHelp": "Désactivé : cette séance reste ponctuelle. Activé : elle est proposée chaque {{day}} avec ces exercices.",
     "setWeightAria": "Série {{n}}, charge en {{unit}}",
@@ -1055,7 +1057,12 @@
     },
     "stalledTitle": "Exercices en stagnation",
     "stalledNone": "Aucun exercice en stagnation. Tout ce que vous faites régulièrement progresse encore ou manque d’historique.",
-    "note": "Le coach fait des suggestions à partir de votre propre historique, sur cet appareil. Elles ne modifient jamais ce que vous enregistrez."
+    "note": "Le coach fait des suggestions à partir de votre propre historique, sur cet appareil. Elles ne modifient jamais ce que vous enregistrez.",
+    "statusShort": {
+      "low": "Peu",
+      "in": "Bon",
+      "high": "Haut"
+    }
   },
   "undo": {
     "set": "Série {{n}} supprimée",

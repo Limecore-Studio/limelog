@@ -63,7 +63,8 @@
     "loading": "Loading…",
     "undo": "Undo",
     "clear": "Clear",
-    "storageFull": "Storage is full, so this change could not be saved. Free up space (e.g. delete some progress photos) and try again."
+    "storageFull": "Storage is full, so this change could not be saved. Free up space (e.g. delete some progress photos) and try again.",
+    "deleteDots": "Delete…"
   },
   "nav": {
     "today": "Today",
@@ -256,8 +257,6 @@
     "exportFailed": "Export failed: {{msg}}",
     "deleteAccount": "Delete my account",
     "deletingAccount": "Deleting…",
-    "deleteAccountConfirm1": "Delete your account and everything in it, in all three apps? It is erased after 7 days unless you sign in and cancel.",
-    "deleteAccountConfirm2": "Last check — this also erases your Nexus Command Center and StudyDesk data. Continue?",
     "deleteAccountFailed": "Deletion failed: {{msg}}",
     "supportDev": "Support development",
     "discord": "Discord community",
@@ -272,7 +271,7 @@
     "title": "Settings",
     "groupAccount": "Account",
     "groupTraining": "Training",
-    "groupSupport": "Support & feedback",
+    "groupSupport": "Help & feedback",
     "displayName": "Display name",
     "stallCount": "Stall count",
     "stallCountHelp": "Stalled sessions before a deload",
@@ -288,7 +287,6 @@
     "aiDebrief": "AI debrief",
     "moreInfo": "About {{label}}",
     "deleteTitle": "Delete your account?",
-    "deleteVerb": "Delete account",
     "kofi": "Ko-fi"
   },
   "body": {
@@ -412,7 +410,6 @@
     "weekRange": "Wk {{start}}–{{end}}",
     "loadTemplate": "Load template",
     "saveAsTemplate": "Save as template",
-    "templateNamePlaceholder": "Template name…",
     "noTemplates": "No saved templates yet. Build a session and save it above.",
     "load": "Load",
     "addExercise": "Add exercise",
@@ -445,7 +442,13 @@
     "phaseActions": "Actions for {{name}}",
     "loadTemplateTitle": "Load {{template}}?",
     "loadTemplateBody_one": "The exercise in {{session}} is replaced by the {{to}} in {{template}}. This can’t be undone.",
-    "loadTemplateBody_other": "The {{count}} exercises in {{session}} are replaced by the {{to}} in {{template}}. This can’t be undone."
+    "loadTemplateBody_other": "The {{count}} exercises in {{session}} are replaced by the {{to}} in {{template}}. This can’t be undone.",
+    "editSession": "Edit session",
+    "day": "Day",
+    "enterName": "Enter a name.",
+    "exercisesHeading": "Exercises",
+    "templateName": "Template name",
+    "templateSaved": "Template saved"
   },
   "library": {
     "tabMy": "My Library",
@@ -637,7 +640,6 @@
     "restSeconds": "{{secs}}s rest",
     "restrictionAvoid": "{{label}} — flagged as avoid",
     "restrictionModify": "{{label}} — modify load/range",
-    "secondsShort": "{{secs}}s",
     "addToProgram": "Add to program (every {{day}})",
     "addToProgramHelp": "Off: this stays a one-off workout. On: it's offered every {{day}} with these exercises.",
     "setWeightAria": "Set {{n}}, weight in {{unit}}",
@@ -1033,7 +1035,12 @@
     },
     "stalledTitle": "Stalled lifts",
     "stalledNone": "No stalled lifts. Everything you train regularly is still moving, or has too little history to judge yet.",
-    "note": "Coach gives suggestions from your own history, on this device. They never change what you log."
+    "note": "Coach gives suggestions from your own history, on this device. They never change what you log.",
+    "statusShort": {
+      "low": "Low",
+      "in": "OK",
+      "high": "High"
+    }
   },
   "undo": {
     "set": "Set {{n}} deleted",

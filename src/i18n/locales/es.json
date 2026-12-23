@@ -63,7 +63,8 @@
     "loading": "Cargando…",
     "undo": "Deshacer",
     "clear": "Vaciar",
-    "storageFull": "El almacenamiento está lleno, así que este cambio no se pudo guardar. Libera espacio (p. ej., borra algunas fotos de progreso) y vuelve a intentarlo."
+    "storageFull": "El almacenamiento está lleno, así que este cambio no se pudo guardar. Libera espacio (p. ej., borra algunas fotos de progreso) y vuelve a intentarlo.",
+    "deleteDots": "Eliminar…"
   },
   "nav": {
     "today": "Hoy",
@@ -263,8 +264,6 @@
     "exportFailed": "Error al exportar: {{msg}}",
     "deleteAccount": "Eliminar mi cuenta",
     "deletingAccount": "Eliminando…",
-    "deleteAccountConfirm1": "¿Eliminar tu cuenta y todo su contenido, en las tres apps? Se borrará a los 7 días, salvo que inicies sesión y lo canceles.",
-    "deleteAccountConfirm2": "Última comprobación: esto también borra tus datos de Nexus Command Center y StudyDesk. ¿Continuar?",
     "deleteAccountFailed": "Error al eliminar: {{msg}}",
     "supportDev": "Apoya el desarrollo",
     "discord": "Comunidad de Discord",
@@ -279,7 +278,7 @@
     "title": "Ajustes",
     "groupAccount": "Cuenta",
     "groupTraining": "Entrenamiento",
-    "groupSupport": "Apoyo y comentarios",
+    "groupSupport": "Ayuda y comentarios",
     "displayName": "Nombre visible",
     "stallCount": "Estancamientos",
     "stallCountHelp": "Sesiones estancadas antes de una descarga",
@@ -295,7 +294,6 @@
     "aiDebrief": "Resumen con IA",
     "moreInfo": "Acerca de {{label}}",
     "deleteTitle": "¿Eliminar tu cuenta?",
-    "deleteVerb": "Eliminar cuenta",
     "kofi": "Ko-fi",
     "activeCount_many": "{{count}} activas",
     "inLibrary_many": "{{count}} en la biblioteca"
@@ -422,7 +420,6 @@
     "weekRange": "Sem. {{start}}–{{end}}",
     "loadTemplate": "Cargar plantilla",
     "saveAsTemplate": "Guardar como plantilla",
-    "templateNamePlaceholder": "Nombre de la plantilla…",
     "noTemplates": "Aún no hay plantillas guardadas. Crea una sesión y guárdala arriba.",
     "load": "Cargar",
     "addExercise": "Añadir ejercicio",
@@ -459,7 +456,13 @@
     "loadTemplateTitle": "¿Cargar {{template}}?",
     "loadTemplateBody_one": "El ejercicio de {{session}} se sustituye por los de {{template}} ({{to}}). No se puede deshacer.",
     "loadTemplateBody_many": "Los {{count}} ejercicios de {{session}} se sustituyen por los de {{template}} ({{to}}). No se puede deshacer.",
-    "loadTemplateBody_other": "Los {{count}} ejercicios de {{session}} se sustituyen por los de {{template}} ({{to}}). No se puede deshacer."
+    "loadTemplateBody_other": "Los {{count}} ejercicios de {{session}} se sustituyen por los de {{template}} ({{to}}). No se puede deshacer.",
+    "editSession": "Editar sesión",
+    "day": "Día",
+    "enterName": "Introduce un nombre.",
+    "exercisesHeading": "Ejercicios",
+    "templateName": "Nombre de la plantilla",
+    "templateSaved": "Plantilla guardada"
   },
   "library": {
     "tabMy": "Mi biblioteca",
@@ -652,7 +655,6 @@
     "restSeconds": "{{secs}} s de descanso",
     "restrictionAvoid": "{{label}} — marcado para evitar",
     "restrictionModify": "{{label}} — ajusta la carga o el recorrido",
-    "secondsShort": "{{secs}} s",
     "addToProgram": "Añadir al programa (cada {{day}})",
     "addToProgramHelp": "Desactivado: queda como entrenamiento puntual. Activado: se ofrece cada {{day}} con estos ejercicios.",
     "setWeightAria": "Serie {{n}}, peso en {{unit}}",
@@ -1055,7 +1057,12 @@
     },
     "stalledTitle": "Ejercicios estancados",
     "stalledNone": "No hay ejercicios estancados. Todo lo que entrenas con regularidad sigue avanzando o aún tiene poco historial.",
-    "note": "El coach da sugerencias a partir de tu propio historial, en este dispositivo. Nunca cambian lo que registras."
+    "note": "El coach da sugerencias a partir de tu propio historial, en este dispositivo. Nunca cambian lo que registras.",
+    "statusShort": {
+      "low": "Poco",
+      "in": "Bien",
+      "high": "Alto"
+    }
   },
   "undo": {
     "set": "Serie {{n}} eliminada",

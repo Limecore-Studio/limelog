@@ -12,6 +12,7 @@ import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
 import { GIRTH_FIELDS, girthSeries, seriesChange, type GirthKey } from '@/lib/bodyMetricsAnalysis';
 import { formatLength } from '@/types/bodyMetrics';
 import { useUnitSystem } from '@/store/unitSystem';
+import { rovingKeys } from '@/lib/rovingKeys';
 import {
   HEIGHT_MAX_CM,
   HEIGHT_MIN_CM,
@@ -101,13 +102,14 @@ export function ScaleTrendsCard() {
   return (
     <Card padding="md">
       <h3 className="body-metrics-section__title">{t('body.scale.trends')}</h3>
-      <div className="body-metrics-prefs__chips" role="tablist" aria-label={t('body.scale.trends')}>
+      <div className="body-metrics-prefs__chips" role="tablist" aria-label={t('body.scale.trends')} onKeyDown={rovingKeys}>
         {withData.map((m) => (
           <button
             key={m.key}
             type="button"
             role="tab"
             aria-selected={m.key === spec.key}
+            tabIndex={m.key === spec.key ? 0 : -1}
             className={`body-chip ${m.key === spec.key ? 'is-on' : ''}`}
             onClick={() => setPicked(m.key)}
           >{t(m.labelKey)}</button>
@@ -144,13 +146,14 @@ export function MeasurementTrendsCard() {
   return (
     <Card padding="md">
       <h3 className="body-metrics-section__title">{t('body.girth.trends')}</h3>
-      <div className="body-metrics-prefs__chips" role="tablist" aria-label={t('body.girth.trends')}>
+      <div className="body-metrics-prefs__chips" role="tablist" aria-label={t('body.girth.trends')} onKeyDown={rovingKeys}>
         {withData.map((f) => (
           <button
             key={f.key}
             type="button"
             role="tab"
             aria-selected={f.key === spec.key}
+            tabIndex={f.key === spec.key ? 0 : -1}
             className={`body-chip ${f.key === spec.key ? 'is-on' : ''}`}
             onClick={() => setPicked(f.key)}
           >{t(f.labelKey)}</button>

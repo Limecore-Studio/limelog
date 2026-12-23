@@ -23,7 +23,7 @@
   font-size: 14px;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .plate-keypad__note {
@@ -31,7 +31,7 @@
   font-variant-numeric: tabular-nums;
   font-size: 11px;
   line-height: 1.4;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 /* Six plates, two rows of three. Not auto-fit: a row that reflows to 4+2 puts

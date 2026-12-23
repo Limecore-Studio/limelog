@@ -142,9 +142,13 @@ describe('the set row on an English device', () => {
 describe('the program editor', () => {
   async function editor() {
     const session = { id: 's-1', programId: 'p-1', phaseId: 'ph-1', name: 'Day A', dayOfWeek: 1, exercises: [planned()] };
-    const program = { id: 'p-1', name: 'Program', phases: [], sessions: [session] } as never;
-    useProgramStore.setState({ programs: [program] });
-    const host = await mount(createElement(SessionExerciseRow, { sessionExercise: planned(), sessionId: 's-1', program }));
+    useProgramStore.setState({ programs: [{ id: 'p-1', name: 'Program', phases: [], sessions: [session] } as never] });
+    // limelog#355: the row hands its changes to the form; here they go straight to the store.
+    const host = await mount(createElement(SessionExerciseRow, {
+      sessionExercise: planned(),
+      onChange: (updates) => useProgramStore.getState().updateSessionExercise('s-1', planned().id, updates),
+      onRemove: () => {},
+    }));
     await click(host.querySelector('.se-row__name-btn')!);
     const [sets, , rpe, weight, rest] = [...host.querySelectorAll<HTMLInputElement>('.se-row__fields input')];
     const saved = () => useProgramStore.getState().programs[0].sessions[0].exercises[0];

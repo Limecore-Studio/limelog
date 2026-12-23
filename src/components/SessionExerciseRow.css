@@ -1,90 +1,57 @@
+/* Inside the session form. No overflow: hidden, it would clip the ⋯ menu. */
 .se-row {
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  overflow: hidden;
-  background: var(--bg-overlay);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-field, 10px);
+  background: var(--bg-surface);
 }
 
 .se-row__top {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  padding: 8px 10px;
+  gap: 8px;
+  min-block-size: 52px;
+  padding-inline-end: 4px;
 }
 
 .se-row__name-btn {
+  flex: 1;
+  min-inline-size: 0;
+  min-block-size: 52px;
   display: flex;
   flex-direction: column;
+  justify-content: center;
   gap: 2px;
+  padding: 6px 12px;
   text-align: start;
   background: none;
   border: none;
+  color: inherit;
+  font: inherit;
   cursor: pointer;
-  flex: 1;
 }
 
 .se-row__name {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 500;
   color: var(--text-primary);
+  overflow-wrap: anywhere;
 }
 
 .se-row__targets {
-  font-size: 11px;
-  color: var(--text-tertiary);
+  font-size: 12px;
+  color: var(--text-secondary);
 }
-
-.se-row__del {
-  background: none;
-  border: none;
-  cursor: pointer;
-  color: var(--text-tertiary);
-  padding: 4px;
-  border-radius: 4px;
-  display: flex;
-  align-items: center;
-  transition: color 0.1s, background 0.1s;
-}
-.se-row__del:hover { color: var(--danger); background: var(--danger-dim); }
 
 .se-row__form {
-  border-top: 1px solid var(--border-subtle);
-  padding: 10px;
+  border-block-start: 1px solid var(--border-subtle);
+  padding: 12px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 16px;
 }
 
 .se-row__fields {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.se-row__fields label {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  font-size: 11px;
-  color: var(--text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
-
-.se-row__fields input {
-  height: 32px;
-  padding: 0 8px;
-  font-size: 13px;
-}
-
-/* v1.22 (limelog#154) — a 44 px hit area around the small trash icon, without
-   changing how it looks. */
-.se-row__del { position: relative; }
-.se-row__del::after {
-  content: "";
-  position: absolute;
-  inset: 50% auto auto 50%;
-  width: 44px;
-  height: 44px;
-  transform: translate(-50%, -50%);
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 12px;
 }
