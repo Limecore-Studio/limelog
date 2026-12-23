@@ -82,11 +82,13 @@
 
   --accent: var(--cast-iron-accent);         /* Oxide — rust through paint */
   --accent-hot: #c86234;
+  --accent-ink: var(--cast-iron-ink);       /* Oxide is 3.3:1 as text */
   --accent-dim: rgba(180, 85, 43, 0.14);
   --accent-border: rgba(180, 85, 43, 0.34);
   --accent-veil: rgba(180, 85, 43, 0.05);
 
   --danger: #c33a2c;
+  --danger-ink: #e2705f;
   --danger-dim: rgba(195, 58, 44, 0.14);
 
   /* v1.24 polish kit. The accent (Oxide) sits next to --danger in hue, so
@@ -221,6 +223,16 @@ html[data-theme='cast-iron'] *::after {
 
 [data-theme='cast-iron'] .app-nav {
   border-top: 5px solid var(--seam);
+}
+
+/* limelog#355 (LL-11): a chosen chip is written in ink, with Oxide as its
+   edge. Dark text on a solid Oxide fill was 3.7:1. */
+[data-theme='cast-iron'] .kit-chip--on,
+[data-theme='cast-iron'] .fatigue__dot--active,
+[data-theme='cast-iron'] .app-avatar--active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--text-primary);
 }
 
 /* Painted numerals: the set-number pad and every weight field. */

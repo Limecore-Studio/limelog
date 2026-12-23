@@ -9,6 +9,7 @@ import './ProgramPage.css';
 import { shownName } from '@/i18n/names';
 import { shownDesc } from '@/i18n/nameSearch';
 import { PageHeader } from '@/components/kit/PageHeader';
+import { UndoBar } from '@/components/UndoBar';
 
 export function ProgramPage() {
   const { t } = useTranslation();
@@ -36,6 +37,7 @@ export function ProgramPage() {
   if (viewingProgram) {
     return (
       <>
+      <UndoBar />
       {/* v1.24 polish (E6): back in the header; Deactivate lives in ⋯. */}
       <PageHeader
         title={shownName(viewingProgram)}

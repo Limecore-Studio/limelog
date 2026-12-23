@@ -63,7 +63,8 @@
     "loading": "Wird geladen…",
     "undo": "Rückgängig",
     "clear": "Leeren",
-    "storageFull": "Der Speicher ist voll, deshalb konnte diese Änderung nicht gespeichert werden. Schaffe Platz (z. B. indem du Fortschrittsfotos löschst) und versuche es erneut."
+    "storageFull": "Der Speicher ist voll, deshalb konnte diese Änderung nicht gespeichert werden. Schaffe Platz (z. B. indem du Fortschrittsfotos löschst) und versuche es erneut.",
+    "deleteDots": "Löschen…"
   },
   "nav": {
     "today": "Heute",
@@ -256,8 +257,6 @@
     "exportFailed": "Export fehlgeschlagen: {{msg}}",
     "deleteAccount": "Konto löschen",
     "deletingAccount": "Wird gelöscht…",
-    "deleteAccountConfirm1": "Dein Konto und alles darin in allen drei Apps löschen? Es wird nach 7 Tagen gelöscht, außer du meldest dich an und brichst ab.",
-    "deleteAccountConfirm2": "Letzte Prüfung — dies löscht auch deine Nexus Command Center- und StudyDesk-Daten. Fortfahren?",
     "deleteAccountFailed": "Löschen fehlgeschlagen: {{msg}}",
     "supportDev": "Entwicklung unterstützen",
     "discord": "Discord-Community",
@@ -272,7 +271,7 @@
     "title": "Einstellungen",
     "groupAccount": "Konto",
     "groupTraining": "Training",
-    "groupSupport": "Support & Feedback",
+    "groupSupport": "Hilfe & Feedback",
     "displayName": "Anzeigename",
     "stallCount": "Stagnationen",
     "stallCountHelp": "Stagnierende Einheiten vor einem Deload",
@@ -288,7 +287,6 @@
     "aiDebrief": "KI-Auswertung",
     "moreInfo": "Mehr zu {{label}}",
     "deleteTitle": "Konto löschen?",
-    "deleteVerb": "Konto löschen",
     "kofi": "Ko-fi"
   },
   "body": {
@@ -412,7 +410,6 @@
     "weekRange": "Wo. {{start}}–{{end}}",
     "loadTemplate": "Vorlage laden",
     "saveAsTemplate": "Als Vorlage speichern",
-    "templateNamePlaceholder": "Vorlagenname…",
     "noTemplates": "Noch keine gespeicherten Vorlagen. Erstelle eine Einheit und speichere sie oben.",
     "load": "Laden",
     "addExercise": "Übung hinzufügen",
@@ -442,7 +439,16 @@
     "renamePhase": "Phase umbenennen",
     "phaseName": "Name der Phase",
     "phaseNameRequired": "Gib der Phase einen Namen",
-    "phaseActions": "Aktionen für {{name}}"
+    "phaseActions": "Aktionen für {{name}}",
+    "loadTemplateTitle": "{{template}} laden?",
+    "loadTemplateBody_one": "Die Übung in {{session}} wird durch die Übungen aus {{template}} ({{to}}) ersetzt. Das lässt sich nicht rückgängig machen.",
+    "loadTemplateBody_other": "Die {{count}} Übungen in {{session}} werden durch die Übungen aus {{template}} ({{to}}) ersetzt. Das lässt sich nicht rückgängig machen.",
+    "editSession": "Einheit bearbeiten",
+    "day": "Tag",
+    "enterName": "Gib einen Namen ein.",
+    "exercisesHeading": "Übungen",
+    "templateName": "Vorlagenname",
+    "templateSaved": "Vorlage gespeichert"
   },
   "library": {
     "tabMy": "Meine Bibliothek",
@@ -620,7 +626,6 @@
     "colDone": "Fertig",
     "colReps2": "Wdh.",
     "setDone": "Satz {{n}} erledigt",
-    "markSetDone": "Satz {{n}} als erledigt markieren",
     "deleteSetN": "Satz {{n}} löschen",
     "currentPr": "Aktueller persönlicher Rekord",
     "setsProgress": "{{done}}/{{total}} Sätze",
@@ -635,9 +640,11 @@
     "restSeconds": "{{secs}} s Pause",
     "restrictionAvoid": "{{label}} — als „vermeiden“ markiert",
     "restrictionModify": "{{label}} — Last oder Bewegungsumfang anpassen",
-    "secondsShort": "{{secs}} s",
     "addToProgram": "Zum Programm hinzufügen (jeden {{day}})",
-    "addToProgramHelp": "Aus: Das bleibt ein einmaliges Workout. An: Es wird jeden {{day}} mit diesen Übungen angeboten."
+    "addToProgramHelp": "Aus: Das bleibt ein einmaliges Workout. An: Es wird jeden {{day}} mit diesen Übungen angeboten.",
+    "setWeightAria": "Satz {{n}}, Gewicht in {{unit}}",
+    "setRepsAria": "Satz {{n}}, Wiederholungen",
+    "setRpeAria": "Satz {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "Training am {{day}}",
@@ -729,7 +736,9 @@
     "notesPh": "Untergrund, Aufwärmen, Kontext...",
     "condFresh": "Ausgeruht",
     "condMorning": "Morgens",
-    "condPost": "Nach dem Training"
+    "condPost": "Nach dem Training",
+    "enterHeight": "Gib eine Höhe ein.",
+    "added": "Sprung hinzugefügt"
   },
   "debrief": {
     "title": "Nachbesprechung",
@@ -772,19 +781,22 @@
     },
     "duration": "Dauer (Minuten)",
     "durationPh": "z. B. 35",
-    "distance": "Distanz ({{unit}})",
-    "distancePh": "optional",
-    "notes": "Notizen",
+    "distance": "Distanz ({{unit}}, optional)",
+    "notes": "Notizen (optional)",
     "notesPh": "Wie lief es?",
     "activityLabel": "Aktivität",
     "group": {
       "cardio": "Ausdauer",
       "training": "Training"
     },
-    "when": "Wann",
     "whenDate": "Datum",
     "whenTime": "Uhrzeit",
-    "whenFuture": "Dieser Zeitpunkt liegt in der Zukunft."
+    "whenFuture": "Dieser Zeitpunkt liegt in der Zukunft.",
+    "type": "Art",
+    "save": "Aktivität speichern",
+    "added": "Aktivität hinzugefügt",
+    "enterDuration": "Gib eine Dauer ein.",
+    "enterTime": "Gib eine Uhrzeit ein."
   },
   "referral": {
     "eyebrow": "EINE FRAGE",
@@ -1023,6 +1035,16 @@
     },
     "stalledTitle": "Stagnierende Übungen",
     "stalledNone": "Keine stagnierenden Übungen. Alles, was du regelmäßig trainierst, geht voran oder hat noch zu wenig Verlauf.",
-    "note": "Der Coach macht Vorschläge aus deinem eigenen Verlauf, auf diesem Gerät. Sie ändern nie, was du einträgst."
+    "note": "Der Coach macht Vorschläge aus deinem eigenen Verlauf, auf diesem Gerät. Sie ändern nie, was du einträgst.",
+    "statusShort": {
+      "low": "Wenig",
+      "in": "Gut",
+      "high": "Viel"
+    }
+  },
+  "undo": {
+    "set": "Satz {{n}} gelöscht",
+    "removed": "„{{name}}“ entfernt",
+    "deleted": "„{{name}}“ gelöscht"
   }
 }

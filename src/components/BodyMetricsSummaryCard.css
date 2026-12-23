@@ -50,7 +50,7 @@
   border-radius: var(--radius-pill);
   white-space: nowrap;
   border: 1px solid var(--accent-border);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .bm-summary__pill.is-up { border-color: rgba(245, 165, 36, 0.4); color: var(--warning); }
 .bm-summary__pill.is-flat { border-color: var(--border-strong); color: var(--text-secondary); }
@@ -145,7 +145,7 @@
 }
 
 .bm-summary--empty {
-  border-left-color: var(--border-strong);
+  border-inline-start-color: var(--border-strong);
 }
 .bm-summary__empty-text {
   margin: 4px 0 0;

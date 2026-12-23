@@ -1,0 +1,58 @@
+/* limelog#355 (LL-2). Above sheets and full-screen forms, under a question. */
+.undo-bar {
+  position: fixed;
+  z-index: 350;
+  inset-inline: 0;
+  margin-inline: auto;
+  inline-size: max-content;
+  max-inline-size: calc(100vw - 32px);
+  inset-block-end: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 16px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  min-block-size: 52px;
+  padding-inline: 18px 4px;
+  background: var(--bg-overlay);
+  border: 1px solid var(--field-border);
+  border-radius: var(--radius-field, 10px);
+  color: var(--text-primary);
+  font-size: 15px;
+}
+.undo-bar--bare { inset-block-end: calc(env(safe-area-inset-bottom, 0px) + 16px); }
+/* Above the floating "current workout" pill (44 px, 8 px over the tab bar). */
+body:has(.workout-pill) .undo-bar { inset-block-end: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 60px); }
+/* A sheet or a form is open: stay clear of its bottom bar. */
+body[data-overlays] .undo-bar { inset-block-end: calc(var(--nav-height, 64px) + env(safe-area-inset-bottom, 0px) + 16px); }
+.undo-bar__text { display: flex; min-inline-size: 0; white-space: pre; }
+.undo-bar__fixed { flex: none; }
+/* At large text the button goes to a second line before the name is cut to a
+   couple of letters. */
+.undo-bar__name { min-inline-size: 8ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.undo-bar button {
+  flex: none;
+  min-inline-size: 64px;
+  min-block-size: 48px;
+  padding-inline: 14px;
+  border: 0;
+  background: none;
+  color: var(--accent-ink);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+/* A message with no button keeps an even edge. */
+.undo-bar__text:last-child { padding-inline-end: 14px; }
+[data-theme='cast-iron'] .undo-bar button {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* Capitals are not a thing in these scripts, and spacing breaks Arabic. */
+:lang(ar) .undo-bar button,
+:lang(hi) .undo-bar button,
+:lang(zh) .undo-bar button { text-transform: none; letter-spacing: normal; }

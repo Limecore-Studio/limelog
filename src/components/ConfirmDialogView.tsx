@@ -21,8 +21,10 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
   return createPortal(
     <div
       className="cfd-backdrop"
-      role="dialog"
+      role="alertdialog"
       aria-modal="true"
+      aria-labelledby={pending.title ? 'cfd-title' : 'cfd-message'}
+      aria-describedby="cfd-message"
       // Dismissing by backdrop is a cancel, matching the native dialog.
       onClick={() => settle(false)}
       // B4: Esc cancels; Tab stays on the two buttons.
@@ -45,8 +47,8 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
       }}
     >
       <div className="cfd-card" onClick={(e) => e.stopPropagation()}>
-        {pending.title && <h2 className="cfd-title">{pending.title}</h2>}
-        <p className="cfd-message">{pending.message}</p>
+        {pending.title && <h2 className="cfd-title" id="cfd-title">{pending.title}</h2>}
+        <p className="cfd-message" id="cfd-message">{pending.message}</p>
         <div className="cfd-actions">
           {!pending.notice && (
             // B4: focus starts on Cancel.
@@ -63,7 +65,6 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
             }}
             autoFocus={pending.notice}
           >
-            {pending.destructive !== false && !pending.notice && <span className="cfd-trash" aria-hidden="true" />}
             {pending.confirmLabel ?? t('common.confirm')}
           </button>
         </div>

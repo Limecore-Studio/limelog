@@ -47,7 +47,7 @@
   padding: 0 14px;
   border-left: 1px solid var(--accent-border);
   background: var(--accent-dim);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 
 .workout-pill:active {

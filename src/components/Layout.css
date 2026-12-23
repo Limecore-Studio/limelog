@@ -75,7 +75,7 @@
    on source order. The media query above is the real fix; this keeps it true
    if a hover state is ever reintroduced for touch. */
 .nav-item.nav-item--active {
-  color: var(--accent);
+  color: var(--accent-ink);
   border-top-color: var(--accent);
   background: var(--accent-veil);
 }

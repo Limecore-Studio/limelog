@@ -42,7 +42,7 @@ export function ReportPromptCard() {
       <div id="rp-title" className="rp-title">{t('reportPrompt.title')}</div>
       <p className="rp-body">{t('reportPrompt.body')}</p>
       <div className="rp-actions">
-        <button type="button" className="btn btn--secondary btn--sm" onClick={() => answer(false)}>{t('reportPrompt.notNow')}</button>
+        <button type="button" className="btn btn--ghost btn--sm" onClick={() => answer(false)}>{t('reportPrompt.notNow')}</button>
         <button type="button" className="btn btn--primary btn--sm" onClick={() => answer(true)}>{t('reportPrompt.yes')}</button>
       </div>
     </div>

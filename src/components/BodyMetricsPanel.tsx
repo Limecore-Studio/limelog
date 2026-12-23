@@ -293,7 +293,7 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
               <figure key={p.date} className="body-metrics-photo">
                 <img src={p.dataUrl} alt={t('body.photoAlt', { date: formatDayKey(p.date) })} loading="lazy" />
                 <figcaption className="body-metrics-photo__caption">
-                  {formatDayKey(p.date)}
+                  <span className="body-metrics-photo__date">{formatDayKey(p.date)}</span>
                   <button
                     type="button"
                     className="body-metrics-photo__delete"

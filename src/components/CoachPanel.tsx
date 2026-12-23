@@ -19,6 +19,11 @@ import './CoachPanel.css';
 
 const WEEKS = 6;
 
+/** A map wider than the card opens on this week, at its end. */
+function toThisWeek(map: HTMLDivElement | null) {
+  if (map) map.scrollLeft = (document.documentElement.dir === 'rtl' ? -1 : 1) * map.scrollWidth;
+}
+
 function weekLabel(mondayKey: string): string {
   const [y, m, d] = mondayKey.split('-').map(Number);
   return new Date(y, m - 1, d).toLocaleDateString(formatLocale(), { day: 'numeric', month: 'numeric' });
@@ -50,7 +55,7 @@ export function CoachPanel() {
           <p className="coach-panel__empty">{t('coach.volumeEmpty')}</p>
         ) : (
           <>
-            <div className="coach-heat" role="table" aria-label={t('coach.volumeTitle')}>
+            <div ref={toThisWeek} className="coach-heat" role="table" aria-label={t('coach.volumeTitle')}>
               <div className="coach-heat__row coach-heat__row--head" role="row">
                 <span role="columnheader" />
                 {weeks.map((w, i) => (
@@ -77,6 +82,8 @@ export function CoachPanel() {
                           aria-label={t('coach.cellAria', { muscle: muscleLabel(GROUP_LABEL[g]), sets: formatNumber(sets, 1), min: range.min, max: range.max, status: t(`coach.status.${status}`) })}
                         >
                           {sets > 0 ? formatNumber(sets, Number.isInteger(sets) ? 0 : 1) : ''}
+                          {/* limelog#355 (LL-13): a word, so colour is not the only sign. */}
+                          {status !== 'none' && <span className="coach-heat__state">{t(`coach.statusShort.${status}`)}</span>}
                         </span>
                       );
                     })}
@@ -87,7 +94,9 @@ export function CoachPanel() {
             <ul className="coach-legend">
               {(['low', 'in', 'high'] as const).map((s) => (
                 <li key={s}>
-                  <span className={`coach-heat__cell coach-heat__cell--${s} coach-legend__swatch`} aria-hidden="true" />
+                  <span className={`coach-heat__cell coach-heat__cell--${s} coach-legend__swatch`} aria-hidden="true">
+                    <span className="coach-heat__state">{t(`coach.statusShort.${s}`)}</span>
+                  </span>
                   {t(`coach.status.${s}`)}
                 </li>
               ))}

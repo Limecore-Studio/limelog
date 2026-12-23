@@ -100,7 +100,8 @@
     "loading": "جارٍ التحميل…",
     "undo": "تراجع",
     "clear": "مسح",
-    "storageFull": "مساحة التخزين ممتلئة، لذا تعذّر حفظ هذا التغيير. وفّر بعض المساحة (مثلًا احذف بعض صور التقدّم) ثم أعد المحاولة."
+    "storageFull": "مساحة التخزين ممتلئة، لذا تعذّر حفظ هذا التغيير. وفّر بعض المساحة (مثلًا احذف بعض صور التقدّم) ثم أعد المحاولة.",
+    "deleteDots": "حذف…"
   },
   "nav": {
     "today": "اليوم",
@@ -284,8 +285,6 @@
     "exportFailed": "فشل التصدير: {{msg}}",
     "deleteAccount": "حذف حسابي",
     "deletingAccount": "جارٍ الحذف…",
-    "deleteAccountConfirm1": "هل تريد حذف حسابك وكل ما فيه في التطبيقات الثلاثة؟ سيُمحى بعد 7 أيام ما لم تسجّل الدخول وتلغِ الحذف.",
-    "deleteAccountConfirm2": "تأكيد أخير — سيمحو هذا أيضًا بيانات Nexus Command Center وStudyDesk. المتابعة؟",
     "deleteAccountFailed": "فشل الحذف: {{msg}}",
     "supportDev": "ادعم التطوير",
     "discord": "مجتمع Discord",
@@ -300,7 +299,7 @@
     "title": "الإعدادات",
     "groupAccount": "الحساب",
     "groupTraining": "التدريب",
-    "groupSupport": "الدعم والملاحظات",
+    "groupSupport": "المساعدة والملاحظات",
     "displayName": "الاسم المعروض",
     "stallCount": "عدد مرات التوقف",
     "stallCountHelp": "الحصص المتوقفة قبل التخفيف",
@@ -316,7 +315,6 @@
     "aiDebrief": "ملخص الذكاء الاصطناعي",
     "moreInfo": "حول {{label}}",
     "deleteTitle": "حذف حسابك؟",
-    "deleteVerb": "حذف الحساب",
     "kofi": "Ko-fi",
     "activeCount_zero": "لا قيود نشطة",
     "inLibrary_zero": "لا تمارين في المكتبة",
@@ -524,7 +522,6 @@
     "colDone": "تم",
     "colReps2": "التكرارات",
     "setDone": "المجموعة {{n}} تمت",
-    "markSetDone": "وضع علامة على المجموعة {{n}} كمكتملة",
     "deleteSetN": "حذف المجموعة {{n}}",
     "currentPr": "الرقم الشخصي الحالي",
     "setsProgress": "{{done}}/{{total}} مجموعة",
@@ -539,9 +536,11 @@
     "restSeconds": "راحة {{secs}} ث",
     "restrictionAvoid": "{{label}} — مُعلَّم للتجنّب",
     "restrictionModify": "{{label}} — عدّل الحمل أو المدى",
-    "secondsShort": "{{secs}} ث",
     "addToProgram": "أضِفه إلى البرنامج (كل {{day}})",
-    "addToProgramHelp": "إيقاف: يبقى هذا تمرينًا لمرة واحدة. تشغيل: يُعرض كل {{day}} بهذه التمارين."
+    "addToProgramHelp": "إيقاف: يبقى هذا تمرينًا لمرة واحدة. تشغيل: يُعرض كل {{day}} بهذه التمارين.",
+    "setWeightAria": "المجموعة {{n}}، الوزن بوحدة {{unit}}",
+    "setRepsAria": "المجموعة {{n}}، التكرارات",
+    "setRpeAria": "المجموعة {{n}}، RPE"
   },
   "program": {
     "defaultPhaseName": "الأساس",
@@ -579,7 +578,6 @@
     "weekRange": "أسبوع {{start}}–{{end}}",
     "loadTemplate": "تحميل قالب",
     "saveAsTemplate": "حفظ كقالب",
-    "templateNamePlaceholder": "اسم القالب…",
     "noTemplates": "لا توجد قوالب محفوظة بعد. أنشئ جلسة واحفظها بالأعلى.",
     "load": "تحميل",
     "addExercise": "إضافة تمرين",
@@ -613,7 +611,20 @@
     "renamePhase": "إعادة تسمية المرحلة",
     "phaseName": "اسم المرحلة",
     "phaseNameRequired": "سمِّ المرحلة",
-    "phaseActions": "إجراءات {{name}}"
+    "phaseActions": "إجراءات {{name}}",
+    "loadTemplateTitle": "تحميل {{template}}؟",
+    "loadTemplateBody_zero": "ستُستبدل تمارين {{session}} ({{count}}) بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_one": "سيُستبدل تمرين {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_two": "سيُستبدل تمرينا {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_few": "ستُستبدل {{count}} تمارين في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_many": "سيُستبدل {{count}} تمرينًا في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_other": "سيُستبدل {{count}} تمرين في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "editSession": "تعديل الجلسة",
+    "day": "اليوم",
+    "enterName": "أدخل اسمًا.",
+    "exercisesHeading": "التمارين",
+    "templateName": "اسم القالب",
+    "templateSaved": "حُفظ القالب"
   },
   "library": {
     "tabMy": "مكتبتي",
@@ -813,7 +824,9 @@
     "notesPh": "الأرضية، الإحماء، السياق...",
     "condFresh": "مرتاح",
     "condMorning": "صباحًا",
-    "condPost": "بعد التمرين"
+    "condPost": "بعد التمرين",
+    "enterHeight": "أدخل الارتفاع.",
+    "added": "أُضيفت القفزة"
   },
   "debrief": {
     "title": "مراجعة",
@@ -856,19 +869,22 @@
     },
     "duration": "المدة (دقائق)",
     "durationPh": "مثال 35",
-    "distance": "المسافة ({{unit}})",
-    "distancePh": "اختياري",
-    "notes": "ملاحظات",
+    "distance": "المسافة ({{unit}}، اختياري)",
+    "notes": "ملاحظات (اختياري)",
     "notesPh": "كيف كان؟",
     "activityLabel": "النشاط",
     "group": {
       "cardio": "كارديو",
       "training": "تدريب"
     },
-    "when": "متى",
     "whenDate": "التاريخ",
     "whenTime": "الوقت",
-    "whenFuture": "هذا الوقت لم يأتِ بعد."
+    "whenFuture": "هذا الوقت لم يأتِ بعد.",
+    "type": "النوع",
+    "save": "حفظ النشاط",
+    "added": "أُضيف النشاط",
+    "enterDuration": "أدخل المدة.",
+    "enterTime": "أدخل الوقت."
   },
   "referral": {
     "eyebrow": "سؤال واحد",
@@ -1107,6 +1123,16 @@
     },
     "stalledTitle": "تمارين متوقفة",
     "stalledNone": "لا توجد تمارين متوقفة. كل ما تتدرب عليه بانتظام ما زال يتقدم أو لا يملك سجلًا كافيًا بعد.",
-    "note": "يقدّم المدرّب اقتراحات من سجلّك أنت على هذا الجهاز. ولا تغيّر أبدًا ما تسجّله."
+    "note": "يقدّم المدرّب اقتراحات من سجلّك أنت على هذا الجهاز. ولا تغيّر أبدًا ما تسجّله.",
+    "statusShort": {
+      "low": "قليل",
+      "in": "مناسب",
+      "high": "كثير"
+    }
+  },
+  "undo": {
+    "set": "حُذفت المجموعة {{n}}",
+    "removed": "أُزيل «{{name}}»",
+    "deleted": "حُذف «{{name}}»"
   }
 }

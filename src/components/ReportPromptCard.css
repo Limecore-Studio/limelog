@@ -36,3 +36,4 @@
   margin: 8px 0 14px;
 }
 .rp-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.rp-actions .btn { min-block-size: 44px; min-inline-size: 44px; }

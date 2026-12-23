@@ -63,7 +63,8 @@
     "loading": "加载中…",
     "undo": "撤销",
     "clear": "清空",
-    "storageFull": "存储空间已满，此更改未能保存。请释放空间（例如删除一些进度照片）后重试。"
+    "storageFull": "存储空间已满，此更改未能保存。请释放空间（例如删除一些进度照片）后重试。",
+    "deleteDots": "删除…"
   },
   "nav": {
     "today": "今天",
@@ -250,8 +251,6 @@
     "exportFailed": "导出失败：{{msg}}",
     "deleteAccount": "删除我的账户",
     "deletingAccount": "正在删除…",
-    "deleteAccountConfirm1": "删除你在三款应用中的账户及其全部内容？除非你登录并取消，否则将在 7 天后抹除。",
-    "deleteAccountConfirm2": "最后确认 — 这同时会抹除你的 Nexus Command Center 和 StudyDesk 数据。继续吗？",
     "deleteAccountFailed": "删除失败：{{msg}}",
     "supportDev": "支持开发",
     "discord": "Discord 社区",
@@ -266,7 +265,7 @@
     "title": "设置",
     "groupAccount": "账户",
     "groupTraining": "训练",
-    "groupSupport": "支持与反馈",
+    "groupSupport": "帮助与反馈",
     "displayName": "显示名称",
     "stallCount": "停滞次数",
     "stallCountHelp": "减量前的停滞训练次数",
@@ -282,7 +281,6 @@
     "aiDebrief": "AI 复盘",
     "moreInfo": "关于{{label}}",
     "deleteTitle": "删除你的账户？",
-    "deleteVerb": "删除账户",
     "kofi": "Ko-fi"
   },
   "body": {
@@ -405,7 +403,6 @@
     "weekRange": "第 {{start}}–{{end}} 周",
     "loadTemplate": "载入模板",
     "saveAsTemplate": "保存为模板",
-    "templateNamePlaceholder": "模板名称…",
     "noTemplates": "还没有保存的模板。先构建一个训练并在上方保存。",
     "load": "载入",
     "addExercise": "添加动作",
@@ -435,7 +432,15 @@
     "renamePhase": "重命名阶段",
     "phaseName": "阶段名称",
     "phaseNameRequired": "请为阶段命名",
-    "phaseActions": "{{name}} 的操作"
+    "phaseActions": "{{name}} 的操作",
+    "loadTemplateTitle": "载入{{template}}？",
+    "loadTemplateBody_other": "{{session}}中的 {{count}} 个动作将替换为{{template}}中的 {{to}} 个动作。此操作无法撤销。",
+    "editSession": "编辑训练课",
+    "day": "日期",
+    "enterName": "请输入名称。",
+    "exercisesHeading": "动作",
+    "templateName": "模板名称",
+    "templateSaved": "模板已保存"
   },
   "library": {
     "tabMy": "我的动作库",
@@ -613,7 +618,6 @@
     "colDone": "完成",
     "colReps2": "次数",
     "setDone": "第 {{n}} 组已完成",
-    "markSetDone": "将第 {{n}} 组标记为完成",
     "deleteSetN": "删除第 {{n}} 组",
     "currentPr": "当前个人纪录",
     "setsProgress": "{{done}}/{{total}} 组",
@@ -628,9 +632,11 @@
     "restSeconds": "休息 {{secs}} 秒",
     "restrictionAvoid": "{{label}} —— 标记为避免",
     "restrictionModify": "{{label}} —— 调整负荷或动作幅度",
-    "secondsShort": "{{secs}} 秒",
     "addToProgram": "加入计划（每个{{day}}）",
-    "addToProgramHelp": "关闭：这次训练只算一次。开启：每个{{day}}都会用这些动作安排这次训练。"
+    "addToProgramHelp": "关闭：这次训练只算一次。开启：每个{{day}}都会用这些动作安排这次训练。",
+    "setWeightAria": "第 {{n}} 组，重量（{{unit}}）",
+    "setRepsAria": "第 {{n}} 组，次数",
+    "setRpeAria": "第 {{n}} 组，RPE"
   },
   "notif": {
     "sessionTitle": "{{day}}的训练",
@@ -715,7 +721,9 @@
     "notesPh": "场地、热身、情境……",
     "condFresh": "状态良好",
     "condMorning": "早晨",
-    "condPost": "训练后"
+    "condPost": "训练后",
+    "enterHeight": "请输入高度。",
+    "added": "已添加跳跃记录"
   },
   "debrief": {
     "title": "复盘",
@@ -758,19 +766,22 @@
     },
     "duration": "时长（分钟）",
     "durationPh": "例如 35",
-    "distance": "距离（{{unit}}）",
-    "distancePh": "可选",
-    "notes": "备注",
+    "distance": "距离（{{unit}}，选填）",
+    "notes": "备注（选填）",
     "notesPh": "感觉如何？",
     "activityLabel": "运动类型",
     "group": {
       "cardio": "有氧",
       "training": "训练"
     },
-    "when": "时间",
     "whenDate": "日期",
     "whenTime": "时刻",
-    "whenFuture": "这个时间还没到。"
+    "whenFuture": "这个时间还没到。",
+    "type": "类型",
+    "save": "保存活动",
+    "added": "已添加活动",
+    "enterDuration": "请输入时长。",
+    "enterTime": "请输入时间。"
   },
   "referral": {
     "eyebrow": "一个问题",
@@ -1009,6 +1020,16 @@
     },
     "stalledTitle": "停滞的动作",
     "stalledNone": "没有停滞的动作。你常练的动作都在进步，或记录还不足以判断。",
-    "note": "教练根据你自己的记录在本设备上给出建议。它们不会更改你记录的内容。"
+    "note": "教练根据你自己的记录在本设备上给出建议。它们不会更改你记录的内容。",
+    "statusShort": {
+      "low": "偏低",
+      "in": "适中",
+      "high": "偏高"
+    }
+  },
+  "undo": {
+    "set": "已删除第 {{n}} 组",
+    "removed": "已移除“{{name}}”",
+    "deleted": "已删除“{{name}}”"
   }
 }

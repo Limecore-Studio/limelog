@@ -174,9 +174,10 @@ export function NexusSyncCard() {
         </>
       ) : (
         <div className="nexus-card__form">
+          <p className="nexus-card__hint">{t('setx.signedOutLine')}</p>
           {lastError && <p className="nexus-card__error">{lastError}</p>}
           <Button variant="primary" size="md" fullWidth onClick={() => navigate('/signin')} disabled={loading || signOutPending}>
-            {t('auth.signIn')}
+            {t('setx.signInOrCreate')}
           </Button>
           {pendingCount > 0 && (
             <p className="nexus-card__meta">

@@ -85,7 +85,7 @@
   border-color: var(--border-default);
 }
 .workout-top__discard:hover {
-  color: var(--danger);
+  color: var(--danger-ink);
   border-color: rgba(255,87,87,0.3);
   background: var(--danger-dim);
 }
@@ -172,10 +172,9 @@
   padding: 14px 16px;
   min-height: 76px;
 }
+/* One height, so the sets below do not move when a rest starts (limelog#355). */
 .rest-bar--idle .rest-bar__content {
   grid-template-columns: 1fr auto;
-  padding: 12px 16px;
-  min-height: 60px;
 }
 
 .rest-bar__label {
@@ -183,6 +182,7 @@
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  overflow: hidden; /* at large text it is cut, not drawn under the time */
 }
 .rest-bar__label-eyebrow {
   display: inline-flex;
@@ -193,7 +193,7 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .rest-bar--idle .rest-bar__label-eyebrow { color: var(--text-tertiary); }
 .rest-bar__label-ex {
@@ -218,13 +218,6 @@
   letter-spacing: -0.04em;
   line-height: 1;
   font-variant-numeric: tabular-nums;
-}
-.rest-bar__seconds-unit {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 .rest-bar__actions {
@@ -261,7 +254,7 @@
 }
 
 .rest-bar--urgent .rest-bar__seconds-num {
-  color: var(--accent);
+  color: var(--accent-ink);
   animation: pulseUrgent 0.7s ease-in-out infinite alternate;
 }
 @keyframes pulseUrgent {
@@ -304,12 +297,7 @@
 .ex-section {
   padding: 18px 16px;
   border-bottom: 1px solid var(--border-subtle);
-  transition: opacity 0.25s;
 }
-.ex-section--done {
-  opacity: 0.4;
-}
-.ex-section--done:hover { opacity: 1; }
 
 .ex-section__head {
   display: grid;
@@ -379,7 +367,7 @@
   font-weight: 600;
   color: var(--text-tertiary);
 }
-.ex-section--done .ex-section__counter-done { color: var(--accent); }
+.ex-section--done .ex-section__counter-done { color: var(--accent-ink); }
 
 /* v1.15 Item 8 — per-workout swap. Its own row under the header rather than
    inside the three-column head grid, which is sized for index/name/counter. */
@@ -396,7 +384,7 @@
   font-weight: 500;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-ink);
   min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -422,7 +410,7 @@
   transition: color 160ms var(--ease-snap), border-color 160ms var(--ease-snap);
 }
 .ex-section__swap:hover,
-.ex-section__swap:focus-visible { color: var(--accent); border-color: var(--accent-border); }
+.ex-section__swap:focus-visible { color: var(--accent-ink); border-color: var(--accent-border); }
 
 .ex-section__flag {
   display: flex;
@@ -437,7 +425,7 @@
 .ex-section__flag--avoid {
   background: var(--danger-dim);
   border: 1px solid rgba(255,87,87,0.25);
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 .ex-section__flag--warn {
   background: var(--warning-dim);
@@ -465,33 +453,35 @@
   gap: 6px !important;
 }
 
+/* limelog#355 (LL-3): 48 px check and fields; the bin is 44 px and 10 px clear
+   of RPE. Nothing is dimmed: a done set says so with its filled check. */
 .ex-section__set-grid {
   display: grid;
-  grid-template-columns: 46px 1fr 1fr 1fr 32px;
+  grid-template-columns: 48px repeat(3, minmax(0, 1fr)) 48px;
   gap: 6px;
   align-items: center;
 }
 .ex-section__set-grid--head {
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--text-tertiary);
-  padding: 2px 2px 4px;
+  color: var(--text-secondary);
+  padding: 2px 0 4px;
 }
-.ex-section__set-grid--head span:first-child {
+/* Centred over their fields: a long word over the narrow check column
+   ("Fertig" at 150 % text) then has room before the next one starts. */
+.ex-section__set-grid--head span {
   text-align: center;
+  white-space: nowrap;
 }
-
-.ex-section__set-row { transition: opacity 0.2s; }
-.ex-section__set-row--done { opacity: 0.45; }
 
 .ex-section__set-check {
-  width: 46px;
-  height: 46px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-sm);
   background: var(--bg-surface);
-  border: 2px dashed var(--border-strong);
+  border: 1.5px solid var(--field-border);
   font-family: var(--font-display);
   font-size: 16px;
   font-weight: 700;
@@ -500,23 +490,9 @@
   position: relative;
   transition: background 0.12s, color 0.12s, border-color 0.12s, transform 0.05s;
 }
-.ex-section__set-check::after {
-  content: 'TAP';
-  position: absolute;
-  bottom: -14px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-display);
-  font-size: 8px;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--text-tertiary);
-  pointer-events: none;
-  opacity: 0.7;
-}
 .ex-section__set-check:hover {
   border-color: var(--accent);
-  color: var(--accent);
+  color: var(--accent-ink);
 }
 .ex-section__set-check:active { transform: scale(0.94); }
 .ex-section__set-row--done .ex-section__set-check {
@@ -524,13 +500,14 @@
   border: 2px solid var(--accent);
   color: var(--bg-base);
 }
-.ex-section__set-row--done .ex-section__set-check::after { content: none; }
+.ex-section__set-check:disabled { cursor: default; }
 
 .ex-section__sets input {
-  height: 46px;
-  padding: 0 8px;
+  height: 48px;
+  min-width: 0;
+  padding: 0 6px;
   background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--field-border);
   border-radius: var(--radius-sm);
   font-family: var(--font-display);
   font-size: 17px;
@@ -541,7 +518,7 @@
   letter-spacing: -0.01em;
 }
 .ex-section__sets input::placeholder {
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   font-weight: 500;
   font-size: 14px;
 }
@@ -558,13 +535,20 @@
   box-shadow: 0 0 0 1px var(--danger);
 }
 
+.ex-section__set-row--done input {
+  background: transparent;
+  border-color: transparent;
+  color: var(--text-secondary);
+}
+
 .ex-section__set-del {
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 48px;
+  margin-inline-start: 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   border-radius: var(--radius-sm);
   background: none;
   border: none;
@@ -572,7 +556,7 @@
   transition: color 0.12s, background 0.12s;
 }
 .ex-section__set-del:hover {
-  color: var(--danger);
+  color: var(--danger-ink);
   background: var(--danger-dim);
 }
 
@@ -597,7 +581,7 @@
   transition: color 0.12s, border-color 0.12s;
 }
 .ex-section__add:hover {
-  color: var(--accent);
+  color: var(--accent-ink);
   border-color: var(--accent-border);
 }
 /* Add set, and "Load the bar" beside it on barbell work (limelog#41). */
@@ -666,7 +650,7 @@
   font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 700;
   white-space: nowrap;
 }
@@ -687,16 +671,12 @@
   font-style: italic;
 }
 
-/* v1.22 (limelog#151) — planned sets not logged yet. Dimmed, dashed like an
-   open check, and the later ones inert until their turn. */
-.ex-section__set-row--ghost { opacity: 0.6; }
-.ex-section__set-row--later { opacity: 0.32; }
+/* v1.22 (limelog#151) — planned sets not logged yet: dashed fields, and the
+   later ones inert until their turn. */
 .ex-section__set-row--ghost input { border-style: dashed; }
 .ex-section__set-del--ghost { visibility: hidden; }
 
-/* v1.22 (limelog#148) — the set that beats the record, badged as it happens.
-   It stays at full strength while the other done sets dim. */
-.ex-section__set-row--pr { opacity: 1; }
+/* v1.22 (limelog#148) — the set that beats the record, badged as it happens. */
 .ex-section__set-check { position: relative; }
 .ex-section__pr-badge {
   position: absolute;
@@ -709,7 +689,7 @@
   background: var(--bg-base);
   border: 1px solid var(--accent);
   border-radius: var(--radius-pill);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: 9px;
   font-weight: 700;
@@ -743,4 +723,4 @@
   text-transform: uppercase;
   cursor: pointer;
 }
-.workout-add-exercise:hover { color: var(--accent); border-color: var(--accent-border); }
+.workout-add-exercise:hover { color: var(--accent-ink); border-color: var(--accent-border); }

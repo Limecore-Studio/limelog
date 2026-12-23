@@ -63,7 +63,8 @@
     "loading": "Ladataan…",
     "undo": "Kumoa",
     "clear": "Tyhjennä",
-    "storageFull": "Tallennustila on täynnä, joten muutosta ei voitu tallentaa. Vapauta tilaa (esim. poista edistymiskuvia) ja yritä uudelleen."
+    "storageFull": "Tallennustila on täynnä, joten muutosta ei voitu tallentaa. Vapauta tilaa (esim. poista edistymiskuvia) ja yritä uudelleen.",
+    "deleteDots": "Poista…"
   },
   "nav": {
     "today": "Tänään",
@@ -256,8 +257,6 @@
     "exportFailed": "Vienti epäonnistui: {{msg}}",
     "deleteAccount": "Poista tilini",
     "deletingAccount": "Poistetaan…",
-    "deleteAccountConfirm1": "Poistetaanko tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta? Ne poistetaan 7 päivän päästä, ellet kirjaudu sisään ja peru poistoa.",
-    "deleteAccountConfirm2": "Viimeinen varmistus — tämä poistaa myös Nexus Command Center- ja StudyDesk-tietosi. Jatketaanko?",
     "deleteAccountFailed": "Poisto epäonnistui: {{msg}}",
     "supportDev": "Tue kehitystä",
     "discord": "Discord-yhteisö",
@@ -272,7 +271,7 @@
     "title": "Asetukset",
     "groupAccount": "Tili",
     "groupTraining": "Harjoittelu",
-    "groupSupport": "Tuki ja palaute",
+    "groupSupport": "Ohjeet ja palaute",
     "displayName": "Näyttönimi",
     "stallCount": "Jumikerrat",
     "stallCountHelp": "Jumittuneet treenit ennen kevennystä",
@@ -288,7 +287,6 @@
     "aiDebrief": "AI-yhteenveto",
     "moreInfo": "Tietoa: {{label}}",
     "deleteTitle": "Poistetaanko tilisi?",
-    "deleteVerb": "Poista tili",
     "kofi": "Ko-fi"
   },
   "body": {
@@ -412,7 +410,6 @@
     "weekRange": "Vk {{start}}–{{end}}",
     "loadTemplate": "Lataa pohja",
     "saveAsTemplate": "Tallenna pohjaksi",
-    "templateNamePlaceholder": "Pohjan nimi…",
     "noTemplates": "Ei tallennettuja pohjia vielä. Rakenna harjoitus ja tallenna se yllä.",
     "load": "Lataa",
     "addExercise": "Lisää liike",
@@ -442,7 +439,16 @@
     "renamePhase": "Nimeä vaihe uudelleen",
     "phaseName": "Vaiheen nimi",
     "phaseNameRequired": "Anna vaiheelle nimi",
-    "phaseActions": "Toiminnot: {{name}}"
+    "phaseActions": "Toiminnot: {{name}}",
+    "loadTemplateTitle": "Ladataanko {{template}}?",
+    "loadTemplateBody_one": "Treenin {{session}} liike korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua.",
+    "loadTemplateBody_other": "Treenin {{session}} {{count}} liikettä korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua.",
+    "editSession": "Muokkaa treeniä",
+    "day": "Päivä",
+    "enterName": "Anna nimi.",
+    "exercisesHeading": "Liikkeet",
+    "templateName": "Mallin nimi",
+    "templateSaved": "Malli tallennettu"
   },
   "library": {
     "tabMy": "Oma kirjasto",
@@ -620,7 +626,6 @@
     "colDone": "Valmis",
     "colReps2": "Toistot",
     "setDone": "Sarja {{n}} tehty",
-    "markSetDone": "Merkitse sarja {{n}} tehdyksi",
     "deleteSetN": "Poista sarja {{n}}",
     "currentPr": "Nykyinen ennätys",
     "setsProgress": "{{done}}/{{total}} sarjaa",
@@ -635,9 +640,11 @@
     "restSeconds": "{{secs}} s lepo",
     "restrictionAvoid": "{{label}} — merkitty vältettäväksi",
     "restrictionModify": "{{label}} — muokkaa kuormaa tai liikerataa",
-    "secondsShort": "{{secs}} s",
     "addToProgram": "Lisää ohjelmaan (joka {{day}})",
-    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä."
+    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä.",
+    "setWeightAria": "Sarja {{n}}, paino ({{unit}})",
+    "setRepsAria": "Sarja {{n}}, toistot",
+    "setRpeAria": "Sarja {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "{{day}}n treeni",
@@ -729,7 +736,9 @@
     "notesPh": "Alusta, lämmittely, konteksti...",
     "condFresh": "Levänneenä",
     "condMorning": "Aamulla",
-    "condPost": "Treenin jälkeen"
+    "condPost": "Treenin jälkeen",
+    "enterHeight": "Anna korkeus.",
+    "added": "Hyppy lisätty"
   },
   "debrief": {
     "title": "Purku",
@@ -772,19 +781,22 @@
     },
     "duration": "Kesto (minuuttia)",
     "durationPh": "esim. 35",
-    "distance": "Matka ({{unit}})",
-    "distancePh": "valinnainen",
-    "notes": "Muistiinpanot",
+    "distance": "Matka ({{unit}}, valinnainen)",
+    "notes": "Muistiinpanot (valinnainen)",
     "notesPh": "Miltä tuntui?",
     "activityLabel": "Laji",
     "group": {
       "cardio": "Kestävyys",
       "training": "Harjoitus"
     },
-    "when": "Milloin",
     "whenDate": "Päivämäärä",
     "whenTime": "Kellonaika",
-    "whenFuture": "Se hetki ei ole vielä tullut."
+    "whenFuture": "Se hetki ei ole vielä tullut.",
+    "type": "Tyyppi",
+    "save": "Tallenna suoritus",
+    "added": "Suoritus lisätty",
+    "enterDuration": "Anna kesto.",
+    "enterTime": "Anna kellonaika."
   },
   "referral": {
     "eyebrow": "YKSI KYSYMYS",
@@ -1023,6 +1035,16 @@
     },
     "stalledTitle": "Junnaavat liikkeet",
     "stalledNone": "Ei junnaavia liikkeitä. Kaikki säännöllisesti tekemäsi liikkeet etenevät tai niistä ei ole vielä tarpeeksi historiaa.",
-    "note": "Valmentaja antaa ehdotuksia omasta historiastasi tällä laitteella. Ne eivät koskaan muuta kirjaamaasi."
+    "note": "Valmentaja antaa ehdotuksia omasta historiastasi tällä laitteella. Ne eivät koskaan muuta kirjaamaasi.",
+    "statusShort": {
+      "low": "Vähän",
+      "in": "Hyvä",
+      "high": "Paljon"
+    }
+  },
+  "undo": {
+    "set": "Sarja {{n}} poistettu",
+    "removed": "”{{name}}” poistettu",
+    "deleted": "”{{name}}” poistettu"
   }
 }

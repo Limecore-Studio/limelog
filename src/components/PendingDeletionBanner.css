@@ -18,5 +18,5 @@
 .pdl-error {
   margin: 0 0 8px;
   font-size: 13px;
-  color: var(--danger, #e5484d);
+  color: var(--danger-ink);
 }

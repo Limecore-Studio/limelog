@@ -63,6 +63,10 @@
 .theme-swatch__preview--cast-iron .theme-swatch__preview-accent { background: var(--cast-iron-accent); }
 
 .theme-swatch__name {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   font-family: var(--font-display);
   font-weight: 600;
   letter-spacing: 0.02em;

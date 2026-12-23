@@ -1,8 +1,7 @@
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { Exercise, SessionExercise } from '@/types/program';
-import { Button } from '@/components/ui';
-import { TrendingUp } from 'lucide-react';
+import { Sheet } from '@/components/kit/Sheet';
 import { PlateBar } from '@/components/PlateBar';
 import { usesBarbell, type Unit } from '@/utils/plateMath';
 import './WeightUpModal.css';
@@ -28,9 +27,11 @@ interface Props {
   showBay?: boolean;
   onConfirm: (confirmedSeIds: string[]) => void;
   onSkip: () => void;
+  /** ×, Back and Escape: the workout stays open and unfinished. */
+  onClose: () => void;
 }
 
-export function WeightUpModal({ qualifying, unit, showBay = false, onConfirm, onSkip }: Props) {
+export function WeightUpModal({ qualifying, unit, showBay = false, onConfirm, onSkip, onClose }: Props) {
   const { t } = useTranslation();
   const [checked, setChecked] = useState<Set<string>>(new Set(qualifying.map((q) => q.se.id)));
 
@@ -43,55 +44,57 @@ export function WeightUpModal({ qualifying, unit, showBay = false, onConfirm, on
   }
 
   return (
-    <div className="weight-up-modal__overlay">
+    <Sheet
+      open
+      title={t('progress.readyToProgress')}
+      onClose={onClose}
+      actions={
+        <>
+          <button type="button" className="kit-btn kit-btn--text" onClick={onSkip}>{t('log.skip')}</button>
+          <button type="button" className="kit-btn kit-btn--primary" onClick={() => onConfirm(Array.from(checked))}>
+            {t('progress.applyFinish')}
+          </button>
+        </>
+      }
+    >
       <div className="weight-up-modal">
-        <div className="weight-up-modal__header">
-          <TrendingUp size={18} color="var(--accent)" />
-          <span className="weight-up-modal__title">{t('progress.readyToProgress')}</span>
-        </div>
         <p className="weight-up-modal__body">
           {t('progress.weightUpBody')}
         </p>
-        <div className="weight-up-modal__list">
-          {qualifying.map((q) => {
-            // v1.14 Item 13 — "+2.5 kg" is a number; the bay is what it will
-            // feel like to walk up to. The NEW total, not the old one: this
-            // modal is asking you to agree to next week's bar.
-            const nextKg = q.nextKg;
-            const bay = showBay && usesBarbell(q.exercise.equipment);
-            return (
-              <label key={q.se.id} className="weight-up-modal__item">
-                <input
-                  type="checkbox"
-                  className="weight-up-modal__checkbox"
-                  checked={checked.has(q.se.id)}
-                  onChange={() => toggle(q.se.id)}
-                />
-                <div className="weight-up-modal__item-info">
-                  <span className="weight-up-modal__item-name">{exerciseLabel(q.exercise.name)}</span>
-                  <span className="weight-up-modal__item-increment">
-                    +{toDisplayWeight(q.increment, unit)} {unit}
-                  </span>
-                  {bay && (
-                    <PlateBar
-                      total={toDisplayWeight(nextKg, unit)}
-                      unit={unit}
-                      size="sm"
-                      showReadout={false}
-                    />
-                  )}
-                </div>
-              </label>
-            );
-          })}
-        </div>
-        <div className="weight-up-modal__actions">
-          <Button variant="secondary" size="sm" onClick={onSkip}>{t('log.skip')}</Button>
-          <Button variant="primary" size="sm" onClick={() => onConfirm(Array.from(checked))}>
-            {t('progress.applyFinish')}
-          </Button>
-        </div>
+      <div className="weight-up-modal__list">
+        {qualifying.map((q) => {
+          // v1.14 Item 13 — "+2.5 kg" is a number; the bay is what it will
+          // feel like to walk up to. The NEW total, not the old one: this
+          // modal is asking you to agree to next week's bar.
+          const nextKg = q.nextKg;
+          const bay = showBay && usesBarbell(q.exercise.equipment);
+          return (
+            <label key={q.se.id} className="weight-up-modal__item">
+              <input
+                type="checkbox"
+                className="weight-up-modal__checkbox"
+                checked={checked.has(q.se.id)}
+                onChange={() => toggle(q.se.id)}
+              />
+              <div className="weight-up-modal__item-info">
+                <span className="weight-up-modal__item-name">{exerciseLabel(q.exercise.name)}</span>
+                <span className="weight-up-modal__item-increment">
+                  +{toDisplayWeight(q.increment, unit)} {unit}
+                </span>
+                {bay && (
+                  <PlateBar
+                    total={toDisplayWeight(nextKg, unit)}
+                    unit={unit}
+                    size="sm"
+                    showReadout={false}
+                  />
+                )}
+              </div>
+            </label>
+          );
+        })}
       </div>
-    </div>
+      </div>
+    </Sheet>
   );
 }

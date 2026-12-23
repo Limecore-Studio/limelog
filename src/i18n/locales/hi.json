@@ -100,7 +100,8 @@
     "loading": "लोड हो रहा है…",
     "undo": "पूर्ववत करें",
     "clear": "साफ़ करें",
-    "storageFull": "स्टोरेज भर गया है, इसलिए यह बदलाव सहेजा नहीं जा सका। जगह खाली करें (जैसे कुछ प्रगति तस्वीरें हटाएँ) और फिर से कोशिश करें।"
+    "storageFull": "स्टोरेज भर गया है, इसलिए यह बदलाव सहेजा नहीं जा सका। जगह खाली करें (जैसे कुछ प्रगति तस्वीरें हटाएँ) और फिर से कोशिश करें।",
+    "deleteDots": "हटाएँ…"
   },
   "nav": {
     "today": "आज",
@@ -256,8 +257,6 @@
     "exportFailed": "निर्यात विफल: {{msg}}",
     "deleteAccount": "मेरा खाता हटाएँ",
     "deletingAccount": "हटाया जा रहा है…",
-    "deleteAccountConfirm1": "तीनों ऐप्स में अपना खाता और उसकी सारी सामग्री हटाएँ? जब तक आप साइन इन करके रद्द न करें, यह 7 दिन बाद मिटा दिया जाएगा।",
-    "deleteAccountConfirm2": "अंतिम पुष्टि — इससे आपका Nexus Command Center और StudyDesk डेटा भी मिट जाएगा। जारी रखें?",
     "deleteAccountFailed": "हटाना विफल: {{msg}}",
     "supportDev": "विकास में सहयोग करें",
     "discord": "Discord समुदाय",
@@ -288,7 +287,6 @@
     "aiDebrief": "AI समीक्षा",
     "moreInfo": "{{label}} के बारे में",
     "deleteTitle": "अपना खाता हटाएँ?",
-    "deleteVerb": "खाता हटाएँ",
     "kofi": "Ko-fi"
   },
   "injury": {
@@ -484,7 +482,6 @@
     "colDone": "पूर्ण",
     "colReps2": "दोहराव",
     "setDone": "सेट {{n}} पूर्ण",
-    "markSetDone": "सेट {{n}} को पूर्ण चिह्नित करें",
     "deleteSetN": "सेट {{n}} हटाएँ",
     "currentPr": "वर्तमान व्यक्तिगत रिकॉर्ड",
     "setsProgress": "{{done}}/{{total}} सेट",
@@ -499,9 +496,11 @@
     "restSeconds": "{{secs}} सेकंड आराम",
     "restrictionAvoid": "{{label}} — टालने के लिए चिह्नित",
     "restrictionModify": "{{label}} — भार या रेंज बदलें",
-    "secondsShort": "{{secs}} से.",
     "addToProgram": "प्रोग्राम में जोड़ें (हर {{day}})",
-    "addToProgramHelp": "बंद: यह एक बार का वर्कआउट रहेगा। चालू: यह हर {{day}} इन एक्सरसाइज़ के साथ दिखेगा।"
+    "addToProgramHelp": "बंद: यह एक बार का वर्कआउट रहेगा। चालू: यह हर {{day}} इन एक्सरसाइज़ के साथ दिखेगा।",
+    "setWeightAria": "सेट {{n}}, वज़न ({{unit}} में)",
+    "setRepsAria": "सेट {{n}}, दोहराव",
+    "setRpeAria": "सेट {{n}}, RPE"
   },
   "program": {
     "defaultPhaseName": "आधार",
@@ -531,7 +530,6 @@
     "weekRange": "सप्ताह {{start}}–{{end}}",
     "loadTemplate": "टेम्पलेट लोड करें",
     "saveAsTemplate": "टेम्पलेट के रूप में सहेजें",
-    "templateNamePlaceholder": "टेम्पलेट का नाम…",
     "noTemplates": "अभी कोई सहेजा टेम्पलेट नहीं। कोई सत्र बनाकर ऊपर से सहेजें।",
     "load": "लोड करें",
     "addExercise": "व्यायाम जोड़ें",
@@ -561,7 +559,16 @@
     "renamePhase": "चरण का नाम बदलें",
     "phaseName": "चरण का नाम",
     "phaseNameRequired": "चरण को नाम दें",
-    "phaseActions": "{{name}} के लिए कार्रवाइयाँ"
+    "phaseActions": "{{name}} के लिए कार्रवाइयाँ",
+    "loadTemplateTitle": "{{template}} लोड करें?",
+    "loadTemplateBody_one": "{{session}} का व्यायाम {{template}} के व्यायामों ({{to}}) से बदल दिया जाएगा। इसे पूर्ववत नहीं किया जा सकता।",
+    "loadTemplateBody_other": "{{session}} के {{count}} व्यायाम {{template}} के व्यायामों ({{to}}) से बदल दिए जाएँगे। इसे पूर्ववत नहीं किया जा सकता।",
+    "editSession": "सत्र संपादित करें",
+    "day": "दिन",
+    "enterName": "नाम डालें।",
+    "exercisesHeading": "व्यायाम",
+    "templateName": "टेम्पलेट का नाम",
+    "templateSaved": "टेम्पलेट सहेजा गया"
   },
   "library": {
     "tabMy": "मेरी लाइब्रेरी",
@@ -729,7 +736,9 @@
     "notesPh": "सतह, वार्म-अप, संदर्भ...",
     "condFresh": "तरोताज़ा",
     "condMorning": "सुबह",
-    "condPost": "सत्र के बाद"
+    "condPost": "सत्र के बाद",
+    "enterHeight": "ऊँचाई डालें।",
+    "added": "जंप जोड़ी गई"
   },
   "debrief": {
     "title": "समीक्षा",
@@ -772,19 +781,22 @@
     },
     "duration": "अवधि (मिनट)",
     "durationPh": "जैसे 35",
-    "distance": "दूरी ({{unit}})",
-    "distancePh": "वैकल्पिक",
-    "notes": "नोट्स",
+    "distance": "दूरी ({{unit}}, वैकल्पिक)",
+    "notes": "नोट्स (वैकल्पिक)",
     "notesPh": "कैसा लगा?",
     "activityLabel": "गतिविधि",
     "group": {
       "cardio": "कार्डियो",
       "training": "ट्रेनिंग"
     },
-    "when": "कब",
     "whenDate": "तारीख",
     "whenTime": "समय",
-    "whenFuture": "वह समय अभी आया नहीं है।"
+    "whenFuture": "वह समय अभी आया नहीं है।",
+    "type": "प्रकार",
+    "save": "गतिविधि सहेजें",
+    "added": "गतिविधि जोड़ी गई",
+    "enterDuration": "अवधि डालें।",
+    "enterTime": "समय डालें।"
   },
   "referral": {
     "eyebrow": "एक सवाल",
@@ -1023,6 +1035,16 @@
     },
     "stalledTitle": "अटके हुए व्यायाम",
     "stalledNone": "कोई अटका हुआ व्यायाम नहीं। जो आप नियमित करते हैं वह आगे बढ़ रहा है, या उसका इतिहास अभी कम है।",
-    "note": "कोच आपके अपने इतिहास से, इसी डिवाइस पर सुझाव देता है। वे आपके दर्ज किए को कभी नहीं बदलते।"
+    "note": "कोच आपके अपने इतिहास से, इसी डिवाइस पर सुझाव देता है। वे आपके दर्ज किए को कभी नहीं बदलते।",
+    "statusShort": {
+      "low": "कम",
+      "in": "ठीक",
+      "high": "ज़्यादा"
+    }
+  },
+  "undo": {
+    "set": "सेट {{n}} हटाया गया",
+    "removed": "“{{name}}” निकाला गया",
+    "deleted": "“{{name}}” हटाया गया"
   }
 }

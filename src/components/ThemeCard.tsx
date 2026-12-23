@@ -1,6 +1,7 @@
 // Theme picker. v1.13 Item 5; since v2 (LimeLog#258) every theme is free, so
 // there is no locked state, lock icon or supporter note.
 
+import { Check } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Card } from '@/components/ui';
 import { useThemeStore, THEME_IDS, type ThemeId } from '@/store/themeStore';
@@ -32,7 +33,10 @@ export function ThemeCard() {
                 <span className="theme-swatch__preview-bar" />
                 <span className="theme-swatch__preview-accent" />
               </span>
-              <span className="theme-swatch__name">{t(`settings.themeName.${id}`)}</span>
+              <span className="theme-swatch__name">
+                {active && <Check size={16} aria-hidden="true" />}
+                {t(`settings.themeName.${id}`)}
+              </span>
             </button>
           );
         })}

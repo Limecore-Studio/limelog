@@ -69,12 +69,9 @@ interface ProgramStore {
   // SessionExercise CRUD
   addSessionExercise: (sessionId: string, e: Omit<SessionExercise, 'id' | 'sessionId'>) => void;
   updateSessionExercise: (sessionId: string, exId: string, updates: Partial<SessionExercise>) => void;
-  removeSessionExercise: (sessionId: string, exId: string) => void;
-
-  // Workout Template CRUD
   saveAsTemplate: (name: string, session: SessionTemplate) => WorkoutTemplate;
   deleteWorkoutTemplate: (id: string) => void;
-  applyTemplate: (sessionId: string, templateId: string) => void;
+  restoreWorkoutTemplate: (template: WorkoutTemplate, index: number) => void;
 }
 
 export const useProgramStore = create<ProgramStore>((set, get) => ({
@@ -284,17 +281,6 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
   },
 
-  removeSessionExercise: (sessionId, exId) => {
-    const programs = get().programs.map((prog) => ({
-      ...prog,
-      sessions: prog.sessions.map((s) =>
-        s.id === sessionId ? { ...s, exercises: s.exercises.filter((e) => e.id !== exId) } : s
-      ),
-    }));
-    storage.setPrograms(programs);
-    set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
-  },
-
   saveAsTemplate: (name, session) => {
     const template: WorkoutTemplate = {
       id: generateId(),
@@ -323,21 +309,11 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     set({ workoutTemplates });
   },
 
-  applyTemplate: (sessionId, templateId) => {
-    const template = get().workoutTemplates.find((t) => t.id === templateId);
-    if (!template) return;
-    const newExercises: SessionExercise[] = template.exercises.map((te) => ({
-      ...te,
-      id: generateId(),
-      sessionId,
-    }));
-    const programs = get().programs.map((prog) => ({
-      ...prog,
-      sessions: prog.sessions.map((s) =>
-        s.id === sessionId ? { ...s, exercises: newExercises } : s
-      ),
-    }));
-    storage.setPrograms(programs);
-    set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
+  restoreWorkoutTemplate: (template, index) => {
+    if (get().workoutTemplates.some((t) => t.id === template.id)) return;
+    const workoutTemplates = [...get().workoutTemplates];
+    workoutTemplates.splice(index, 0, template);
+    storage.setWorkoutTemplates(workoutTemplates);
+    set({ workoutTemplates });
   },
 }));
