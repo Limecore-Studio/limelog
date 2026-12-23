@@ -13,11 +13,10 @@
 
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
-import { formatNumber } from '@/utils/numberFormat';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
 import { useUnitSystem } from '@/store/unitSystem';
 import { weightSeries, weightTrendOverDays } from '@/lib/bodyMetricsAnalysis';
-import { formatWeight, formatLength, kgToLb } from '@/types/bodyMetrics';
+import { formatWeight, formatLength } from '@/types/bodyMetrics';
 import type { BodyMetric } from '@/types/bodyMetrics';
 import './BodyMetricsSummaryCard.css';
 
@@ -33,7 +32,6 @@ export function BodyMetricsSummaryCard() {
   const { t } = useTranslation();
   const metrics = useBodyMetricsStore((s) => s.metrics);
   const unit = useUnitSystem();
-  const isImperial = unit === 'imperial';
 
   const series = useMemo(() => weightSeries(metrics), [metrics]);
   const trend30 = useMemo(() => weightTrendOverDays(series, 30), [series]);
@@ -92,8 +90,7 @@ export function BodyMetricsSummaryCard() {
         {trend30 && (
           <span className={`bm-summary__pill is-${trendDir}`}>
             {trendDir === 'down' ? '↓' : trendDir === 'up' ? '↑' : '→'}{' '}
-            {formatNumber(Math.abs(isImperial ? kgToLb(trend30.deltaKg) : trend30.deltaKg), 1, true)}{' '}
-            {isImperial ? 'lb' : 'kg'} · {t('body.daysShort', { days: trend30.days })}
+            {formatWeight(Math.abs(trend30.deltaKg), unit)} · {t('body.daysShort', { days: trend30.days })}
           </span>
         )}
       </div>

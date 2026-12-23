@@ -24,6 +24,7 @@ import { PageHeader } from '@/components/kit/PageHeader';
 import { PickerField } from '@/components/kit/PickerField';
 import { EmptyState as KitEmptyState } from '@/components/kit/Rows';
 import { UndoBar } from '@/components/UndoBar';
+import { ltr } from '@/utils/bidi';
 
 // LimeLog#196: the stored condition is an identifier ('post_session'), not a
 // label. Same keys as the log form (JumpLogModal).
@@ -203,7 +204,7 @@ export function ProgressPage() {
                       <div key={row.ex.id} className="progress-orm-row">
                         <span className="progress-orm-row__name">{exerciseLabel(row.ex.name)}</span>
                         <span className="progress-orm-row__value">
-                          {formatNumber(display)} {unit}
+                          {ltr(`${formatNumber(display)} ${unit}`)}
                           {ratio != null && (
                             <span
                               className="progress-orm-row__ratio"

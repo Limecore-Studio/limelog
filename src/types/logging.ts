@@ -126,6 +126,13 @@ export interface SessionLog {
    * reopened here with Undo, has no origin and is never overwritten by one.
    */
   origin?: 'cloud';
+  /**
+   * limelog#288 — when the cloud row of a pulled workout last changed. Local
+   * only. The row does not say whether the workout is finished, and another
+   * device sends one after every set, so a recent change means it may still be
+   * going (lib/coach/history.ts).
+   */
+  cloudChangedAt?: string;
   perceivedFatigue: number | null;
   notes?: string;
   sets: SetLog[];

@@ -66,9 +66,25 @@ export function countingSets(log: Pick<SessionLog, 'sets'>, exerciseId: string):
     }));
 }
 
+/** How long a workout on another device may go without a change and still be
+ *  going. */
+const STILL_GOING_MS = 60 * 60_000;
+
+/** limelog#288: a pulled workout always has a `finalizedAt`, also when the
+ *  other device is still adding sets to it. Its row changes with every set, so
+ *  one of today or yesterday (a workout past midnight) that changed within the
+ *  last hour is left out until it has been quiet for that long. */
+function maybeStillGoing(l: SessionLog, now: number): boolean {
+  if (l.origin !== 'cloud' || !l.cloudChangedAt) return false;
+  if (now - Date.parse(l.cloudChangedAt) >= STILL_GOING_MS) return false;
+  const yesterday = new Date(now);
+  yesterday.setDate(yesterday.getDate() - 1);
+  return localDateKey(new Date(l.loggedAt)) >= localDateKey(yesterday);
+}
+
 /** Finished strength workouts only (no cardio, no unfinished one). */
-export function finishedStrength(logs: readonly SessionLog[]): SessionLog[] {
-  return logs.filter((l) => l.finalizedAt !== undefined && !l.activityType);
+export function finishedStrength(logs: readonly SessionLog[], now = Date.now()): SessionLog[] {
+  return logs.filter((l) => l.finalizedAt !== undefined && !l.activityType && !maybeStillGoing(l, now));
 }
 
 /** The sessions that counted for an exercise, oldest first. */

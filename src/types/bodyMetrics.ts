@@ -14,6 +14,7 @@
 // which we're not doing for privacy reasons.
 
 import { formatNumber } from '@/utils/numberFormat';
+import { ltr } from '@/utils/bidi';
 
 export type UnitSystem = 'metric' | 'imperial';
 
@@ -95,12 +96,12 @@ export function inToCm(inch: number): number {
 
 export function formatWeight(kg: number | undefined, sys: UnitSystem): string {
   if (kg == null) return '—';
-  if (sys === 'imperial') return `${formatNumber(kgToLb(kg), 1, true)} lb`;
-  return `${formatNumber(kg, 1, true)} kg`;
+  if (sys === 'imperial') return ltr(`${formatNumber(kgToLb(kg), 1, true)} lb`);
+  return ltr(`${formatNumber(kg, 1, true)} kg`);
 }
 
 export function formatLength(cm: number | undefined, sys: UnitSystem): string {
   if (cm == null) return '—';
-  if (sys === 'imperial') return `${formatNumber(cmToIn(cm), 1, true)}"`;
-  return `${formatNumber(cm, 1, true)} cm`;
+  if (sys === 'imperial') return ltr(`${formatNumber(cmToIn(cm), 1, true)}"`);
+  return ltr(`${formatNumber(cm, 1, true)} cm`);
 }
