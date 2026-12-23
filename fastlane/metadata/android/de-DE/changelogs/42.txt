@@ -1,0 +1,3 @@
+Kleine Korrekturen.
+
+Coach zählt ein Training nicht mehr mit, das auf einem anderen Gerät noch läuft; es folgt, sobald sich dort eine Stunde lang nichts geändert hat. Auf Arabisch stehen Zahlen und Einheiten wie 80 kg jetzt in der richtigen Reihenfolge.

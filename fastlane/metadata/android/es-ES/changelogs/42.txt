@@ -1,0 +1,3 @@
+Pequeñas correcciones.
+
+Coach ya no cuenta un entrenamiento que sigue en curso en otro dispositivo; lo incluye cuando lleva una hora sin cambios. En árabe, los números y las unidades como 80 kg ahora aparecen en el orden correcto.

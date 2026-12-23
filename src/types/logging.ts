@@ -103,6 +103,9 @@ export interface SessionLog {
    */
   sessionTemplateId?: string;
   programId?: string;
+  /** 2.0.1 — the session's name as the cloud row has it, on a workout this
+   *  device got from a pull: its template is not here to ask. */
+  sessionName?: string;
   /**
    * v1.9 — set only on cardio sessions, and the discriminator for the whole
    * shape: absent means the pre-v1.9 strength session, driven by `sets`.

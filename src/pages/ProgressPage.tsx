@@ -13,11 +13,12 @@ import { OneRMChart } from '@/components/OneRMChart';
 import { PRHistory } from '@/components/PRHistory';
 import { CoachPanel } from '@/components/CoachPanel';
 import { bestEstimateForExercise } from '@/utils/oneRepMax';
+import { openStalls } from '@/utils/stall';
 import { strengthToBodyweight } from '@/lib/bodyMetricsAnalysis';
 import { sessionMoment } from '@/lib/sessionMoment';
 import { BarChart2, TrendingUp, Zap } from 'lucide-react';
 import { formatNumber } from '@/utils/numberFormat';
-import type { JumpCondition } from '@/types/logging';
+import type { JumpCondition, SessionLog } from '@/types/logging';
 import './ProgressPage.css';
 import { exerciseLabel, shownName } from '@/i18n/names';
 import { PageHeader } from '@/components/kit/PageHeader';
@@ -60,7 +61,7 @@ export function ProgressPage() {
   const [activeTab, setActiveTab] = useState<ProgressTab>(asked ? 'load' : 'coach');
 
   const unit = profile.unitPreference;
-  const activeStalls = stallFlags.filter((f) => !f.resolved);
+  const activeStalls = openStalls(stallFlags, sessionLogs, profile.deloadThresholds.stallCountTrigger);
 
   const exercisedLogged = exercises.filter((e) => getSetsForExercise(e.id).length > 0);
   // v1.24 polish (E5): a searchable picker field instead of a native select.
@@ -88,12 +89,12 @@ export function ProgressPage() {
     .filter((l) => l.finalizedAt !== undefined)
     .sort((a, b) => new Date(sessionMoment(b)).getTime() - new Date(sessionMoment(a)).getTime());
 
-  function getSessionName(sessionTemplateId: string): string {
+  function getSessionName({ sessionTemplateId, sessionName }: SessionLog): string {
     for (const prog of programs) {
       const session = prog.sessions.find((s) => s.id === sessionTemplateId);
       if (session) return shownName(session);
     }
-    return t('progress.unknownSession');
+    return sessionName || t('progress.unknownSession');
   }
 
   return (
@@ -278,7 +279,7 @@ export function ProgressPage() {
                       <span className="history-entry__name">
                         {isCardio
                           ? t(`cardio.activity.${l.activityType}`, { defaultValue: l.activityType })
-                          : getSessionName(l.sessionTemplateId ?? '')}
+                          : getSessionName(l)}
                       </span>
                       <span className="history-entry__date">{formatDate(sessionMoment(l))}</span>
                     </div>

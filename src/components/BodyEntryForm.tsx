@@ -152,15 +152,19 @@ export function BodyEntryForm({ date, onClose }: { date?: string; onClose: () =>
   function save(): boolean {
     const errs: Errors = {};
     const scale: Partial<Record<ScaleKey, number>> = {};
+    const same = loaded && loaded.row.date === form.date ? loaded : null;
     if (prefs.trackScale) {
       for (const m of SCALE_METRICS) {
         const v = parseScaleInput(m, form.scale[m.key], unit);
         if (v === null) {
           errs[m.key] = t('body.scale.outOfRange', { name: t(m.labelKey), min: scaleToInput(m, m.min, unit), max: scaleToInput(m, m.max, unit) });
-        } else if (v !== undefined) scale[m.key] = v;
+        } else if (v !== undefined) {
+          // Untouched keeps the stored value, so it doesn't round through lb.
+          const before = same?.row[m.key];
+          scale[m.key] = before != null && form.scale[m.key] === same!.form.scale[m.key] ? before : v;
+        }
       }
     }
-    const same = loaded && loaded.row.date === form.date ? loaded : null;
     // limelog#292: a field that showed a value and was emptied is cleared
     // (null); one never filled in stays untouched (undefined).
     const cleared = (before: string | undefined, now: string) => !!before && now.trim() === '';

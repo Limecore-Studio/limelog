@@ -1,0 +1,3 @@
+Perbaikan kecil.
+
+Coach tidak lagi menghitung latihan yang masih berjalan di perangkat lain; latihan itu ikut dihitung setelah satu jam tanpa perubahan. Dalam bahasa Arab, angka dan satuan seperti 80 kg kini tampil dengan urutan yang benar.

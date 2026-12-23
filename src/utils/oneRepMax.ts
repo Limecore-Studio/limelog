@@ -22,6 +22,8 @@
  * the UI boundary (display layer formats lb/kg per user preference).
  */
 
+import { repFloor } from '@/lib/setCompletion';
+
 export const MAX_RELIABLE_REPS = 12;
 
 /** The blended Brzycki/Epley estimate with no reliability cap applied.
@@ -168,9 +170,9 @@ export function missedRepRatio<L extends { finalizedAt?: string; sets: Array<{ i
       if (s.reps == null) continue;
       const target = typeof targetReps === 'function' ? targetReps(log, s.exerciseId) : targetReps.get(s.exerciseId);
       if (!target) continue;
-      const m = target.match(/^(\d+)/);
-      if (!m) continue; // unparseable (e.g. "AMRAP") — skip
-      const targetLow = parseInt(m[1], 10);
+      // The same reading as the set rows ("3x8" is 8, not 3; 2.0.1).
+      const targetLow = repFloor(target);
+      if (targetLow == null) continue; // unparseable (e.g. "AMRAP") — skip
       total++;
       if (s.reps < targetLow) missed++;
     }

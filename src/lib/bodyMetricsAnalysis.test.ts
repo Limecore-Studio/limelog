@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { girthSeries, seriesChange } from './bodyMetricsAnalysis';
+import { girthSeries, seriesChange, weightSeries, weightTrendOverDays } from './bodyMetricsAnalysis';
 import type { BodyMetric } from '@/types/bodyMetrics';
 
 const row = (date: string, waistCm?: number, armsCm?: number): BodyMetric => ({
@@ -35,5 +35,14 @@ describe('seriesChange', () => {
   it('counts days across a DST change without drifting', () => {
     const s = [p('2026-03-20', 80), p('2026-04-02', 79)];
     expect(seriesChange(s, 7)?.days).toBe(13);
+  });
+});
+
+describe('weightTrendOverDays', () => {
+  it('compares weigh-ins with weigh-ins until both ends have an average (2.0.1)', () => {
+    const rows = [80, 79.8, 79.6, 79.4, 79.2, 79, 78.8, 78.6]
+      .map((weightKg, i) => ({ id: `w${i}`, date: `2026-03-0${i + 1}`, weightKg, createdAt: '', updatedAt: '' }) as BodyMetric);
+    const t = weightTrendOverDays(weightSeries(rows), 30, new Date(2026, 2, 8))!;
+    expect(t.deltaKg).toBeCloseTo(-1.4, 5);
   });
 });

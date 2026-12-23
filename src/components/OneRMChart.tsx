@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import type { SessionLog } from '@/types/logging';
 import { oneRMHistoryForExercise } from '@/utils/oneRepMax';
 import { toDisplayWeight } from '@/utils/helpers';
-import { formatNumber } from '@/utils/numberFormat';
+import { formatLocale, formatNumber } from '@/utils/numberFormat';
 import './LoadChart.css';
 
 interface Props {
@@ -37,7 +37,7 @@ export function OneRMChart({ exerciseId, sessionLogs, unit, empty }: Props) {
       const weight = toDisplayWeight(p.estKg, unit);
       return {
         weight,
-        label: `${d.getDate()}/${d.getMonth() + 1}`,
+        label: d.toLocaleDateString(formatLocale(), { day: 'numeric', month: 'numeric' }),
         setWeight: toDisplayWeight(p.setWeightKg, unit),
         setReps: p.setReps,
       };

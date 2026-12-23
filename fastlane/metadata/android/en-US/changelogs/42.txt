@@ -1,0 +1,3 @@
+Small fixes.
+
+Coach no longer counts a workout you are still doing on another device; it follows once that workout has been quiet for an hour. In Arabic, numbers and units such as 80 kg now stay in the right order.

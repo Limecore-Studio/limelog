@@ -85,7 +85,8 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     // back, so its history links up again instead of a new id starting over.
     const archived = get().exercises.find((x) => x.archived && x.name === e.name);
     if (archived) {
-      const back: Exercise = { ...archived, archived: undefined };
+      // With what was typed this time: the form was filled in again.
+      const back: Exercise = { ...archived, ...e, archived: undefined };
       const exercises = get().exercises.map((x) => (x.id === archived.id ? back : x));
       storage.setExercises(exercises);
       set({ exercises });

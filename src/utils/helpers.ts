@@ -81,8 +81,11 @@ export function formatDistance(meters: number, unit: 'kg' | 'lb'): string {
 // ── Locale-aware dates ─────────────────────────────────────────────────────
 
 export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString(formatLocale(), {
+  const d = new Date(iso);
+  return d.toLocaleDateString(formatLocale(), {
     weekday: 'short', day: 'numeric', month: 'short',
+    // Last year's is told from this year's (2.0.1).
+    year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric',
   });
 }
 

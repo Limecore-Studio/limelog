@@ -32,6 +32,20 @@ describe('the weight a row offers', () => {
   });
 });
 
+describe('Load the bar', () => {
+  it('is there for a planned set not touched yet, and fills it (2.0.1)', async () => {
+    const host = await renderWorkout({ exercises: [planned({ targetWeight: 100 })] });
+    const open = [...host.querySelectorAll('.ex-section__add')].find((b) => b.textContent?.includes('Load the bar'));
+    expect(open).toBeTruthy();
+    await click(open!);
+    await click(document.querySelector('.plate-keypad__plate:last-child')!);
+    await click(document.querySelector('.kit-sheet .kit-btn--primary')!);
+    expect(currentSets()).toHaveLength(1);
+    expect(currentSets()[0].weightKg).toBeGreaterThan(100);
+    expect(currentSets()[0].completed).toBe(false);
+  });
+});
+
 describe('reps', () => {
   it('are whole numbers, in a planned row and in a logged one (#295)', async () => {
     const host = await renderWorkout();

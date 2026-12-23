@@ -275,8 +275,6 @@
     "displayName": "Display name",
     "stallCount": "Stall count",
     "stallCountHelp": "Stalled sessions before a deload",
-    "fatigueTrigger": "Fatigue trigger",
-    "fatigueTriggerHelp": "Average fatigue, 1–10",
     "bodyAndExercises": "Your body and exercises",
     "injuryRestrictions": "Injury restrictions",
     "activeCount_one": "{{count}} active",

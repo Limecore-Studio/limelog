@@ -205,6 +205,14 @@ describe('missedRepRatio — the deload heuristic', () => {
     ({ finalizedAt, sets } as never);
   const targets = new Map([['squat', '5']]);
 
+  it('reads "3x8" as eight reps, not three (2.0.1)', () => {
+    const out = missedRepRatio(
+      [dl('2026-01-05', [{ id: 'a', exerciseId: 'squat', reps: 5, completed: true }])],
+      new Map([['squat', '3x8']]),
+    );
+    expect(out).toEqual({ ratio: 1, missedSets: 1, totalSets: 1 });
+  });
+
   it('counts completed sets that fell short of the target lower bound', () => {
     const out = missedRepRatio(
       [

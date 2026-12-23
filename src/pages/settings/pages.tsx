@@ -61,7 +61,7 @@ export function AccountPage() {
 }
 
 export function TrainingPage({ onInjuries }: { onInjuries: () => void }) {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const navigate = useNavigate();
   const { profile, setUnit, updateDeloadThresholds } = useUserStore();
   const exercises = useProgramStore((s) => s.exercises);
@@ -82,18 +82,6 @@ export function TrainingPage({ onInjuries }: { onInjuries: () => void }) {
             min={1}
             max={10}
             onChange={(v) => updateDeloadThresholds({ stallCountTrigger: v })}
-            atMin={t('kit.atMin', { n: 1 })}
-            atMax={t('kit.atMax', { n: 10 })}
-          />
-          <Stepper
-            label={t('settings.fatigueTrigger')}
-            helper={t('settings.fatigueTriggerHelp')}
-            value={d.avgFatigueTrigger}
-            min={1}
-            max={10}
-            step={0.5}
-            format={(v) => v.toLocaleString(i18n.language, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}
-            onChange={(v) => updateDeloadThresholds({ avgFatigueTrigger: v })}
             atMin={t('kit.atMin', { n: 1 })}
             atMax={t('kit.atMax', { n: 10 })}
           />
