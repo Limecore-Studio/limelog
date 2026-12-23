@@ -1,3 +1,5 @@
 Pequenas correções.
 
 O Coach não conta mais um treino ainda em andamento em outro dispositivo; ele entra depois de uma hora sem mudanças. Em árabe, números e unidades como 80 kg agora ficam na ordem certa.
+
+Os treinos mantêm o nome quando você entra de novo. O histórico mostra o ano. Descartar um treino também para o descanso. Depois da meia-noite, Hoje passa para o novo dia.
