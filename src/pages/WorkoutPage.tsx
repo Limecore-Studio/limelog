@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
 import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
@@ -37,6 +37,8 @@ import { haptic } from '@/lib/haptic';
 import { loadActiveRest, saveActiveRest, clearActiveRest, type RestState } from '@/lib/activeRest';
 import { exerciseLabel, shownName } from '@/i18n/names';
 import { Switch } from '@/components/kit/Form';
+import { UndoBar } from '@/components/UndoBar';
+import { focusAfterDelete, offerUndo } from '@/components/undo';
 
 const DEFAULT_REST_SECONDS = 90;
 
@@ -319,6 +321,7 @@ export function WorkoutPage() {
 
   return (
     <div className="workout-page" style={{ '--workout-progress': `${pct}%` } as React.CSSProperties}>
+      <UndoBar bare />
       {/* Sticky top: rest bar OR session header */}
       <div className="workout-top">
         <div className="workout-top__bar">
@@ -437,7 +440,14 @@ export function WorkoutPage() {
                 })
               }
               onUpdateSet={(setId, updates) => updateSet(log.id, setId, updates)}
-              onDeleteSet={(setId) => deleteSet(log.id, setId)}
+              // limelog#355 (LL-2): at once, with a way back.
+              onDeleteSet={(setId) => {
+                const at = log.sets.findIndex((s) => s.id === setId);
+                const gone = log.sets[at];
+                const n = mySets.findIndex((s) => s.id === setId) + 1;
+                deleteSet(log.id, setId);
+                offerUndo('undo.set', { n }, () => useLogStore.getState().restoreSet(log.id, gone, at));
+              }}
               onCompleteSet={(setId, completed, restSecs) => {
                 updateSet(log.id, setId, { completed });
                 // v1.22 (limecore#130): confirms the tick (and the rest it starts).
@@ -529,6 +539,7 @@ export function WorkoutPage() {
           showBay={pageTheme === 'cast-iron'}
           onConfirm={handleModalConfirm}
           onSkip={handleModalSkip}
+          onClose={() => setModal(null)}
         />
       )}
     </div>
@@ -630,6 +641,7 @@ function ExerciseSection({
   // the set you are about to lift, so tapping it edits THAT set: one thing on
   // screen, one thing it changes. Nothing to open when there is no open set.
   const [keypadOpen, setKeypadOpen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const canStack = showBay && !!nextSet;
   // limelog#41 (owner, option C): the keypad is an input method, so it is
   // free in every theme. It gets its own button, "Load the bar", beside Add
@@ -687,7 +699,7 @@ function ExerciseSection({
   }
 
   return (
-    <section className={`ex-section${allDone ? ' ex-section--done' : ''}`}>
+    <section ref={sectionRef} className={`ex-section${allDone ? ' ex-section--done' : ''}`}>
       <header className="ex-section__head">
         <div className="ex-section__index">{String(index).padStart(2, '0')}</div>
         <div className="ex-section__head-text">
@@ -802,8 +814,8 @@ function ExerciseSection({
               <button
                 className="ex-section__set-check"
                 onClick={() => tapDone(s, i)}
-                aria-label={(s.completed ? t('log.setDone', { n: i + 1 }) : t('log.markSetDone', { n: i + 1 }))
-                  + (s.id === prSet ? `, ${t('workout.personalRecord')}` : '')}
+                aria-pressed={s.completed}
+                aria-label={t('log.setDone', { n: i + 1 }) + (s.id === prSet ? `, ${t('workout.personalRecord')}` : '')}
               >
                 {s.completed ? '✓' : i + 1}
                 {s.id === prSet && (
@@ -816,7 +828,7 @@ function ExerciseSection({
               <WeightInput
                 weightKg={s.weightKg}
                 unit={unit}
-                ariaLabel={unit}
+                ariaLabel={t('log.setWeightAria', { n: i + 1, unit })}
                 placeholder={offeredKg(i) !== undefined ? String(toDisplayWeight(offeredKg(i)!, unit)) : '—'}
                 onChange={(weightKg) => onUpdateSet(s.id, { weightKg })}
               />
@@ -824,7 +836,7 @@ function ExerciseSection({
                 whole step={1}
                 id={`reps-${s.id}`}
                 aria-invalid={repsNeeded === s.id || undefined}
-                aria-label={t('log.colReps2')}
+                aria-label={t('log.setRepsAria', { n: i + 1 })}
                 value={s.reps} placeholder={targetReps}
                 onValue={(reps) => {
                   if (repsNeeded === s.id) setRepsNeeded(null);
@@ -833,13 +845,16 @@ function ExerciseSection({
               />
               <NumberInput
                 min={6} max={10} step={0.5}
-                aria-label={t('log.colRpe')}
+                aria-label={t('log.setRpeAria', { n: i + 1 })}
                 value={s.rpe} placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
                 onValue={(rpe) => onUpdateSet(s.id, { rpe })}
               />
               <button
                 className="ex-section__set-del"
-                onClick={() => onDeleteSet(s.id)}
+                onClick={() => {
+                  onDeleteSet(s.id);
+                  focusAfterDelete(sectionRef.current, '.ex-section__set-check', i, '.ex-section__add');
+                }}
                 aria-label={t('log.deleteSetN', { n: i + 1 })}
               >
                 <Trash2 size={13} />
@@ -859,14 +874,15 @@ function ExerciseSection({
                   className="ex-section__set-check"
                   onClick={tapGhostDone}
                   disabled={!live}
-                  aria-label={t('log.markSetDone', { n })}
+                  aria-pressed={false}
+                  aria-label={t('log.setDone', { n })}
                 >
                   {n}
                 </button>
                 <WeightInput
                   weightKg={null}
                   unit={unit}
-                  ariaLabel={unit}
+                  ariaLabel={t('log.setWeightAria', { n, unit })}
                   disabled={!live}
                   placeholder={w !== undefined ? String(toDisplayWeight(w, unit)) : '—'}
                   onChange={(weightKg) => weightKg != null && ghostEdit({ weightKg })}
@@ -875,7 +891,7 @@ function ExerciseSection({
                   whole step={1}
                   id={live ? 'reps-ghost' : undefined}
                   aria-invalid={(live && repsNeeded === 'ghost') || undefined}
-                  aria-label={t('log.colReps2')}
+                  aria-label={t('log.setRepsAria', { n })}
                   disabled={!live}
                   value="" placeholder={targetReps}
                   onValue={(reps) => {
@@ -886,7 +902,7 @@ function ExerciseSection({
                 />
                 <NumberInput
                   min={6} max={10} step={0.5}
-                  aria-label={t('log.colRpe')}
+                  aria-label={t('log.setRpeAria', { n })}
                   disabled={!live}
                   value="" placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
                   onValue={(rpe) => rpe !== null && ghostEdit({ rpe })}

@@ -83,6 +83,7 @@
   --accent-veil: rgba(200, 241, 53, 0.04);
 
   --danger: #ff5757;
+  --danger-ink: #ff5757;    /* danger as text (limelog#355, LL-6) */
   --danger-dim: rgba(255, 87, 87, 0.12);
 
   /* v1.24 polish kit (design pass 2, Shared Patterns §0). --focus is its own

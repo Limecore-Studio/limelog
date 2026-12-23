@@ -476,7 +476,6 @@
     "colDone": "Selesai",
     "colReps2": "Repetisi",
     "setDone": "Set {{n}} selesai",
-    "markSetDone": "Tandai set {{n}} selesai",
     "deleteSetN": "Hapus set {{n}}",
     "currentPr": "Rekor pribadi saat ini",
     "setsProgress": "{{done}}/{{total}} set",
@@ -493,7 +492,10 @@
     "restrictionModify": "{{label}} — sesuaikan beban atau rentang gerak",
     "secondsShort": "{{secs}} dtk",
     "addToProgram": "Tambahkan ke program (setiap {{day}})",
-    "addToProgramHelp": "Mati: ini tetap latihan sekali saja. Nyala: ditawarkan setiap {{day}} dengan latihan ini."
+    "addToProgramHelp": "Mati: ini tetap latihan sekali saja. Nyala: ditawarkan setiap {{day}} dengan latihan ini.",
+    "setWeightAria": "Set {{n}}, beban dalam {{unit}}",
+    "setRepsAria": "Set {{n}}, repetisi",
+    "setRpeAria": "Set {{n}}, RPE"
   },
   "program": {
     "defaultPhaseName": "Dasar",
@@ -550,7 +552,9 @@
     "renamePhase": "Ganti nama fase",
     "phaseName": "Nama fase",
     "phaseNameRequired": "Beri nama fase",
-    "phaseActions": "Tindakan untuk {{name}}"
+    "phaseActions": "Tindakan untuk {{name}}",
+    "loadTemplateTitle": "Muat {{template}}?",
+    "loadTemplateBody_other": "{{count}} gerakan di {{session}} diganti dengan {{to}} gerakan dari {{template}}. Ini tidak dapat dibatalkan."
   },
   "library": {
     "tabMy": "Pustakaku",
@@ -711,7 +715,9 @@
     "notesPh": "Permukaan, pemanasan, konteks...",
     "condFresh": "Segar",
     "condMorning": "Pagi",
-    "condPost": "Setelah latihan"
+    "condPost": "Setelah latihan",
+    "enterHeight": "Masukkan tinggi.",
+    "added": "Lompatan ditambahkan"
   },
   "debrief": {
     "title": "Evaluasi",
@@ -754,19 +760,22 @@
     },
     "duration": "Durasi (menit)",
     "durationPh": "mis. 35",
-    "distance": "Jarak ({{unit}})",
-    "distancePh": "opsional",
-    "notes": "Catatan",
+    "distance": "Jarak ({{unit}}, opsional)",
+    "notes": "Catatan (opsional)",
     "notesPh": "Bagaimana rasanya?",
     "activityLabel": "Aktivitas",
     "group": {
       "cardio": "Kardio",
       "training": "Latihan"
     },
-    "when": "Kapan",
     "whenDate": "Tanggal",
     "whenTime": "Waktu",
-    "whenFuture": "Waktu itu belum tiba."
+    "whenFuture": "Waktu itu belum tiba.",
+    "type": "Jenis",
+    "save": "Simpan aktivitas",
+    "added": "Aktivitas ditambahkan",
+    "enterDuration": "Masukkan durasi.",
+    "enterTime": "Masukkan waktu."
   },
   "referral": {
     "eyebrow": "SATU PERTANYAAN",
@@ -1006,5 +1015,10 @@
     "stalledTitle": "Latihan yang macet",
     "stalledNone": "Tidak ada latihan yang macet. Semua yang rutin kamu latih masih naik, atau riwayatnya belum cukup.",
     "note": "Pelatih memberi saran dari riwayatmu sendiri, di perangkat ini. Saran itu tidak pernah mengubah apa yang kamu catat."
+  },
+  "undo": {
+    "set": "Set {{n}} dihapus",
+    "removed": "“{{name}}” dihapus",
+    "deleted": "“{{name}}” dihapus"
   }
 }

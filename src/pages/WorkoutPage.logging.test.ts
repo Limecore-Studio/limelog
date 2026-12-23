@@ -47,8 +47,7 @@ describe('Apply & finish', () => {
   it('targets the weight lifted plus the increase (#290)', async () => {
     const host = await renderWorkout({ logs: [logged({ sets: [set(1), set(2), set(3)] })] });
     await finish(host);
-    await click(document.querySelector('.weight-up-modal button.btn--primary')
-      ?? [...document.querySelectorAll('.weight-up-modal button')].find((b) => /apply/i.test(b.textContent!))!);
+    await click(document.querySelector('.kit-sheet .kit-btn--primary')!);
     expect(target()).toBe(105);
   });
 

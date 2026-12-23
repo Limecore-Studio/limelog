@@ -442,7 +442,10 @@
     "renamePhase": "Nimeä vaihe uudelleen",
     "phaseName": "Vaiheen nimi",
     "phaseNameRequired": "Anna vaiheelle nimi",
-    "phaseActions": "Toiminnot: {{name}}"
+    "phaseActions": "Toiminnot: {{name}}",
+    "loadTemplateTitle": "Ladataanko {{template}}?",
+    "loadTemplateBody_one": "Treenin {{session}} liike korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua.",
+    "loadTemplateBody_other": "Treenin {{session}} {{count}} liikettä korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua."
   },
   "library": {
     "tabMy": "Oma kirjasto",
@@ -620,7 +623,6 @@
     "colDone": "Valmis",
     "colReps2": "Toistot",
     "setDone": "Sarja {{n}} tehty",
-    "markSetDone": "Merkitse sarja {{n}} tehdyksi",
     "deleteSetN": "Poista sarja {{n}}",
     "currentPr": "Nykyinen ennätys",
     "setsProgress": "{{done}}/{{total}} sarjaa",
@@ -637,7 +639,10 @@
     "restrictionModify": "{{label}} — muokkaa kuormaa tai liikerataa",
     "secondsShort": "{{secs}} s",
     "addToProgram": "Lisää ohjelmaan (joka {{day}})",
-    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä."
+    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä.",
+    "setWeightAria": "Sarja {{n}}, paino ({{unit}})",
+    "setRepsAria": "Sarja {{n}}, toistot",
+    "setRpeAria": "Sarja {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "{{day}}n treeni",
@@ -729,7 +734,9 @@
     "notesPh": "Alusta, lämmittely, konteksti...",
     "condFresh": "Levänneenä",
     "condMorning": "Aamulla",
-    "condPost": "Treenin jälkeen"
+    "condPost": "Treenin jälkeen",
+    "enterHeight": "Anna korkeus.",
+    "added": "Hyppy lisätty"
   },
   "debrief": {
     "title": "Purku",
@@ -772,19 +779,22 @@
     },
     "duration": "Kesto (minuuttia)",
     "durationPh": "esim. 35",
-    "distance": "Matka ({{unit}})",
-    "distancePh": "valinnainen",
-    "notes": "Muistiinpanot",
+    "distance": "Matka ({{unit}}, valinnainen)",
+    "notes": "Muistiinpanot (valinnainen)",
     "notesPh": "Miltä tuntui?",
     "activityLabel": "Laji",
     "group": {
       "cardio": "Kestävyys",
       "training": "Harjoitus"
     },
-    "when": "Milloin",
     "whenDate": "Päivämäärä",
     "whenTime": "Kellonaika",
-    "whenFuture": "Se hetki ei ole vielä tullut."
+    "whenFuture": "Se hetki ei ole vielä tullut.",
+    "type": "Tyyppi",
+    "save": "Tallenna suoritus",
+    "added": "Suoritus lisätty",
+    "enterDuration": "Anna kesto.",
+    "enterTime": "Anna kellonaika."
   },
   "referral": {
     "eyebrow": "YKSI KYSYMYS",
@@ -1024,5 +1034,10 @@
     "stalledTitle": "Junnaavat liikkeet",
     "stalledNone": "Ei junnaavia liikkeitä. Kaikki säännöllisesti tekemäsi liikkeet etenevät tai niistä ei ole vielä tarpeeksi historiaa.",
     "note": "Valmentaja antaa ehdotuksia omasta historiastasi tällä laitteella. Ne eivät koskaan muuta kirjaamaasi."
+  },
+  "undo": {
+    "set": "Sarja {{n}} poistettu",
+    "removed": "”{{name}}” poistettu",
+    "deleted": "”{{name}}” poistettu"
   }
 }

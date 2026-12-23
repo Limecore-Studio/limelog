@@ -87,6 +87,7 @@
   --accent-veil: rgba(180, 85, 43, 0.05);
 
   --danger: #c33a2c;
+  --danger-ink: #e2705f;
   --danger-dim: rgba(195, 58, 44, 0.14);
 
   /* v1.24 polish kit. The accent (Oxide) sits next to --danger in hue, so

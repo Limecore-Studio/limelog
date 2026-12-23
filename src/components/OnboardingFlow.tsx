@@ -34,7 +34,7 @@ const GOALS: { key: TrainingGoal; labelKey: string }[] = [
 export function OnboardingFlow({ onDone }: Props) {
   const { t, i18n } = useTranslation();
   const currentLang = (i18n.language || 'en').split('-')[0] as Lang;
-  const langRef = useScrollSelectedIntoView<HTMLDivElement>();
+  const scrollRef = useScrollSelectedIntoView<HTMLDivElement>();
   const [step, setStep] = useState(0);
   const [goal, setGoal] = useState<TrainingGoal | null>(null);
 
@@ -51,6 +51,8 @@ export function OnboardingFlow({ onDone }: Props) {
 
   return (
     <div className="onb-wrap">
+      {/* Keyed by step: each one starts at its top. */}
+      <div className="onb-scroll" key={step} ref={scrollRef}>
       <div className="onb-stack">
         <div className="onb-header">
           <span className="onb-wordmark">{t('app.name')}</span>
@@ -70,13 +72,13 @@ export function OnboardingFlow({ onDone }: Props) {
           </div>
         </div>
 
-        <div className="onb-card" key={step}>
+        <div className="onb-card">
           {step === 0 && (
             <div className="onb-step">
               <div className="onb-icon"><Globe size={28} aria-hidden="true" /></div>
               <h1 className="onb-title">{t('onboarding.languageTitle')}</h1>
               <p className="onb-sub">{t('onboarding.languageBody')}</p>
-              <div className="onb-langs" ref={langRef}>
+              <div className="onb-langs">
                 {SUPPORTED_LANGS.map((code) => (
                   <button
                     key={code}
@@ -88,9 +90,6 @@ export function OnboardingFlow({ onDone }: Props) {
                   </button>
                 ))}
               </div>
-              <Button variant="primary" size="lg" onClick={() => setStep(1)}>
-                {t('common.continue')}
-              </Button>
             </div>
           )}
 
@@ -99,9 +98,6 @@ export function OnboardingFlow({ onDone }: Props) {
               <div className="onb-icon"><Dumbbell size={28} aria-hidden="true" /></div>
               <h1 className="onb-title">{t('onboarding.welcomeTitle')}</h1>
               <p className="onb-sub">{t('onboarding.welcomeBody')}</p>
-              <Button variant="primary" size="lg" onClick={() => setStep(2)}>
-                {t('onboarding.getStarted')}
-              </Button>
             </div>
           )}
 
@@ -122,9 +118,6 @@ export function OnboardingFlow({ onDone }: Props) {
                   </button>
                 ))}
               </div>
-              <Button variant="primary" size="lg" onClick={() => setStep(3)} disabled={!goal}>
-                {t('common.continue')}
-              </Button>
             </div>
           )}
 
@@ -138,16 +131,26 @@ export function OnboardingFlow({ onDone }: Props) {
                 <li>{t('onboarding.howStep2')}</li>
                 <li>{t('onboarding.howStep3')}</li>
               </ol>
-              <Button variant="primary" size="lg" onClick={finish}>
-                {t('onboarding.start')}
-              </Button>
             </div>
           )}
         </div>
 
+      </div>
+      </div>
+
+      {/* limelog#355 (LL-5): always in view, however far the step scrolls. */}
+      <div className="onb-actions">
         <button className="onb-skip" onClick={skip}>
           {t('onboarding.skip')}
         </button>
+        <Button
+          variant="primary"
+          size="lg"
+          disabled={step === 2 && !goal}
+          onClick={step === 3 ? finish : () => setStep(step + 1)}
+        >
+          {t(step === 1 ? 'onboarding.getStarted' : step === 3 ? 'onboarding.start' : 'common.continue')}
+        </Button>
       </div>
     </div>
   );

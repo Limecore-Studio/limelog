@@ -28,7 +28,7 @@
 }
 .nexus-card__error {
   font-size: 12px;
-  color: var(--danger);
+  color: var(--danger-ink);
   margin-top: 8px;
   word-break: break-word;
 }

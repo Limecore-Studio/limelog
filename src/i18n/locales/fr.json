@@ -455,7 +455,11 @@
     "renamePhase": "Renommer la phase",
     "phaseName": "Nom de la phase",
     "phaseNameRequired": "Nommez la phase",
-    "phaseActions": "Actions pour {{name}}"
+    "phaseActions": "Actions pour {{name}}",
+    "loadTemplateTitle": "Charger {{template}} ?",
+    "loadTemplateBody_one": "L’exercice de {{session}} est remplacé par ceux de {{template}} ({{to}}). Cette action est irréversible.",
+    "loadTemplateBody_many": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible.",
+    "loadTemplateBody_other": "Les {{count}} exercices de {{session}} sont remplacés par ceux de {{template}} ({{to}}). Cette action est irréversible."
   },
   "library": {
     "tabMy": "Ma bibliothèque",
@@ -634,7 +638,6 @@
     "colDone": "Fait",
     "colReps2": "Reps",
     "setDone": "Série {{n}} faite",
-    "markSetDone": "Marquer la série {{n}} comme faite",
     "deleteSetN": "Supprimer la série {{n}}",
     "currentPr": "Record personnel actuel",
     "setsProgress": "{{done}}/{{total}} séries",
@@ -651,7 +654,10 @@
     "restrictionModify": "{{label}} — adapter la charge ou l’amplitude",
     "secondsShort": "{{secs}} s",
     "addToProgram": "Ajouter au programme (chaque {{day}})",
-    "addToProgramHelp": "Désactivé : cette séance reste ponctuelle. Activé : elle est proposée chaque {{day}} avec ces exercices."
+    "addToProgramHelp": "Désactivé : cette séance reste ponctuelle. Activé : elle est proposée chaque {{day}} avec ces exercices.",
+    "setWeightAria": "Série {{n}}, charge en {{unit}}",
+    "setRepsAria": "Série {{n}}, répétitions",
+    "setRpeAria": "Série {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "Séance du {{day}}",
@@ -750,7 +756,9 @@
     "notesPh": "Surface, échauffement, contexte...",
     "condFresh": "Frais",
     "condMorning": "Matin",
-    "condPost": "Après séance"
+    "condPost": "Après séance",
+    "enterHeight": "Saisissez une hauteur.",
+    "added": "Saut ajouté"
   },
   "debrief": {
     "title": "Débriefing",
@@ -793,19 +801,22 @@
     },
     "duration": "Durée (minutes)",
     "durationPh": "ex. 35",
-    "distance": "Distance ({{unit}})",
-    "distancePh": "facultatif",
-    "notes": "Notes",
+    "distance": "Distance ({{unit}}, facultatif)",
+    "notes": "Notes (facultatif)",
     "notesPh": "Comment c’était ?",
     "activityLabel": "Activité",
     "group": {
       "cardio": "Cardio",
       "training": "Entraînement"
     },
-    "when": "Quand",
     "whenDate": "Date",
     "whenTime": "Heure",
-    "whenFuture": "Ce moment n'est pas encore arrivé."
+    "whenFuture": "Ce moment n'est pas encore arrivé.",
+    "type": "Type",
+    "save": "Enregistrer l’activité",
+    "added": "Activité ajoutée",
+    "enterDuration": "Saisissez une durée.",
+    "enterTime": "Saisissez une heure."
   },
   "referral": {
     "eyebrow": "UNE QUESTION",
@@ -1045,5 +1056,10 @@
     "stalledTitle": "Exercices en stagnation",
     "stalledNone": "Aucun exercice en stagnation. Tout ce que vous faites régulièrement progresse encore ou manque d’historique.",
     "note": "Le coach fait des suggestions à partir de votre propre historique, sur cet appareil. Elles ne modifient jamais ce que vous enregistrez."
+  },
+  "undo": {
+    "set": "Série {{n}} supprimée",
+    "removed": "« {{name}} » retiré",
+    "deleted": "« {{name}} » supprimé"
   }
 }

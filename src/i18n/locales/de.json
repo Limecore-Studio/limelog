@@ -442,7 +442,10 @@
     "renamePhase": "Phase umbenennen",
     "phaseName": "Name der Phase",
     "phaseNameRequired": "Gib der Phase einen Namen",
-    "phaseActions": "Aktionen für {{name}}"
+    "phaseActions": "Aktionen für {{name}}",
+    "loadTemplateTitle": "{{template}} laden?",
+    "loadTemplateBody_one": "Die Übung in {{session}} wird durch die Übungen aus {{template}} ({{to}}) ersetzt. Das lässt sich nicht rückgängig machen.",
+    "loadTemplateBody_other": "Die {{count}} Übungen in {{session}} werden durch die Übungen aus {{template}} ({{to}}) ersetzt. Das lässt sich nicht rückgängig machen."
   },
   "library": {
     "tabMy": "Meine Bibliothek",
@@ -620,7 +623,6 @@
     "colDone": "Fertig",
     "colReps2": "Wdh.",
     "setDone": "Satz {{n}} erledigt",
-    "markSetDone": "Satz {{n}} als erledigt markieren",
     "deleteSetN": "Satz {{n}} löschen",
     "currentPr": "Aktueller persönlicher Rekord",
     "setsProgress": "{{done}}/{{total}} Sätze",
@@ -637,7 +639,10 @@
     "restrictionModify": "{{label}} — Last oder Bewegungsumfang anpassen",
     "secondsShort": "{{secs}} s",
     "addToProgram": "Zum Programm hinzufügen (jeden {{day}})",
-    "addToProgramHelp": "Aus: Das bleibt ein einmaliges Workout. An: Es wird jeden {{day}} mit diesen Übungen angeboten."
+    "addToProgramHelp": "Aus: Das bleibt ein einmaliges Workout. An: Es wird jeden {{day}} mit diesen Übungen angeboten.",
+    "setWeightAria": "Satz {{n}}, Gewicht in {{unit}}",
+    "setRepsAria": "Satz {{n}}, Wiederholungen",
+    "setRpeAria": "Satz {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "Training am {{day}}",
@@ -729,7 +734,9 @@
     "notesPh": "Untergrund, Aufwärmen, Kontext...",
     "condFresh": "Ausgeruht",
     "condMorning": "Morgens",
-    "condPost": "Nach dem Training"
+    "condPost": "Nach dem Training",
+    "enterHeight": "Gib eine Höhe ein.",
+    "added": "Sprung hinzugefügt"
   },
   "debrief": {
     "title": "Nachbesprechung",
@@ -772,19 +779,22 @@
     },
     "duration": "Dauer (Minuten)",
     "durationPh": "z. B. 35",
-    "distance": "Distanz ({{unit}})",
-    "distancePh": "optional",
-    "notes": "Notizen",
+    "distance": "Distanz ({{unit}}, optional)",
+    "notes": "Notizen (optional)",
     "notesPh": "Wie lief es?",
     "activityLabel": "Aktivität",
     "group": {
       "cardio": "Ausdauer",
       "training": "Training"
     },
-    "when": "Wann",
     "whenDate": "Datum",
     "whenTime": "Uhrzeit",
-    "whenFuture": "Dieser Zeitpunkt liegt in der Zukunft."
+    "whenFuture": "Dieser Zeitpunkt liegt in der Zukunft.",
+    "type": "Art",
+    "save": "Aktivität speichern",
+    "added": "Aktivität hinzugefügt",
+    "enterDuration": "Gib eine Dauer ein.",
+    "enterTime": "Gib eine Uhrzeit ein."
   },
   "referral": {
     "eyebrow": "EINE FRAGE",
@@ -1024,5 +1034,10 @@
     "stalledTitle": "Stagnierende Übungen",
     "stalledNone": "Keine stagnierenden Übungen. Alles, was du regelmäßig trainierst, geht voran oder hat noch zu wenig Verlauf.",
     "note": "Der Coach macht Vorschläge aus deinem eigenen Verlauf, auf diesem Gerät. Sie ändern nie, was du einträgst."
+  },
+  "undo": {
+    "set": "Satz {{n}} gelöscht",
+    "removed": "„{{name}}“ entfernt",
+    "deleted": "„{{name}}“ gelöscht"
   }
 }

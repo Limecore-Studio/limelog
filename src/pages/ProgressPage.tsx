@@ -23,6 +23,7 @@ import { exerciseLabel, shownName } from '@/i18n/names';
 import { PageHeader } from '@/components/kit/PageHeader';
 import { PickerField } from '@/components/kit/PickerField';
 import { EmptyState as KitEmptyState } from '@/components/kit/Rows';
+import { UndoBar } from '@/components/UndoBar';
 
 // LimeLog#196: the stored condition is an identifier ('post_session'), not a
 // label. Same keys as the log form (JumpLogModal).
@@ -255,6 +256,7 @@ export function ProgressPage() {
       </TabPanel>
 
       {showJumpModal && <JumpLogModal onClose={() => setShowJumpModal(false)} />}
+      <UndoBar />
 
       <TabPanel tabKey="history" activeKey={activeTab}>
         <>

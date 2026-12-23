@@ -524,7 +524,6 @@
     "colDone": "تم",
     "colReps2": "التكرارات",
     "setDone": "المجموعة {{n}} تمت",
-    "markSetDone": "وضع علامة على المجموعة {{n}} كمكتملة",
     "deleteSetN": "حذف المجموعة {{n}}",
     "currentPr": "الرقم الشخصي الحالي",
     "setsProgress": "{{done}}/{{total}} مجموعة",
@@ -541,7 +540,10 @@
     "restrictionModify": "{{label}} — عدّل الحمل أو المدى",
     "secondsShort": "{{secs}} ث",
     "addToProgram": "أضِفه إلى البرنامج (كل {{day}})",
-    "addToProgramHelp": "إيقاف: يبقى هذا تمرينًا لمرة واحدة. تشغيل: يُعرض كل {{day}} بهذه التمارين."
+    "addToProgramHelp": "إيقاف: يبقى هذا تمرينًا لمرة واحدة. تشغيل: يُعرض كل {{day}} بهذه التمارين.",
+    "setWeightAria": "المجموعة {{n}}، الوزن بوحدة {{unit}}",
+    "setRepsAria": "المجموعة {{n}}، التكرارات",
+    "setRpeAria": "المجموعة {{n}}، RPE"
   },
   "program": {
     "defaultPhaseName": "الأساس",
@@ -613,7 +615,14 @@
     "renamePhase": "إعادة تسمية المرحلة",
     "phaseName": "اسم المرحلة",
     "phaseNameRequired": "سمِّ المرحلة",
-    "phaseActions": "إجراءات {{name}}"
+    "phaseActions": "إجراءات {{name}}",
+    "loadTemplateTitle": "تحميل {{template}}؟",
+    "loadTemplateBody_zero": "ستُستبدل تمارين {{session}} ({{count}}) بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_one": "سيُستبدل تمرين {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_two": "سيُستبدل تمرينا {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_few": "ستُستبدل {{count}} تمارين في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_many": "سيُستبدل {{count}} تمرينًا في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا.",
+    "loadTemplateBody_other": "سيُستبدل {{count}} تمرين في {{session}} بتمارين {{template}} ({{to}}). لا يمكن التراجع عن هذا."
   },
   "library": {
     "tabMy": "مكتبتي",
@@ -813,7 +822,9 @@
     "notesPh": "الأرضية، الإحماء، السياق...",
     "condFresh": "مرتاح",
     "condMorning": "صباحًا",
-    "condPost": "بعد التمرين"
+    "condPost": "بعد التمرين",
+    "enterHeight": "أدخل الارتفاع.",
+    "added": "أُضيفت القفزة"
   },
   "debrief": {
     "title": "مراجعة",
@@ -856,19 +867,22 @@
     },
     "duration": "المدة (دقائق)",
     "durationPh": "مثال 35",
-    "distance": "المسافة ({{unit}})",
-    "distancePh": "اختياري",
-    "notes": "ملاحظات",
+    "distance": "المسافة ({{unit}}، اختياري)",
+    "notes": "ملاحظات (اختياري)",
     "notesPh": "كيف كان؟",
     "activityLabel": "النشاط",
     "group": {
       "cardio": "كارديو",
       "training": "تدريب"
     },
-    "when": "متى",
     "whenDate": "التاريخ",
     "whenTime": "الوقت",
-    "whenFuture": "هذا الوقت لم يأتِ بعد."
+    "whenFuture": "هذا الوقت لم يأتِ بعد.",
+    "type": "النوع",
+    "save": "حفظ النشاط",
+    "added": "أُضيف النشاط",
+    "enterDuration": "أدخل المدة.",
+    "enterTime": "أدخل الوقت."
   },
   "referral": {
     "eyebrow": "سؤال واحد",
@@ -1108,5 +1122,10 @@
     "stalledTitle": "تمارين متوقفة",
     "stalledNone": "لا توجد تمارين متوقفة. كل ما تتدرب عليه بانتظام ما زال يتقدم أو لا يملك سجلًا كافيًا بعد.",
     "note": "يقدّم المدرّب اقتراحات من سجلّك أنت على هذا الجهاز. ولا تغيّر أبدًا ما تسجّله."
+  },
+  "undo": {
+    "set": "حُذفت المجموعة {{n}}",
+    "removed": "أُزيل «{{name}}»",
+    "deleted": "حُذف «{{name}}»"
   }
 }

@@ -435,7 +435,9 @@
     "renamePhase": "重命名阶段",
     "phaseName": "阶段名称",
     "phaseNameRequired": "请为阶段命名",
-    "phaseActions": "{{name}} 的操作"
+    "phaseActions": "{{name}} 的操作",
+    "loadTemplateTitle": "载入{{template}}？",
+    "loadTemplateBody_other": "{{session}}中的 {{count}} 个动作将替换为{{template}}中的 {{to}} 个动作。此操作无法撤销。"
   },
   "library": {
     "tabMy": "我的动作库",
@@ -613,7 +615,6 @@
     "colDone": "完成",
     "colReps2": "次数",
     "setDone": "第 {{n}} 组已完成",
-    "markSetDone": "将第 {{n}} 组标记为完成",
     "deleteSetN": "删除第 {{n}} 组",
     "currentPr": "当前个人纪录",
     "setsProgress": "{{done}}/{{total}} 组",
@@ -630,7 +631,10 @@
     "restrictionModify": "{{label}} —— 调整负荷或动作幅度",
     "secondsShort": "{{secs}} 秒",
     "addToProgram": "加入计划（每个{{day}}）",
-    "addToProgramHelp": "关闭：这次训练只算一次。开启：每个{{day}}都会用这些动作安排这次训练。"
+    "addToProgramHelp": "关闭：这次训练只算一次。开启：每个{{day}}都会用这些动作安排这次训练。",
+    "setWeightAria": "第 {{n}} 组，重量（{{unit}}）",
+    "setRepsAria": "第 {{n}} 组，次数",
+    "setRpeAria": "第 {{n}} 组，RPE"
   },
   "notif": {
     "sessionTitle": "{{day}}的训练",
@@ -715,7 +719,9 @@
     "notesPh": "场地、热身、情境……",
     "condFresh": "状态良好",
     "condMorning": "早晨",
-    "condPost": "训练后"
+    "condPost": "训练后",
+    "enterHeight": "请输入高度。",
+    "added": "已添加跳跃记录"
   },
   "debrief": {
     "title": "复盘",
@@ -758,19 +764,22 @@
     },
     "duration": "时长（分钟）",
     "durationPh": "例如 35",
-    "distance": "距离（{{unit}}）",
-    "distancePh": "可选",
-    "notes": "备注",
+    "distance": "距离（{{unit}}，选填）",
+    "notes": "备注（选填）",
     "notesPh": "感觉如何？",
     "activityLabel": "运动类型",
     "group": {
       "cardio": "有氧",
       "training": "训练"
     },
-    "when": "时间",
     "whenDate": "日期",
     "whenTime": "时刻",
-    "whenFuture": "这个时间还没到。"
+    "whenFuture": "这个时间还没到。",
+    "type": "类型",
+    "save": "保存活动",
+    "added": "已添加活动",
+    "enterDuration": "请输入时长。",
+    "enterTime": "请输入时间。"
   },
   "referral": {
     "eyebrow": "一个问题",
@@ -1010,5 +1019,10 @@
     "stalledTitle": "停滞的动作",
     "stalledNone": "没有停滞的动作。你常练的动作都在进步，或记录还不足以判断。",
     "note": "教练根据你自己的记录在本设备上给出建议。它们不会更改你记录的内容。"
+  },
+  "undo": {
+    "set": "已删除第 {{n}} 组",
+    "removed": "已移除“{{name}}”",
+    "deleted": "已删除“{{name}}”"
   }
 }

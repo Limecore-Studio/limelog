@@ -181,20 +181,20 @@ describe('the program editor', () => {
 describe('the other decimal fields', () => {
   it('reads cardio minutes and distance with a comma', async () => {
     useLogStore.setState({ sessionLogs: [] });
-    const host = await mount(createElement(CardioLogModal, { onClose: () => {} }));
-    const [minutes, distance] = [...host.querySelectorAll<HTMLInputElement>('input[inputmode]')];
+    await mount(createElement(CardioLogModal, { onClose: () => {} }));
+    const [minutes, distance] = [...document.querySelectorAll<HTMLInputElement>('.kit-form input[inputmode]')];
     await enter(minutes, '12,5');
     await enter(distance, '5,5');
-    await click(button(host, i18n.t('common.save')));
+    await click(button(document.body, i18n.t('cardio.save')));
     const [run] = useLogStore.getState().sessionLogs;
     expect([run.durationSeconds, run.distanceMeters]).toEqual([750, 5500]);
   });
 
   it('reads a jump height with a comma', async () => {
     useLogStore.setState({ jumpLogs: [] });
-    const host = await mount(createElement(JumpLogModal, { onClose: () => {} }));
-    await enter(host.querySelector<HTMLInputElement>('.jump-modal__label input')!, '45,5');
-    await click(button(host, i18n.t('common.save')));
+    await mount(createElement(JumpLogModal, { onClose: () => {} }));
+    await enter(document.querySelector<HTMLInputElement>('#jump-height')!, '45,5');
+    await click(button(document.body, i18n.t('common.save')));
     expect(useLogStore.getState().jumpLogs[0].heightCm).toBe(45.5);
   });
 

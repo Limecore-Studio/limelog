@@ -16,7 +16,7 @@ it('shows +2.5 lb when 2.5 lb is added', async () => {
   const root = createRoot(host);
   await act(async () => {
     root.render(createElement(WeightUpModal, {
-      unit: 'lb', showBay: false, onSkip: () => {}, onConfirm: () => {},
+      unit: 'lb', showBay: false, onSkip: () => {}, onClose: () => {}, onConfirm: () => {},
       qualifying: [{
         se: { id: 'se', sessionId: 's', exerciseId: 'ex', orderIndex: 0, targetSets: 3, targetReps: '8' },
         exercise: { id: 'ex', name: 'Cable Curl', equipment: 'cable' } as never,
@@ -24,6 +24,6 @@ it('shows +2.5 lb when 2.5 lb is added', async () => {
       }],
     }));
   });
-  expect(host.querySelector('.weight-up-modal__item-increment')!.textContent).toBe('+2.5 lb');
+  expect(document.querySelector('.weight-up-modal__item-increment')!.textContent).toBe('+2.5 lb');
   await act(async () => root.unmount());
 });

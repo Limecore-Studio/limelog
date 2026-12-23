@@ -455,7 +455,11 @@
     "renamePhase": "Cambiar nombre de la fase",
     "phaseName": "Nombre de la fase",
     "phaseNameRequired": "Ponle nombre a la fase",
-    "phaseActions": "Acciones para {{name}}"
+    "phaseActions": "Acciones para {{name}}",
+    "loadTemplateTitle": "¿Cargar {{template}}?",
+    "loadTemplateBody_one": "El ejercicio de {{session}} se sustituye por los de {{template}} ({{to}}). No se puede deshacer.",
+    "loadTemplateBody_many": "Los {{count}} ejercicios de {{session}} se sustituyen por los de {{template}} ({{to}}). No se puede deshacer.",
+    "loadTemplateBody_other": "Los {{count}} ejercicios de {{session}} se sustituyen por los de {{template}} ({{to}}). No se puede deshacer."
   },
   "library": {
     "tabMy": "Mi biblioteca",
@@ -634,7 +638,6 @@
     "colDone": "Hecho",
     "colReps2": "Reps",
     "setDone": "Serie {{n}} hecha",
-    "markSetDone": "Marcar serie {{n}} como hecha",
     "deleteSetN": "Eliminar serie {{n}}",
     "currentPr": "Récord personal actual",
     "setsProgress": "{{done}}/{{total}} series",
@@ -651,7 +654,10 @@
     "restrictionModify": "{{label}} — ajusta la carga o el recorrido",
     "secondsShort": "{{secs}} s",
     "addToProgram": "Añadir al programa (cada {{day}})",
-    "addToProgramHelp": "Desactivado: queda como entrenamiento puntual. Activado: se ofrece cada {{day}} con estos ejercicios."
+    "addToProgramHelp": "Desactivado: queda como entrenamiento puntual. Activado: se ofrece cada {{day}} con estos ejercicios.",
+    "setWeightAria": "Serie {{n}}, peso en {{unit}}",
+    "setRepsAria": "Serie {{n}}, repeticiones",
+    "setRpeAria": "Serie {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "Sesión del {{day}}",
@@ -750,7 +756,9 @@
     "notesPh": "Superficie, calentamiento, contexto...",
     "condFresh": "Fresco",
     "condMorning": "Mañana",
-    "condPost": "Post-sesión"
+    "condPost": "Post-sesión",
+    "enterHeight": "Introduce una altura.",
+    "added": "Salto añadido"
   },
   "debrief": {
     "title": "Balance",
@@ -793,19 +801,22 @@
     },
     "duration": "Duración (minutos)",
     "durationPh": "p. ej. 35",
-    "distance": "Distancia ({{unit}})",
-    "distancePh": "opcional",
-    "notes": "Notas",
+    "distance": "Distancia ({{unit}}, opcional)",
+    "notes": "Notas (opcional)",
     "notesPh": "¿Cómo fue?",
     "activityLabel": "Actividad",
     "group": {
       "cardio": "Cardio",
       "training": "Entrenamiento"
     },
-    "when": "Cuándo",
     "whenDate": "Fecha",
     "whenTime": "Hora",
-    "whenFuture": "Esa hora todavía no ha llegado."
+    "whenFuture": "Esa hora todavía no ha llegado.",
+    "type": "Tipo",
+    "save": "Guardar actividad",
+    "added": "Actividad añadida",
+    "enterDuration": "Introduce una duración.",
+    "enterTime": "Introduce una hora."
   },
   "referral": {
     "eyebrow": "UNA PREGUNTA",
@@ -1045,5 +1056,10 @@
     "stalledTitle": "Ejercicios estancados",
     "stalledNone": "No hay ejercicios estancados. Todo lo que entrenas con regularidad sigue avanzando o aún tiene poco historial.",
     "note": "El coach da sugerencias a partir de tu propio historial, en este dispositivo. Nunca cambian lo que registras."
+  },
+  "undo": {
+    "set": "Serie {{n}} eliminada",
+    "removed": "«{{name}}» quitado",
+    "deleted": "«{{name}}» eliminado"
   }
 }

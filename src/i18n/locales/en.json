@@ -442,7 +442,10 @@
     "renamePhase": "Rename phase",
     "phaseName": "Phase name",
     "phaseNameRequired": "Name the phase",
-    "phaseActions": "Actions for {{name}}"
+    "phaseActions": "Actions for {{name}}",
+    "loadTemplateTitle": "Load {{template}}?",
+    "loadTemplateBody_one": "The exercise in {{session}} is replaced by the {{to}} in {{template}}. This can’t be undone.",
+    "loadTemplateBody_other": "The {{count}} exercises in {{session}} are replaced by the {{to}} in {{template}}. This can’t be undone."
   },
   "library": {
     "tabMy": "My Library",
@@ -620,7 +623,6 @@
     "colDone": "Done",
     "colReps2": "Reps",
     "setDone": "Set {{n}} done",
-    "markSetDone": "Mark set {{n}} done",
     "deleteSetN": "Delete set {{n}}",
     "currentPr": "Current personal record",
     "setsProgress": "{{done}}/{{total}} sets",
@@ -637,7 +639,10 @@
     "restrictionModify": "{{label}} — modify load/range",
     "secondsShort": "{{secs}}s",
     "addToProgram": "Add to program (every {{day}})",
-    "addToProgramHelp": "Off: this stays a one-off workout. On: it's offered every {{day}} with these exercises."
+    "addToProgramHelp": "Off: this stays a one-off workout. On: it's offered every {{day}} with these exercises.",
+    "setWeightAria": "Set {{n}}, weight in {{unit}}",
+    "setRepsAria": "Set {{n}}, reps",
+    "setRpeAria": "Set {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "{{day}} session",
@@ -729,7 +734,9 @@
     "notesPh": "Surface, warm-up, context...",
     "condFresh": "Fresh",
     "condMorning": "Morning",
-    "condPost": "Post-session"
+    "condPost": "Post-session",
+    "enterHeight": "Enter a height.",
+    "added": "Jump added"
   },
   "debrief": {
     "title": "Debrief",
@@ -772,19 +779,22 @@
     },
     "duration": "Duration (minutes)",
     "durationPh": "e.g. 35",
-    "distance": "Distance ({{unit}})",
-    "distancePh": "optional",
-    "notes": "Notes",
+    "distance": "Distance ({{unit}}, optional)",
+    "notes": "Notes (optional)",
     "notesPh": "How did it feel?",
     "activityLabel": "Activity",
     "group": {
       "cardio": "Cardio",
       "training": "Training"
     },
-    "when": "When",
     "whenDate": "Date",
     "whenTime": "Time",
-    "whenFuture": "That time hasn't happened yet."
+    "whenFuture": "That time hasn't happened yet.",
+    "type": "Type",
+    "save": "Save activity",
+    "added": "Activity added",
+    "enterDuration": "Enter a duration.",
+    "enterTime": "Enter a time."
   },
   "referral": {
     "eyebrow": "ONE QUESTION",
@@ -1024,5 +1034,10 @@
     "stalledTitle": "Stalled lifts",
     "stalledNone": "No stalled lifts. Everything you train regularly is still moving, or has too little history to judge yet.",
     "note": "Coach gives suggestions from your own history, on this device. They never change what you log."
+  },
+  "undo": {
+    "set": "Set {{n}} deleted",
+    "removed": "“{{name}}” removed",
+    "deleted": "“{{name}}” deleted"
   }
 }

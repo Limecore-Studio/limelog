@@ -23,6 +23,7 @@ import { PageHeader } from '@/components/kit/PageHeader';
 // Each sits in its own Suspense with no fallback: suspending to Layout's
 // boundary would blank the whole page while the chunk loads.
 const CardioLogModal = lazy(() => import('@/components/CardioLogModal').then((m) => ({ default: m.CardioLogModal })));
+const UndoBar = lazy(() => import('@/components/UndoBar').then((m) => ({ default: m.UndoBar })));
 const HealthTodayStrip = lazy(() => import('@/components/HealthConnect').then((m) => ({ default: m.HealthTodayStrip })));
 
 export function TodayPage() {
@@ -33,6 +34,10 @@ export function TodayPage() {
   // someone who only runs has no program, so gating it behind the program view
   // would hide it from exactly the person it exists for.
   const [showCardio, setShowCardio] = useState(false);
+  // For `Activity added`: mounted with the form, so it is there to be announced.
+  const [cardioOpened, setCardioOpened] = useState(false);
+  if (showCardio && !cardioOpened) setCardioOpened(true);
+  const savedBar = cardioOpened && <OptionalChunk><UndoBar /></OptionalChunk>;
   const [starting, setStarting] = useState(false);
   // v1.22 (limelog#149, M part): log a lift without building a program first.
   const startEmpty = () => {
@@ -245,6 +250,7 @@ export function TodayPage() {
             <CardioLogModal onClose={() => setShowCardio(false)} />
           </OptionalChunk>
         )}
+        {savedBar}
       </div>
       </>
     );
@@ -290,6 +296,7 @@ export function TodayPage() {
           <CardioLogModal onClose={() => setShowCardio(false)} />
         </OptionalChunk>
       )}
+      {savedBar}
 
       {activeStalls.length > 0 && (
         <div className="today-alert">
