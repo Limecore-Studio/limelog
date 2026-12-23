@@ -581,8 +581,9 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
   display: flex;
   align-items: center;
   gap: 4px;
+  /* 8px clear of the status bar, as on the full-height sheets. */
   min-block-size: 64px;
-  padding-block-start: env(safe-area-inset-top, 0px);
+  padding-block-start: calc(8px + env(safe-area-inset-top, 0px));
   padding-inline: 20px 4px;
   border-block-end: 1px solid var(--border-default);
 }
@@ -606,7 +607,7 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
   gap: 20px;
   padding: 20px 16px 32px;
 }
-.kit-form .kit-actionbar { padding-block-end: max(12px, env(keyboard-inset-height, 0px), env(safe-area-inset-bottom, 0px)); }
+.kit-form .kit-actionbar { padding-block-end: calc(12px + max(env(keyboard-inset-height, 0px), env(safe-area-inset-bottom, 0px))); }
 
 /* The tab bar hides while any form overlay is open. */
 body[data-overlays] .app-nav { display: none; }
