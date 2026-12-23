@@ -39,6 +39,7 @@ import { exerciseLabel, shownName } from '@/i18n/names';
 import { Switch } from '@/components/kit/Form';
 import { UndoBar } from '@/components/UndoBar';
 import { focusAfterDelete, offerUndo } from '@/components/undo';
+import { ltr } from '@/utils/bidi';
 
 const DEFAULT_REST_SECONDS = 90;
 
@@ -707,13 +708,13 @@ function ExerciseSection({
         <div className="ex-section__head-text">
           <h2 className="ex-section__name">{exerciseName}</h2>
           <div className="ex-section__meta">
-            <span><strong>{targetSetsCount}</strong>×{targetReps}</span>
+            <span><bdi dir="ltr"><strong>{targetSetsCount}</strong>×{targetReps}</bdi></span>
             {targetRpe !== undefined && <span>{t('log.colRpe')} {targetRpe}</span>}
             {targetWeight !== undefined && <span>{formatWeight(targetWeight, unit)}</span>}
             {restSeconds !== undefined && <span>{t('log.restSeconds', { secs: restSeconds })}</span>}
             {pr && (
               <span className="ex-section__pr" title={t('log.currentPr')}>
-                {t('log.prBadge')} {formatWeight(pr.weightKg, unit)}×{pr.reps}
+                {t('log.prBadge')} {ltr(`${formatWeight(pr.weightKg, unit)}×${pr.reps}`)}
               </span>
             )}
           </div>
@@ -783,7 +784,7 @@ function ExerciseSection({
               <span className="ex-section__last-label">{t('log.lastSession', { date: formatDayKey(lastSession.date.slice(0, 10), 'unlessThisOne') })}</span>
               <div className="ex-section__last-sets">
                 {lastSession.sets.map((s) => (
-                  <span key={s.id} className="ex-section__last-set">
+                  <span key={s.id} dir="ltr" className="ex-section__last-set">
                     {s.weightKg != null ? formatWeight(s.weightKg, unit) : '—'}
                     <span className="ex-section__last-x">×</span>
                     {s.reps ?? '—'}

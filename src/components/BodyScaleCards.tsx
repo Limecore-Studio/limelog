@@ -25,6 +25,7 @@ import {
   scaleSeries,
   type ScaleKey,
 } from '@/lib/bodyScale';
+import { ltr } from '@/utils/bidi';
 
 function todayLocalIso(): string {
   const d = new Date();
@@ -141,7 +142,7 @@ export function MeasurementTrendsCard() {
   // limelog#283: the sign follows the printed figure, so nothing reads "+0.0".
   const size = change && formatLength(Math.abs(change.delta), sys);
   const signed = change
-    ? `${size === formatLength(0, sys) ? '' : change.delta > 0 ? '+' : '−'}${size}`
+    ? ltr(`${size === formatLength(0, sys) ? '' : change.delta > 0 ? '+' : '−'}${size}`)
     : null;
   return (
     <Card padding="md">

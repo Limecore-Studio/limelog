@@ -7,10 +7,11 @@ import { formatWeight } from '@/utils/helpers';
 import { formatNumber } from '@/utils/numberFormat';
 import type { Suggestion } from '@/lib/coach/progression';
 import type { Plateau } from '@/lib/coach/plateau';
+import { ltr } from '@/utils/bidi';
 
 /** "3×8 @ 82.5 kg", or "3×8" for a bodyweight exercise. */
 export function targetLine(weightKg: number | null, reps: number, sets: number, unit: 'kg' | 'lb'): string {
-  return weightKg == null ? `${sets}×${reps}` : `${sets}×${reps} @ ${formatWeight(weightKg, unit)}`;
+  return ltr(weightKg == null ? `${sets}×${reps}` : `${sets}×${reps} @ ${formatWeight(weightKg, unit)}`);
 }
 
 export function suggestionReason(t: TFunction, s: Suggestion, unit: 'kg' | 'lb'): string {

@@ -153,9 +153,11 @@ function restorePRs(exerciseIds: string[]): void {
 }
 
 /** v1.20 — whether two versions of a cloud-made workout differ. Both come from
- *  the same mapping (nexusRecovery.ts), so their keys are in the same order. */
+ *  the same mapping (nexusRecovery.ts), so their keys are in the same order.
+ *  When the row changed is no difference by itself (limelog#288). */
 function sameLog(a: SessionLog, b: SessionLog): boolean {
-  return JSON.stringify(a) === JSON.stringify(b);
+  const text = (l: SessionLog) => JSON.stringify({ ...l, cloudChangedAt: undefined });
+  return text(a) === text(b);
 }
 
 export const useLogStore = create<LogStore>((set, get) => ({
