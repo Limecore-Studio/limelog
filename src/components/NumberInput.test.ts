@@ -169,6 +169,18 @@ describe('the program editor', () => {
     expect([saved().targetSets, saved().restSeconds]).toEqual([3, 1]);
   });
 
+  it('keeps the last count of sets when the field is emptied (2.0.1)', async () => {
+    const { sets, saved } = await editor();
+    const before = saved().targetSets;
+    expect(before).toBeGreaterThan(0);
+    await enter(sets, '');
+    expect(saved().targetSets).toBe(before);
+    await enter(sets, '0');
+    expect(saved().targetSets).toBe(before);
+    await enter(sets, '5');
+    expect(saved().targetSets).toBe(5);
+  });
+
   it('does the same for a phase\'s weeks', async () => {
     useLogStore.setState({ sessionLogs: [] });
     const program = { id: 'p-1', name: 'Program', phases: [], sessions: [] } as never;
