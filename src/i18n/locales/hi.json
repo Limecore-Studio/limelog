@@ -275,8 +275,6 @@
     "displayName": "दिखने वाला नाम",
     "stallCount": "ठहराव गिनती",
     "stallCountHelp": "डीलोड से पहले रुके हुए सेशन",
-    "fatigueTrigger": "थकान सीमा",
-    "fatigueTriggerHelp": "औसत थकान, 1–10",
     "bodyAndExercises": "आपका शरीर और एक्सरसाइज़",
     "injuryRestrictions": "चोट की पाबंदियाँ",
     "activeCount_one": "{{count}} सक्रिय",

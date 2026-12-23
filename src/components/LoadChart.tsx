@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import './LoadChart.css';
 import type { SessionLog } from '@/types/logging';
 import { toDisplayWeight } from '@/utils/helpers';
-import { formatNumber } from '@/utils/numberFormat';
+import { formatLocale, formatNumber } from '@/utils/numberFormat';
 
 interface Props {
   exerciseId: string;
@@ -31,7 +31,7 @@ export function LoadChart({ exerciseId, sessionLogs, unit, empty }: Props) {
           .map((s) => toDisplayWeight(s.weightKg!, unit));
         const top = Math.max(...weights);
         const d = new Date(l.loggedAt);
-        return { topWeight: top, label: `${d.getDate()}/${d.getMonth() + 1}` };
+        return { topWeight: top, label: d.toLocaleDateString(formatLocale(), { day: 'numeric', month: 'numeric' }) };
       });
   }, [exerciseId, sessionLogs, unit]);
 

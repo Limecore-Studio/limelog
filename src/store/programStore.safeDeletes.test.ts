@@ -114,3 +114,11 @@ describe('saving a session as a template', () => {
     expect(template.exercises.find((e) => e.exerciseId === 'bench')!.restSeconds).toBe(180);
   });
 });
+
+it('re-creating a deleted exercise keeps its history and takes the new details', () => {
+  const old = store().addExercise({ name: 'Sled', movementPattern: 'push', primaryMuscle: 'Chest', secondaryMuscles: [], equipment: 'dumbbell' } as never);
+  store().deleteExercise(old.id, true);
+  const back = store().addExercise({ name: 'Sled', movementPattern: 'carry', primaryMuscle: 'Quads', secondaryMuscles: [], equipment: 'other' } as never);
+  expect(back).toMatchObject({ id: old.id, movementPattern: 'carry', primaryMuscle: 'Quads', equipment: 'other' });
+  expect(back.archived).toBeUndefined();
+});

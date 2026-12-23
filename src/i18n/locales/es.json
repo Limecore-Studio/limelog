@@ -282,8 +282,6 @@
     "displayName": "Nombre visible",
     "stallCount": "Estancamientos",
     "stallCountHelp": "Sesiones estancadas antes de una descarga",
-    "fatigueTrigger": "Umbral de fatiga",
-    "fatigueTriggerHelp": "Fatiga media, 1–10",
     "bodyAndExercises": "Tu cuerpo y tus ejercicios",
     "injuryRestrictions": "Restricciones por lesión",
     "activeCount_one": "{{count}} activa",

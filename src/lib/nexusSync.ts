@@ -76,7 +76,7 @@ export function mapSessionLogToNexus(
     // builds display, so a cardio session puts its activity there rather than
     // falling through to the generic 'workout'. The row then reads sensibly on
     // a client that knows nothing about `activity_type`.
-    sessionType: session?.name ?? log.activityType ?? 'workout',
+    sessionType: session?.name ?? log.sessionName ?? log.activityType ?? 'workout',
     // v1.19 (LL#103): an activity's own moment, so a back-dated run lands on
     // its day in workout_sessions and in NCC (see sessionMoment).
     // v1.22 (limelog#123): as the user's LOCAL day. The column is a `date`,

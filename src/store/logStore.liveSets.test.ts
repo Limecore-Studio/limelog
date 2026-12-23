@@ -27,6 +27,7 @@ function storage() {
 }
 vi.stubGlobal('localStorage', storage());
 const { useLogStore } = await import('./logStore');
+const { loadActiveRest, ACTIVE_REST_KEY } = await import('@/lib/activeRest');
 const { flush: flushLivePushes } = await import('@/lib/livePush');
 
 const store = () => useLogStore.getState();
@@ -158,5 +159,39 @@ describe('a workout pulled from another device', () => {
     expect(store().sessionLogs[0].origin).toBeUndefined();
     store().recoverSessions([fromCloud('w', 6), fromCloud('y', 1)]);
     expect(store().sessionLogs.find((l) => l.id === 'w')!.sets).toHaveLength(2);
+  });
+});
+
+describe('a debrief that arrives after Finish (2.0.1)', () => {
+  const debrief = { raw: 'felt good', rpe: 8, painFlags: [], mood: null, noteSummary: 'good' };
+
+  it('pushes the finished workout again', async () => {
+    const log = store().startSession('t', 'p');
+    await tick(log.id, 1);
+    store().finalizeSession(log.id);
+    enqueue.mockClear();
+    store().setSessionDebrief(log.id, debrief);
+    expect(upserts()).toEqual([['upsert_workout_session', { sessionId: log.id, sets: 1 }]]);
+  });
+
+  it('pushes nothing while the workout is still open', async () => {
+    const log = store().startSession('t', 'p');
+    enqueue.mockClear();
+    store().setSessionDebrief(log.id, debrief);
+    expect(upserts()).toHaveLength(0);
+  });
+});
+
+describe('discarding a workout (2.0.1)', () => {
+  const rest = (logId: string) => localStorage.setItem(ACTIVE_REST_KEY, JSON.stringify({ endsAt: Date.now() + 60_000, total: 60, logId }));
+
+  it('ends its rest, and leaves another workout\'s alone', () => {
+    const a = store().startSession('t', 'p');
+    const b = store().startSession('t2', 'p');
+    rest(b.id);
+    store().discardSession(a.id);
+    expect(loadActiveRest()?.logId).toBe(b.id);
+    store().discardSession(b.id);
+    expect(loadActiveRest()).toBeNull();
   });
 });

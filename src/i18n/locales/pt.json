@@ -282,8 +282,6 @@
     "displayName": "Nome de exibição",
     "stallCount": "Estagnações",
     "stallCountHelp": "Sessões estagnadas antes de um deload",
-    "fatigueTrigger": "Limite de fadiga",
-    "fatigueTriggerHelp": "Fadiga média, 1–10",
     "bodyAndExercises": "Seu corpo e seus exercícios",
     "injuryRestrictions": "Restrições por lesão",
     "activeCount_one": "{{count}} ativa",

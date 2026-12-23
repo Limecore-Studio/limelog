@@ -23,6 +23,7 @@ function storage() {
 
 vi.stubGlobal('localStorage', storage());
 const { useLogStore } = await import('./logStore');
+const { openStalls, plateauLogs } = await import('@/utils/stall');
 
 /** A finished workout: five completed sets of squat at `kg`. */
 const flat = (id: string, day: number, kg: number): SessionLog => ({
@@ -39,6 +40,7 @@ const tick = (logId: string, setNumber: number, weightKg: number, completed = tr
   useLogStore.getState().logSet(logId, { exerciseId: 'sq', setNumber, weightKg, reps: 5, rpe: null, completed });
 
 const flags = () => useLogStore.getState().stallFlags;
+const open = () => openStalls(flags(), useLogStore.getState().sessionLogs, 2);
 
 beforeEach(() => {
   vi.stubGlobal('localStorage', storage());
@@ -77,5 +79,35 @@ describe('stall detection', () => {
     tick(log.id, 4, 110, false);
     useLogStore.getState().finalizeSession(log.id);
     expect(flags()).toHaveLength(1);
+  });
+
+  // 2.0.1 — nothing ever cleared a flag, so the warning stayed for good.
+  it('stops showing once the lift moves on, and starts a new flag for the next plateau', () => {
+    useLogStore.setState({ sessionLogs: [flat('a', 1, 100), flat('b', 8, 100), flat('c', 15, 100)] });
+    const check = () => useLogStore.getState().checkAndFlagStalls('sq');
+    check();
+    expect(open()).toHaveLength(1);
+    useLogStore.setState((st) => ({ sessionLogs: [...st.sessionLogs, flat('d', 16, 105)] }));
+    expect(open()).toHaveLength(0);
+    check();
+    expect(flags().map((f) => f.resolved)).toEqual([true]);
+    useLogStore.setState((st) => ({ sessionLogs: [...st.sessionLogs, flat('e', 17, 105), flat('f', 18, 105)] }));
+    check();
+    expect(flags().map((f) => f.resolved)).toEqual([true, false]);
+  });
+
+  it('stops showing when a flat workout is removed', () => {
+    useLogStore.setState({ sessionLogs: [flat('a', 1, 100), flat('b', 8, 100), flat('c', 15, 100)] });
+    useLogStore.getState().checkAndFlagStalls('sq');
+    useLogStore.setState((st) => ({ sessionLogs: st.sessionLogs.slice(0, 2) }));
+    expect(open()).toHaveLength(0);
+  });
+
+  it('follows the Stall count setting', () => {
+    const four = [flat('a', 1, 100), flat('b', 8, 100), flat('c', 15, 100), flat('d', 16, 100)];
+    expect(plateauLogs(four.slice(0, 2), 'sq', 1)).toHaveLength(2);
+    expect(plateauLogs(four.slice(0, 2), 'sq', 2)).toBeNull();
+    expect(plateauLogs(four, 'sq', 3)).toHaveLength(4);
+    expect(plateauLogs(four, 'sq', 4)).toBeNull();
   });
 });

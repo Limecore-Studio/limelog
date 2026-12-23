@@ -41,6 +41,28 @@ it('clears the emptied waist and keeps the rest', async () => {
   await act(async () => { root.unmount(); });
 });
 
+// 2.0.1: in pounds, a re-save rounded muscle and bone mass through the field.
+it('keeps untouched smart-scale values as stored when saving in pounds', async () => {
+  await i18nReady;
+  await i18n.changeLanguage('en');
+  const { useUserStore } = await import('@/store/userStore');
+  useUserStore.getState().setUnit('lb');
+  useBodyMetricsStore.setState({ metrics: [] });
+  const store = useBodyMetricsStore.getState();
+  store.updatePrefs({ trackScale: true });
+  store.addOrUpdate({ date: '2026-12-03', weightKg: 80, muscleMassKg: 40.2, boneMassKg: 3.1 });
+  const root = createRoot(document.body.appendChild(document.createElement('div')));
+  await act(async () => {
+    root.render(createElement(ConfirmContext.Provider, { value: async () => true },
+      createElement(BodyEntryForm, { date: '2026-12-03', onClose: () => {} })));
+  });
+  const save = [...document.querySelectorAll('button')].find((b) => b.textContent === i18n.t('body.saveEntry'))!;
+  await act(async () => { save.click(); });
+  expect(useBodyMetricsStore.getState().metrics[0]).toMatchObject({ weightKg: 80, muscleMassKg: 40.2, boneMassKg: 3.1 });
+  await act(async () => { root.unmount(); });
+  useUserStore.getState().setUnit('kg');
+});
+
 describe('the store', () => {
   it('keeps a field left out and clears a null one', () => {
     useBodyMetricsStore.setState({ metrics: [] });
