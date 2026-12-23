@@ -5,12 +5,12 @@ import { useUserStore } from '@/store/userStore';
 import { InjuryForm } from '@/components/InjuryForm';
 import { ShieldAlert } from 'lucide-react';
 import { useConfirm } from '@/components/confirmContext';
-import { downloadExport, deleteAccount, wipeAllLocalData } from '@/lib/dataRights';
+import { downloadExport, sessionAccount, deleteAccount, wipeAllLocalData } from '@/lib/dataRights';
 // v1.21.1 (limecore#102): auth.deleteNeedsSignIn / auth.deleteGuestErased live
 // in the on-demand strings, not the startup en.json.
 import '@/i18n/passwordStrings';
 import { formatEraseDate } from '@/lib/pendingDeletion';
-import { supabase, isNexusConfigured, readStoredSession } from '@/lib/supabase';
+import { isNexusConfigured, readStoredSession } from '@/lib/supabase';
 import { readOwner } from '@/lib/accountOwner';
 import { useNexusStore } from '@/store/nexusStore';
 import './ProfilePage.css';
@@ -53,11 +53,9 @@ export function ProfilePage() {
   const onExport = async () => {
     setDataMsg(null);
     try {
-      let account: { id: string; email?: string } | null = null;
-      if (isNexusConfigured) {
-        const { data } = await supabase.auth.getUser();
-        if (data.user) account = { id: data.user.id, email: data.user.email };
-      }
+      // The stored session, not getUser(): that one asks the server, so offline
+      // a signed-in user was exported as a guest, without the server's tables.
+      const account = await sessionAccount();
       // v1.21.1 (limecore#103): "Saved" only once the file is written; a
       // cancelled picker (null) says nothing.
       const name = await downloadExport(account);

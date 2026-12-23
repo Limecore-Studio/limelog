@@ -1,8 +1,10 @@
 import { create } from 'zustand';
 import { storage } from '@/utils/storage';
 import { generateId } from '@/utils/helpers';
+import { plateauLogs } from '@/utils/stall';
 import type { SessionLog, SetLog, VerticalJumpLog, StallFlag, StallFlagType, SessionMood, ExercisePR, CardioActivity } from '@/types/logging';
 import { useProgramStore } from '@/store/programStore';
+import { useUserStore } from '@/store/userStore';
 import { useNexusStore } from '@/store/nexusStore';
 import { mapSessionLogToNexus } from '@/lib/nexusSync';
 import { enqueue as outboxEnqueue, cancel as outboxCancel } from '@/lib/outbox';
@@ -493,29 +495,17 @@ export const useLogStore = create<LogStore>((set, get) => ({
   },
 
   checkAndFlagStalls: (exerciseId) => {
-    // v1.18.1 (LimeLog#75): finished workouts and completed sets only. This
-    // counted the workout in progress, unfinished rows included, so after two
-    // flat sessions the first set of a third flagged a plateau, and the flag
-    // stayed when the lifter then went on to add weight.
-    const counts = (s: SetLog) => s.exerciseId === exerciseId && s.completed && s.weightKg !== null;
-    const finished = get().sessionLogs.filter((l) => l.finalizedAt && l.sets.some(counts));
-    if (finished.reduce((n, l) => n + l.sets.filter(counts).length, 0) < 9) return;
-
-    const logs = finished
-      .sort((a, b) => new Date(b.loggedAt).getTime() - new Date(a.loggedAt).getTime())
-      .slice(0, 3);
-
-    if (logs.length < 3) return;
-
-    const topWeights = logs.map((l) => Math.max(...l.sets.filter(counts).map((s) => s.weightKg!)));
-
-    const isPlateaued = topWeights[0] <= topWeights[1] && topWeights[1] <= topWeights[2];
-    if (!isPlateaued) return;
-
-    const existing = get().stallFlags.find(
-      (f) => f.exerciseId === exerciseId && !f.resolved
-    );
-    if (existing) return;
+    const logs = plateauLogs(get().sessionLogs, exerciseId, useUserStore.getState().profile.deloadThresholds.stallCountTrigger);
+    const open = get().stallFlags.some((f) => f.exerciseId === exerciseId && !f.resolved);
+    if (!logs) {
+      // The lift moved on, so the next plateau is a new one.
+      if (!open) return;
+      const stallFlags = get().stallFlags.map((f) => (f.exerciseId === exerciseId && !f.resolved ? { ...f, resolved: true } : f));
+      storage.setStallFlags(stallFlags);
+      set({ stallFlags });
+      return;
+    }
+    if (open) return;
 
     const flagType: StallFlagType = 'weight_plateau';
     const flag: StallFlag = {

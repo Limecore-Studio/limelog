@@ -13,6 +13,7 @@ import { OneRMChart } from '@/components/OneRMChart';
 import { PRHistory } from '@/components/PRHistory';
 import { CoachPanel } from '@/components/CoachPanel';
 import { bestEstimateForExercise } from '@/utils/oneRepMax';
+import { openStalls } from '@/utils/stall';
 import { strengthToBodyweight } from '@/lib/bodyMetricsAnalysis';
 import { sessionMoment } from '@/lib/sessionMoment';
 import { BarChart2, TrendingUp, Zap } from 'lucide-react';
@@ -60,7 +61,7 @@ export function ProgressPage() {
   const [activeTab, setActiveTab] = useState<ProgressTab>(asked ? 'load' : 'coach');
 
   const unit = profile.unitPreference;
-  const activeStalls = stallFlags.filter((f) => !f.resolved);
+  const activeStalls = openStalls(stallFlags, sessionLogs, profile.deloadThresholds.stallCountTrigger);
 
   const exercisedLogged = exercises.filter((e) => getSetsForExercise(e.id).length > 0);
   // v1.24 polish (E5): a searchable picker field instead of a native select.

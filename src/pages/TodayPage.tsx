@@ -8,6 +8,8 @@ import type { SessionTemplate } from '@/types/program';
 import { getDayOfWeek, formatWeight, formatDate } from '@/utils/helpers';
 import { sessionsForDay, resolvePhase, deloadTargetReps, todaysLog, resumableLogs, recentlyFinished, activeWorkoutId } from '@/lib/todaySessions';
 import { bestEstimateForExercise, missedRepRatio } from '@/utils/oneRepMax';
+import { openStalls } from '@/utils/stall';
+import { useToday } from '@/utils/useToday';
 import { EmptyState, Button, Badge } from '@/components/ui';
 import { Dumbbell, AlertTriangle, CheckCircle2, TrendingUp, ChevronRight, Footprints } from 'lucide-react';
 import { useConfirm } from '@/components/confirmContext';
@@ -48,6 +50,7 @@ export function TodayPage() {
   const { programs, activeProgram, exercises, advancePhase } = useProgramStore();
   const { sessionLogs, startSession, unfinalizeSession, discardSession, stallFlags, finishStaleWorkouts } = useLogStore();
   const unit = useUserStore((s) => s.profile.unitPreference);
+  const stallCount = useUserStore((s) => s.profile.deloadThresholds.stallCountTrigger);
   // v1.22 (limelog#120) — a workout with sets done that has aged out of the
   // resume cards below is finished, so it reaches History like it reached
   // the cloud. Today is the app's landing page, so this runs on each visit.
@@ -82,6 +85,8 @@ export function TodayPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [wantsStart]);
 
+  // Coming back to an app left open overnight shows today, not yesterday.
+  useToday();
   const now = new Date();
   const today = getDayOfWeek();
   const dayName = t(`today.dayFull.${(['sun','mon','tue','wed','thu','fri','sat'] as const)[today]}`);
@@ -154,7 +159,7 @@ export function TodayPage() {
     // targets, not whichever phase listed the exercise first.
     const targetReps = deloadTargetReps(activeProgram, phase?.id);
     const recent = [...sessionLogs]
-      .filter((l) => l.finalizedAt)
+      .filter((l) => l.finalizedAt && !l.activityType) // a run has no reps to miss
       .sort((a, b) => new Date(b.finalizedAt!).getTime() - new Date(a.finalizedAt!).getTime());
     const result = missedRepRatio(recent, targetReps, 3);
     // Need a meaningful sample size — single-set ratios overreact.
@@ -189,7 +194,7 @@ export function TodayPage() {
     discardSession(logId);
   }
 
-  const activeStalls = stallFlags.filter((f) => !f.resolved);
+  const activeStalls = openStalls(stallFlags, sessionLogs, stallCount);
 
   if (!activeProgram) {
     return (

@@ -303,8 +303,6 @@
     "displayName": "الاسم المعروض",
     "stallCount": "عدد مرات التوقف",
     "stallCountHelp": "الحصص المتوقفة قبل التخفيف",
-    "fatigueTrigger": "حد الإرهاق",
-    "fatigueTriggerHelp": "متوسط الإرهاق، 1–10",
     "bodyAndExercises": "جسمك وتمارينك",
     "injuryRestrictions": "قيود الإصابات",
     "activeCount_one": "قيد نشط واحد",

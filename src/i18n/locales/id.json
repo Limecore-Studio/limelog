@@ -268,8 +268,6 @@
     "displayName": "Nama tampilan",
     "stallCount": "Jumlah stagnan",
     "stallCountHelp": "Sesi stagnan sebelum deload",
-    "fatigueTrigger": "Batas kelelahan",
-    "fatigueTriggerHelp": "Rata-rata kelelahan, 1–10",
     "bodyAndExercises": "Tubuh dan latihanmu",
     "injuryRestrictions": "Batasan cedera",
     "activeCount_one": "{{count}} aktif",

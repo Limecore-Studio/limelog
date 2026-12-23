@@ -282,8 +282,6 @@
     "displayName": "Nom affiché",
     "stallCount": "Stagnations",
     "stallCountHelp": "Séances stagnantes avant une décharge",
-    "fatigueTrigger": "Seuil de fatigue",
-    "fatigueTriggerHelp": "Fatigue moyenne, 1–10",
     "bodyAndExercises": "Votre corps et vos exercices",
     "injuryRestrictions": "Restrictions de blessure",
     "activeCount_one": "{{count}} active",
