@@ -32,11 +32,14 @@ import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Undo2 } from 'lucide-react';
 import { Sheet } from '@/components/kit/Sheet';
+import { formatNumber } from '@/utils/numberFormat';
 import { PlateBar } from '@/components/PlateBar';
 import {
   BAR_WEIGHT, PLATE_INVENTORY, pairLoad, solvePlates, type Unit,
 } from '@/utils/plateMath';
 import './PlateKeypad.css';
+
+const num = (n: number) => formatNumber(n, 2);
 
 interface Props {
   /** Starting total INCLUDING the bar, in `unit`. */
@@ -91,7 +94,7 @@ export function PlateKeypad({ initial, unit, drawBar, onDone, onClose }: Props) 
             {t('common.clear')}
           </button>
           <button type="button" className="kit-btn kit-btn--primary" onClick={() => onDone(total)}>
-            {t('log.useWeight', { weight: total, unit: unit.toUpperCase() })}
+            {t('log.useWeight', { weight: num(total), unit: unit.toUpperCase() })}
           </button>
         </>
       }
@@ -103,14 +106,14 @@ export function PlateKeypad({ initial, unit, drawBar, onDone, onClose }: Props) 
         <PlateBar total={total} unit={unit} size="lg" />
       ) : (
         <div className="plate-keypad__readout">
-          <span className="plate-keypad__readout-total">{total}</span>
+          <span className="plate-keypad__readout-total">{num(total)}</span>
           <span className="plate-keypad__readout-unit">{unit.toUpperCase()}</span>
         </div>
       )}
 
       {seedLost > 0 && stack.length > 0 && (
         <div className="plate-keypad__note">
-          {t('log.plateSeedRounded', { from: seededFrom, to: total, unit: unit.toUpperCase() })}
+          {t('log.plateSeedRounded', { from: num(seededFrom ?? 0), to: num(total), unit: unit.toUpperCase() })}
         </div>
       )}
 
@@ -124,18 +127,18 @@ export function PlateKeypad({ initial, unit, drawBar, onDone, onClose }: Props) 
             // The pair total is on the face of the button because that is
             // what pressing it does. The plate's own weight is the smaller
             // line, because that is what you pick up.
-            aria-label={t('log.addPlatePair', { weight: p.weight, unit: unit.toUpperCase() })}
+            aria-label={t('log.addPlatePair', { weight: num(p.weight), unit: unit.toUpperCase() })}
           >
-            <span className="plate-keypad__plate-weight">{p.weight}</span>
-            <span className="plate-keypad__plate-pair">+{pairLoad([p.weight])}</span>
+            <span className="plate-keypad__plate-weight">{num(p.weight)}</span>
+            <span className="plate-keypad__plate-pair">+{num(pairLoad([p.weight]))}</span>
           </button>
         ))}
       </div>
 
       <div className="plate-keypad__stack" aria-live="polite">
         {stack.length === 0
-          ? <span className="plate-keypad__stack-empty">{t('log.barOnly', { weight: bar, unit: unit.toUpperCase() })}</span>
-          : <span className="plate-keypad__stack-list">{stack.join(' · ')}<span className="plate-keypad__stack-side"> {t('log.perSide')}</span></span>}
+          ? <span className="plate-keypad__stack-empty">{t('log.barOnly', { weight: num(bar), unit: unit.toUpperCase() })}</span>
+          : <span className="plate-keypad__stack-list">{stack.map(num).join(' · ')}<span className="plate-keypad__stack-side"> {t('log.perSide')}</span></span>}
       </div>
       </div>
     </Sheet>

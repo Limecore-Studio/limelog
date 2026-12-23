@@ -237,7 +237,12 @@ export async function pullWorkoutsFromCloud(exercises: Exercise[], forUserId?: s
             durationSeconds: s.duration_seconds ?? undefined,
             distanceMeters: s.distance_meters ?? undefined,
           }
-        : { sessionTemplateId: '', programId: '' }),
+        : {
+            sessionTemplateId: '',
+            programId: '',
+            // 'workout' is what the push sends when it has no name either.
+            ...(s.session_type && s.session_type !== 'workout' ? { sessionName: s.session_type } : {}),
+          }),
       loggedAt: date,
       finalizedAt: date, // historical → finalized, never reopens in-progress
       perceivedFatigue: s.ai_rpe ?? null,

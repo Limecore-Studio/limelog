@@ -78,6 +78,17 @@ describe('pullWorkoutsFromCloud', () => {
     expect(logs.reduce((n, l) => n + l.sets.length, 0)).toBe(3600);
   });
 
+  it('keeps the name the workout was pushed with (2.0.1)', async () => {
+    const h = history(2, 1);
+    h.sessionRows[0].session_type = 'Push A';
+    h.sessionRows[1].session_type = 'workout'; // the push's own stand-in
+    holder.client = client({ workout_sessions: h.sessionRows, workout_sets: h.setRows });
+    const logs = await pullWorkoutsFromCloud([]);
+    const name = (id: unknown) => logs.find((l) => l.id === id)?.sessionName;
+    expect(name(h.sessionRows[0].id)).toBe('Push A');
+    expect(name(h.sessionRows[1].id)).toBeUndefined();
+  });
+
   it('restores each workout in lift order, not uuid order', async () => {
     // What keyset paging would have broken: ids are random, so ordering by id
     // shuffles a session's sets. Warm-up first, top set last.

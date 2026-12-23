@@ -637,7 +637,13 @@ function ExerciseSection({
   // limelog#284: the weight a row offers is what its ✓ logs, whether it is
   // still a ghost or already a set.
   const offeredKg = (i: number) => ghostWeightKg(i, targetWeight, lastSession?.sets);
-  const nextWeightKg = (nextSet ? nextSet.weightKg ?? offeredKg(sets.indexOf(nextSet)) : targetWeight) ?? null;
+  // The next set is a row of its own only once touched; until then it is the
+  // first ghost row (v1.22), which the bay and the keypad did not know (2.0.1).
+  const ghosts = restricted ? 0 : ghostCount(targetSetsCount, sets.length);
+  const firstGhostWeight = offeredKg(sets.length);
+  const nextWeightKg = (nextSet
+    ? nextSet.weightKg ?? offeredKg(sets.indexOf(nextSet))
+    : ghosts > 0 ? firstGhostWeight : targetWeight) ?? null;
   const showBay =
     castIron && !restricted && usesBarbell(equipment) && nextWeightKg != null && nextWeightKg > 0;
   // v1.14 Item 13 — the bay becomes the way in. It already shows the weight of
@@ -645,13 +651,14 @@ function ExerciseSection({
   // screen, one thing it changes. Nothing to open when there is no open set.
   const [keypadOpen, setKeypadOpen] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
-  const canStack = showBay && !!nextSet;
+  const hasNext = !!nextSet || ghosts > 0;
+  const canStack = showBay && hasNext;
   // limelog#41 (owner, option C): the keypad is an input method, so it is
   // free in every theme. It gets its own button, "Load the bar", beside Add
   // set, for any barbell exercise with an open set, including one with no
   // weight yet (the bay needs a weight to draw). The drawing itself stays Cast
   // Iron: in other themes the keypad shows the total as a number instead.
-  const canLoad = !restricted && usesBarbell(equipment) && !!nextSet;
+  const canLoad = !restricted && usesBarbell(equipment) && hasNext;
 
   // limelog#42 (B2): DONE on an empty field logs the target shown in it; with
   // no target to take, DONE is refused and the reps field is flagged instead.
@@ -674,8 +681,6 @@ function ExerciseSection({
 
   // v1.22 (limelog#151) — the planned sets not logged yet, as ghost rows. Only
   // the first is live (sets are done in order); touching it creates the set.
-  const ghosts = restricted ? 0 : ghostCount(targetSetsCount, sets.length);
-  const firstGhostWeight = offeredKg(sets.length);
   function ghostEdit(fields: Partial<Pick<SetLog, 'weightKg' | 'reps' | 'rpe'>>) {
     onLogSet({ weightKg: null, reps: null, rpe: null, completed: false, ...fields });
   }
@@ -757,7 +762,7 @@ function ExerciseSection({
         />
       )}
 
-      {keypadOpen && nextSet && (
+      {keypadOpen && hasNext && (
         <PlateKeypad
           initial={nextWeightKg != null && nextWeightKg > 0 ? convertLoad(nextWeightKg, 'kg', unit) : null}
           unit={unit}
@@ -770,7 +775,9 @@ function ExerciseSection({
           // pound plates was stored as 102.5 kg and read back as 226 lb. The
           // total is already a load the user's own plates build.
           onDone={(total) => {
-            onUpdateSet(nextSet.id, { weightKg: fromDisplayWeight(total, unit) });
+            const weightKg = fromDisplayWeight(total, unit);
+            if (nextSet) onUpdateSet(nextSet.id, { weightKg });
+            else ghostEdit({ weightKg });
             setKeypadOpen(false);
           }}
         />

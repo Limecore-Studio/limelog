@@ -18,7 +18,7 @@ import { strengthToBodyweight } from '@/lib/bodyMetricsAnalysis';
 import { sessionMoment } from '@/lib/sessionMoment';
 import { BarChart2, TrendingUp, Zap } from 'lucide-react';
 import { formatNumber } from '@/utils/numberFormat';
-import type { JumpCondition } from '@/types/logging';
+import type { JumpCondition, SessionLog } from '@/types/logging';
 import './ProgressPage.css';
 import { exerciseLabel, shownName } from '@/i18n/names';
 import { PageHeader } from '@/components/kit/PageHeader';
@@ -89,12 +89,12 @@ export function ProgressPage() {
     .filter((l) => l.finalizedAt !== undefined)
     .sort((a, b) => new Date(sessionMoment(b)).getTime() - new Date(sessionMoment(a)).getTime());
 
-  function getSessionName(sessionTemplateId: string): string {
+  function getSessionName({ sessionTemplateId, sessionName }: SessionLog): string {
     for (const prog of programs) {
       const session = prog.sessions.find((s) => s.id === sessionTemplateId);
       if (session) return shownName(session);
     }
-    return t('progress.unknownSession');
+    return sessionName || t('progress.unknownSession');
   }
 
   return (
@@ -279,7 +279,7 @@ export function ProgressPage() {
                       <span className="history-entry__name">
                         {isCardio
                           ? t(`cardio.activity.${l.activityType}`, { defaultValue: l.activityType })
-                          : getSessionName(l.sessionTemplateId ?? '')}
+                          : getSessionName(l)}
                       </span>
                       <span className="history-entry__date">{formatDate(sessionMoment(l))}</span>
                     </div>

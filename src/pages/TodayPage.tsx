@@ -108,7 +108,7 @@ export function TodayPage() {
       <div className="today-session__header">
         <div className="today-session__title-block">
           <span className="today-session__name">
-            {programs.flatMap((p) => p.sessions).find((s) => s.id === l.sessionTemplateId)?.name ?? t('progress.unknownSession')}
+            {programs.flatMap((p) => p.sessions).find((s) => s.id === l.sessionTemplateId)?.name ?? l.sessionName ?? t('progress.unknownSession')}
           </span>
           <span className="today-session__sub">{t('today.startedOn', { date: formatDate(l.loggedAt) })}</span>
         </div>

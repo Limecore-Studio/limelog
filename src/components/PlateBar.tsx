@@ -1,3 +1,4 @@
+import { formatNumber } from '@/utils/numberFormat';
 import { solvePlates, stackLabel, stackAriaLabel, type PlateSpec, type Unit } from '@/utils/plateMath';
 import './PlateBar.css';
 
@@ -51,7 +52,7 @@ export function PlateBar({
       className="plate-bar__plate"
       style={{ width: `${p.thicknessPx}px`, height: `${Math.round(p.heightPx * k)}px` }}
     >
-      {labelled && p.heightPx >= 60 ? p.weight : null}
+      {labelled && p.heightPx >= 60 ? formatNumber(p.weight, 2) : null}
     </div>
   );
 
@@ -70,7 +71,7 @@ export function PlateBar({
         {stack.plates.map((p, i) => plate(p, i, 'r'))}
         {stack.remainder > 0 && (
           <div className="plate-bar__tape" aria-hidden="true">
-            +{stack.remainder}
+            +{formatNumber(stack.remainder, 2)}
           </div>
         )}
       </div>
@@ -79,7 +80,7 @@ export function PlateBar({
         <div className="plate-bar__readout">
           <span className="plate-bar__stack">{stackLabel(stack)}</span>
           <span className="plate-bar__total">
-            {total}
+            {formatNumber(total, 2)}
             <span className="plate-bar__unit">{unit.toUpperCase()}</span>
           </span>
         </div>

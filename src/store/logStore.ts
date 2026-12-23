@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { storage } from '@/utils/storage';
 import { generateId } from '@/utils/helpers';
 import { plateauLogs } from '@/utils/stall';
+import { loadActiveRest, clearActiveRest } from '@/lib/activeRest';
 import type { SessionLog, SetLog, VerticalJumpLog, StallFlag, StallFlagType, SessionMood, ExercisePR, CardioActivity } from '@/types/logging';
 import { useProgramStore } from '@/store/programStore';
 import { useUserStore } from '@/store/userStore';
@@ -162,6 +163,26 @@ function sameLog(a: SessionLog, b: SessionLog): boolean {
   return text(a) === text(b);
 }
 
+/** Queue a finished workout for the cloud. False when sync is off.
+ *
+ *  v1.2 — route through outbox.enqueue instead of pushOrQueue. The outbox
+ *  handles persistence, single-flight drain, attempt cap, and online/visibility
+ *  re-triggering. nexusStore.refreshPendingCount reads from the outbox's
+ *  getStatus, so the Settings card stays accurate. */
+function pushFinished(log: SessionLog): boolean {
+  const nexus = useNexusStore.getState();
+  if (!nexus.configured || !nexus.syncEnabled) return false;
+  const { programs, exercises } = useProgramStore.getState();
+  // v1.22 (limelog#127) — from any program, as WorkoutPage does: a workout
+  // resumed after its program was switched or archived went up as 'workout'.
+  const session = programs.flatMap((p) => p.sessions).find((s) => s.id === log.sessionTemplateId);
+  // v1.20 — the finished workout supersedes any in-progress push still queued.
+  outboxCancel('upsert_workout_session', (p) => p.sessionId === log.id);
+  outboxEnqueue('upsert_workout_session', mapSessionLogToNexus(log, session, exercises));
+  nexus.refreshPendingCount();
+  return true;
+}
+
 export const useLogStore = create<LogStore>((set, get) => ({
   sessionLogs: storage.getSessionLogs(),
   jumpLogs: storage.getJumpLogs(),
@@ -236,6 +257,10 @@ export const useLogStore = create<LogStore>((set, get) => ({
     );
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });
+    // 2.0.1: Finish was tapped while the answer was on its way, so the push it
+    // made went without the debrief.
+    const log = sessionLogs.find((l) => l.id === logId);
+    if (log?.finalizedAt) pushFinished(log);
   },
 
   finalizeSession: (logId, opts) => {
@@ -255,7 +280,7 @@ export const useLogStore = create<LogStore>((set, get) => ({
     // this workout names it in History).
     if (finalizedLog.sessionTemplateId) useProgramStore.getState().releaseEmptyStart(finalizedLog.sessionTemplateId, true);
 
-    const { exercises, programs } = useProgramStore.getState();
+    const { exercises } = useProgramStore.getState();
 
     // v1.6 — Personal Records. Detection is local-first and runs regardless of
     // cloud config: a PR is a PR even offline / signed-out. The celebration
@@ -281,26 +306,12 @@ export const useLogStore = create<LogStore>((set, get) => ({
     const done = new Set(finalizedLog.sets.filter((s) => s.completed).map((s) => s.exerciseId));
     for (const exerciseId of done) get().checkAndFlagStalls(exerciseId);
 
-    const nexus = useNexusStore.getState();
-    if (!nexus.configured || !nexus.syncEnabled) return;
-
-    // v1.22 (limelog#127) — from any program, as WorkoutPage does: a workout
-    // resumed after its program was switched or archived went up as 'workout'.
-    const session = programs.flatMap((p) => p.sessions).find((s) => s.id === finalizedLog.sessionTemplateId);
-    const payload = mapSessionLogToNexus(finalizedLog, session, exercises);
-
-    // v1.2 — route through outbox.enqueue instead of pushOrQueue. The
-    // outbox handles persistence, single-flight drain, attempt cap, and
-    // online/visibility re-triggering. nexusStore.refreshPendingCount reads
-    // from the outbox's getStatus, so the Settings card stays accurate. We
-    // optimistically stamp `lastPushAt` to the finalize time — the actual
+    if (!pushFinished(finalizedLog)) return;
+    // We optimistically stamp `lastPushAt` to the finalize time — the actual
     // network round-trip happens on the outbox drain, which may be moments
     // (online + signed in) or much later (offline / sign-in pending). The
     // UI's "last push" stamp tracks user intent more usefully than the
     // exact server-ack time.
-    // v1.20 — the finished workout supersedes any in-progress push still queued.
-    outboxCancel('upsert_workout_session', (p) => p.sessionId === logId);
-    outboxEnqueue('upsert_workout_session', payload);
     // Push each new PR (push-only, append-only). Derived purely from the sets
     // just pushed — no new user input crosses the boundary.
     for (const pr of newPRs) outboxEnqueue('upsert_exercise_pr', prPayload(pr));
@@ -334,6 +345,8 @@ export const useLogStore = create<LogStore>((set, get) => ({
 
   discardSession: (logId) => {
     cancelLivePush(logId);
+    // 2.0.1: its rest ends with it, from whichever screen it is discarded.
+    if (loadActiveRest()?.logId === logId) clearActiveRest();
     const templateId = get().sessionLogs.find((l) => l.id === logId)?.sessionTemplateId;
     const gone = get().sessionLogs.find((l) => l.id === logId);
     const sessionLogs = get().sessionLogs.filter((l) => l.id !== logId);
