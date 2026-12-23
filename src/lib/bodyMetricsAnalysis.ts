@@ -52,8 +52,11 @@ export function weightTrendOverDays(
   const candidates = series.filter((p) => p.date >= sinceKey);
   if (candidates.length < 2) return null;
   const oldest = candidates[0];
-  const baseline = oldest.ma7 ?? oldest.weightKg;
-  const tip = latest.ma7 ?? latest.weightKg;
+  // Averages only when both ends have one (2.0.1): an average against a single
+  // weigh-in halved the change over a first week.
+  const smooth = oldest.ma7 != null && latest.ma7 != null;
+  const baseline = smooth ? oldest.ma7! : oldest.weightKg;
+  const tip = smooth ? latest.ma7! : latest.weightKg;
   const deltaKg = tip - baseline;
   // Compute actual day-span the window covered (may be less than windowDays
   // if the user just started logging).

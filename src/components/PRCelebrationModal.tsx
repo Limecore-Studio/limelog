@@ -13,6 +13,7 @@ import { Trophy } from 'lucide-react';
 import { Sheet } from '@/components/kit/Sheet';
 import './PRCelebrationModal.css';
 import { exerciseLabel } from '@/i18n/names';
+import { ltr } from '@/utils/bidi';
 
 export function PRCelebrationModal() {
   const prs = useLogStore((s) => s.lastCelebratedPRs);
@@ -41,7 +42,7 @@ export function PRCelebrationModal() {
           <div key={pr.id} className="pr-modal__row">
             <span className="pr-modal__ex">{exerciseLabel(pr.exerciseName)}</span>
             <span className="pr-modal__val">
-              {pr.weightKg > 0 ? `${formatWeight(pr.weightKg, unit)} × ${pr.reps}` : t('progress.repsOnly', { count: pr.reps })}
+              {pr.weightKg > 0 ? ltr(`${formatWeight(pr.weightKg, unit)} × ${pr.reps}`) : t('progress.repsOnly', { count: pr.reps })}
             </span>
           </div>
         ))}

@@ -1,0 +1,5 @@
+Kleine Korrekturen.
+
+Coach zählt ein Training nicht mehr mit, das auf einem anderen Gerät noch läuft; es folgt, sobald sich dort eine Stunde lang nichts geändert hat. Auf Arabisch stehen Zahlen und Einheiten wie 80 kg jetzt in der richtigen Reihenfolge.
+
+Trainings behalten ihren Namen, wenn du dich neu anmeldest. Der Verlauf zeigt das Jahr. Wer ein Training verwirft, stoppt auch den Pausentimer. Nach Mitternacht zeigt Heute den neuen Tag.

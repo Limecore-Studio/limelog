@@ -1,0 +1,5 @@
+Petites corrections.
+
+Coach ne compte plus une séance encore en cours sur un autre appareil ; elle est prise en compte après une heure sans changement. En arabe, les nombres et les unités comme 80 kg restent maintenant dans le bon ordre.
+
+Les séances gardent leur nom quand tu te reconnectes. L’historique montre l’année. Abandonner une séance arrête aussi le repos. Après minuit, Aujourd’hui passe au nouveau jour.

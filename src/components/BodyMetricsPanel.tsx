@@ -41,6 +41,7 @@ import { HeightCard, MeasurementTrendsCard, ScaleTrendsCard } from '@/components
 import { localDateKey } from '@/utils/localDate';
 import { useProgressPhoto } from '@/components/useProgressPhoto';
 import './BodyMetricsPanel.css';
+import { ltr } from '@/utils/bidi';
 
 export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boolean; onEdit?: (date: string) => void } = {}) {
   const { t } = useTranslation();
@@ -167,8 +168,8 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
             >
               {trend30.deltaKg > 0 ? '+' : ''}
               {isImperial
-                ? `${formatNumber(kgToLb(trend30.deltaKg), 1, true)} lb`
-                : `${formatNumber(trend30.deltaKg, 1, true)} kg`}{' '}
+                ? ltr(`${formatNumber(kgToLb(trend30.deltaKg), 1, true)} lb`)
+                : ltr(`${formatNumber(trend30.deltaKg, 1, true)} kg`)}{' '}
               {t('body.overDays', { days: trend30.days })}
             </span>
           )}

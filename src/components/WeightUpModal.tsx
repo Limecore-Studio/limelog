@@ -7,6 +7,7 @@ import { usesBarbell, type Unit } from '@/utils/plateMath';
 import './WeightUpModal.css';
 import { toDisplayWeight } from '@/utils/helpers';
 import { exerciseLabel } from '@/i18n/names';
+import { ltr } from '@/utils/bidi';
 
 export interface QualifyingExercise {
   se: SessionExercise;
@@ -79,7 +80,7 @@ export function WeightUpModal({ qualifying, unit, showBay = false, onConfirm, on
               <div className="weight-up-modal__item-info">
                 <span className="weight-up-modal__item-name">{exerciseLabel(q.exercise.name)}</span>
                 <span className="weight-up-modal__item-increment">
-                  +{toDisplayWeight(q.increment, unit)} {unit}
+                  {ltr(`+${toDisplayWeight(q.increment, unit)} ${unit}`)}
                 </span>
                 {bay && (
                   <PlateBar

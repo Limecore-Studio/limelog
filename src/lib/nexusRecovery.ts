@@ -45,6 +45,7 @@ interface CloudSessionRow {
   ai_pain_flags: string[] | null;
   ai_mood: string | null;
   ai_note_summary: string | null;
+  updated_at?: string | null;
 }
 
 interface CloudSetRow {
@@ -177,7 +178,7 @@ export async function pullWorkoutsFromCloud(exercises: Exercise[], forUserId?: s
   // sets in a few months, so a reinstall gave them back only part of their
   // history, with older sessions restored empty.
   const { data: sessions, error: sErr } = await selectAll<CloudSessionRow>(supabase, 'workout_sessions', {
-    columns: 'id, session_type, activity_type, duration_seconds, distance_meters, date, notes, ai_debrief_raw, ai_rpe, ai_pain_flags, ai_mood, ai_note_summary',
+    columns: 'id, session_type, activity_type, duration_seconds, distance_meters, date, notes, ai_debrief_raw, ai_rpe, ai_pain_flags, ai_mood, ai_note_summary, updated_at',
     // v1.16 (limelog#32): a discarded workout is a tombstone upstream now, and
     // recovery must not bring it back.
     filter: (q) => q.eq('user_id', user.id).is('deleted_at', null),
@@ -236,7 +237,12 @@ export async function pullWorkoutsFromCloud(exercises: Exercise[], forUserId?: s
             durationSeconds: s.duration_seconds ?? undefined,
             distanceMeters: s.distance_meters ?? undefined,
           }
-        : { sessionTemplateId: '', programId: '' }),
+        : {
+            sessionTemplateId: '',
+            programId: '',
+            // 'workout' is what the push sends when it has no name either.
+            ...(s.session_type && s.session_type !== 'workout' ? { sessionName: s.session_type } : {}),
+          }),
       loggedAt: date,
       finalizedAt: date, // historical → finalized, never reopens in-progress
       perceivedFatigue: s.ai_rpe ?? null,
@@ -247,6 +253,7 @@ export async function pullWorkoutsFromCloud(exercises: Exercise[], forUserId?: s
       aiPainFlags: s.ai_pain_flags,
       aiMood: coerceMood(s.ai_mood),
       aiNoteSummary: s.ai_note_summary,
+      ...(s.updated_at && !isCardio ? { cloudChangedAt: s.updated_at } : {}),
     };
     return log;
   });

@@ -11,6 +11,7 @@ import { convertLoad, usesBarbell } from '@/utils/plateMath';
 import { useThemeStore } from '@/store/themeStore';
 import './PRHistory.css';
 import { exerciseLabel } from '@/i18n/names';
+import { ltr } from '@/utils/bidi';
 
 interface Props {
   unit: 'kg' | 'lb';
@@ -88,7 +89,7 @@ export function PRHistory({ unit }: Props) {
               <div className="pr-history__row-main">
                 <span className="pr-history__name">{g.name}</span>
                 <span className="pr-history__best">
-                  {formatNumber(bestDisplay)} {unit}
+                  {ltr(`${formatNumber(bestDisplay)} ${unit}`)}
                   <span className="pr-history__best-label"> · {t('progress.currentPr')}</span>
                 </span>
               </div>
@@ -117,11 +118,11 @@ export function PRHistory({ unit }: Props) {
                     <span className="pr-history__detail-date">{formatDayKey(p.date)}</span>
                     <span className="pr-history__detail-set">
                       {p.weightKg > 0
-                        ? `${formatNumber(toDisplayWeight(p.weightKg, unit))} ${unit} × ${p.reps}`
+                        ? ltr(`${formatNumber(toDisplayWeight(p.weightKg, unit))} ${unit} × ${p.reps}`)
                         : t('progress.bodyweight')}
                     </span>
                     <span className="pr-history__detail-orm">
-                      {formatNumber(toDisplayWeight(p.oneRepMaxKg, unit))} {unit}
+                      {ltr(`${formatNumber(toDisplayWeight(p.oneRepMaxKg, unit))} ${unit}`)}
                     </span>
                   </div>
                 ))}

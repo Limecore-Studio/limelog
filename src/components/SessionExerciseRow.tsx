@@ -10,6 +10,7 @@ import { PickerField } from '@/components/kit/PickerField';
 import type { SessionExercise } from '@/types/program';
 import './SessionExerciseRow.css';
 import { exerciseLabel } from '@/i18n/names';
+import { ltr } from '@/utils/bidi';
 
 interface Props {
   sessionExercise: SessionExercise;
@@ -34,7 +35,7 @@ export function SessionExerciseRow({ sessionExercise: se, onChange, onRemove }: 
       <div className="se-row__top">
         <button type="button" className="se-row__name-btn" aria-expanded={open} onClick={() => setOpen((v) => !v)}>
           <span className="se-row__name">{name}</span>
-          <span className="se-row__targets">{se.targetSets}×{se.targetReps}{se.targetRpe ? ` @${t('log.colRpe')}${se.targetRpe}` : ''}</span>
+          <span className="se-row__targets">{ltr(`${se.targetSets}×${se.targetReps}${se.targetRpe ? ` @${t('log.colRpe')}${se.targetRpe}` : ''}`)}</span>
         </button>
         {/* limelog#355 (LL-8). No Move up/down: the order cannot be changed. */}
         <MoreMenu
@@ -59,7 +60,8 @@ export function SessionExerciseRow({ sessionExercise: se, onChange, onRemove }: 
           <div className="se-row__fields">
             <Field label={t('log.sets')} htmlFor={`${id}-sets`}>
               <NumberInput id={`${id}-sets`} className="kit-input" whole min={1} step={1} value={se.targetSets}
-                onValue={(n) => onChange({ targetSets: n ?? 0 })} />
+                // 2.0.1: an emptied field keeps the last count; it used to save 0 sets.
+                onValue={(n) => { if (n !== null) onChange({ targetSets: n }); }} />
             </Field>
             <TextField label={t('log.colReps')} value={se.targetReps} placeholder={t('log.repsPlaceholder')}
               onChange={(targetReps) => onChange({ targetReps })} />

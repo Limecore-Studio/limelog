@@ -1,5 +1,6 @@
 import { kgToLb, lbToKg } from '@/types/bodyMetrics';
 import { formatLocale, formatNumber } from '@/utils/numberFormat';
+import { ltr } from './bidi';
 
 export function generateId(): string {
   return crypto.randomUUID();
@@ -44,7 +45,7 @@ export function weightFieldValue(kg: number | null | undefined, unit: 'kg' | 'lb
 
 /** A lift weight in the user's chosen unit, with the unit label. */
 export function formatWeight(kg: number, unit: 'kg' | 'lb'): string {
-  return `${formatNumber(toDisplayWeight(kg, unit))} ${unit}`;
+  return ltr(`${formatNumber(toDisplayWeight(kg, unit))} ${unit}`);
 }
 
 // ── Cardio (v1.9 Item 4) ───────────────────────────────────────────────────
@@ -60,8 +61,8 @@ export function formatDuration(seconds: number): string {
   const totalMin = Math.max(0, Math.round(seconds / 60));
   const h = Math.floor(totalMin / 60);
   const m = totalMin % 60;
-  if (h === 0) return `${m} min`;
-  return m === 0 ? `${h} h` : `${h} h ${m} min`;
+  if (h === 0) return ltr(`${m} min`);
+  return ltr(m === 0 ? `${h} h` : `${h} h ${m} min`);
 }
 
 /**
@@ -73,15 +74,18 @@ export function formatDuration(seconds: number): string {
  * setting nobody wants to own.
  */
 export function formatDistance(meters: number, unit: 'kg' | 'lb'): string {
-  if (unit === 'lb') return `${formatNumber(meters / 1609.344, 2)} mi`;
-  return `${formatNumber(meters / 1000, 2)} km`;
+  if (unit === 'lb') return ltr(`${formatNumber(meters / 1609.344, 2)} mi`);
+  return ltr(`${formatNumber(meters / 1000, 2)} km`);
 }
 
 // ── Locale-aware dates ─────────────────────────────────────────────────────
 
 export function formatDate(iso: string): string {
-  return new Date(iso).toLocaleDateString(formatLocale(), {
+  const d = new Date(iso);
+  return d.toLocaleDateString(formatLocale(), {
     weekday: 'short', day: 'numeric', month: 'short',
+    // Last year's is told from this year's (2.0.1).
+    year: d.getFullYear() === new Date().getFullYear() ? undefined : 'numeric',
   });
 }
 
