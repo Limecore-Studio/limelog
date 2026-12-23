@@ -42,7 +42,7 @@
    is the regression gate stated at the top. */
 :root {
   --cast-iron-surface: #232019;
-  --cast-iron-accent: #b4552b;
+  --cast-iron-accent: #c8673c;
   --cast-iron-ink: #e6e1d6;
 }
 
@@ -80,9 +80,11 @@
   --text-tertiary: #9e958a;               /* Bare Steel — 4.68:1 worst case */
   --text-inverse: #171512;
 
-  --accent: var(--cast-iron-accent);         /* Oxide — rust through paint */
-  --accent-hot: #c86234;
-  --accent-ink: var(--cast-iron-ink);       /* Oxide is 3.3:1 as text */
+  /* Oxide — rust through paint. Light enough for the dark text written on it
+     (limelog#357, cast-iron.contrast.test.ts). */
+  --accent: var(--cast-iron-accent);
+  --accent-hot: #d9764c;
+  --accent-ink: var(--cast-iron-ink);       /* Oxide is under 4.5:1 as text on a card */
   --accent-dim: rgba(180, 85, 43, 0.14);
   --accent-border: rgba(180, 85, 43, 0.34);
   --accent-veil: rgba(180, 85, 43, 0.05);
