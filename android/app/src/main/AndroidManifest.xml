@@ -122,6 +122,11 @@
          fallback (declared here so the runtime permission request isn't
          silently denied). -->
     <uses-permission android:name="android.permission.health.READ_TOTAL_CALORIES_BURNED" />
+    <!-- v2 (limelog#257) — readiness: last night's sleep and the resting heart
+         rate, read on the device and never stored or sent. Requested
+         separately from the above, on the Body page's readiness card. -->
+    <uses-permission android:name="android.permission.health.READ_SLEEP" />
+    <uses-permission android:name="android.permission.health.READ_RESTING_HEART_RATE" />
 
     <!-- v1.1.1 — Android 11+ package visibility for cross-app SSO. Apps
          must explicitly declare which other packages / providers they

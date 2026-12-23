@@ -1,82 +1,152 @@
 {
   "en": {
     "guest": "Not signed in · this device only",
-    "pair": "{{a}} · {{b}}",
     "aiOn": "AI debrief on",
     "aiOff": "AI debrief off",
     "dataSummary": "Export or delete",
-    "supportSummary": "Feedback, Ko-fi, Discord"
+    "supportSummary": "Feedback, Ko-fi, Discord",
+    "groupYou": "You",
+    "groupData": "Data",
+    "groupMore": "More",
+    "signedOutLine": "Sign in to back up your workouts and use them in Nexus.",
+    "signInOrCreate": "Sign in or create account",
+    "deletePageBody": "Deleting your account erases everything in it, in all three apps: StudyDesk, Nexus and LimeLog. It is erased after 7 days. This device is cleared and signed out at once.",
+    "deleteQuestion": "Your data in StudyDesk, Nexus and LimeLog is erased after 7 days. To cancel, sign in within that time and tap “Cancel deletion”.",
+    "exportFirst": "Export my data first"
   },
   "fi": {
     "guest": "Ei kirjautunut · vain tällä laitteella",
-    "pair": "{{a}} · {{b}}",
     "aiOn": "AI-yhteenveto päällä",
     "aiOff": "AI-yhteenveto pois",
     "dataSummary": "Vie tai poista",
-    "supportSummary": "Palaute, Ko-fi, Discord"
+    "supportSummary": "Palaute, Ko-fi, Discord",
+    "groupYou": "Sinä",
+    "groupData": "Tiedot",
+    "groupMore": "Lisää",
+    "signedOutLine": "Kirjaudu, niin treenisi varmuuskopioidaan ja saat ne käyttöön Nexuksessa.",
+    "signInOrCreate": "Kirjaudu tai luo tili",
+    "deletePageBody": "Tilin poistaminen poistaa kaiken sen sisällön kaikista kolmesta sovelluksesta: StudyDesk, Nexus ja LimeLog. Tiedot poistetaan 7 päivän päästä. Tämä laite tyhjennetään ja kirjataan ulos heti.",
+    "deleteQuestion": "Tietosi StudyDeskissä, Nexuksessa ja LimeLogissa poistetaan 7 päivän päästä. Voit perua, kun kirjaudut sisään sinä aikana ja napautat ”Peru poisto”.",
+    "exportFirst": "Vie tietoni ensin"
   },
   "fr": {
     "guest": "Non connecté · cet appareil uniquement",
-    "pair": "{{a}} · {{b}}",
     "aiOn": "Bilan IA activé",
     "aiOff": "Bilan IA désactivé",
     "dataSummary": "Exporter ou supprimer",
-    "supportSummary": "Commentaires, Ko-fi, Discord"
+    "supportSummary": "Commentaires, Ko-fi, Discord",
+    "groupYou": "Vous",
+    "groupData": "Données",
+    "groupMore": "Plus",
+    "signedOutLine": "Connectez-vous pour sauvegarder vos entraînements et les utiliser dans Nexus.",
+    "signInOrCreate": "Se connecter ou créer un compte",
+    "deletePageBody": "Supprimer votre compte efface tout son contenu, dans les trois applications : StudyDesk, Nexus et LimeLog. Il est effacé après 7 jours. Cet appareil est vidé et déconnecté immédiatement.",
+    "deleteQuestion": "Vos données dans StudyDesk, Nexus et LimeLog sont effacées après 7 jours. Pour annuler, connectez-vous dans ce délai et touchez « Annuler la suppression ».",
+    "exportFirst": "Exporter d’abord mes données"
   },
   "de": {
     "guest": "Nicht angemeldet · nur dieses Gerät",
-    "pair": "{{a}} · {{b}}",
     "aiOn": "KI-Auswertung an",
     "aiOff": "KI-Auswertung aus",
     "dataSummary": "Exportieren oder löschen",
-    "supportSummary": "Feedback, Ko-fi, Discord"
+    "supportSummary": "Feedback, Ko-fi, Discord",
+    "groupYou": "Du",
+    "groupData": "Daten",
+    "groupMore": "Mehr",
+    "signedOutLine": "Melde dich an, um deine Workouts zu sichern und in Nexus zu nutzen.",
+    "signInOrCreate": "Anmelden oder Konto erstellen",
+    "deletePageBody": "Wenn du dein Konto löschst, wird alles darin in allen drei Apps gelöscht: StudyDesk, Nexus und LimeLog. Die Löschung erfolgt nach 7 Tagen. Dieses Gerät wird sofort geleert und abgemeldet.",
+    "deleteQuestion": "Deine Daten in StudyDesk, Nexus und LimeLog werden nach 7 Tagen gelöscht. Zum Abbrechen melde dich in dieser Zeit an und tippe auf „Löschung abbrechen“.",
+    "exportFirst": "Zuerst meine Daten exportieren"
   },
   "es": {
     "guest": "Sin sesión · solo este dispositivo",
-    "pair": "{{a}} · {{b}}",
     "aiOn": "Resumen con IA activado",
     "aiOff": "Resumen con IA desactivado",
     "dataSummary": "Exportar o eliminar",
-    "supportSummary": "Comentarios, Ko-fi, Discord"
+    "supportSummary": "Comentarios, Ko-fi, Discord",
+    "groupYou": "Tú",
+    "groupData": "Datos",
+    "groupMore": "Más",
+    "signedOutLine": "Inicia sesión para guardar una copia de tus entrenamientos y usarlos en Nexus.",
+    "signInOrCreate": "Iniciar sesión o crear cuenta",
+    "deletePageBody": "Al eliminar tu cuenta se borra todo su contenido en las tres apps: StudyDesk, Nexus y LimeLog. Se borra a los 7 días. Este dispositivo se vacía y se cierra la sesión de inmediato.",
+    "deleteQuestion": "Tus datos de StudyDesk, Nexus y LimeLog se borran a los 7 días. Para cancelarlo, inicia sesión dentro de ese plazo y toca «Cancelar eliminación».",
+    "exportFirst": "Exportar mis datos primero"
   },
   "zh": {
     "guest": "未登录 · 仅此设备",
-    "pair": "{{a}} · {{b}}",
     "aiOn": "AI 复盘已开启",
     "aiOff": "AI 复盘已关闭",
     "dataSummary": "导出或删除",
-    "supportSummary": "反馈、Ko-fi、Discord"
+    "supportSummary": "反馈、Ko-fi、Discord",
+    "groupYou": "你",
+    "groupData": "数据",
+    "groupMore": "更多",
+    "signedOutLine": "登录即可备份你的训练并在 Nexus 中使用。",
+    "signInOrCreate": "登录或创建账户",
+    "deletePageBody": "删除账户会抹除其中的全部内容，包括 StudyDesk、Nexus 和 LimeLog 三款应用。内容将在 7 天后抹除。本设备会立即清空并退出登录。",
+    "deleteQuestion": "你在 StudyDesk、Nexus 和 LimeLog 中的数据将在 7 天后抹除。如需取消，请在此期限内登录并点按“取消删除”。",
+    "exportFirst": "先导出我的数据"
   },
   "hi": {
     "guest": "साइन इन नहीं · केवल यह डिवाइस",
-    "pair": "{{a}} · {{b}}",
     "aiOn": "AI समीक्षा चालू",
     "aiOff": "AI समीक्षा बंद",
     "dataSummary": "निर्यात करें या हटाएँ",
-    "supportSummary": "प्रतिक्रिया, Ko-fi, Discord"
+    "supportSummary": "प्रतिक्रिया, Ko-fi, Discord",
+    "groupYou": "आप",
+    "groupData": "डेटा",
+    "groupMore": "अन्य",
+    "signedOutLine": "अपने वर्कआउट का बैकअप लेने और उन्हें Nexus में इस्तेमाल करने के लिए साइन इन करें।",
+    "signInOrCreate": "साइन इन करें या खाता बनाएँ",
+    "deletePageBody": "खाता हटाने से तीनों ऐप्स (StudyDesk, Nexus और LimeLog) में उसकी सारी सामग्री मिट जाती है। यह 7 दिन बाद मिटाई जाती है। यह डिवाइस तुरंत खाली करके साइन आउट कर दिया जाता है।",
+    "deleteQuestion": "StudyDesk, Nexus और LimeLog में आपका डेटा 7 दिन बाद मिटा दिया जाएगा। रद्द करने के लिए, इस अवधि में साइन इन करें और “हटाना रद्द करें” पर टैप करें।",
+    "exportFirst": "पहले मेरा डेटा निर्यात करें"
   },
   "pt": {
-    "guest": "Sem sessão · só neste dispositivo",
-    "pair": "{{a}} · {{b}}",
+    "guest": "Sem conta · só neste dispositivo",
     "aiOn": "Resumo com IA ligado",
     "aiOff": "Resumo com IA desligado",
     "dataSummary": "Exportar ou excluir",
-    "supportSummary": "Comentários, Ko-fi, Discord"
+    "supportSummary": "Comentários, Ko-fi, Discord",
+    "groupYou": "Você",
+    "groupData": "Dados",
+    "groupMore": "Mais",
+    "signedOutLine": "Entre para fazer backup dos seus treinos e usá-los no Nexus.",
+    "signInOrCreate": "Entrar ou criar conta",
+    "deletePageBody": "Excluir sua conta apaga tudo o que está nela, nos três aplicativos: StudyDesk, Nexus e LimeLog. Ela é apagada após 7 dias. Este dispositivo é limpo e desconectado na hora.",
+    "deleteQuestion": "Seus dados no StudyDesk, no Nexus e no LimeLog são apagados após 7 dias. Para cancelar, entre na conta dentro desse prazo e toque em “Cancelar exclusão”.",
+    "exportFirst": "Exportar meus dados primeiro"
   },
   "id": {
     "guest": "Belum masuk · hanya perangkat ini",
-    "pair": "{{a}} · {{b}}",
     "aiOn": "Ringkasan AI aktif",
     "aiOff": "Ringkasan AI nonaktif",
     "dataSummary": "Ekspor atau hapus",
-    "supportSummary": "Masukan, Ko-fi, Discord"
+    "supportSummary": "Masukan, Ko-fi, Discord",
+    "groupYou": "Kamu",
+    "groupData": "Data",
+    "groupMore": "Lainnya",
+    "signedOutLine": "Masuk untuk mencadangkan latihanmu dan memakainya di Nexus.",
+    "signInOrCreate": "Masuk atau buat akun",
+    "deletePageBody": "Menghapus akunmu akan menghapus semua isinya, di ketiga aplikasi: StudyDesk, Nexus, dan LimeLog. Akun dihapus setelah 7 hari. Perangkat ini langsung dikosongkan dan dikeluarkan.",
+    "deleteQuestion": "Datamu di StudyDesk, Nexus, dan LimeLog dihapus setelah 7 hari. Untuk membatalkan, masuk dalam waktu itu dan ketuk “Batalkan penghapusan”.",
+    "exportFirst": "Ekspor data saya dulu"
   },
   "ar": {
     "guest": "لم تسجّل الدخول · هذا الجهاز فقط",
-    "pair": "{{a}} · {{b}}",
     "aiOn": "ملخص الذكاء الاصطناعي مفعّل",
     "aiOff": "ملخص الذكاء الاصطناعي متوقف",
     "dataSummary": "تصدير أو حذف",
-    "supportSummary": "الملاحظات، Ko-fi، Discord"
+    "supportSummary": "الملاحظات، Ko-fi، Discord",
+    "groupYou": "أنت",
+    "groupData": "البيانات",
+    "groupMore": "المزيد",
+    "signedOutLine": "سجّل الدخول لنسخ تمارينك احتياطيًا واستخدامها في Nexus.",
+    "signInOrCreate": "تسجيل الدخول أو إنشاء حساب",
+    "deletePageBody": "حذف حسابك يمحو كل ما فيه في التطبيقات الثلاثة: StudyDesk وNexus وLimeLog. يُمحى بعد 7 أيام. ويُفرَّغ هذا الجهاز ويُسجَّل خروجه فورًا.",
+    "deleteQuestion": "ستُمحى بياناتك في StudyDesk وNexus وLimeLog بعد 7 أيام. للإلغاء، سجّل الدخول خلال هذه المدة واضغط «إلغاء الحذف».",
+    "exportFirst": "صدّر بياناتي أولًا"
   }
 }

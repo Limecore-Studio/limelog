@@ -22,7 +22,6 @@ import {
 } from '@/lib/outbox';
 // v1.21.1 (limecore#87): on demand; it records nothing without consent.
 const appOpens = () => import('@/lib/appOpens');
-import { useThemeStore } from '@/store/themeStore';
 import { version as appVersion } from '../../package.json';
 import i18n from '@/i18n';
 // v1.18.1 (LimeLog#88) — the account-scoped local data is cleared in one
@@ -275,14 +274,10 @@ export const useNexusStore = create<NexusStore>((set, get) => ({
         // auto-inherit. Centralizing the clear here means every sign-in
         // path (email, Google, Nexus inherit, restored session) converges
         // to the same state.
-        if (event === 'SIGNED_IN') {
+        // limecore#147: a password reset signs in too, under its own name.
+        if (event === 'SIGNED_IN' || event === 'PASSWORD_RECOVERY') {
           void setGuestMode(false);
           window.dispatchEvent(new CustomEvent('limelog:guest-mode-changed'));
-          // v1.12 Item 5 — a supporter who signs in mid-session should see the
-          // perk without restarting. `force` skips the six-hour cache, which
-          // would otherwise serve the "not entitled" answer cached moments ago
-          // while signed out.
-          if (session?.user?.id) void useThemeStore.getState().syncEntitlement(session.user.id, { force: true });
           // v1.18.1 (LimeLog#82) — record the new account's open now. Opens
           // are recorded at launch and on resume; someone who signs in
           // mid-launch (the next person on a shared device, after sign-out
@@ -291,13 +286,6 @@ export const useNexusStore = create<NexusStore>((set, get) => ({
           // holds its lock while this listener runs (see referralSource.ts).
           // A repeat is a no-op: the day guard stops it.
           setTimeout(() => void appOpens().then((m) => m.recordAppOpen(appVersion)), 0);
-        }
-        // Signing out ends the entitlement with it. `syncEntitlement(null)`
-        // clears the cache and hands the store `false`, which drops a paid
-        // theme back to lime — otherwise signing out of a supporter account
-        // leaves the perk running on a device with no account behind it.
-        if (event === 'SIGNED_OUT') {
-          void useThemeStore.getState().syncEntitlement(null);
         }
         // v1.19 — `wasUnverified`: an unconfirmed session now carries its
         // email from storage, so "was signed out" alone no longer catches the
@@ -456,17 +444,6 @@ export const useNexusStore = create<NexusStore>((set, get) => ({
           // days later without the process having died.
           void appOpens().then((m) => m.watchAppOpens(appVersion));
 
-          // v1.12 Item 5 — supporter entitlement, sited here for the same reason
-          // as the line above: on a cold start there is usually no session until
-          // the SSO inherit resolves, and asking earlier would cache a "not
-          // entitled" answer for six hours.
-          // Routed through the theme store rather than calling
-          // `refreshEntitlement` directly. The raw call updates the cache and
-          // nothing else — the store's `setEntitled` is what demotes a paid theme
-          // when an entitlement has lapsed, and without it a lapsed supporter
-          // keeps Cast Iron until they happen to restart the app.
-          if (user?.id) void useThemeStore.getState().syncEntitlement(user.id);
-
           if (user && get().syncEnabled) {
             const result = await outboxDrain();
             set({ pendingCount: result.remaining, outboxStatus: outboxStatus() });
@@ -587,7 +564,7 @@ export const useNexusStore = create<NexusStore>((set, get) => ({
       // and then returns a network error WITHOUT removing it: the user stayed
       // signed in with an empty app. Give the server a few seconds; past that,
       // or on any error, remove the stored session here. auth-js then emits no
-      // SIGNED_OUT, so the entitlement is dropped here as that event would.
+      // SIGNED_OUT.
       signOutHold = true;
       // The session being signed out, so the clean-up below can tell it from a
       // sign-in that lands meanwhile.
@@ -606,7 +583,6 @@ export const useNexusStore = create<NexusStore>((set, get) => ({
       if (outcome) {
         console.warn('[nexus] sign-out did not reach the server; removing the local session:', outcome === 'timeout' ? 'timed out' : outcome.message);
         await clearStoredSession();
-        void useThemeStore.getState().syncEntitlement(null);
         // A refresh ahead of the call may save the session again before the
         // call runs; when it settles, remove it once more if it failed, but
         // only if it is still the signed-out one. Signing in is disabled until

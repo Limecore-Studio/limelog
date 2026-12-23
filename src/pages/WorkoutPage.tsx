@@ -1,15 +1,22 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useCallback, useEffect, useMemo, useState, useRef } from 'react';
+import { Navigate, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
+import { useShallow } from 'zustand/react/shallow';
 import { useUserStore } from '@/store/userStore';
-import { formatWeight, toDisplayWeight, fromDisplayWeight } from '@/utils/helpers';
+import { formatWeight, toDisplayWeight, fromDisplayWeight, formatDayKey } from '@/utils/helpers';
 import { playRestComplete } from '@/utils/audio';
 import { getLastSessionSets, type LastSessionRef } from '@/lib/lastSessionSets';
+import { coachFor, type CoachResult } from '@/lib/coach/forExercise';
+import { deloadTemplates } from '@/lib/coach/history';
+import { CoachHint } from '@/components/CoachHint';
+import { localDateKey } from '@/utils/localDate';
 import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
-import type { SetLog, ExercisePR } from '@/types/logging';
+import { nextSetNumber, slotHistory, slotSets } from '@/lib/slotSets';
+import { finishOffer } from '@/lib/finishProgression';
+import type { SetLog, SessionLog, ExercisePR } from '@/types/logging';
 import { WeightUpModal, type QualifyingExercise } from '@/components/WeightUpModal';
 import { FatigueRating } from '@/components/FatigueRating';
 import { DebriefSection } from '@/components/DebriefSection';
@@ -17,6 +24,7 @@ import { useConfirm } from '@/components/confirmContext';
 import { PlateBar } from '@/components/PlateBar';
 import { PlateKeypad } from '@/components/PlateKeypad';
 import { WeightInput } from '@/components/WeightInput';
+import { NumberInput } from '@/components/NumberInput';
 import { convertLoad, usesBarbell } from '@/utils/plateMath';
 import { useThemeStore } from '@/store/themeStore';
 import { SwapExerciseSheet } from '@/components/SwapExerciseSheet';
@@ -29,14 +37,10 @@ import { haptic } from '@/lib/haptic';
 import { loadActiveRest, saveActiveRest, clearActiveRest, type RestState } from '@/lib/activeRest';
 import { exerciseLabel, shownName } from '@/i18n/names';
 import { Switch } from '@/components/kit/Form';
+import { UndoBar } from '@/components/UndoBar';
+import { focusAfterDelete, offerUndo } from '@/components/undo';
 
 const DEFAULT_REST_SECONDS = 90;
-
-function parseRepCeiling(targetReps: string): number {
-  const cleaned = targetReps.replace('–', '-').replace('–', '-');
-  const parts = cleaned.split('-');
-  return parseInt(parts[parts.length - 1], 10);
-}
 
 // v1.7 (BUG-9) — the rest timer is now WALL-CLOCK based, not a decrementing
 // in-memory counter. The old model ran `setInterval` subtracting 1 each tick
@@ -60,6 +64,9 @@ function weekdayName(day: number, lang: string): string {
   return new Date(2026, 10, 15 + day).toLocaleDateString(lang, { weekday: 'long' });
 }
 
+/** limelog#355 (LL-13): 150 seconds reads 2:30. */
+const restClock = (secs: number) => `${Math.floor(secs / 60)}:${String(secs % 60).padStart(2, '0')}`;
+
 export function WorkoutPage() {
   const { t, i18n } = useTranslation();
   const confirm = useConfirm();
@@ -80,6 +87,44 @@ export function WorkoutPage() {
     () => programs.flatMap((p) => p.sessions).find((s) => s.id === log?.sessionTemplateId) ?? null,
     [programs, log?.sessionTemplateId]
   );
+
+  // LAST and Coach read the whole history, and this page renders once a second
+  // while resting and on every keystroke. So they are worked out from what they
+  // depend on: the other workouts, and of this one only which exercise and slot
+  // each set is in, never what is typed into it.
+  const otherLogs = useLogStore(useShallow((s) => s.sessionLogs.filter((l) => l.id !== logId)));
+  const shape = JSON.stringify(log && [
+    log.sessionTemplateId, log.exerciseSwaps,
+    log.sets.map((s) => [s.exerciseId, s.slotId, s.setNumber]),
+  ]);
+  const deloads = useMemo(() => deloadTemplates(programs), [programs]);
+  const unit = profile.unitPreference;
+  const today = localDateKey(new Date());
+  const slotInfo = useMemo(() => {
+    const out = new Map<string, { lastSession: LastSessionRef | null; coach: CoachResult | null }>();
+    const parsed = JSON.parse(shape) as [string, Record<string, string> | null, [string, string | null, number][]] | null;
+    if (!parsed || !session) return out;
+    const [sessionTemplateId, swaps, slots] = parsed;
+    const current = {
+      id: logId, sessionTemplateId, exerciseSwaps: swaps ?? undefined,
+      sets: slots.map(([exerciseId, slotId, setNumber]) => ({ exerciseId, slotId: slotId ?? undefined, setNumber })),
+    } as SessionLog;
+    const logs = [...otherLogs, current];
+    const ordered = [...session.exercises].sort((a, b) => a.orderIndex - b.orderIndex);
+    for (const se of ordered) {
+      const exercise = exercises.find((e) => e.id === effectiveExerciseId(current, se));
+      if (!exercise) continue;
+      // limelog#320: with the exercise planned twice, each slot's own history.
+      const history = slotHistory(logs, ordered, se, exercise.id);
+      out.set(se.id, {
+        lastSession: getLastSessionSets(history, exercise.id, logId),
+        // v2 (limelog#256): next time's weight and reps, from finished workouts only.
+        // None in a deload phase: a next weight there invites lifting heavy.
+        coach: deloads.has(session.id) ? null : coachFor(history, exercise, se, unit, today, deloads),
+      });
+    }
+    return out;
+  }, [otherLogs, shape, session, exercises, deloads, unit, today, logId]);
 
   // limelog#232: "Add to program (every <weekday>)" for a one-off workout.
   const [addToProgram, setAddToProgram] = useState(false);
@@ -164,6 +209,10 @@ export function WorkoutPage() {
     });
   }, [logId]);
 
+  // limelog#298: a finished workout is changed through Undo (on Today), which
+  // takes its records and sync along. Back must not open it for editing.
+  if (log?.finalizedAt) return <Navigate to="/today" replace />;
+
   if (!log || !session) {
     return (
       <div className="workout-page workout-page--missing">
@@ -182,9 +231,7 @@ export function WorkoutPage() {
 
   // The "current" exercise is the first one that still has incomplete sets — drives the idle rest bar.
   const currentExercise = orderedExercises.find((se) => {
-    const exId = effectiveExerciseId(log, se);
-    const exDoneSets = log.sets.filter((s) => s.exerciseId === exId && s.completed).length;
-    return exDoneSets < se.targetSets;
+    return slotSets(log, orderedExercises, se).filter((s) => s.completed).length < se.targetSets;
   }) ?? orderedExercises[0];
   const currentExerciseObj = currentExercise
     ? exercises.find((e) => e.id === effectiveExerciseId(log, currentExercise))
@@ -195,27 +242,14 @@ export function WorkoutPage() {
 
   function computeQualifying(): QualifyingExercise[] {
     if (!log || !session) return [];
+    // limelog#331: a deload phase is lifted lighter on purpose.
+    if (deloads.has(session.id)) return [];
     const result: QualifyingExercise[] = [];
     for (const se of session.exercises) {
-      // v1.15 Item 8 — a swapped slot never proposes a weight increase: the
-      // target weight belongs to the programmed lift, and topping out on a
-      // lighter substitute says nothing about it.
-      if (log.exerciseSwaps?.[se.id]) continue;
       const exercise = exercises.find((e) => e.id === se.exerciseId);
       if (!exercise) continue;
-      const completedSets = log.sets.filter((s) => s.exerciseId === se.exerciseId && s.completed);
-      if (completedSets.length === 0) continue;
-      const ceiling = parseRepCeiling(se.targetReps);
-      if (isNaN(ceiling)) continue;
-      const allHitCeiling = completedSets.every((s) => s.reps !== null && s.reps >= ceiling);
-      if (!allHitCeiling) continue;
-      if (se.targetRpe !== undefined) {
-        const allBelowRpe = completedSets.every((s) => s.rpe === null || s.rpe <= se.targetRpe! - 1);
-        if (!allBelowRpe) continue;
-      }
-      const pattern = exercise.movementPattern;
-      const increment = pattern === 'squat' || pattern === 'hinge' ? 5 : 2.5;
-      result.push({ se, exercise, increment, sessionId: session.id });
+      const offer = finishOffer(log, sessionLogs, session.exercises, se, exercise, profile.unitPreference, deloads);
+      if (offer) result.push({ se, exercise, ...offer, sessionId: session.id });
     }
     return result;
   }
@@ -249,8 +283,7 @@ export function WorkoutPage() {
     if (!modal) return;
     for (const item of modal.qualifying) {
       if (confirmedSeIds.includes(item.se.id)) {
-        const newWeight = (item.se.targetWeight ?? 0) + item.increment;
-        updateSessionExercise(item.sessionId, item.se.id, { targetWeight: newWeight });
+        updateSessionExercise(item.sessionId, item.se.id, { targetWeight: item.nextKg });
       }
     }
     finishWorkout();
@@ -291,6 +324,7 @@ export function WorkoutPage() {
 
   return (
     <div className="workout-page" style={{ '--workout-progress': `${pct}%` } as React.CSSProperties}>
+      <UndoBar bare />
       {/* Sticky top: rest bar OR session header */}
       <div className="workout-top">
         <div className="workout-top__bar">
@@ -327,9 +361,8 @@ export function WorkoutPage() {
                   <span className="rest-bar__label-eyebrow">{t('log.restingEyebrow')}</span>
                   <span className="rest-bar__label-ex">{rest.exerciseName}</span>
                 </div>
-                <div className="rest-bar__seconds">
-                  <span className="rest-bar__seconds-num">{restRemaining}</span>
-                  <span className="rest-bar__seconds-unit">s</span>
+                <div className="rest-bar__seconds" dir="ltr">
+                  <span className="rest-bar__seconds-num">{restClock(restRemaining)}</span>
                 </div>
                 <div className="rest-bar__actions">
                   <button onClick={() => adjustRest(-15)} aria-label={t('log.subSeconds')}>−15</button>
@@ -343,7 +376,7 @@ export function WorkoutPage() {
               <>
                 <div className="rest-bar__label">
                   <span className="rest-bar__label-eyebrow"><Timer size={11} /> {t('log.restTimer')}</span>
-                  <span className="rest-bar__label-ex">{idleRestLabel} · {t('log.secondsShort', { secs: idleRestSecs })}</span>
+                  <span className="rest-bar__label-ex">{idleRestLabel} · <bdi dir="ltr">{restClock(idleRestSecs)}</bdi></span>
                 </div>
                 <button
                   className="rest-bar__start"
@@ -367,12 +400,10 @@ export function WorkoutPage() {
           const programmed = exId !== se.exerciseId ? exercises.find((e) => e.id === se.exerciseId) : undefined;
           const restriction = getRestrictionForExercise(exId);
           const isRestrictedAvoid = restriction?.severity === 'avoid';
-          const mySets = log.sets
-            .filter((s) => s.exerciseId === exercise.id)
-            .sort((a, b) => a.setNumber - b.setNumber);
+          const mySets = slotSets(log, orderedExercises, se);
           const doneSets = mySets.filter((s) => s.completed).length;
           const allDone = doneSets >= se.targetSets;
-          const lastSession = getLastSessionSets(sessionLogs, exercise.id, log.id);
+          const { lastSession = null, coach = null } = slotInfo.get(se.id) ?? {};
           const pr = currentPRFor(exercise.id);
 
           return (
@@ -383,6 +414,7 @@ export function WorkoutPage() {
               exerciseId={exercise.id}
               equipment={exercise.equipment}
               lastSession={lastSession}
+              coach={coach}
               pr={pr}
               // v1.22 (limelog#148): the set that beats the record, badged now.
               prSet={prSetId(mySets, pr)}
@@ -404,10 +436,20 @@ export function WorkoutPage() {
               allDone={allDone}
               unit={profile.unitPreference}
               onLogSet={(newSet) =>
-                logSet(log.id, { ...newSet, exerciseId: exercise.id, setNumber: mySets.length + 1 })
+                logSet(log.id, {
+                  ...newSet, exerciseId: exercise.id, slotId: se.id,
+                  setNumber: nextSetNumber(log.sets, exercise.id),
+                })
               }
               onUpdateSet={(setId, updates) => updateSet(log.id, setId, updates)}
-              onDeleteSet={(setId) => deleteSet(log.id, setId)}
+              // limelog#355 (LL-2): at once, with a way back.
+              onDeleteSet={(setId) => {
+                const at = log.sets.findIndex((s) => s.id === setId);
+                const gone = log.sets[at];
+                const n = mySets.findIndex((s) => s.id === setId) + 1;
+                deleteSet(log.id, setId);
+                offerUndo('undo.set', { n }, () => useLogStore.getState().restoreSet(log.id, gone, at));
+              }}
               onCompleteSet={(setId, completed, restSecs) => {
                 updateSet(log.id, setId, { completed });
                 // v1.22 (limecore#130): confirms the tick (and the rest it starts).
@@ -499,6 +541,7 @@ export function WorkoutPage() {
           showBay={pageTheme === 'cast-iron'}
           onConfirm={handleModalConfirm}
           onSkip={handleModalSkip}
+          onClose={() => setModal(null)}
         />
       )}
     </div>
@@ -511,6 +554,7 @@ interface ExerciseSectionProps {
   exerciseId: string;
   equipment?: string;
   lastSession?: LastSessionRef | null;
+  coach?: CoachResult | null;
   pr?: ExercisePR | null;
   /** v1.22 (limelog#148) — the set Finish will record as a new PR. */
   prSet: string | null;
@@ -540,6 +584,7 @@ function ExerciseSection({
   exerciseName,
   equipment,
   lastSession,
+  coach,
   pr,
   prSet,
   targetSetsCount,
@@ -588,13 +633,17 @@ function ExerciseSection({
   // whole point of drawing them.
   const castIron = useThemeStore((s) => s.theme) === 'cast-iron';
   const nextSet = sets.find((s) => !s.completed);
-  const nextWeightKg = nextSet?.weightKg ?? targetWeight ?? null;
+  // limelog#284: the weight a row offers is what its ✓ logs, whether it is
+  // still a ghost or already a set.
+  const offeredKg = (i: number) => ghostWeightKg(i, targetWeight, lastSession?.sets);
+  const nextWeightKg = (nextSet ? nextSet.weightKg ?? offeredKg(sets.indexOf(nextSet)) : targetWeight) ?? null;
   const showBay =
     castIron && !restricted && usesBarbell(equipment) && nextWeightKg != null && nextWeightKg > 0;
   // v1.14 Item 13 — the bay becomes the way in. It already shows the weight of
   // the set you are about to lift, so tapping it edits THAT set: one thing on
   // screen, one thing it changes. Nothing to open when there is no open set.
   const [keypadOpen, setKeypadOpen] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
   const canStack = showBay && !!nextSet;
   // limelog#41 (owner, option C): the keypad is an input method, so it is
   // free in every theme. It gets its own button, "Load the bar", beside Add
@@ -606,12 +655,12 @@ function ExerciseSection({
   // limelog#42 (B2): DONE on an empty field logs the target shown in it; with
   // no target to take, DONE is refused and the reps field is flagged instead.
   const [repsNeeded, setRepsNeeded] = useState<string | null>(null);
-  function tapDone(s: SetLog) {
+  function tapDone(s: SetLog, i: number) {
     if (s.completed) {
       onCompleteSet(s.id, false, restSeconds);
       return;
     }
-    const r = resolveDone(s, targetReps, targetWeight);
+    const r = resolveDone(s, targetReps, offeredKg(i));
     if (!r.ok) {
       setRepsNeeded(s.id);
       document.getElementById(`reps-${s.id}`)?.focus();
@@ -625,7 +674,7 @@ function ExerciseSection({
   // v1.22 (limelog#151) — the planned sets not logged yet, as ghost rows. Only
   // the first is live (sets are done in order); touching it creates the set.
   const ghosts = restricted ? 0 : ghostCount(targetSetsCount, sets.length);
-  const firstGhostWeight = ghostWeightKg(sets.length, targetWeight, lastSession?.sets);
+  const firstGhostWeight = offeredKg(sets.length);
   function ghostEdit(fields: Partial<Pick<SetLog, 'weightKg' | 'reps' | 'rpe'>>) {
     onLogSet({ weightKg: null, reps: null, rpe: null, completed: false, ...fields });
   }
@@ -652,7 +701,7 @@ function ExerciseSection({
   }
 
   return (
-    <section className={`ex-section${allDone ? ' ex-section--done' : ''}`}>
+    <section ref={sectionRef} className={`ex-section${allDone ? ' ex-section--done' : ''}`}>
       <header className="ex-section__head">
         <div className="ex-section__index">{String(index).padStart(2, '0')}</div>
         <div className="ex-section__head-text">
@@ -731,7 +780,7 @@ function ExerciseSection({
           {/* v1.6 — progressive overload reference: what you did last time. */}
           {lastSession ? (
             <div className="ex-section__last">
-              <span className="ex-section__last-label">{t('log.lastSession', { date: lastSession.date.slice(5) })}</span>
+              <span className="ex-section__last-label">{t('log.lastSession', { date: formatDayKey(lastSession.date.slice(0, 10), 'unlessThisOne') })}</span>
               <div className="ex-section__last-sets">
                 {lastSession.sets.map((s) => (
                   <span key={s.id} className="ex-section__last-set">
@@ -745,6 +794,7 @@ function ExerciseSection({
           ) : (
             <div className="ex-section__last ex-section__last--empty">{t('log.noHistoryYet')}</div>
           )}
+          {coach && <CoachHint coach={coach} unit={unit} />}
 
           <div className="ex-section__set-grid ex-section__set-grid--head">
             <span>{t('log.colDone')}</span>
@@ -765,11 +815,11 @@ function ExerciseSection({
             >
               <button
                 className="ex-section__set-check"
-                onClick={() => tapDone(s)}
-                aria-label={(s.completed ? t('log.setDone', { n: s.setNumber }) : t('log.markSetDone', { n: s.setNumber }))
-                  + (s.id === prSet ? `, ${t('workout.personalRecord')}` : '')}
+                onClick={() => tapDone(s, i)}
+                aria-pressed={s.completed}
+                aria-label={t('log.setDone', { n: i + 1 }) + (s.id === prSet ? `, ${t('workout.personalRecord')}` : '')}
               >
-                {s.completed ? '✓' : s.setNumber}
+                {s.completed ? '✓' : i + 1}
                 {s.id === prSet && (
                   <span className="ex-section__pr-badge" title={t('workout.personalRecord')}>
                     <Trophy size={9} aria-hidden="true" />
@@ -780,31 +830,34 @@ function ExerciseSection({
               <WeightInput
                 weightKg={s.weightKg}
                 unit={unit}
-                ariaLabel={unit}
-                placeholder={targetWeight !== undefined ? String(toDisplayWeight(targetWeight, unit)) : '—'}
+                ariaLabel={t('log.setWeightAria', { n: i + 1, unit })}
+                placeholder={offeredKg(i) !== undefined ? String(toDisplayWeight(offeredKg(i)!, unit)) : '—'}
                 onChange={(weightKg) => onUpdateSet(s.id, { weightKg })}
               />
-              <input
-                type="number" inputMode="numeric" min="0" step="1"
+              <NumberInput
+                whole step={1}
                 id={`reps-${s.id}`}
                 aria-invalid={repsNeeded === s.id || undefined}
-                aria-label={t('log.colReps2')}
-                value={s.reps ?? ''} placeholder={targetReps}
-                onChange={(e) => {
+                aria-label={t('log.setRepsAria', { n: i + 1 })}
+                value={s.reps} placeholder={targetReps}
+                onValue={(reps) => {
                   if (repsNeeded === s.id) setRepsNeeded(null);
-                  onUpdateSet(s.id, { reps: e.target.value === '' ? null : Math.max(0, Number(e.target.value)) });
+                  onUpdateSet(s.id, { reps });
                 }}
               />
-              <input
-                type="number" inputMode="decimal" min="6" max="10" step="0.5"
-                aria-label={t('log.colRpe')}
-                value={s.rpe ?? ''} placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
-                onChange={(e) => onUpdateSet(s.id, { rpe: e.target.value === '' ? null : Number(e.target.value) })}
+              <NumberInput
+                min={6} max={10} step={0.5}
+                aria-label={t('log.setRpeAria', { n: i + 1 })}
+                value={s.rpe} placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
+                onValue={(rpe) => onUpdateSet(s.id, { rpe })}
               />
               <button
                 className="ex-section__set-del"
-                onClick={() => onDeleteSet(s.id)}
-                aria-label={t('log.deleteSetN', { n: s.setNumber })}
+                onClick={() => {
+                  onDeleteSet(s.id);
+                  focusAfterDelete(sectionRef.current, '.ex-section__set-check', i, '.ex-section__add');
+                }}
+                aria-label={t('log.deleteSetN', { n: i + 1 })}
               >
                 <Trash2 size={13} />
               </button>
@@ -813,7 +866,7 @@ function ExerciseSection({
           ...Array.from({ length: ghosts }, (_, g) => {
             const n = sets.length + g + 1;
             const live = g === 0;
-            const w = live ? firstGhostWeight : ghostWeightKg(n - 1, targetWeight, lastSession?.sets);
+            const w = live ? firstGhostWeight : offeredKg(n - 1);
             return (
               <div
                 key={`row-${n - 1}`}
@@ -823,37 +876,38 @@ function ExerciseSection({
                   className="ex-section__set-check"
                   onClick={tapGhostDone}
                   disabled={!live}
-                  aria-label={t('log.markSetDone', { n })}
+                  aria-pressed={false}
+                  aria-label={t('log.setDone', { n })}
                 >
                   {n}
                 </button>
                 <WeightInput
                   weightKg={null}
                   unit={unit}
-                  ariaLabel={unit}
+                  ariaLabel={t('log.setWeightAria', { n, unit })}
                   disabled={!live}
                   placeholder={w !== undefined ? String(toDisplayWeight(w, unit)) : '—'}
                   onChange={(weightKg) => weightKg != null && ghostEdit({ weightKg })}
                 />
-                <input
-                  type="number" inputMode="numeric" min="0" step="1"
+                <NumberInput
+                  whole step={1}
                   id={live ? 'reps-ghost' : undefined}
                   aria-invalid={(live && repsNeeded === 'ghost') || undefined}
-                  aria-label={t('log.colReps2')}
+                  aria-label={t('log.setRepsAria', { n })}
                   disabled={!live}
                   value="" placeholder={targetReps}
-                  onChange={(e) => {
-                    if (e.target.value === '') return;
+                  onValue={(reps) => {
+                    if (reps === null) return;
                     setRepsNeeded(null);
-                    ghostEdit({ reps: Math.max(0, Number(e.target.value)) });
+                    ghostEdit({ reps });
                   }}
                 />
-                <input
-                  type="number" inputMode="decimal" min="6" max="10" step="0.5"
-                  aria-label={t('log.colRpe')}
+                <NumberInput
+                  min={6} max={10} step={0.5}
+                  aria-label={t('log.setRpeAria', { n })}
                   disabled={!live}
                   value="" placeholder={targetRpe !== undefined ? String(targetRpe) : '—'}
-                  onChange={(e) => e.target.value !== '' && ghostEdit({ rpe: Number(e.target.value) })}
+                  onValue={(rpe) => rpe !== null && ghostEdit({ rpe })}
                 />
                 {/* Same shape as a set row, so the row keeps its DOM when it
                     becomes one; nothing to delete yet. */}

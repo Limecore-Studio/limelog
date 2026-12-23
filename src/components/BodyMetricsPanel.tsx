@@ -33,10 +33,11 @@ import {
 import {
   photoToEvict,
   savePhotoCopy,
+  savePhotosZip,
   listPhotos,
   type ProgressPhoto,
 } from '@/lib/progressPhotos';
-import { HeightCard, ScaleTrendsCard } from '@/components/BodyScaleCards';
+import { HeightCard, MeasurementTrendsCard, ScaleTrendsCard } from '@/components/BodyScaleCards';
 import { localDateKey } from '@/utils/localDate';
 import { useProgressPhoto } from '@/components/useProgressPhoto';
 import './BodyMetricsPanel.css';
@@ -107,6 +108,17 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
   // v1.22 (limelog#126) — with the gallery full, a new day's photo deletes
   // the oldest. Said BEFORE the camera opens, with the chance to keep a copy
   // (Cancel, then save it) instead of a notice after it is gone.
+  async function handleSaveAll() {
+    setCopyNotice(null);
+    try {
+      const saved = await savePhotosZip();
+      if (saved) setCopyNotice(t('body.photoCopySaved', { name: saved.name }));
+    } catch (err) {
+      console.warn('[photos] save all failed:', err);
+      setCopyNotice(t('body.photoCopyFailed'));
+    }
+  }
+
   async function handleSaveCopy(p: ProgressPhoto) {
     setCopyNotice(null);
     try {
@@ -133,6 +145,9 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
 
       {/* v1.19 (LL#104) — a chart per smart-scale metric that has readings. */}
       <ScaleTrendsCard />
+
+      {/* v2 (limelog#257) — a trend per tape measurement. */}
+      <MeasurementTrendsCard />
 
       {/* Trend chart — suppressed when the page renders its own summary card
           (BodyMetricsSummaryCard) so we don't show two weight charts. */}
@@ -267,12 +282,18 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
             {t('body.noPhotos')}
           </p>
         ) : (
+          <>
+          {photos.length > 1 && (
+            <button type="button" className="body-metrics-photo-saveall" onClick={() => void handleSaveAll()}>
+              <Download size={14} aria-hidden /> {t('body.savePhotosZip')}
+            </button>
+          )}
           <div className="body-metrics-photo-grid">
             {photos.map((p) => (
               <figure key={p.date} className="body-metrics-photo">
                 <img src={p.dataUrl} alt={t('body.photoAlt', { date: formatDayKey(p.date) })} loading="lazy" />
                 <figcaption className="body-metrics-photo__caption">
-                  {formatDayKey(p.date)}
+                  <span className="body-metrics-photo__date">{formatDayKey(p.date)}</span>
                   <button
                     type="button"
                     className="body-metrics-photo__delete"
@@ -294,6 +315,7 @@ export function BodyMetricsPanel({ showTrend = true, onEdit }: { showTrend?: boo
               </figure>
             ))}
           </div>
+          </>
         )}
       </Card>
     </div>

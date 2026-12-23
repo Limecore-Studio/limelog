@@ -19,7 +19,6 @@ const h = vi.hoisted(() => ({
   ) => Promise<{ ok: boolean; reason?: string }>,
   listener: null as Listener | null,
   calls: [] as string[],
-  syncEntitlement: vi.fn(async () => {}),
   drain: vi.fn(async () => ({ sent: 0, remaining: 0 })),
   setGuestMode: vi.fn(),
   signOut: (() => Promise.resolve({ error: null })) as () => Promise<{ error: { message: string } | null }>,
@@ -63,14 +62,12 @@ vi.mock('@/lib/appOpens', async (actual) => ({
   watchAppOpens: vi.fn(),
   recordAppOpen: h.recordAppOpen,
 }));
-vi.mock('@/lib/entitlement', () => ({ clearEntitlement: vi.fn() }));
 vi.mock('@/lib/outbox', () => ({
   drain: h.drain,
   getStatus: () => ({ pending: 0, lastSuccessAt: null, lastError: null, lastErrorAt: null, oldestEnqueuedAt: null, stuck: 0 }),
   clear: vi.fn(),
   installDrainTriggers: vi.fn(),
 }));
-vi.mock('@/store/themeStore', () => ({ useThemeStore: { getState: () => ({ syncEntitlement: h.syncEntitlement }) } }));
 vi.mock('@/store/logStore', () => ({ useLogStore: { setState: vi.fn(), getState: () => ({ sessionLogs: [] }) } }));
 vi.mock('@/store/bodyMetricsStore', () => ({ useBodyMetricsStore: { setState: vi.fn(), getState: () => ({ metrics: [] }) } }));
 vi.mock('@/types/bodyMetrics', () => ({ DEFAULT_PREFS: {} }));
@@ -108,7 +105,6 @@ beforeEach(() => {
   h.inherit = () => new Promise(() => {});
   h.listener = null;
   h.calls = [];
-  h.syncEntitlement.mockClear();
   h.drain.mockClear();
   h.setGuestMode.mockClear();
   h.signOut = () => Promise.resolve({ error: null });
@@ -160,7 +156,6 @@ describe('init() with a session in storage (LL#64)', () => {
     answer({ data: { session: SESSION }, error: null });
     await flush();
     expect(store.getState()).toMatchObject({ userEmail: USER.email, sessionUnverified: false });
-    expect(h.syncEntitlement).toHaveBeenCalledWith('user-1');
     expect(h.drain).toHaveBeenCalled();
   });
 });
@@ -175,7 +170,6 @@ describe('the auth listener while the stored session is unconfirmed (LL#65)', ()
     await store.getState().init();
     h.listener!('INITIAL_SESSION', null);
     expect(store.getState()).toMatchObject({ userEmail: USER.email, userName: 'Lee Lifter', sessionUnverified: true });
-    expect(h.syncEntitlement).not.toHaveBeenCalled();
   });
 
   it('still signs out on a real SIGNED_OUT', async () => {
@@ -183,7 +177,6 @@ describe('the auth listener while the stored session is unconfirmed (LL#65)', ()
     await store.getState().init();
     h.listener!('SIGNED_OUT', null);
     expect(store.getState()).toMatchObject({ userEmail: null, userName: null, sessionUnverified: false });
-    expect(h.syncEntitlement).toHaveBeenCalledWith(null);
   });
 
   it('confirms on TOKEN_REFRESHED and lets the queued work go', async () => {
@@ -237,7 +230,6 @@ describe('init() with nothing in storage', () => {
     h.listener!('SIGNED_IN', SESSION);
     expect(store.getState().userEmail).toBe(USER.email);
     expect(h.setGuestMode).toHaveBeenCalledWith(false);
-    expect(h.syncEntitlement).toHaveBeenCalledWith('user-1', { force: true });
   });
 
   it('does not overwrite a sign-in that landed while it was still waiting', async () => {
@@ -292,7 +284,6 @@ describe('signOut()', () => {
     await store.getState().signOut();
     expect(h.clearStored).toHaveBeenCalled();
     expect(h.setGuestMode).toHaveBeenCalledWith(true);
-    expect(h.syncEntitlement).toHaveBeenCalledWith(null);
     expect(store.getState()).toMatchObject({ userEmail: null, loading: false, sessionUnverified: false });
   });
 

@@ -2,31 +2,30 @@
 // auth flow with an upfront affordance: sign in to enable Nexus sync, or
 // continue locally without an account.
 //
-// Order of options (suite-wide convention):
-//   1. Continue with Nexus — only shown when NCC is installed on this device
-//      and has a published session. Inverted-card lime styling marks it as
-//      the suite-native path.
-//   2. Continue with Google — secondary card.
-//   3. Use email instead — collapsed by default.
-//   4. Continue as guest  — clearly last, with a caption explaining the
-//      local-only trade-off.
+// One screen at a time (limecore#147): welcome, then sign in or create account,
+// the emailed code, and a password reset. The ways in keep the suite's order:
+// Nexus (only when NCC has a session on this device), Google, email, guest.
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef, useCallback, type FormEvent, type ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Capacitor, registerPlugin } from '@capacitor/core';
-import { Button, Card } from '@/components/ui';
+import { App as CapacitorApp } from '@capacitor/app';
 import { useNexusStore } from '@/store/nexusStore';
 import { supabase } from '@/lib/supabase';
+import { LINK_FAILED_EVENT, oauthRedirect, takeExpiredLink } from '@/lib/oauth';
+import { isOnboarded } from '@/lib/onboarding';
+import { beginRecovery, endRecovery } from '@/lib/passwordRecovery';
 import { withCaptcha } from '@/lib/captcha';
 import { openNexus, nexusErrorKey } from '@/lib/suiteSso';
 import { askNexusSwitch } from '@/components/nexusSwitchAsk';
 import { setGuestMode } from '@/lib/guestMode';
 import { translateAuthError } from '@/lib/authErrors';
-import { meetsPasswordRule, PASSWORD_MIN_LENGTH } from '@/lib/passwordPolicy';
+import { meetsPasswordRule } from '@/lib/passwordPolicy';
 import { PasswordChecklist } from '@/components/PasswordChecklist';
 import { useConfirm } from '@/components/confirmContext';
 import { useLogStore } from '@/store/logStore';
-import './FirstLaunchAuth.css';
+import { AgeNote, Field, GuestRow, Head, LinkBtn, Msg, SignInPage, Submit, Swap, Way, WithEmail } from '@/components/signin/SignInUI';
+import { focusProblem, looksLikeEmail } from '@/components/signin/signInForm';
 
 /** v1.22 (limecore#99) — the held prompt is shown to whoever holds the
  *  device, so the previous owner's address is masked: enough for the owner
@@ -53,51 +52,101 @@ const SuiteSsoProbe = registerPlugin<{
   getNexusSession(): Promise<{ available: boolean; reason?: string }>;
 }>('SuiteSso');
 
+type Screen = 'welcome' | 'signin' | 'create' | 'code' | 'reset' | 'resetcode';
+type Problems = Partial<Record<'email' | 'password' | 'code', string | true>>;
+
 interface FirstLaunchAuthProps {
   /** Called after the user picks any option that resolves to "let me in" —
    *  either a successful sign-in OR tapping Continue as Guest. The parent
    *  (App.tsx) re-evaluates its gate after this fires. */
   onContinue: () => void;
+  /** Opened from Settings (limelog#352): the welcome screen then has a back
+   *  button and no "Continue as guest". */
+  onClose?: () => void;
 }
 
-export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
+export function FirstLaunchAuth({ onContinue, onClose }: FirstLaunchAuthProps) {
   const { t } = useTranslation();
   const { signIn, signUp, signInWithGoogle, continueAsGuest, continueWithNexus, syncEnabled, configured, loading: storeLoading } =
     useNexusStore();
   const confirm = useConfirm();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [mode, setMode] = useState<'signin' | 'signup'>('signin');
-  const [showEmail, setShowEmail] = useState(false);
+  // Decides the welcome ("Welcome back" for someone who has been here) and where
+  // "Continue with email" goes: Create account on a first run, else Sign in.
+  const [returning] = useState(isOnboarded);
+  const [screen, setScreen] = useState<Screen>('welcome');
+  const [bad, setBad] = useState<Problems>({});
+  const form = useRef<HTMLFormElement>(null);
   const [error, setError] = useState<string | null>(null);
   const [pwFlag, setPwFlag] = useState(false); // limecore#73: a submit failed on the rule
   const [nexusAvailable, setNexusAvailable] = useState(false);
   // limecore#101: NCC's published session has expired; it needs one launch.
   const [nexusStale, setNexusStale] = useState(false);
-  const [busy, setBusy] = useState(false);
-  // AUTH-2 — code-entry step, ported from StudyDesk's AuthGate.
-  const [awaitingCode, setAwaitingCode] = useState(false);
+  // What is running; its own button shows it, the others wait.
+  const [busy, setBusy] = useState<'' | 'nexus' | 'google' | 'form' | 'resend'>('');
   const [otpCode, setOtpCode] = useState('');
   const [info, setInfo] = useState<string | null>(null);
   const [resendIn, setResendIn] = useState(0);
 
+  function clear() { setError(null); setInfo(null); setBad({}); }
+  function go(next: Screen) {
+    clear();
+    setPwFlag(false);
+    setOtpCode('');
+    setScreen(next);
+  }
+  // Every press lands and says what is missing; the button is never disabled
+  // for an incomplete form.
+  function refuse(problems: Problems): boolean {
+    if (!Object.keys(problems).length) return false;
+    setBad(problems);
+    focusProblem(form.current);
+    return true;
+  }
+
   // Probe NCC's SessionContentProvider on mount. Silent on failure: when NCC
   // isn't installed or there's no published session, the affordance just
   // doesn't render. See NexusSyncCard for the symmetric probe in Settings.
+  const probeNexus = useCallback(async () => {
+    try {
+      setNexusAvailable((await SuiteSsoProbe.getNexusSession()).available);
+    } catch {
+      /* fall through to Google/email path */
+    }
+  }, []);
   useEffect(() => {
     if (!Capacitor.isNativePlatform()) return;
-    let cancelled = false;
-    void (async () => {
-      try {
-        const result = await SuiteSsoProbe.getNexusSession();
-        if (!cancelled && result.available) setNexusAvailable(true);
-      } catch {
-        /* fall through to Google/email path */
-      }
-    })();
-    return () => {
-      cancelled = true;
+    void probeNexus();
+    // Back from Nexus (limecore#101), or from installing it: ask again, and
+    // offer "Continue with Nexus" in place of "Open Nexus".
+    const sub = CapacitorApp.addListener('appStateChange', ({ isActive }) => {
+      if (!isActive) return;
+      setNexusStale(false);
+      void probeNexus();
+    });
+    return () => { void sub.then((l) => l.remove()); };
+  }, [probeNexus]);
+
+  // A link that brought no session. An expired one is named on any screen, also
+  // after a restart (limelog#352). A cancelled Google sign-in fires this too,
+  // and needs no words outside the reset screens.
+  const resetting = screen === 'reset' || screen === 'resetcode';
+  useEffect(() => {
+    const onFailed = (event?: Event) => {
+      if (takeExpiredLink() || (event && resetting)) setError(t('si.errLink'));
     };
+    onFailed();
+    window.addEventListener(LINK_FAILED_EVENT, onFailed);
+    return () => window.removeEventListener(LINK_FAILED_EVENT, onFailed);
+  }, [resetting, t]);
+
+  // With nobody signed in, a reset left open earlier has no session to finish
+  // it, and must not catch the next ordinary sign-in. Not while the session is
+  // unverified: there may be one that could not be read for want of a network.
+  useEffect(() => {
+    const { userId, sessionUnverified } = useNexusStore.getState();
+    if (!userId && !sessionUnverified) endRecovery();
   }, []);
 
   // AUTH-2 — resend cooldown. An interval rather than a timeout chain, so a
@@ -109,8 +158,8 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
   }, [resendIn]);
 
   async function handleNexus() {
-    setError(null);
-    setBusy(true);
+    clear();
+    setBusy('nexus');
     try {
       // v1.21.1 (LimeLog#138) — a different NCC account is asked about first.
       const result = await continueWithNexus((held) => askNexusSwitch(held, { t, confirm, syncEnabled }));
@@ -119,7 +168,7 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
         if (result.reason !== 'nexus-stale' && result.reason !== 'cancelled') {
           setError(t(nexusErrorKey(result.reason)));
         }
-        setBusy(false);
+        setBusy('');
         return;
       }
       // nexusStore's auth-state listener fires; App.tsx re-evaluates and
@@ -129,13 +178,13 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
       onContinue();
     } catch (err) {
       setError(translateAuthError(err as Error, t));
-      setBusy(false);
+      setBusy('');
     }
   }
 
   async function handleGoogle() {
-    setError(null);
-    setBusy(true);
+    clear();
+    setBusy('google');
     try {
       // v1.1 — UI/UX review #12: do NOT clear guestMode here. signInWithGoogle
       // kicks off an OAuth round-trip that the user can abort by closing the
@@ -150,23 +199,24 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
     } catch (err) {
       setError(translateAuthError(err as Error, t));
     } finally {
-      setBusy(false);
+      setBusy('');
     }
   }
 
-  async function handleEmail(e: React.FormEvent) {
+  async function handleEmail(e: FormEvent) {
     e.preventDefault();
-    setError(null);
+    clear();
+    const creating = screen === 'create';
+    const problems: Problems = {};
+    if (!looksLikeEmail(email)) problems.email = t('si.errEmail');
     // v1.20 (limecore#73) — name the rule here rather than send a password the
     // server will refuse. The checklist marks what is still missing.
-    if (mode === 'signup' && !meetsPasswordRule(password)) {
-      setPwFlag(true);
-      setError(t('auth.pwNotYet'));
-      return;
-    }
-    setBusy(true);
+    if (creating && !meetsPasswordRule(password)) { setPwFlag(true); problems.password = true; }
+    if (!creating && !password) problems.password = t('si.errPassword');
+    if (refuse(problems)) return;
+    setBusy('form');
     try {
-      if (mode === 'signin') {
+      if (!creating) {
         await signIn(email.trim(), password);
       } else {
         const { needsConfirmation } = await signUp(email.trim(), password);
@@ -175,7 +225,7 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
           // the code step instead of leaving the user on a form that looks
           // like it did nothing.
           setPassword('');
-          setAwaitingCode(true);
+          go('code');
           return;
         }
       }
@@ -185,21 +235,20 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
     } catch (err) {
       setError(translateAuthError(err as Error, t));
     } finally {
-      setBusy(false);
+      setBusy('');
     }
   }
 
-  async function handleVerify(e: React.FormEvent) {
+  async function handleVerify(e: FormEvent) {
     e.preventDefault();
-    setError(null);
-    setInfo(null);
+    clear();
     const token = otpCode.replace(/\D/g, '');
     // Lower bound, not an exact length — see OTP_MIN.
     if (token.length < OTP_MIN) {
-      setError(t('auth.errOtpLength'));
+      refuse({ code: t('auth.errOtpLength') });
       return;
     }
-    setBusy(true);
+    setBusy('form');
     try {
       const { error: err } = await supabase.auth.verifyOtp({
         email: email.trim(),
@@ -210,22 +259,21 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
       await setGuestMode(false);
       // Success fires onAuthStateChange, which drives the parent re-render.
     } catch (err) {
-      setError(translateAuthError(err as Error, t) ?? t('auth.errOtp'));
+      refuse({ code: translateAuthError(err as Error, t) ?? t('auth.errOtp') });
     } finally {
-      setBusy(false);
+      setBusy('');
     }
   }
 
   async function handleResend() {
     if (resendIn > 0 || busy) return;
-    setError(null);
-    setInfo(null);
-    setBusy(true);
+    clear();
+    setBusy('resend');
     try {
       const { error: err } = await withCaptcha((captchaToken) =>
         supabase.auth.resend({ type: 'signup', email: email.trim(), options: { captchaToken } }));
       if (err) throw err;
-      setInfo(t('auth.otpSent'));
+      setInfo(t('si.codeResent'));
     } catch (err) {
       setError(translateAuthError(err as Error, t) ?? t('auth.errOtpResend'));
     } finally {
@@ -233,7 +281,53 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
       // having hit the server-side send interval, and re-enabling the button
       // immediately just invites the same error again.
       setResendIn(RESEND_COOLDOWN_S);
-      setBusy(false);
+      setBusy('');
+    }
+  }
+
+  // ── Forgotten password (limecore#147) ──
+  // The email carries a code and a link off one token. The link comes back
+  // through lib/oauth.ts's listener; both end on SetPasswordScreen, because the
+  // recovery flag (lib/passwordRecovery.ts) is up when the session arrives.
+  async function handleResetRequest(e?: FormEvent) {
+    e?.preventDefault();
+    const again = screen === 'resetcode';
+    if (busy || (again && resendIn > 0)) return;
+    clear();
+    if (!looksLikeEmail(email)) { refuse({ email: t('si.errEmail') }); return; }
+    setBusy(again ? 'resend' : 'form');
+    try {
+      const { error: err } = await withCaptcha((captchaToken) =>
+        supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo: oauthRedirect(), captchaToken }));
+      if (err) throw err;
+      go('resetcode');
+      if (again) setInfo(t('si.codeResent'));
+      setResendIn(RESEND_COOLDOWN_S);
+    } catch (err) {
+      setError(translateAuthError(err as Error, t) ?? t('si.errReset'));
+      if (again) setResendIn(RESEND_COOLDOWN_S);
+    } finally {
+      setBusy('');
+    }
+  }
+
+  async function handleResetVerify(e: FormEvent) {
+    e.preventDefault();
+    clear();
+    const token = otpCode.replace(/\D/g, '');
+    if (token.length < OTP_MIN) { refuse({ code: t('auth.errOtpLength') }); return; }
+    setBusy('form');
+    // Before the call: a verified code IS a sign-in, and App.tsx has replaced
+    // this screen by the time the call returns.
+    beginRecovery();
+    try {
+      const { error: err } = await supabase.auth.verifyOtp({ email: email.trim(), token, type: 'recovery' });
+      if (err) throw err;
+    } catch (err) {
+      endRecovery();
+      refuse({ code: translateAuthError(err as Error, t) ?? t('auth.errOtp') });
+    } finally {
+      setBusy('');
     }
   }
 
@@ -265,252 +359,142 @@ export function FirstLaunchAuth({ onContinue }: FirstLaunchAuthProps) {
     if (entered) onContinue();
   }
 
-  const disabled = busy || storeLoading;
+  const waiting = !!busy || storeLoading;
+  const messages = <>{error && <Msg kind="error">{error}</Msg>}{info && <Msg kind="info">{info}</Msg>}</>;
+  const field = (name: keyof Problems, set: (v: string) => void) => {
+    const problem = bad[name];
+    return {
+      disabled: busy === 'form',
+      error: typeof problem === 'string' ? problem : '',
+      onChange: (v: string) => { set(v); setError(null); setBad((b) => ({ ...b, [name]: '' })); },
+    };
+  };
+  const emailField = <Field label={t('auth.emailLabel')} type="email" name="email" autoComplete="email" value={email} {...field('email', (v) => setEmail(v.trim()))} />;
+  const codeField = (helper: ReactNode) => (
+    <Field code label={t('si.codeLabel')} helper={helper} inputMode="numeric" autoComplete="one-time-code" value={otpCode}
+      {...field('code', (v) => setOtpCode(v.replace(/\D/g, '').slice(0, OTP_MAX)))} />
+  );
+  const resend = (onClick: () => void) => (
+    <LinkBtn onClick={onClick} disabled={waiting || resendIn > 0}>
+      {resendIn > 0 ? t('si.resendIn', { secs: resendIn }) : t('si.resend')}
+    </LinkBtn>
+  );
+
+  if (screen === 'signin') {
+    return (
+      <SignInPage screen={screen} onBack={() => go('welcome')}>
+        <Head title={t('si.signinTitle')} />
+        <form className="si-form" ref={form} onSubmit={handleEmail} noValidate>
+          <div className="si-fields">
+            {emailField}
+            <div className="si-group si-group--tight">
+              <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="current-password" value={password} {...field('password', setPassword)} />
+              <LinkBtn onClick={() => go('reset')} disabled={waiting}>{t('si.forgot')}</LinkBtn>
+            </div>
+          </div>
+          <div className="si-group">
+            {messages}
+            <Submit label={t('si.signIn')} busyLabel={t('si.signingIn')} busy={busy === 'form'} disabled={waiting} />
+            <Swap question={t('si.newHere')} label={t('si.create')} onClick={() => go('create')} disabled={waiting} />
+          </div>
+        </form>
+      </SignInPage>
+    );
+  }
+
+  if (screen === 'create') {
+    return (
+      <SignInPage screen={screen} onBack={() => go('welcome')}>
+        <Head title={t('si.create')} />
+        <form className="si-form" ref={form} onSubmit={handleEmail} noValidate>
+          <div className="si-fields">
+            {emailField}
+            <div className="si-group">
+              <Field label={t('auth.passwordLabel')} type="password" name="password" autoComplete="new-password" value={password}
+                rules="fla-pw-rules" {...field('password', setPassword)} aria-invalid={bad.password ? true : undefined} />
+              <PasswordChecklist id="fla-pw-rules" password={password} flagMissing={pwFlag} />
+            </div>
+          </div>
+          <div className="si-group">
+            <AgeNote />
+            {messages}
+            <Submit label={t('si.create')} busyLabel={t('si.creating')} busy={busy === 'form'} disabled={waiting} />
+            <Swap question={t('si.have')} label={t('si.signIn')} onClick={() => go('signin')} disabled={waiting} />
+          </div>
+        </form>
+      </SignInPage>
+    );
+  }
 
   // AUTH-2 — the emailed link is not replaced. The installed Supabase template
   // carries a link and a code off the same token, so this is a second way
   // through and mail already sitting in an inbox keeps working.
-  if (awaitingCode) {
+  if (screen === 'code') {
     return (
-      <div className="fla-wrap">
-        <div className="fla-stack">
-          <div className="fla-header">
-            {/* "LimeLog" is the product name — deliberately not a key. i18n-ignore */}
-            <div className="fla-wordmark">LimeLog</div>
-            <div className="fla-tagline">{t('auth.tagline')}</div>
+      <SignInPage screen={screen} onBack={() => go('create')}>
+        <Head title={t('si.codeTitle')}><WithEmail k="si.codeSent" email={email} /></Head>
+        <form className="si-form" ref={form} onSubmit={handleVerify} noValidate>
+          {codeField(t('si.codeValid'))}
+          <div className="si-group">
+            {messages}
+            <Submit label={t('si.confirm')} busy={busy === 'form'} disabled={waiting} />
+            {resend(() => void handleResend())}
           </div>
+        </form>
+      </SignInPage>
+    );
+  }
 
-          <Card padding="md" className="fla-card">
-            <div className="fla-title">{t('auth.otpTitle')}</div>
-            <div className="fla-sub">
-              {t('auth.otpSub')} {email.trim()}
-            </div>
+  if (screen === 'reset') {
+    return (
+      <SignInPage screen={screen} onBack={() => go('signin')}>
+        <Head title={t('si.resetTitle')}>{t('si.resetLine')}</Head>
+        <form className="si-form" ref={form} onSubmit={handleResetRequest} noValidate>
+          {emailField}
+          <div className="si-group">
+            {messages}
+            <Submit label={t('si.sendCode')} busy={busy === 'form'} disabled={waiting} />
+          </div>
+        </form>
+      </SignInPage>
+    );
+  }
 
-            <form onSubmit={handleVerify} className="fla-form">
-              <label className="fla-field">
-                <span className="fla-field-label">{t('auth.otpLabel')}</span>
-                <input
-                  className="fla-otp-input"
-                  type="text"
-                  inputMode="numeric"
-                  autoComplete="one-time-code"
-                  autoFocus
-                  /* Placeholder length follows OTP_MAX rather than a literal,
-                     so the field never advertises a stale digit count. */
-                  placeholder={'-'.repeat(OTP_MAX)}
-                  maxLength={OTP_MAX}
-                  value={otpCode}
-                  onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, '').slice(0, OTP_MAX))}
-                />
-              </label>
-
-              {error && <div className="fla-error">{error}</div>}
-              {info && <div className="fla-info">{info}</div>}
-
-              <Button type="submit" variant="primary" fullWidth disabled={disabled}>
-                {t('auth.otpSubmit')}
-              </Button>
-            </form>
-
-            <div className="fla-sub fla-otp-hint">{t('auth.otpHint')}</div>
-
-            <Button
-              type="button"
-              variant="ghost"
-              fullWidth
-              disabled={resendIn > 0 || disabled}
-              onClick={handleResend}
-            >
-              {resendIn > 0 ? t('auth.otpResendCountdown', { secs: resendIn }) : t('auth.otpResend')}
-            </Button>
-
-            <Button
-              type="button"
-              variant="ghost"
-              fullWidth
-              onClick={() => {
-                setAwaitingCode(false);
-                setOtpCode('');
-                setError(null);
-                setInfo(null);
-              }}
-            >
-              {t('auth.otpBack')}
-            </Button>
-          </Card>
-        </div>
-      </div>
+  if (screen === 'resetcode') {
+    return (
+      <SignInPage screen={screen} onBack={() => go('reset')}>
+        <Head title={t('si.codeTitle')}><WithEmail k="si.resetSent" email={email} /></Head>
+        <form className="si-form" ref={form} onSubmit={handleResetVerify} noValidate>
+          {codeField(`${t('si.codeValid')} ${t('si.resetLink')}`)}
+          <div className="si-group">
+            {messages}
+            <Submit label={t('si.continue')} busy={busy === 'form'} disabled={waiting} />
+            {resend(() => void handleResetRequest())}
+          </div>
+        </form>
+      </SignInPage>
     );
   }
 
   return (
-    <div className="fla-wrap">
-      <div className="fla-stack">
-        <div className="fla-header">
-          {/* "LimeLog" is the product name — deliberately not a key. i18n-ignore */}
-          <div className="fla-wordmark">LimeLog</div>
-          <div className="fla-tagline">{t('auth.tagline')}</div>
-        </div>
-
-        <Card padding="md" className="fla-card">
-          <div className="fla-title">
-            {showEmail
-              ? mode === 'signin'
-                ? t('auth.titleSignInEmail')
-                : t('auth.titleCreateAccount')
-              : t('auth.titleGetStarted')}
-          </div>
-          <div className="fla-sub">
-            {showEmail ? t('auth.subEmail') : t('auth.subGetStarted')}
-          </div>
-
-          {!showEmail && (
-            <div className="fla-actions">
-              {/* Suite-native path — inverted lime card. Only visible when
-                  NCC is installed and signed in on this device. */}
-              {nexusAvailable && (
-                <>
-                  <Button
-                    type="button"
-                    variant="primary"
-                    size="md"
-                    fullWidth
-                    onClick={handleNexus}
-                    disabled={disabled}
-                    className="fla-nexus"
-                  >
-                    <span className="fla-nexus-glyph" aria-hidden="true">◈</span>
-                    {t('auth.nexus')}
-                  </Button>
-                  {nexusStale ? (
-                    <>
-                      <p className="fla-info" role="status">{t('auth.nexusStale')}</p>
-                      <Button type="button" variant="secondary" size="sm" fullWidth onClick={() => void openNexus()}>
-                        {t('auth.nexusOpen')}
-                      </Button>
-                    </>
-                  ) : (
-                    <p className="fla-nexus-note">{t('auth.nexusNote')}</p>
-                  )}
-                </>
-              )}
-
-              <Button
-                type="button"
-                variant={nexusAvailable ? 'secondary' : 'primary'}
-                size="md"
-                fullWidth
-                onClick={handleGoogle}
-                disabled={disabled}
-              >
-                {t('auth.google')}
-              </Button>
-
-              <button
-                type="button"
-                className="fla-toggle"
-                onClick={() => setShowEmail(true)}
-                disabled={disabled}
-              >
-                {t('auth.useEmail')}
-              </button>
-            </div>
-          )}
-
-          {showEmail && (
-            <form onSubmit={handleEmail} className="fla-form">
-              <label className="fla-field">
-                <span className="fla-field-label">{t('auth.emailLabel')}</span>
-                <input
-                  type="email"
-                  autoComplete="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </label>
-              <label className="fla-field">
-                <span className="fla-field-label">{t('auth.passwordLabel')}</span>
-                <input
-                  type="password"
-                  autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  minLength={mode === 'signup' ? PASSWORD_MIN_LENGTH : undefined}
-                  aria-describedby={mode === 'signup' ? 'fla-pw-rules' : undefined}
-                  required
-                />
-              </label>
-              {mode === 'signup' && (
-                <PasswordChecklist id="fla-pw-rules" password={password} flagMissing={pwFlag} />
-              )}
-
-              <Button
-                type="submit"
-                variant="primary"
-                size="md"
-                fullWidth
-                disabled={disabled}
-              >
-                {disabled ? '…' : mode === 'signin' ? t('auth.signIn') : t('auth.createAccount')}
-              </Button>
-
-              <div className="fla-form-footer">
-                <button
-                  type="button"
-                  className="fla-toggle"
-                  onClick={() => {
-                    setMode(mode === 'signin' ? 'signup' : 'signin');
-                    setError(null);
-                  }}
-                >
-                  {mode === 'signin' ? t('auth.needAccount') : t('auth.haveAccount')}
-                </button>
-                <button
-                  type="button"
-                  className="fla-toggle"
-                  onClick={() => setShowEmail(false)}
-                >
-                  {t('auth.back')}
-                </button>
-              </div>
-            </form>
-          )}
-
-          {error && <p className="fla-error">{error}</p>}
-          {!configured && <p className="fla-warn">{t('auth.notConfigured')}</p>}
-        </Card>
-
-        {/* Guest path — visually below the card, distinct from the sign-in
-            affordances. Keeps the "continue" verb to make the implication
-            ("you'll use it without an account") obvious. */}
-        <div className="fla-guest">
-          <button
-            type="button"
-            className="fla-guest-btn"
-            onClick={handleGuest}
-            disabled={disabled}
-          >
-            {t('auth.guest')}
-          </button>
-          <p className="fla-guest-note">{t('auth.guestNote')}</p>
-          {/* GDPR Art. 8 — consent for an information society service is only
-              valid from 16 (13 in some member states). We cannot verify ages
-              and are not expected to, but the policy states the limit so the
-              signup surface should too, and it points at the guest option
-              directly above, which needs no account at all. */}
-          <p className="fla-legal-note">
-            {t('auth.ageNote')}{' '}
-            <a
-              href="https://limecore.dev/privacy"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {t('auth.privacyLink')}
-            </a>
-          </p>
-        </div>
+    <SignInPage screen={screen} welcome returning={returning} onBack={onClose}>
+      <div className="si-ways">
+        {messages}
+        {!configured && <Msg kind="info">{t('auth.notConfigured')}</Msg>}
+        {nexusAvailable && (nexusStale ? (
+          <>
+            <Msg kind="info">{t('auth.nexusStale')}</Msg>
+            <Way kind="nexus" label={t('auth.nexusOpen')} onClick={() => void openNexus()} disabled={waiting} />
+          </>
+        ) : (
+          <Way kind="nexus" label={t('auth.nexus')} onClick={() => void handleNexus()} busy={busy === 'nexus'} disabled={waiting || !configured} />
+        ))}
+        <Way kind="google" quiet={nexusAvailable} label={t(busy === 'google' ? 'si.googleOpening' : 'auth.google')} onClick={() => void handleGoogle()} busy={busy === 'google'} disabled={waiting || !configured} />
+        <Way kind="email" label={t('si.email')} onClick={() => go(returning ? 'signin' : 'create')} disabled={waiting || !configured} />
       </div>
-    </div>
+      {/* limelog#355 (LL-10): from Settings there is no guest row; Back is that. */}
+      {!onClose && <GuestRow label={t('auth.guest')} line={t('si.guestLine')} onClick={() => void handleGuest()} disabled={waiting} />}
+      <AgeNote />
+    </SignInPage>
   );
 }

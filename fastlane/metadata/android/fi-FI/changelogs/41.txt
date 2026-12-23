@@ -1,0 +1,3 @@
+Tässä on Coach.
+
+Coach ehdottaa seuraavaa painoa ja toistoja oman historiasi pohjalta, huomaa tasanteet ja näyttää viikon sarjat lihaksittain. Se toimii yksinkertaisin säännöin laitteellasi, ilman tekoälyä. Valmius lukee unen ja leposykkeen Health Connectista, jos sallit sen. Jokaisella mitalla on oma kehityskäyrä, ja kaikki kuvat voi tallentaa yhtenä zipinä. Kaikki teemat ovat ilmaisia. Uusi kuvake ja kirjautuminen. Korjauksia ennätyksiin ja kumoamiseen.

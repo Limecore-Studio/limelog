@@ -43,7 +43,7 @@
   },
   "policy": {
     "eyebrow": "Tietosuojaseloste päivitetty",
-    "body": "Se kattaa nyt virheraportit, jotka ovat pois päältä, ellet kytke niitä päälle, sekä Androidin päivitystarkistuksen F-Droidista.",
+    "body": "Jos sallit sen, Keho-sivu lukee viime yön unen ja leposykkeen Health Connectista. Ne pysyvät tällä laitteella.",
     "read": "Lue se",
     "ok": "OK"
   },
@@ -63,7 +63,8 @@
     "loading": "Ladataan…",
     "undo": "Kumoa",
     "clear": "Tyhjennä",
-    "storageFull": "Tallennustila on täynnä, joten muutosta ei voitu tallentaa. Vapauta tilaa (esim. poista edistymiskuvia) ja yritä uudelleen."
+    "storageFull": "Tallennustila on täynnä, joten muutosta ei voitu tallentaa. Vapauta tilaa (esim. poista edistymiskuvia) ja yritä uudelleen.",
+    "deleteDots": "Poista…"
   },
   "nav": {
     "today": "Tänään",
@@ -75,9 +76,6 @@
   },
   "workout": {
     "workout": "Treeni",
-    "set": "Sarja",
-    "rep": "Toisto",
-    "weight": "Paino",
     "personalRecord": "Ennätys"
   },
   "auth": {
@@ -88,25 +86,12 @@
       "offline": "Nexus-kirjautuminen vaatii verkkoyhteyden.",
       "timedOut": "Nexus-kirjautuminen aikakatkaistiin. Tarkista yhteys ja yritä uudelleen."
     },
-    "tagline": "JAKSOTETTU VOIMA · KESKITY",
-    "titleGetStarted": "Aloitetaan",
-    "titleSignInEmail": "Kirjaudu sähköpostilla",
-    "titleCreateAccount": "Luo tili",
-    "subGetStarted": "Kirjaudu synkronoidaksesi treenit Nexukseen tai jatka paikallisesti.",
-    "subEmail": "Synkronoi treenit laitteiden välillä.",
     "nexus": "Jatka Nexuksella",
-    "nexusNote": "NEXUS COMMAND CENTERIIN KIRJAUDUTTU TÄLLÄ LAITTEELLA",
     "google": "Jatka Googlella",
-    "useEmail": "Käytä sähköpostia",
     "emailLabel": "Sähköposti",
     "passwordLabel": "Salasana",
     "signIn": "Kirjaudu sisään",
-    "createAccount": "Luo tili",
-    "needAccount": "Tarvitsetko tilin?",
-    "haveAccount": "Onko sinulla tili?",
-    "back": "Takaisin",
     "guest": "Jatka vieraana",
-    "guestNote": "Vain paikallinen — treenit pysyvät tällä laitteella. Voit kirjautua myöhemmin Asetuksissa: napauta profiilikuvaasi ylhäällä.",
     "guestHeldTitle": "Jatketaanko vieraana?",
     "guestHeldEmail": "Tällä laitteella on tilin {{email}} tietoja.",
     "guestHeldAccount": "Tällä laitteella on aiemmin sisään kirjautuneen tilin tietoja.",
@@ -126,19 +111,9 @@
     "errNetwork": "Palvelimeen ei saatu yhteyttä. Tarkista verkkoyhteytesi ja yritä uudelleen.",
     "ageNote": "Tilin luomiseen vaaditaan 16 vuoden ikä (13, jos paikallinen laki sallii). Nuorempana käytä vierastilaa — mikään ei poistu laitteeltasi.",
     "privacyLink": "Tietosuojaseloste",
-    "otpTitle": "Syötä koodi",
-    "otpSub": "Lähetimme koodin osoitteeseen",
-    "otpLabel": "Vahvistuskoodi",
-    "otpSubmit": "Vahvista tili",
-    "otpHint": "Koodi on voimassa 60 minuuttia. Myös sähköpostin linkki toimii edelleen.",
-    "otpResend": "Lähetä uusi koodi",
-    "otpResendIn": "Lähetä uusi koodi",
-    "otpSent": "Uusi koodi lähetetty.",
-    "otpBack": "Käytä toista sähköpostia",
     "errOtp": "Koodi ei kelvannut. Tarkista se ja yritä uudelleen.",
     "errOtpResend": "Uuden koodin lähetys epäonnistui. Yritä hetken kuluttua.",
-    "errOtpLength": "Koodi näyttää vajaalta. Kopioi koko koodi sähköpostista.",
-    "otpResendCountdown": "Uusi koodi {{secs}} s kuluttua"
+    "errOtpLength": "Koodi näyttää vajaalta. Kopioi koko koodi sähköpostista."
   },
   "onboarding": {
     "welcomeTitle": "Tervetuloa LimeLogiin",
@@ -184,7 +159,7 @@
     "loadTrend": "Kuormituksen trendikaavio",
     "ormTrend": "Arvioidun 1RM:n trendi",
     "needTwo": "Kirjaa vähintään 2 harjoitusta nähdäksesi trendin.",
-    "weightUpBody": "Saavutit toistoalueen ylärajan kaikissa sarjoissa alla olevissa liikkeissä. Vahvista, että tekniikka pysyi hyvänä, jotta paino nousee.",
+    "weightUpBody": "Teit kaikki suunnitellut sarjat ja raskaimmat sarjasi yltivät toistoalueen ylärajaan alla olevissa liikkeissä. Vahvista, että tekniikka pysyi hyvänä, jotta paino nousee.",
     "fatigueRating": "Kuormitus {{n}}",
     "newPrTitle_other": "{{count}} uutta ennätystä",
     "newPrTitle_one": "Uusi ennätys",
@@ -268,48 +243,35 @@
     "resumeWorkout": "Jatka treeniä"
   },
   "settings": {
-    "exportInterrupted": "Vienti keskeytyi, koska Android sulki LimeLogin tiedostovalitsimen ollessa auki. Mitään ei tallennettu. Napauta Vie uudelleen.",
+    "exportInterrupted": "Tiedostoa ei tallennettu, koska Android sulki LimeLogin tiedostovalitsimen ollessa auki. Yritä tallentaa uudelleen.",
     "errorReports": "Lähetä virheraportit",
-    "errorReportsSub": "Oletuksena pois · vain tilillä",
     "errorReportsNote": "Kun sovellus kohtaa virheen, josta se ei toivu, se lähettää meille virheen tyypin, kohdan koodissamme, sovelluksen ja Androidin tai selaimen version sekä avoinna olleen näkymän. Ei koskaan syöttämiäsi tietoja. Säilytetään 90 päivää.",
     "language": "Kieli",
     "privacy": "Tietosuoja ja tekoäly",
-    "aiOn": "Päällä",
-    "aiOff": "Pois",
     "aiFeaturesOnSub": "Tekoälykooste päällä — treenin jälkeen kirjoittamasi muistiinpano lähetetään Google Geminille.",
     "aiFeaturesOffSub": "Tekoälykooste pois — Googlelle ei lähetetä mitään. Arvioi väsymys yllä olevilla pisteillä.",
     "privacyPolicy": "Tietosuojaseloste",
     "yourData": "Omat tietosi",
-    "yourDataNote": "Ota kopio kaikesta tai poista se. Yksi tili kattaa Nexus Command Centerin, LimeLogin ja StudyDeskin.",
     "exportData": "Vie tietoni",
     "exportDone": "{{name}} tallennettu",
     "exportFailed": "Vienti epäonnistui: {{msg}}",
     "deleteAccount": "Poista tilini",
     "deletingAccount": "Poistetaan…",
-    "deleteAccountNote": "Ajastaa tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta poistettaviksi 7 päivän päästä. Peru kirjautumalla sisään sinä aikana; sen jälkeen mitään ei voi palauttaa. Tämä laite tyhjennetään heti. Edistymiskuvat, ohjelmat ja pohjat ovat vain tällä laitteella, joten peruminen ei palauta niitä.",
-    "deleteAccountConfirm1": "Poistetaanko tilisi ja kaikki sen tiedot kaikista kolmesta sovelluksesta? Ne poistetaan 7 päivän päästä, ellet kirjaudu sisään ja peru poistoa.",
-    "deleteAccountConfirm2": "Viimeinen varmistus — tämä poistaa myös Nexus Command Center- ja StudyDesk-tietosi. Jatketaanko?",
     "deleteAccountFailed": "Poisto epäonnistui: {{msg}}",
-    "support": "Tuki",
     "supportDev": "Tue kehitystä",
-    "supportDevSub": "Linkki Ko-fiin. Tukijat saavat Cast Iron -teeman; muuta ei ole lukittu sen taakse.",
     "discord": "Discord-yhteisö",
-    "discordSub": "Kysymykset, bugi-ilmoitukset ja mitä on tulossa",
     "theme": "Ulkoasu",
     "themeName": {
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — tukijoiden teema, lukittu",
-    "themeSupporterNote": "Cast Iron on tukijoiden teema. Kaikki treeniominaisuudet pysyvät ilmaisina — kyse on väreistä, ei maksumuurista.",
     "about": "Tietoja",
     "fdroidCheck": "Tarkista päivitykset F-Droidista",
     "fdroidCheckNote": "LimeLog kysyy kerran päivässä f-droid.orgilta uusinta versiota. Sinusta ei lähetetä mitään. Kun tämä on pois päältä, kyselyä ei tehdä lainkaan.",
     "title": "Asetukset",
     "groupAccount": "Tili",
     "groupTraining": "Harjoittelu",
-    "groupPrivacy": "Yksityisyys ja tiedot",
-    "groupSupport": "Tuki ja palaute",
+    "groupSupport": "Ohjeet ja palaute",
     "displayName": "Näyttönimi",
     "stallCount": "Jumikerrat",
     "stallCountHelp": "Jumittuneet treenit ennen kevennystä",
@@ -325,13 +287,13 @@
     "aiDebrief": "AI-yhteenveto",
     "moreInfo": "Tietoa: {{label}}",
     "deleteTitle": "Poistetaanko tilisi?",
-    "deleteVerb": "Poista tili",
     "kofi": "Ko-fi"
   },
   "body": {
     "savePhotoCopy": "Tallenna kopio kuvasta {{date}}",
     "photoCopySaved": "Tallennettu {{name}}",
     "photoCopyFailed": "Kopiota ei voitu tallentaa.",
+    "savePhotosZip": "Tallenna kaikki kuvat",
     "photoFullTitle": "Kuvatila on täynnä",
     "photoFullConfirm": "Laitteelle mahtuu enintään 30 edistymiskuvaa. Uuden kuvan ottaminen poistaa vanhimman, päivältä {{date}}. Jos haluat säilyttää sen, peruuta ja tallenna siitä ensin kopio.",
     "photoFullContinue": "Poista vanhin ja jatka",
@@ -350,7 +312,6 @@
     "hips": "Lantio",
     "arms": "Käsivarret",
     "legs": "Jalat",
-    "track": "Seuraa",
     "logEntry": "Kirjaa merkintä",
     "date": "Päivä",
     "notes": "Muistiinpanot",
@@ -376,9 +337,11 @@
     "weightChartAvg": "Painon trendi 7 päivän liukuvalla keskiarvolla",
     "photosEvicted_one": "Tallennettu. Vanhin kuva poistettiin tilan vapauttamiseksi.",
     "photosEvicted_other": "Tallennettu. {{count}} vanhinta kuvaa poistettiin tilan vapauttamiseksi.",
+    "girth": {
+      "trends": "Mittojen kehitys"
+    },
     "scale": {
       "chip": "Älyvaaka",
-      "group": "Älyvaaka",
       "bodyFat": "Rasvaprosentti",
       "water": "Vesi",
       "protein": "Proteiini",
@@ -394,7 +357,6 @@
     },
     "height": {
       "title": "Pituus",
-      "current": "{{height}} (mitattu {{date}})",
       "none": "Pituutta ei vielä ole. Lisää se nähdäksesi painoindeksisi.",
       "update": "Päivitä pituus",
       "ft": "ft",
@@ -448,7 +410,6 @@
     "weekRange": "Vk {{start}}–{{end}}",
     "loadTemplate": "Lataa pohja",
     "saveAsTemplate": "Tallenna pohjaksi",
-    "templateNamePlaceholder": "Pohjan nimi…",
     "noTemplates": "Ei tallennettuja pohjia vielä. Rakenna harjoitus ja tallenna se yllä.",
     "load": "Lataa",
     "addExercise": "Lisää liike",
@@ -478,15 +439,18 @@
     "renamePhase": "Nimeä vaihe uudelleen",
     "phaseName": "Vaiheen nimi",
     "phaseNameRequired": "Anna vaiheelle nimi",
-    "phaseActions": "Toiminnot: {{name}}"
+    "phaseActions": "Toiminnot: {{name}}",
+    "loadTemplateTitle": "Ladataanko {{template}}?",
+    "loadTemplateBody_one": "Treenin {{session}} liike korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua.",
+    "loadTemplateBody_other": "Treenin {{session}} {{count}} liikettä korvataan mallin {{template}} liikkeillä ({{to}}). Tätä ei voi perua.",
+    "editSession": "Muokkaa treeniä",
+    "day": "Päivä",
+    "enterName": "Anna nimi.",
+    "exercisesHeading": "Liikkeet",
+    "templateName": "Mallin nimi",
+    "templateSaved": "Malli tallennettu"
   },
   "library": {
-    "deleteConfirm": "Poistetaanko ”{{name}}” kirjastostasi?",
-    "deleteInUseConfirm": "Poistetaanko ”{{name}}” kirjastostasi? Sitä käytetään ohjelmassasi tai aiemmissa treeneissä, joten se säilyy niissä ja Edistymisessä. Sitä ei vain enää tarjota.",
-    "title": "Liikekirjasto",
-    "inLibrary_one": "{{count}} liike kirjastossasi",
-    "inLibrary_other": "{{count}} liikettä kirjastossasi",
-    "customCount": "{{count}} omaa",
     "tabMy": "Oma kirjasto",
     "tabBrowse": "Selaa ja lisää",
     "searchPlaceholder": "Hae nimellä tai lihaksella",
@@ -495,16 +459,10 @@
     "allEquipment": "Kaikki välineet",
     "filterPatternAria": "Suodata liikemallin mukaan",
     "filterEquipAria": "Suodata välineen mukaan",
-    "clear": "Tyhjennä",
     "newCustom": "Uusi oma liike",
-    "namePlaceholder": "Liikkeen nimi *",
-    "primaryMusclePlaceholder": "Päälihas",
-    "bilateral": "Molemminpuolinen",
-    "custom": "oma",
     "emptyNoneMy": "Ei liikkeitä vielä. Selaa ja lisää täyttääksesi kirjastosi.",
     "emptyNoFilter": "Yksikään liike ei vastaa suodattimia.",
     "emptyAllAdded": "Kaikki valmiit liikkeet ovat jo kirjastossasi.",
-    "removeAria": "Poista {{name}} kirjastosta",
     "addAria": "Lisää {{name}} kirjastoosi",
     "pattern": {
       "push": "Työntö",
@@ -569,25 +527,13 @@
     "customMusclePlaceholder": "esim. etusahalihas"
   },
   "profile": {
-    "title": "Profiili",
-    "tabInjuries": "Vammat",
-    "tabExercises": "Liikkeet",
-    "tabSettings": "Asetukset",
     "activeRestrictions": "Aktiiviset rajoitukset",
-    "noRestrictionsTitle": "Ei aktiivisia rajoituksia",
-    "noRestrictionsBody": "Lisää vammamerkintöjä rajoittaaksesi liikkeitä kirjauksen aikana.",
     "resolve": "Merkitse hoidetuksi",
-    "remove": "Poista",
     "resolved": "Hoidettu",
-    "patterns": "Liikemallit: {{list}}",
-    "name": "Nimi",
     "units": "Yksiköt",
     "unitsMetric": "Metrinen · kg, cm",
     "unitsImperial": "Brittiläinen · lb, in",
     "unitsHint": "Kuormille, kehon painolle ja mitoille.",
-    "deloadThresholds": "Keventämisen rajat",
-    "stallTrigger": "Jumiutumislaukaisin",
-    "fatigueTrigger": "Keskim. väsymyslaukaisin (1–10)",
     "severity": {
       "monitor": "Lievä",
       "modify": "Kohtalainen",
@@ -680,7 +626,6 @@
     "colDone": "Valmis",
     "colReps2": "Toistot",
     "setDone": "Sarja {{n}} tehty",
-    "markSetDone": "Merkitse sarja {{n}} tehdyksi",
     "deleteSetN": "Poista sarja {{n}}",
     "currentPr": "Nykyinen ennätys",
     "setsProgress": "{{done}}/{{total}} sarjaa",
@@ -695,9 +640,11 @@
     "restSeconds": "{{secs}} s lepo",
     "restrictionAvoid": "{{label}} — merkitty vältettäväksi",
     "restrictionModify": "{{label}} — muokkaa kuormaa tai liikerataa",
-    "secondsShort": "{{secs}} s",
     "addToProgram": "Lisää ohjelmaan (joka {{day}})",
-    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä."
+    "addToProgramHelp": "Pois: tämä jää kertatreeniksi. Päällä: se tarjotaan joka {{day}} näillä liikkeillä.",
+    "setWeightAria": "Sarja {{n}}, paino ({{unit}})",
+    "setRepsAria": "Sarja {{n}}, toistot",
+    "setRpeAria": "Sarja {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "{{day}}n treeni",
@@ -715,7 +662,27 @@
     "steps": "askelta",
     "stepsToday": "askelta tänään",
     "kcal": "kcal",
-    "kcalToday": "kcal tänään"
+    "kcalToday": "kcal tänään",
+    "readiness": {
+      "title": "Valmius",
+      "connectBody": "Näe, miten hyvin olet palautunut viime yön unesta ja leposykkeestä. Tiedot luetaan Health Connectista vain tällä laitteella, niitä ei koskaan lähetetä.",
+      "connect": "Salli uni ja syke",
+      "level": {
+        "ready": "Valmis treenaamaan",
+        "fair": "Kohtalainen",
+        "easy": "Ota rauhallisemmin"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "Nukuit {{duration}}, alle tavoitteen {{target}}",
+      "sleepOk": "Nukuit {{duration}}",
+      "hrUp": "Leposyke {{bpm}} lyöntiä/min, {{delta}} yli tavallisen",
+      "hrOk": "Leposyke {{bpm}} lyöntiä/min, tavallinen",
+      "hrNoBase": "Leposyke {{bpm}} lyöntiä/min",
+      "noSleep": "Viime yön unta ei ole vielä kirjattu.",
+      "note": "Arvio unesta ja leposykkeestä, ei lääketieteellinen neuvo. Se ei muuta ohjelmaasi tai kirjattuja sarjoja.",
+      "sleepWeek": "Nukutut tunnit, viimeiset 7 yötä",
+      "hm": "{{h}} h {{m}} min"
+    }
   },
   "sync": {
     "title": "Nexus-synkronointi",
@@ -754,14 +721,11 @@
     "retryNow": "Yritä uudelleen",
     "gettingReady": "Tietojasi valmistellaan…",
     "gettingReadySlow": "Tämä kestää tavallista kauemmin.",
-    "orUseEmail": "tai käytä sähköpostia",
     "queueEmpty": "Jono on tyhjä",
     "queued_one": "{{count}} muutos jonossa",
     "queued_other": "{{count}} muutosta jonossa",
     "queuedSignedOut_one": "{{count}} muutos jonossa — synkronoidaan kirjautumisen jälkeen.",
-    "queuedSignedOut_other": "{{count}} muutosta jonossa — synkronoidaan kirjautumisen jälkeen.",
-    "on": "Päällä",
-    "off": "Pois"
+    "queuedSignedOut_other": "{{count}} muutosta jonossa — synkronoidaan kirjautumisen jälkeen."
   },
   "jump": {
     "title": "Kirjaa vertikaalihyppy",
@@ -772,7 +736,9 @@
     "notesPh": "Alusta, lämmittely, konteksti...",
     "condFresh": "Levänneenä",
     "condMorning": "Aamulla",
-    "condPost": "Treenin jälkeen"
+    "condPost": "Treenin jälkeen",
+    "enterHeight": "Anna korkeus.",
+    "added": "Hyppy lisätty"
   },
   "debrief": {
     "title": "Purku",
@@ -815,19 +781,22 @@
     },
     "duration": "Kesto (minuuttia)",
     "durationPh": "esim. 35",
-    "distance": "Matka ({{unit}})",
-    "distancePh": "valinnainen",
-    "notes": "Muistiinpanot",
+    "distance": "Matka ({{unit}}, valinnainen)",
+    "notes": "Muistiinpanot (valinnainen)",
     "notesPh": "Miltä tuntui?",
     "activityLabel": "Laji",
     "group": {
       "cardio": "Kestävyys",
       "training": "Harjoitus"
     },
-    "when": "Milloin",
     "whenDate": "Päivämäärä",
     "whenTime": "Kellonaika",
-    "whenFuture": "Se hetki ei ole vielä tullut."
+    "whenFuture": "Se hetki ei ole vielä tullut.",
+    "type": "Tyyppi",
+    "save": "Tallenna suoritus",
+    "added": "Suoritus lisätty",
+    "enterDuration": "Anna kesto.",
+    "enterTime": "Anna kellonaika."
   },
   "referral": {
     "eyebrow": "YKSI KYSYMYS",
@@ -1034,5 +1003,48 @@
     "deleteBody": "Tätä ei voi perua.",
     "atMin": "Pienin on {{n}}",
     "atMax": "Suurin on {{n}}"
+  },
+  "coach": {
+    "tab": "Valmentaja",
+    "label": "Valmentaja",
+    "deloadLabel": "Kevennys",
+    "plateau": "Ei uutta ennätystä {{sessions}} treenissä ({{days}} päivää). Kokeile yhtä kevyempää treeniä: noin {{pct}} % vähemmän painoa ja vähemmän sarjoja, ja jätä muutama toisto tekemättä. Sen jälkeen seuraava treeni ehdottaa paluuta ylöspäin.",
+    "plateauBodyweight": "Ei uutta parasta {{sessions}} treeniin {{days}} päivän aikana. Tee yksi kevyempi treeni: vähemmän toistoja ja sarjoja, selvästi ennen rajaasi. Seuraava treeni ehdottaa paluuta aiemmalle tasolle.",
+    "reason": {
+      "hitTop": "Raskaimmat sarjasi yltivät {{max}} toistoon painolla {{weight}}. Lisää {{inc}} ja aloita taas {{min}} toistosta.",
+      "grind": "Raskaimmat sarjasi yltivät {{max}} toistoon painolla {{weight}}, mutta RPE oli {{rpe}}. Toista vielä kerran ennen painon lisäystä.",
+      "addRep": "Heikoin sarjasi oli {{lastReps}} toistoa painolla {{weight}}. Pidä paino ja lisää jokaiseen sarjaan yksi toisto ({{max}} asti) ennen painon lisäystä.",
+      "finishSets": "Teit {{lastSets}} suunnitellusta {{sets}} sarjasta painolla {{weight}}. Tee kaikki {{sets}} ennen kuin lisäät painoa tai toistoja.",
+      "repeat": "Yksi sarja jäi alle {{min}} toiston painolla {{weight}}. Toista paino ja tähtää {{min}} toistoon joka sarjassa.",
+      "backOff": "Alle {{min}} toistoa painolla {{weight}} kahdessa treenissä peräkkäin. Pudota noin {{pct}} % ja nouse takaisin.",
+      "afterBreak": "Edellisestä kerrasta on {{days}} päivää. Aloita noin {{pct}} % kevyemmällä ja nouse takaisin.",
+      "afterBreakUnlogged": "Viimeisimmästä työpainostasi on pitkä tauko. Aloita noin {{pct}} % kevyemmällä ja nouse takaisin.",
+      "rebuild": "Edellinen treenisi oli kevyempi. Palaa painoon {{weight}}, {{min}} toistoa per sarja.",
+      "repsOnly": "Heikoin sarjasi oli {{lastReps}} toistoa. Lisää jokaiseen sarjaan yksi toisto."
+    },
+    "volumeTitle": "Viikon sarjat lihasryhmittäin",
+    "volumeSub": "Kovat sarjat viikossa tavoitealueeseen verrattuna, viimeiset 6 viikkoa. Jokainen sarja lasketaan liikkeen päälihakselle; lämmittelyt jätetään pois.",
+    "volumeEmpty": "Viimeistele treeni nähdäksesi viikon volyymin.",
+    "thisWeek": "Tämä viikko",
+    "cellAria": "{{muscle}}: {{sets}} sarjaa, tavoite {{min}}–{{max}}, {{status}}",
+    "status": {
+      "none": "Ei sarjoja",
+      "low": "Alle tavoitteen",
+      "in": "Tavoitteessa",
+      "high": "Yli tavoitteen"
+    },
+    "stalledTitle": "Junnaavat liikkeet",
+    "stalledNone": "Ei junnaavia liikkeitä. Kaikki säännöllisesti tekemäsi liikkeet etenevät tai niistä ei ole vielä tarpeeksi historiaa.",
+    "note": "Valmentaja antaa ehdotuksia omasta historiastasi tällä laitteella. Ne eivät koskaan muuta kirjaamaasi.",
+    "statusShort": {
+      "low": "Vähän",
+      "in": "Hyvä",
+      "high": "Paljon"
+    }
+  },
+  "undo": {
+    "set": "Sarja {{n}} poistettu",
+    "removed": "”{{name}}” poistettu",
+    "deleted": "”{{name}}” poistettu"
   }
 }

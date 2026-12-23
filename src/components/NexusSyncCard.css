@@ -28,7 +28,7 @@
 }
 .nexus-card__error {
   font-size: 12px;
-  color: var(--accent-danger, #f87171);
+  color: var(--danger-ink);
   margin-top: 8px;
   word-break: break-word;
 }
@@ -54,67 +54,8 @@
   gap: 8px;
   margin-top: 14px;
 }
-.nexus-card__toggle {
-  background: none;
-  border: none;
-  color: var(--text-tertiary);
-  font-size: 12px;
-  cursor: pointer;
-  padding: 4px;
-}
-.nexus-card__toggle:hover {
-  color: var(--text-secondary);
-}
+
 .nexus-card__signout {
   margin-top: 12px;
   align-self: flex-start;
-}
-.nexus-card__google {
-  margin-bottom: 8px;
-}
-/* v1.4 — Nexus SSO affordance. Lime primary button per the industrial-
-   brutalist hierarchy: suite-native sign-in > Google > email. The glyph
-   marks it as a system action, not a social provider. */
-.nexus-card__nexus {
-  margin-bottom: 6px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-.nexus-card__nexus-glyph {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 16px;
-  height: 16px;
-  margin-inline-end: 8px;
-  font-family: 'Barlow Condensed', system-ui, sans-serif;
-  font-weight: 600;
-  font-size: 16px;
-  line-height: 1;
-}
-.nexus-card__nexus-note {
-  margin: 0 0 12px;
-  font-family: 'Barlow Condensed', system-ui, sans-serif;
-  font-size: 10px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-tertiary);
-  text-align: center;
-}
-.nexus-card__divider {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 10px 0 6px;
-  font-size: 11px;
-  color: var(--text-tertiary);
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-}
-.nexus-card__divider::before,
-.nexus-card__divider::after {
-  content: '';
-  flex: 1;
-  height: 1px;
-  background: var(--border-subtle);
 }

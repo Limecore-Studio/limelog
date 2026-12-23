@@ -19,6 +19,7 @@
 import i18n from '@/i18n';
 import { Capacitor } from '@capacitor/core';
 import { SaveFile } from './saveFile';
+import { localDateKey } from '@/utils/localDate';
 
 const STORAGE_KEY = 'limelog-progress-photos';
 const MAX_PHOTOS = 30;
@@ -191,6 +192,40 @@ export async function savePhotoCopy(photo: ProgressPhoto): Promise<string | null
   a.click();
   a.remove();
   return name;
+}
+
+/** v2 (limelog#162) — every photo in one zip of `limelog-photo-<date>.jpg`
+ *  files, through the same save picker. The zip writer loads on demand, so it
+ *  stays out of startup JS. Resolves with the file name and count, or null
+ *  when there is nothing to save or the user cancelled. */
+export async function savePhotosZip(): Promise<{ name: string; count: number } | null> {
+  const photos = listPhotos();
+  if (photos.length === 0) return null;
+  const { buildZip } = await import('./zipStore');
+  const files = photos.map((p) => {
+    const b64 = p.dataUrl.slice(p.dataUrl.indexOf(',') + 1);
+    const bin = atob(b64);
+    const data = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) data[i] = bin.charCodeAt(i);
+    return { name: `limelog-photo-${p.date}.jpg`, data, date: new Date(p.savedAt) };
+  });
+  const zip = buildZip(files);
+  const name = `limelog-photos-${localDateKey(new Date())}.zip`;
+  if (Capacitor.isNativePlatform()) {
+    let bin = '';
+    for (let i = 0; i < zip.length; i += 0x8000) bin += String.fromCharCode(...zip.subarray(i, i + 0x8000));
+    const { saved } = await SaveFile.save({ filename: name, mimeType: 'application/zip', data: btoa(bin), encoding: 'base64' });
+    return saved ? { name, count: files.length } : null;
+  }
+  const url = URL.createObjectURL(new Blob([zip.buffer as ArrayBuffer], { type: 'application/zip' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = name;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 10_000);
+  return { name, count: files.length };
 }
 
 export function getPhoto(date: string): ProgressPhoto | null {

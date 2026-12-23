@@ -7,8 +7,12 @@ import { useTranslation } from 'react-i18next';
 import { formatNumber } from '@/utils/numberFormat';
 import { formatDayKey } from '@/utils/helpers';
 import { Button, Card } from '@/components/ui';
+import { NumberTextInput } from '@/components/NumberInput';
 import { useBodyMetricsStore } from '@/store/bodyMetricsStore';
+import { GIRTH_FIELDS, girthSeries, seriesChange, type GirthKey } from '@/lib/bodyMetricsAnalysis';
+import { formatLength } from '@/types/bodyMetrics';
 import { useUnitSystem } from '@/store/unitSystem';
+import { rovingKeys } from '@/lib/rovingKeys';
 import {
   HEIGHT_MAX_CM,
   HEIGHT_MIN_CM,
@@ -69,11 +73,11 @@ export function HeightCard() {
       <div className="body-height__form">
         {imperial ? (
           <>
-            <input type="number" inputMode="numeric" min="1" max="8" step="1" placeholder={t('body.height.ft')} aria-label={t('body.height.ft')} value={a} onChange={(e) => { setA(e.target.value); setErr(false); }} />
-            <input type="number" inputMode="decimal" min="0" max="11.9" step="0.5" placeholder={t('body.height.in')} aria-label={t('body.height.in')} value={b} onChange={(e) => { setB(e.target.value); setErr(false); }} />
+            <NumberTextInput whole min={1} max={8} step={1} placeholder={t('body.height.ft')} aria-label={t('body.height.ft')} value={a} onText={(v) => { setA(v); setErr(false); }} />
+            <NumberTextInput max={11.9} step={0.5} placeholder={t('body.height.in')} aria-label={t('body.height.in')} value={b} onText={(v) => { setB(v); setErr(false); }} />
           </>
         ) : (
-          <input type="number" inputMode="decimal" min={HEIGHT_MIN_CM} max={HEIGHT_MAX_CM} step="0.1" placeholder="cm" aria-label={t('body.height.title')} value={a} onChange={(e) => { setA(e.target.value); setErr(false); }} />
+          <NumberTextInput min={HEIGHT_MIN_CM} max={HEIGHT_MAX_CM} step={0.1} placeholder="cm" aria-label={t('body.height.title')} value={a} onText={(v) => { setA(v); setErr(false); }} />
         )}
         <Button variant="secondary" size="sm" onClick={save} disabled={!a.trim() && !b.trim()}>{t('body.height.update')}</Button>
       </div>
@@ -98,13 +102,14 @@ export function ScaleTrendsCard() {
   return (
     <Card padding="md">
       <h3 className="body-metrics-section__title">{t('body.scale.trends')}</h3>
-      <div className="body-metrics-prefs__chips" role="tablist" aria-label={t('body.scale.trends')}>
+      <div className="body-metrics-prefs__chips" role="tablist" aria-label={t('body.scale.trends')} onKeyDown={rovingKeys}>
         {withData.map((m) => (
           <button
             key={m.key}
             type="button"
             role="tab"
             aria-selected={m.key === spec.key}
+            tabIndex={m.key === spec.key ? 0 : -1}
             className={`body-chip ${m.key === spec.key ? 'is-on' : ''}`}
             onClick={() => setPicked(m.key)}
           >{t(m.labelKey)}</button>
@@ -113,6 +118,53 @@ export function ScaleTrendsCard() {
       <p className="body-height__now">{t('body.scale.latest', { value: formatScale(spec, last.value, sys), date: formatDayKey(last.date) })}</p>
       {points.length >= 2
         ? <SeriesChart points={points} format={(v) => formatScale(spec, v, sys)} label={t(spec.labelKey)} />
+        : <p className="body-metrics-empty">{t('body.scale.needTwo')}</p>}
+    </Card>
+  );
+}
+
+// v2 (limelog#257): a trend for each tape measurement (waist, chest, hips,
+// arms, legs) that has readings: the latest value, its change over about 30
+// days, and the chart. Neutral wording on purpose: arms up and waist down can
+// both be the goal, so no change is coloured good or bad.
+export function MeasurementTrendsCard() {
+  const { t } = useTranslation();
+  const metrics = useBodyMetricsStore((s) => s.metrics);
+  const sys = useUnitSystem();
+  const withData = useMemo(() => GIRTH_FIELDS.filter((f) => girthSeries(metrics, f.key).length > 0), [metrics]);
+  const [picked, setPicked] = useState<GirthKey | null>(null);
+  if (!withData.length) return null;
+  const spec = withData.find((f) => f.key === picked) ?? withData[0];
+  const points = girthSeries(metrics, spec.key);
+  const last = points[points.length - 1];
+  const change = seriesChange(points, 30);
+  // limelog#283: the sign follows the printed figure, so nothing reads "+0.0".
+  const size = change && formatLength(Math.abs(change.delta), sys);
+  const signed = change
+    ? `${size === formatLength(0, sys) ? '' : change.delta > 0 ? '+' : '−'}${size}`
+    : null;
+  return (
+    <Card padding="md">
+      <h3 className="body-metrics-section__title">{t('body.girth.trends')}</h3>
+      <div className="body-metrics-prefs__chips" role="tablist" aria-label={t('body.girth.trends')} onKeyDown={rovingKeys}>
+        {withData.map((f) => (
+          <button
+            key={f.key}
+            type="button"
+            role="tab"
+            aria-selected={f.key === spec.key}
+            tabIndex={f.key === spec.key ? 0 : -1}
+            className={`body-chip ${f.key === spec.key ? 'is-on' : ''}`}
+            onClick={() => setPicked(f.key)}
+          >{t(f.labelKey)}</button>
+        ))}
+      </div>
+      <p className="body-height__now">
+        {t('body.scale.latest', { value: formatLength(last.value, sys), date: formatDayKey(last.date) })}
+        {signed && change && <span>{' · '}{signed} {t('body.overDays', { days: change.days })}</span>}
+      </p>
+      {points.length >= 2
+        ? <SeriesChart points={points} format={(v) => formatLength(v, sys)} label={t(spec.labelKey)} />
         : <p className="body-metrics-empty">{t('body.scale.needTwo')}</p>}
     </Card>
   );

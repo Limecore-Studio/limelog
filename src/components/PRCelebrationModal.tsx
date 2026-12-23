@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import { useUserStore } from '@/store/userStore';
 import { formatWeight } from '@/utils/helpers';
 import { Trophy } from 'lucide-react';
+import { Sheet } from '@/components/kit/Sheet';
 import './PRCelebrationModal.css';
 import { exerciseLabel } from '@/i18n/names';
 
@@ -22,26 +23,30 @@ export function PRCelebrationModal() {
   if (!prs || prs.length === 0) return null;
 
   return (
-    <div className="pr-modal__overlay" onClick={clear}>
-      <div className="pr-modal" onClick={(e) => e.stopPropagation()} role="dialog" aria-label={t('progress.newPr')}>
+    <Sheet
+      open
+      variant="dialog"
+      title={t('progress.newPrTitle', { count: prs.length })}
+      onClose={clear}
+      actions={
+        <button type="button" className="kit-btn kit-btn--primary" data-autofocus onClick={clear}>{t('progress.nice')}</button>
+      }
+    >
+      <div className="pr-modal">
         <div className="pr-modal__burst" aria-hidden="true">
           <Trophy size={34} />
         </div>
-        <div className="pr-modal__title">
-          {t('progress.newPrTitle', { count: prs.length })}
-        </div>
-        <div className="pr-modal__list">
-          {prs.map((pr) => (
-            <div key={pr.id} className="pr-modal__row">
-              <span className="pr-modal__ex">{exerciseLabel(pr.exerciseName)}</span>
-              <span className="pr-modal__val">
-                {pr.weightKg > 0 ? `${formatWeight(pr.weightKg, unit)} × ${pr.reps}` : t('progress.repsOnly', { count: pr.reps })}
-              </span>
-            </div>
-          ))}
-        </div>
-        <button className="pr-modal__btn" onClick={clear}>{t('progress.nice')}</button>
+      <div className="pr-modal__list">
+        {prs.map((pr) => (
+          <div key={pr.id} className="pr-modal__row">
+            <span className="pr-modal__ex">{exerciseLabel(pr.exerciseName)}</span>
+            <span className="pr-modal__val">
+              {pr.weightKg > 0 ? `${formatWeight(pr.weightKg, unit)} × ${pr.reps}` : t('progress.repsOnly', { count: pr.reps })}
+            </span>
+          </div>
+        ))}
       </div>
-    </div>
+      </div>
+    </Sheet>
   );
 }

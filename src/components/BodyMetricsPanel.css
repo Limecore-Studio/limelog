@@ -8,26 +8,6 @@
 
 /* ── Prefs row ────────────────────────────────────────────────────────── */
 
-.body-metrics-prefs__row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-}
-
-.body-metrics-prefs__row + .body-metrics-prefs__row {
-  margin-top: 10px;
-}
-
-.body-metrics-prefs__label {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-  min-width: 56px;
-}
-
 .body-metrics-prefs__chips {
   display: flex;
   gap: 6px;
@@ -36,13 +16,14 @@
 }
 
 .body-chip {
+  min-block-size: 44px;
   font-size: 12px;
   font-weight: 600;
   padding: 8px 12px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-pill, 999px);
   background: transparent;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: pointer;
   min-height: 44px;
 }
@@ -76,18 +57,19 @@
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ── Trend pill ──────────────────────────────────────────────────────── */
 
 .body-metrics-trend-pill {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: var(--radius-pill, 999px);
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
 }
 .body-metrics-trend-pill.is-down {
   color: var(--success, #2bb673);
@@ -98,7 +80,7 @@
   border-color: rgba(210,153,34,0.45);
 }
 .body-metrics-trend-pill.is-flat {
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 
 /* ── Chart ───────────────────────────────────────────────────────────── */
@@ -112,15 +94,16 @@
   stroke-width: 2;
 }
 .body-metrics-chart__ma {
-  stroke: var(--text-muted);
+  stroke: var(--text-secondary);
   stroke-width: 1.5;
   stroke-dasharray: 4 3;
   opacity: 0.7;
 }
 .body-metrics-chart__axis {
-  fill: var(--text-muted);
-  font-size: 9px;
-  font-family: var(--font-mono, monospace);
+  fill: var(--text-secondary);
+  font-size: 11px;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
 }
 
 /* ── List ────────────────────────────────────────────────────────────── */
@@ -140,9 +123,10 @@
   border-radius: var(--radius-sm, 6px);
 }
 .body-metrics-list__date {
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 /* v1.24 polish (E4): the date opens that entry in the log form. */
 .body-metrics-list__edit {
@@ -165,13 +149,13 @@
 }
 .body-metrics-list__meta {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
 .body-metrics-list__delete {
   background: transparent;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-sm, 6px);
-  color: var(--text-muted);
+  color: var(--text-secondary);
   min-width: 44px;
   min-height: 44px;
   display: inline-flex;
@@ -185,7 +169,7 @@
 .body-metrics-empty {
   margin: 0;
   font-size: 12px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   text-align: center;
   padding: 16px 8px;
 }
@@ -222,12 +206,12 @@
 }
 .body-metrics-photo-existing {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   flex: 1;
 }
 .body-metrics-photo-notice {
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   padding: 6px 0 10px;
 }
 
@@ -238,7 +222,7 @@
 }
 .body-metrics-photo {
   margin: 0;
-  border: 1px solid var(--border);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-sm, 6px);
   overflow: hidden;
   background: var(--bg-surface, rgba(255,255,255,0.04));
@@ -251,20 +235,24 @@
 }
 .body-metrics-photo__caption {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
+  gap: 8px;
   padding: 6px 8px;
-  font-family: var(--font-mono, monospace);
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: 11px;
-  color: var(--text-muted);
+  color: var(--text-secondary);
 }
+.body-metrics-photo__date { margin-inline-end: auto; }
 .body-metrics-photo__delete {
   background: transparent;
   border: none;
-  color: var(--text-muted);
+  color: var(--text-secondary);
   cursor: pointer;
-  min-width: 32px;
-  min-height: 32px;
+  min-width: 44px;
+  min-height: 44px;
 }
 
 /* ── v1.19 (LL#104) — height, smart-scale fields and trends ─────────── */
@@ -283,7 +271,7 @@
   flex: 1 1 0;
   min-width: 0;
   background: var(--bg-surface, rgba(255,255,255,0.04));
-  border: 1px solid var(--border);
+  border: 1px solid var(--field-border);
   color: var(--text-primary);
   padding: 10px 12px;
   border-radius: var(--radius-sm, 6px);
@@ -294,7 +282,7 @@
 }
 .body-metrics-error {
   font-size: 12px;
-  color: var(--danger);
+  color: var(--danger-ink);
   margin: 8px 0 0;
 }
 .body-scale-chart__dot {
@@ -308,6 +296,24 @@
   aspect-ratio: 3 / 4;
   object-fit: cover;
   border-radius: var(--radius-field, 10px);
-  border: 1px solid var(--field-border, var(--border));
+  border: 1px solid var(--field-border);
 }
 .body-entry-photo__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+/* v2 (limelog#162): one zip of every progress photo. Secondary to the
+   capture button, so outlined rather than filled. */
+.body-metrics-photo-saveall {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0;
+  min-height: 44px;
+  padding: 10px 16px;
+  background: transparent;
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill, 999px);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}

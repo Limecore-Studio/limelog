@@ -28,16 +28,6 @@
 .set-group__card > .card { border: 0; background: transparent; border-radius: 0; box-shadow: none; }
 .set-group__card > * + * { border-block-start: 1px solid var(--border-subtle); }
 .set-pad { display: flex; flex-direction: column; gap: 16px; padding: 12px 16px 16px; }
-.set-sub {
-  margin: 0;
-  padding: 16px 16px 4px;
-  font-family: var(--font-display);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
 .set-row {
   display: flex;
   align-items: center;
@@ -60,7 +50,7 @@ button.set-row:hover { background: var(--press); }
 .set-row svg { flex: none; color: var(--text-secondary); }
 [dir='rtl'] .set-row__chev { transform: scaleX(-1); }
 .set-row--danger,
-.set-row--danger svg { color: var(--danger); }
+.set-row--danger svg { color: var(--danger-ink); }
 .set-switch { display: flex; align-items: center; gap: 4px; }
 .set-switch > .kit-switch-row { flex: 1; min-inline-size: 0; }
 .set-info { margin: 0 0 12px; font-size: 15px; line-height: 1.5; color: var(--text-secondary); white-space: pre-line; }
@@ -71,7 +61,7 @@ button.set-row:hover { background: var(--press); }
    value under it, chevron. At large text the value wraps rather than
    truncating, as the name does. */
 .set-row--group { min-block-size: 64px; padding-block: 10px; }
-.set-row__icon { display: flex; flex: none; color: var(--accent, var(--text-secondary)); }
+.set-row__icon { display: flex; flex: none; color: var(--text-secondary); }
 .set-row__icon svg { color: inherit; }
 .set-row__text { display: flex; flex: 1; flex-direction: column; gap: 2px; min-inline-size: 0; }
 .set-row__summary {
@@ -79,3 +69,9 @@ button.set-row:hover { background: var(--press); }
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
+/* Capitals are not a thing in these scripts, and spacing breaks Arabic. */
+:lang(ar) .set-group__label,
+:lang(hi) .set-group__label,
+:lang(zh) .set-group__label { text-transform: none; letter-spacing: normal; }
+/* limelog#355 (LL-14) */
+.set-delete { display: flex; flex-direction: column; gap: 12px; }

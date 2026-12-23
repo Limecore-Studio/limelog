@@ -5,8 +5,8 @@
   align-items: center;
   gap: 24px;
   padding: 12px 14px;
-  background: var(--surface, #16181a);
-  border: 1px solid var(--border, rgba(255, 255, 255, 0.08));
+  background: var(--bg-surface);
+  border: 1px solid var(--border-default);
   border-radius: var(--radius-md, 8px);
 }
 
@@ -14,7 +14,7 @@
   width: 100%;
   justify-content: center;
   gap: 8px;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: 12px;
   font-weight: 600;
@@ -29,7 +29,7 @@
   gap: 6px;
 }
 .hc-metric__icon {
-  color: var(--accent);
+  color: var(--accent-ink);
   align-self: center;
   display: inline-flex;
 }
@@ -110,4 +110,34 @@
 .hc-bars__label {
   font-size: 9px;
   color: var(--text-secondary, #8a8a8a);
+}
+
+/* Readiness card (v2, limelog#257) */
+.hc-readiness {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 0 0 8px;
+}
+.hc-readiness__level {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.hc-readiness__score {
+  font-size: 12px;
+  color: var(--text-secondary, #8a8a8a);
+}
+.hc-readiness--ready .hc-readiness__level { color: var(--accent-ink); }
+.hc-readiness__reasons {
+  margin: 0 0 12px;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.hc-card__note {
+  margin: 12px 0 0;
+  font-size: 11px;
+  color: var(--text-secondary);
 }

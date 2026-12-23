@@ -43,7 +43,7 @@
   },
   "policy": {
     "eyebrow": "隐私政策已更新",
-    "body": "新增了错误报告（除非你开启，否则保持关闭）以及 Android 上通过 F-Droid 检查更新的说明。",
+    "body": "经你允许后，“身体”页面会从 Health Connect 读取昨晚的睡眠和静息心率。这些数据只保留在本设备上。",
     "read": "查看",
     "ok": "好的"
   },
@@ -63,7 +63,8 @@
     "loading": "加载中…",
     "undo": "撤销",
     "clear": "清空",
-    "storageFull": "存储空间已满，此更改未能保存。请释放空间（例如删除一些进度照片）后重试。"
+    "storageFull": "存储空间已满，此更改未能保存。请释放空间（例如删除一些进度照片）后重试。",
+    "deleteDots": "删除…"
   },
   "nav": {
     "today": "今天",
@@ -75,9 +76,6 @@
   },
   "workout": {
     "workout": "训练",
-    "set": "组",
-    "rep": "次",
-    "weight": "重量",
     "personalRecord": "个人纪录"
   },
   "auth": {
@@ -88,25 +86,12 @@
       "offline": "通过 Nexus 登录需要网络连接。",
       "timedOut": "通过 Nexus 登录超时。请检查网络后重试。"
     },
-    "tagline": "周期化力量训练 · 专注",
-    "titleGetStarted": "开始使用",
-    "titleSignInEmail": "使用邮箱登录",
-    "titleCreateAccount": "创建账户",
-    "subGetStarted": "登录以将训练同步到 Nexus，或继续在本地使用。",
-    "subEmail": "在设备间同步训练记录。",
     "nexus": "使用 Nexus 继续",
-    "nexusNote": "本设备已登录 NEXUS COMMAND CENTER",
     "google": "使用 Google 继续",
-    "useEmail": "改用邮箱",
     "emailLabel": "邮箱",
     "passwordLabel": "密码",
     "signIn": "登录",
-    "createAccount": "创建账户",
-    "needAccount": "还没有账户？",
-    "haveAccount": "已有账户？",
-    "back": "返回",
     "guest": "以访客身份继续",
-    "guestNote": "仅本地存储——训练记录保留在本设备。你可以稍后在“设置”中登录：点按顶部的头像。",
     "guestHeldTitle": "以访客身份继续？",
     "guestHeldEmail": "此设备上有账户 {{email}} 的本地数据。",
     "guestHeldAccount": "此设备上有之前登录的账户的本地数据。",
@@ -126,19 +111,9 @@
     "errNetwork": "无法连接服务器。请检查网络后重试。",
     "ageNote": "创建账户需年满 16 岁（当地法律允许时为 13 岁）。未达年龄请使用访客模式 —— 数据不会离开你的设备。",
     "privacyLink": "隐私政策",
-    "otpTitle": "输入验证码",
-    "otpSub": "我们已将验证码发送至",
-    "otpLabel": "验证码",
-    "otpSubmit": "确认账户",
-    "otpHint": "验证码 60 分钟内有效。邮件中的链接同样仍可使用。",
-    "otpResend": "重新发送验证码",
-    "otpResendIn": "重新发送验证码",
-    "otpSent": "新验证码已发送。",
-    "otpBack": "使用其他邮箱",
     "errOtp": "验证码无效。请检查后重试。",
     "errOtpResend": "无法发送新验证码。请稍后再试。",
-    "errOtpLength": "验证码似乎不完整。请从邮件中复制完整的验证码。",
-    "otpResendCountdown": "{{secs}} 秒后可重新发送"
+    "errOtpLength": "验证码似乎不完整。请从邮件中复制完整的验证码。"
   },
   "onboarding": {
     "welcomeTitle": "欢迎使用 LimeLog",
@@ -184,7 +159,7 @@
     "loadTrend": "负荷趋势图",
     "ormTrend": "估算 1RM 趋势",
     "needTwo": "至少记录 2 次训练才能看到趋势。",
-    "weightUpBody": "下列动作的每一组你都达到了次数区间的上限。确认动作标准后即可加重。",
+    "weightUpBody": "下列动作你完成了全部计划组数，最重的组达到了次数区间的上限。确认动作标准后即可加重。",
     "fatigueRating": "疲劳度 {{n}}",
     "newPrTitle_other": "{{count}} 项新的个人纪录",
     "repsOnly_other": "{{count}} 次",
@@ -262,48 +237,35 @@
     "resumeWorkout": "继续训练"
   },
   "settings": {
-    "exportInterrupted": "导出已中断，因为文件选择器打开时 Android 关闭了 LimeLog。未保存任何内容。请再次点按导出。",
+    "exportInterrupted": "文件未保存，因为文件选择器打开时 Android 关闭了 LimeLog。请重新保存。",
     "errorReports": "发送错误报告",
-    "errorReportsSub": "默认关闭 · 仅限账户",
     "errorReportsNote": "当应用遇到无法恢复的错误时，会向我们发送错误类型、出错的代码位置、应用及 Android 或浏览器版本，以及当时打开的页面。绝不包含你输入的内容。保留 90 天。",
     "language": "语言",
     "privacy": "隐私与 AI",
-    "aiOn": "开启",
-    "aiOff": "关闭",
     "aiFeaturesOnSub": "AI 复盘已开启 — 训练后填写的笔记会发送至 Google Gemini。",
     "aiFeaturesOffSub": "AI 复盘已关闭 — 不会向 Google 发送任何内容。请用上方的圆点评估疲劳度。",
     "privacyPolicy": "隐私政策",
     "yourData": "你的数据",
-    "yourDataNote": "带走一份完整副本，或将其抹除。一个账户涵盖 Nexus Command Center、LimeLog 和 StudyDesk。",
     "exportData": "导出我的数据",
     "exportDone": "已保存 {{name}}",
     "exportFailed": "导出失败：{{msg}}",
     "deleteAccount": "删除我的账户",
     "deletingAccount": "正在删除…",
-    "deleteAccountNote": "计划在 7 天后抹除你在三款应用中的账户及其全部数据。在此期间登录即可取消；之后将无法恢复任何内容。此设备会立即清空。进度照片、训练计划和模板只保存在此设备上，因此取消删除也无法找回。",
-    "deleteAccountConfirm1": "删除你在三款应用中的账户及其全部内容？除非你登录并取消，否则将在 7 天后抹除。",
-    "deleteAccountConfirm2": "最后确认 — 这同时会抹除你的 Nexus Command Center 和 StudyDesk 数据。继续吗？",
     "deleteAccountFailed": "删除失败：{{msg}}",
-    "support": "支持",
     "supportDev": "支持开发",
-    "supportDevSub": "一个 Ko-fi 链接。支持者可获得 Cast Iron 主题；除此之外没有任何功能被锁在后面。",
     "discord": "Discord 社区",
-    "discordSub": "提问、报告问题，了解后续计划",
     "theme": "外观",
     "themeName": {
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — 支持者主题，已锁定",
-    "themeSupporterNote": "Cast Iron 是支持者主题。所有训练功能依然免费——这只是配色，不是付费墙。",
     "about": "关于",
     "fdroidCheck": "在 F-Droid 上检查更新",
     "fdroidCheckNote": "LimeLog 每天向 f-droid.org 查询一次最新版本，不会发送任何关于你的信息。关闭后将不再发送该请求。",
     "title": "设置",
     "groupAccount": "账户",
     "groupTraining": "训练",
-    "groupPrivacy": "隐私与数据",
-    "groupSupport": "支持与反馈",
+    "groupSupport": "帮助与反馈",
     "displayName": "显示名称",
     "stallCount": "停滞次数",
     "stallCountHelp": "减量前的停滞训练次数",
@@ -319,13 +281,13 @@
     "aiDebrief": "AI 复盘",
     "moreInfo": "关于{{label}}",
     "deleteTitle": "删除你的账户？",
-    "deleteVerb": "删除账户",
     "kofi": "Ko-fi"
   },
   "body": {
     "savePhotoCopy": "保存 {{date}} 照片的副本",
     "photoCopySaved": "已保存 {{name}}",
     "photoCopyFailed": "无法保存副本。",
+    "savePhotosZip": "保存全部照片",
     "photoFullTitle": "照片存储已满",
     "photoFullConfirm": "此设备最多保存 30 张进度照片。拍摄新照片会删除最早的一张（{{date}}）。如需保留，请取消并先保存它的副本。",
     "photoFullContinue": "删除最早的并继续",
@@ -344,7 +306,6 @@
     "hips": "臀围",
     "arms": "臂围",
     "legs": "腿围",
-    "track": "跟踪",
     "logEntry": "记录条目",
     "date": "日期",
     "notes": "备注",
@@ -369,9 +330,11 @@
     "weightChart": "体重趋势图",
     "weightChartAvg": "带 7 天移动平均的体重趋势",
     "photosEvicted_other": "已保存。为释放空间，已删除最早的 {{count}} 张照片。",
+    "girth": {
+      "trends": "围度趋势"
+    },
     "scale": {
       "chip": "智能秤",
-      "group": "智能秤",
       "bodyFat": "体脂率",
       "water": "水分",
       "protein": "蛋白质",
@@ -387,7 +350,6 @@
     },
     "height": {
       "title": "身高",
-      "current": "{{height}}（{{date}} 测量）",
       "none": "还没有身高。添加后即可查看 BMI。",
       "update": "更新身高",
       "ft": "ft",
@@ -441,7 +403,6 @@
     "weekRange": "第 {{start}}–{{end}} 周",
     "loadTemplate": "载入模板",
     "saveAsTemplate": "保存为模板",
-    "templateNamePlaceholder": "模板名称…",
     "noTemplates": "还没有保存的模板。先构建一个训练并在上方保存。",
     "load": "载入",
     "addExercise": "添加动作",
@@ -471,15 +432,17 @@
     "renamePhase": "重命名阶段",
     "phaseName": "阶段名称",
     "phaseNameRequired": "请为阶段命名",
-    "phaseActions": "{{name}} 的操作"
+    "phaseActions": "{{name}} 的操作",
+    "loadTemplateTitle": "载入{{template}}？",
+    "loadTemplateBody_other": "{{session}}中的 {{count}} 个动作将替换为{{template}}中的 {{to}} 个动作。此操作无法撤销。",
+    "editSession": "编辑训练课",
+    "day": "日期",
+    "enterName": "请输入名称。",
+    "exercisesHeading": "动作",
+    "templateName": "模板名称",
+    "templateSaved": "模板已保存"
   },
   "library": {
-    "deleteConfirm": "从你的动作库中移除“{{name}}”？",
-    "deleteInUseConfirm": "从你的动作库中移除“{{name}}”？它在你的计划或以往训练中被使用，因此会保留在那里和进度中，只是不再推荐。",
-    "title": "动作库",
-    "inLibrary_one": "你的动作库中有 {{count}} 个动作",
-    "inLibrary_other": "你的动作库中有 {{count}} 个动作",
-    "customCount": "{{count}} 个自定义",
     "tabMy": "我的动作库",
     "tabBrowse": "浏览并添加",
     "searchPlaceholder": "按名称或肌群搜索",
@@ -488,16 +451,10 @@
     "allEquipment": "所有器械",
     "filterPatternAria": "按动作模式筛选",
     "filterEquipAria": "按器械筛选",
-    "clear": "清除",
     "newCustom": "新建自定义动作",
-    "namePlaceholder": "动作名称 *",
-    "primaryMusclePlaceholder": "主要肌肉",
-    "bilateral": "双侧",
-    "custom": "自定义",
     "emptyNoneMy": "还没有动作。浏览并添加来填充你的动作库。",
     "emptyNoFilter": "没有符合筛选条件的动作。",
     "emptyAllAdded": "所有内置动作都已在你的动作库中。",
-    "removeAria": "从动作库移除 {{name}}",
     "addAria": "将 {{name}} 添加到我的动作库",
     "pattern": {
       "push": "推",
@@ -562,25 +519,13 @@
     "customMusclePlaceholder": "例如：前锯肌"
   },
   "profile": {
-    "title": "个人资料",
-    "tabInjuries": "伤病",
-    "tabExercises": "动作",
-    "tabSettings": "设置",
     "activeRestrictions": "当前限制",
-    "noRestrictionsTitle": "没有当前限制",
-    "noRestrictionsBody": "添加伤病标记，在记录时限制受限动作。",
     "resolve": "标记为已恢复",
-    "remove": "移除",
     "resolved": "已恢复",
-    "patterns": "动作模式：{{list}}",
-    "name": "姓名",
     "units": "单位",
     "unitsMetric": "公制 · kg, cm",
     "unitsImperial": "英制 · lb, in",
     "unitsHint": "用于负重、体重和身体围度。",
-    "deloadThresholds": "减载阈值",
-    "stallTrigger": "停滞次数触发",
-    "fatigueTrigger": "平均疲劳触发 (1–10)",
     "severity": {
       "monitor": "轻度",
       "modify": "中度",
@@ -673,7 +618,6 @@
     "colDone": "完成",
     "colReps2": "次数",
     "setDone": "第 {{n}} 组已完成",
-    "markSetDone": "将第 {{n}} 组标记为完成",
     "deleteSetN": "删除第 {{n}} 组",
     "currentPr": "当前个人纪录",
     "setsProgress": "{{done}}/{{total}} 组",
@@ -688,9 +632,11 @@
     "restSeconds": "休息 {{secs}} 秒",
     "restrictionAvoid": "{{label}} —— 标记为避免",
     "restrictionModify": "{{label}} —— 调整负荷或动作幅度",
-    "secondsShort": "{{secs}} 秒",
     "addToProgram": "加入计划（每个{{day}}）",
-    "addToProgramHelp": "关闭：这次训练只算一次。开启：每个{{day}}都会用这些动作安排这次训练。"
+    "addToProgramHelp": "关闭：这次训练只算一次。开启：每个{{day}}都会用这些动作安排这次训练。",
+    "setWeightAria": "第 {{n}} 组，重量（{{unit}}）",
+    "setRepsAria": "第 {{n}} 组，次数",
+    "setRpeAria": "第 {{n}} 组，RPE"
   },
   "notif": {
     "sessionTitle": "{{day}}的训练",
@@ -708,7 +654,27 @@
     "steps": "步",
     "stepsToday": "今日步数",
     "kcal": "千卡",
-    "kcalToday": "今日千卡"
+    "kcalToday": "今日千卡",
+    "readiness": {
+      "title": "恢复状态",
+      "connectBody": "根据昨晚的睡眠和静息心率，了解你的恢复情况。数据仅在本设备上从 Health Connect 读取，绝不上传。",
+      "connect": "允许睡眠和心率",
+      "level": {
+        "ready": "可以训练",
+        "fair": "一般",
+        "easy": "放轻松些"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "睡了 {{duration}}，低于 {{target}} 的目标",
+      "sleepOk": "睡了 {{duration}}",
+      "hrUp": "静息心率 {{bpm}} 次/分，比平时高 {{delta}} 次/分",
+      "hrOk": "静息心率 {{bpm}} 次/分，与平时相当",
+      "hrNoBase": "静息心率 {{bpm}} 次/分",
+      "noSleep": "尚无昨晚的睡眠记录。",
+      "note": "根据睡眠和静息心率给出的参考，不构成医疗建议。它不会更改你的计划或已记录的组数。",
+      "sleepWeek": "过去 7 晚的睡眠时长",
+      "hm": "{{h}} 小时 {{m}} 分"
+    }
   },
   "sync": {
     "title": "Nexus 同步",
@@ -742,12 +708,9 @@
     "retryNow": "立即重试",
     "gettingReady": "正在准备你的数据…",
     "gettingReadySlow": "这比平时花的时间更长。",
-    "orUseEmail": "或使用电子邮件",
     "queueEmpty": "队列为空",
     "queued_other": "{{count}} 项更改待上传",
-    "queuedSignedOut_other": "{{count}} 项更改待上传 —— 登录后同步。",
-    "on": "开启",
-    "off": "关闭"
+    "queuedSignedOut_other": "{{count}} 项更改待上传 —— 登录后同步。"
   },
   "jump": {
     "title": "记录垂直跳",
@@ -758,7 +721,9 @@
     "notesPh": "场地、热身、情境……",
     "condFresh": "状态良好",
     "condMorning": "早晨",
-    "condPost": "训练后"
+    "condPost": "训练后",
+    "enterHeight": "请输入高度。",
+    "added": "已添加跳跃记录"
   },
   "debrief": {
     "title": "复盘",
@@ -801,19 +766,22 @@
     },
     "duration": "时长（分钟）",
     "durationPh": "例如 35",
-    "distance": "距离（{{unit}}）",
-    "distancePh": "可选",
-    "notes": "备注",
+    "distance": "距离（{{unit}}，选填）",
+    "notes": "备注（选填）",
     "notesPh": "感觉如何？",
     "activityLabel": "运动类型",
     "group": {
       "cardio": "有氧",
       "training": "训练"
     },
-    "when": "时间",
     "whenDate": "日期",
     "whenTime": "时刻",
-    "whenFuture": "这个时间还没到。"
+    "whenFuture": "这个时间还没到。",
+    "type": "类型",
+    "save": "保存活动",
+    "added": "已添加活动",
+    "enterDuration": "请输入时长。",
+    "enterTime": "请输入时间。"
   },
   "referral": {
     "eyebrow": "一个问题",
@@ -1020,5 +988,48 @@
     "deleteBody": "此操作无法撤销。",
     "atMin": "最小为 {{n}}",
     "atMax": "最大为 {{n}}"
+  },
+  "coach": {
+    "tab": "教练",
+    "label": "教练",
+    "deloadLabel": "减载",
+    "plateau": "{{sessions}} 次训练（{{days}} 天）没有新的最佳成绩。试试一次较轻的训练：重量减少约 {{pct}}%，组数减少，并留几次余力。之后下一次训练会建议逐步加回去。",
+    "plateauBodyweight": "{{days}} 天内的 {{sessions}} 次训练没有新的最佳成绩。做一次较轻松的训练：减少次数和组数，远未到极限就停止。下一次训练会建议逐步恢复。",
+    "reason": {
+      "hitTop": "最重的组以 {{weight}} 完成了 {{max}} 次。加 {{inc}}，从 {{min}} 次重新开始。",
+      "grind": "最重的组以 {{weight}} 完成了 {{max}} 次，但 RPE 为 {{rpe}}。再重复一次，然后再加重量。",
+      "addRep": "你最弱的一组是 {{weight}} 做 {{lastReps}} 次。保持重量，每组多做一次（最多 {{max}} 次），再考虑加重。",
+      "finishSets": "计划 {{sets}} 组，你以 {{weight}} 做了 {{lastSets}} 组。先做完全部 {{sets}} 组，再加重量或次数。",
+      "repeat": "有一组在 {{weight}} 时不足 {{min}} 次。重复这个重量，每组争取 {{min}} 次。",
+      "backOff": "连续两次训练在 {{weight}} 时不足 {{min}} 次。降低约 {{pct}}%，再逐步加回来。",
+      "afterBreak": "距离上次已有 {{days}} 天。从轻约 {{pct}}% 的重量开始，再逐步加回来。",
+      "afterBreakUnlogged": "自上次正式训练重量以来已间隔很久。从轻约 {{pct}}% 的重量开始，再逐步加回来。",
+      "rebuild": "你上次训练较轻。回到 {{weight}}，每组 {{min}} 次。",
+      "repsOnly": "你最弱的一组是 {{lastReps}} 次。每组多做一次。"
+    },
+    "volumeTitle": "每周各肌群组数",
+    "volumeSub": "每周的有效组数与目标范围对比，最近 6 周。每组计入该动作的主要肌群；热身组不计。",
+    "volumeEmpty": "完成一次训练即可查看每周训练量。",
+    "thisWeek": "本周",
+    "cellAria": "{{muscle}}：{{sets}} 组，目标 {{min}} 至 {{max}}，{{status}}",
+    "status": {
+      "none": "无",
+      "low": "低于范围",
+      "in": "在范围内",
+      "high": "高于范围"
+    },
+    "stalledTitle": "停滞的动作",
+    "stalledNone": "没有停滞的动作。你常练的动作都在进步，或记录还不足以判断。",
+    "note": "教练根据你自己的记录在本设备上给出建议。它们不会更改你记录的内容。",
+    "statusShort": {
+      "low": "偏低",
+      "in": "适中",
+      "high": "偏高"
+    }
+  },
+  "undo": {
+    "set": "已删除第 {{n}} 组",
+    "removed": "已移除“{{name}}”",
+    "deleted": "已删除“{{name}}”"
   }
 }

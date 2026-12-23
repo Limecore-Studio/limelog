@@ -7,12 +7,17 @@
 // form lets the user pick yesterday, `finalizedAt` (the moment of saving)
 // would put yesterday's run on today in history, in the Nexus push and in
 // NCC's fitness view.
+//
+// A workout reopened with Undo keeps the moment it was first finished, while it
+// is open and when it is finished again (limelog#333).
 
 import type { SessionLog } from '@/types/logging';
 
 /** The moment a session belongs to: an activity's chosen time, a workout's finish. */
-export function sessionMoment(log: Pick<SessionLog, 'activityType' | 'loggedAt' | 'finalizedAt'>): string {
-  return log.activityType ? log.loggedAt : (log.finalizedAt ?? log.loggedAt);
+export function sessionMoment(
+  log: Pick<SessionLog, 'activityType' | 'loggedAt' | 'finalizedAt' | 'firstFinishedAt'>,
+): string {
+  return log.activityType ? log.loggedAt : (log.finalizedAt ?? log.firstFinishedAt ?? log.loggedAt);
 }
 
 const pad = (n: number) => String(n).padStart(2, '0');

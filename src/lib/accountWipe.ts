@@ -7,7 +7,6 @@
 // An erase (dataRights.wipeAllLocalData) removes more, by prefix, on purpose:
 // see there.
 import { clear as outboxClear } from '@/lib/outbox';
-import { clearEntitlement } from '@/lib/entitlement';
 import { releaseOnboardingOnSignOut } from '@/lib/onboarding';
 import { forgetReferralAskedLocally } from '@/lib/referralSource';
 // v1.21.1 (limecore#87): appOpens.ts loads on demand now, so its day guard
@@ -56,11 +55,13 @@ export function wipeAccountLocalData(parkFor: string | null): boolean {
   // than sent under the next signed-in account. Matches StudyDesk's
   // sign-out contract.
   step(outboxClear());
-  // v1.12 Item 5 — the supporter entitlement is cached locally so a perk
-  // survives being offline. That cache is per-account, so it goes with
-  // everything else: leaving it would hand the next signed-in account on a
-  // shared device someone else's paid perk.
-  step(clearEntitlement());
+  // v2 (LimeLog#258) — the supporter entitlement is gone, but devices that ran
+  // v1.12–v1.24 still hold its cache under this key. Drop that leftover.
+  try {
+    localStorage.removeItem('wt_entitlement');
+  } catch {
+    step(false);
+  }
   // v1.22 (limecore#122) — the user's own Gemini key belongs to whoever is
   // signed in: it does not carry over to a guest or the next account (the
   // AI switch then reads as off, as the settings lock it without a key).

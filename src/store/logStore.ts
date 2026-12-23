@@ -31,7 +31,6 @@ interface LogStore {
     /** ISO timestamp; defaults to now. Lets the user log yesterday's run. */
     when?: string;
   }) => SessionLog;
-  updateSessionNote: (logId: string, notes: string) => void;
   setPerceivedFatigue: (logId: string, fatigue: number) => void;
   setSessionDebrief: (
     logId: string,
@@ -63,27 +62,24 @@ interface LogStore {
   logSet: (logId: string, set: Omit<SetLog, 'id' | 'sessionLogId'>) => SetLog;
   updateSet: (logId: string, setId: string, updates: Partial<SetLog>) => void;
   deleteSet: (logId: string, setId: string) => void;
+  /** limelog#355: undo of deleteSet. The same set, at the same place. */
+  restoreSet: (logId: string, set: SetLog, index: number) => void;
   /** v1.15 Item 8 — use `toExerciseId` for one programmed slot in this
    *  workout only. Passing the programmed exercise clears the swap. */
   swapExercise: (logId: string, sessionExerciseId: string, programmedExerciseId: string, toExerciseId: string) => void;
 
   // Jump logging
   logJump: (j: Omit<VerticalJumpLog, 'id'>) => void;
-  deleteJump: (id: string) => void;
 
   // Stall flags
   checkAndFlagStalls: (exerciseId: string) => void;
-  resolveFlag: (flagId: string, action: StallFlag['resolutionAction']) => void;
 
   // PRs
   clearCelebratedPRs: () => void;
   currentPRFor: (exerciseId: string) => ExercisePR | null;
-  prHistoryFor: (exerciseId: string) => ExercisePR[];
-  prsForSession: (sessionId: string) => ExercisePR[];
 
   // Selectors
   getSetsForExercise: (exerciseId: string) => SetLog[];
-  getLastSessionLog: (sessionTemplateId: string) => SessionLog | null;
 }
 
 // v1.18.1 (LimeLog#72) — a PR belongs to the finished workout it was detected
@@ -126,6 +122,34 @@ function scheduleLivePush(logId: string): void {
 
 function cancelLivePush(logId: string): void {
   livePush?.cancel(logId);
+}
+
+const prName = (id: string) =>
+  useProgramStore.getState().exercises.find((e) => e.id === id)?.name ??
+  (id.startsWith('rec:') ? id.slice(4).replace(/-/g, ' ') : 'Exercise');
+
+const prPayload = ({ id, exerciseId, exerciseName, weightKg, reps, oneRepMaxKg, sessionId, date }: ExercisePR) =>
+  ({ id, exerciseId, exerciseName, weightKg, reps, oneRepMaxKg, sessionId, date });
+
+// limelog#297 — a record that was never written because a wrong, higher one
+// stood in its way. Once that one is gone, the finished workouts are replayed
+// for those exercises (one at a time: a workout with a record on another lift
+// may still lack this one). Nothing is celebrated. Rows for workouts done on
+// this device go upstream; the cloud has its own for the ones it gave back.
+function restorePRs(exerciseIds: string[]): void {
+  const { sessionLogs, exercisePRs } = useLogStore.getState();
+  const added = [...new Set(exerciseIds)].flatMap((id) => rebuildPRs(
+    sessionLogs.map((l) => ({ ...l, sets: l.sets.filter((s) => s.exerciseId === id) })),
+    exercisePRs.filter((p) => p.exerciseId === id), prName, generateId,
+  ));
+  if (added.length === 0) return;
+  storage.setExercisePRs([...added, ...exercisePRs]);
+  useLogStore.setState({ exercisePRs: [...added, ...exercisePRs] });
+  const nexus = useNexusStore.getState();
+  if (!nexus.configured || !nexus.syncEnabled) return;
+  const theirs = new Set(sessionLogs.filter((l) => l.origin === 'cloud').map((l) => l.id));
+  for (const pr of added) if (!theirs.has(pr.sessionId)) outboxEnqueue('upsert_exercise_pr', prPayload(pr));
+  nexus.refreshPendingCount();
 }
 
 /** v1.20 — whether two versions of a cloud-made workout differ. Both come from
@@ -183,12 +207,6 @@ export const useLogStore = create<LogStore>((set, get) => ({
     return log;
   },
 
-  updateSessionNote: (logId, notes) => {
-    const sessionLogs = get().sessionLogs.map((l) => (l.id === logId ? { ...l, notes } : l));
-    storage.setSessionLogs(sessionLogs);
-    set({ sessionLogs });
-  },
-
   setPerceivedFatigue: (logId, fatigue) => {
     const sessionLogs = get().sessionLogs.map((l) =>
       l.id === logId ? { ...l, perceivedFatigue: fatigue } : l
@@ -218,9 +236,10 @@ export const useLogStore = create<LogStore>((set, get) => ({
 
   finalizeSession: (logId, opts) => {
     cancelLivePush(logId);
-    const finalizedAt = opts?.at ?? new Date().toISOString();
+    const now = new Date().toISOString();
     const sessionLogs = get().sessionLogs.map((l) =>
-      l.id === logId ? { ...l, finalizedAt } : l
+      // limelog#333: finished again after Undo, it stays when it was done.
+      l.id === logId ? { ...l, finalizedAt: opts?.at ?? l.firstFinishedAt ?? now } : l
     );
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });
@@ -244,6 +263,12 @@ export const useLogStore = create<LogStore>((set, get) => ({
       const exercisePRs = [...newPRs, ...get().exercisePRs];
       storage.setExercisePRs(exercisePRs);
       set(opts?.quiet ? { exercisePRs } : { exercisePRs, lastCelebratedPRs: newPRs });
+    }
+
+    // limelog#297 — an older workout finished again (after Undo): the ones
+    // done since may hold a record its earlier, wrong figure kept from them.
+    if (get().sessionLogs.some((l) => l.finalizedAt && l.loggedAt > finalizedLog.loggedAt)) {
+      restorePRs(finalizedLog.sets.map((s) => s.exerciseId));
     }
 
     // v1.18.1 (LimeLog#75) — stall detection runs here, once per finished
@@ -274,18 +299,7 @@ export const useLogStore = create<LogStore>((set, get) => ({
     outboxEnqueue('upsert_workout_session', payload);
     // Push each new PR (push-only, append-only). Derived purely from the sets
     // just pushed — no new user input crosses the boundary.
-    for (const pr of newPRs) {
-      outboxEnqueue('upsert_exercise_pr', {
-        id: pr.id,
-        exerciseId: pr.exerciseId,
-        exerciseName: pr.exerciseName,
-        weightKg: pr.weightKg,
-        reps: pr.reps,
-        oneRepMaxKg: pr.oneRepMaxKg,
-        sessionId: pr.sessionId,
-        date: pr.date,
-      });
-    }
+    for (const pr of newPRs) outboxEnqueue('upsert_exercise_pr', prPayload(pr));
     const store = useNexusStore.getState();
     store.refreshPendingCount();
     store.setLastPushAt(new Date().toISOString());
@@ -305,7 +319,9 @@ export const useLogStore = create<LogStore>((set, get) => ({
     // v1.20 — reopened here, it is this device's workout from now on: later
     // pulls must not overwrite it (see recoverSessions).
     const sessionLogs = get().sessionLogs.map((l) =>
-      l.id === logId ? { ...l, finalizedAt: undefined, origin: undefined } : l
+      l.id === logId
+        ? { ...l, finalizedAt: undefined, firstFinishedAt: l.firstFinishedAt ?? l.finalizedAt, origin: undefined }
+        : l
     );
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });
@@ -315,12 +331,14 @@ export const useLogStore = create<LogStore>((set, get) => ({
   discardSession: (logId) => {
     cancelLivePush(logId);
     const templateId = get().sessionLogs.find((l) => l.id === logId)?.sessionTemplateId;
+    const gone = get().sessionLogs.find((l) => l.id === logId);
     const sessionLogs = get().sessionLogs.filter((l) => l.id !== logId);
     storage.setSessionLogs(sessionLogs);
     set({ sessionLogs });
     // v1.22 (limelog#149): an empty workout's session goes with it.
     if (templateId) useProgramStore.getState().releaseEmptyStart(templateId, sessionLogs.some((l) => l.sessionTemplateId === templateId));
     retractSessionPRs(logId);
+    restorePRs(gone?.sets.map((s) => s.exerciseId) ?? []);
     // v1.7 (BUG-6) — tombstone the discard so recovery-hydrate never resurrects
     // this workout from its still-present cloud row (push-only = no cloud
     // delete). Deduped; the list only grows with intentional discards.
@@ -336,13 +354,13 @@ export const useLogStore = create<LogStore>((set, get) => ({
     // is always sent; for a workout that was never pushed it matches no row.
     // v1.22 (limelog#127) — signed in, whatever the sync setting: a workout
     // pushed before sync was turned off stayed live upstream otherwise.
+    // limelog#345 — signed in or not: a guest's queued push went up once they
+    // signed in and kept their data. v1.20 — signed in, it would only be
+    // deleted again.
+    outboxCancel('upsert_workout_session', (p) => p.sessionId === logId);
     const nexus = useNexusStore.getState();
-    if (nexus.configured && nexus.userId) {
-      // v1.20 — an in-progress push still queued would only be deleted again.
-      outboxCancel('upsert_workout_session', (p) => p.sessionId === logId);
-      outboxEnqueue('delete_workout_session', { id: logId });
-      nexus.refreshPendingCount();
-    }
+    if (nexus.configured && nexus.userId) outboxEnqueue('delete_workout_session', { id: logId });
+    nexus.refreshPendingCount();
   },
 
   // v1.20 (LimeLog#110 item 1) — `incoming` is every live workout upstream.
@@ -388,11 +406,8 @@ export const useLogStore = create<LogStore>((set, get) => ({
     // it, which retracts its own rows). A cloud workout removed or changed
     // here drops its local rows, and a changed one is detected again.
     if (toAdd.length > 0 || stale.size > 0) {
-      const { exercises } = useProgramStore.getState();
-      const nameOf = (id: string) =>
-        exercises.find((e) => e.id === id)?.name ?? (id.startsWith('rec:') ? id.slice(4).replace(/-/g, ' ') : 'Exercise');
       const base = get().exercisePRs.filter((p) => !stale.has(p.sessionId));
-      const rebuilt = rebuildPRs(sessionLogs, base, nameOf, generateId);
+      const rebuilt = rebuildPRs(sessionLogs, base, prName, generateId);
       if (rebuilt.length > 0 || base.length !== get().exercisePRs.length) {
         const exercisePRs = [...rebuilt, ...base];
         storage.setExercisePRs(exercisePRs);
@@ -433,6 +448,19 @@ export const useLogStore = create<LogStore>((set, get) => ({
     scheduleLivePush(logId);
   },
 
+  restoreSet: (logId, restored, index) => {
+    // Gone or finished meanwhile: there is nothing to put it back into. Already
+    // there: a second Undo must not make two.
+    const log = get().sessionLogs.find((l) => l.id === logId);
+    if (!log || log.finalizedAt || log.sets.some((s) => s.id === restored.id)) return;
+    const sets = [...log.sets];
+    sets.splice(index, 0, restored);
+    const sessionLogs = get().sessionLogs.map((l) => (l.id === logId ? { ...l, sets } : l));
+    storage.setSessionLogs(sessionLogs);
+    set({ sessionLogs });
+    scheduleLivePush(logId);
+  },
+
   swapExercise: (logId, sessionExerciseId, programmedExerciseId, toExerciseId) => {
     const sessionLogs = get().sessionLogs.map((l) => {
       if (l.id !== logId) return l;
@@ -443,7 +471,9 @@ export const useLogStore = create<LogStore>((set, get) => ({
       // outgoing exercise are dropped: their weights belong to a different
       // movement, and carrying 100 kg from a squat onto a leg press would be a
       // wrong default rather than a helpful one.
-      const sets = l.sets.filter((s) => s.exerciseId !== from || s.completed);
+      // limelog#296: another slot's rows for the same exercise stay.
+      const sets = l.sets.filter((s) =>
+        s.exerciseId !== from || s.completed || (s.slotId != null && s.slotId !== sessionExerciseId));
       const swaps = { ...(l.exerciseSwaps ?? {}) };
       if (toExerciseId === programmedExerciseId) delete swaps[sessionExerciseId];
       else swaps[sessionExerciseId] = toExerciseId;
@@ -456,12 +486,6 @@ export const useLogStore = create<LogStore>((set, get) => ({
   logJump: (j) => {
     const jump: VerticalJumpLog = { ...j, id: generateId() };
     const jumpLogs = [jump, ...get().jumpLogs];
-    storage.setJumpLogs(jumpLogs);
-    set({ jumpLogs });
-  },
-
-  deleteJump: (id) => {
-    const jumpLogs = get().jumpLogs.filter((j) => j.id !== id);
     storage.setJumpLogs(jumpLogs);
     set({ jumpLogs });
   },
@@ -505,30 +529,10 @@ export const useLogStore = create<LogStore>((set, get) => ({
     set({ stallFlags });
   },
 
-  resolveFlag: (flagId, action) => {
-    const stallFlags = get().stallFlags.map((f) =>
-      f.id === flagId ? { ...f, resolved: true, resolutionAction: action } : f
-    );
-    storage.setStallFlags(stallFlags);
-    set({ stallFlags });
-  },
-
   clearCelebratedPRs: () => set({ lastCelebratedPRs: null }),
 
   currentPRFor: (exerciseId) => currentPR(get().exercisePRs, exerciseId),
 
-  prHistoryFor: (exerciseId) =>
-    get()
-      .exercisePRs.filter((p) => p.exerciseId === exerciseId)
-      .sort((a, b) => a.date.localeCompare(b.date)),
-
-  prsForSession: (sessionId) => get().exercisePRs.filter((p) => p.sessionId === sessionId),
-
   getSetsForExercise: (exerciseId) =>
     get().sessionLogs.flatMap((l) => l.sets.filter((s) => s.exerciseId === exerciseId)),
-
-  getLastSessionLog: (sessionTemplateId) =>
-    get().sessionLogs
-      .filter((l) => l.sessionTemplateId === sessionTemplateId)
-      .sort((a, b) => new Date(b.loggedAt).getTime() - new Date(a.loggedAt).getTime())[0] ?? null,
 }));

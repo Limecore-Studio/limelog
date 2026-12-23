@@ -18,6 +18,7 @@
 import type { TFunction } from 'i18next';
 import { PASSWORD_MIN_LENGTH, weakPasswordReasons } from '@/lib/passwordPolicy';
 import '@/i18n/passwordStrings'; // the auth.pw* strings (loaded on demand)
+import '@/i18n/signinStrings'; // si.errSamePassword
 
 // v1.20 (limecore#73) — say WHAT is wrong with a refused password; the one
 // generic line this replaced sent a visitor round five times in 40 s. Only the
@@ -43,7 +44,9 @@ const CODE_KEYS: Record<string, string> = {
   user_already_exists: 'auth.errAlreadyRegistered',
   email_exists: 'auth.errAlreadyRegistered',
   weak_password: 'auth.errWeakPassword',
+  same_password: 'si.errSamePassword',
   email_not_confirmed: 'auth.errEmailNotConfirmed',
+  otp_expired: 'auth.errOtp',
   over_request_rate_limit: 'auth.errRateLimited',
   over_email_send_rate_limit: 'auth.errRateLimited',
 };
@@ -55,6 +58,7 @@ const MESSAGE_KEYS: [string, string][] = [
   ['already been registered', 'auth.errAlreadyRegistered'],
   ['user already exists', 'auth.errAlreadyRegistered'],
   ['email not confirmed', 'auth.errEmailNotConfirmed'],
+  ['token has expired', 'auth.errOtp'],
   ['rate limit', 'auth.errRateLimited'],
   ['too many requests', 'auth.errRateLimited'],
   ['failed to fetch', 'auth.errNetwork'],
@@ -71,9 +75,10 @@ type MaybeAuthError = { code?: string; message?: string; reasons?: unknown } | n
 export function translateAuthError(err: MaybeAuthError, t: TFunction): string | null {
   if (!err) return null;
 
-  // The message arm only for code-less errors: GoTrue's same_password text
-  // ("New password should be different…") also contains "password should".
+  // Before the weak-password arm: GoTrue's same_password text ("New password
+  // should be different…") also contains "password should".
   const weakMsg = (err.message ?? '').toLowerCase();
+  if (weakMsg.includes('different from the old password')) return t('si.errSamePassword');
   if (err.code === 'weak_password'
     || (!err.code && (weakMsg.includes('password should') || weakMsg.includes('weak password')))) {
     return weakPasswordMessage(err, t);

@@ -36,7 +36,6 @@ interface ProgramStore {
 
   // Program CRUD
   createProgram: (p: Omit<Program, 'id' | 'createdAt' | 'phases' | 'sessions' | 'userId'>) => Program;
-  updateProgram: (id: string, updates: Partial<Pick<Program, 'name' | 'description' | 'status'>>) => void;
   deleteProgram: (id: string) => void;
   setActiveProgram: (id: string) => void;
   /** Archive the active program, leaving none active. The only way back out of
@@ -70,13 +69,9 @@ interface ProgramStore {
   // SessionExercise CRUD
   addSessionExercise: (sessionId: string, e: Omit<SessionExercise, 'id' | 'sessionId'>) => void;
   updateSessionExercise: (sessionId: string, exId: string, updates: Partial<SessionExercise>) => void;
-  removeSessionExercise: (sessionId: string, exId: string) => void;
-  reorderSessionExercises: (sessionId: string, orderedIds: string[]) => void;
-
-  // Workout Template CRUD
   saveAsTemplate: (name: string, session: SessionTemplate) => WorkoutTemplate;
   deleteWorkoutTemplate: (id: string) => void;
-  applyTemplate: (sessionId: string, templateId: string) => void;
+  restoreWorkoutTemplate: (template: WorkoutTemplate, index: number) => void;
 }
 
 export const useProgramStore = create<ProgramStore>((set, get) => ({
@@ -130,13 +125,6 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     storage.setPrograms(programs);
     set({ programs });
     return program;
-  },
-
-  updateProgram: (id, updates) => {
-    const programs = get().programs.map((p) => (p.id === id ? { ...p, ...updates } : p));
-    storage.setPrograms(programs);
-    const activeProgram = programs.find((p) => p.status === 'active') ?? null;
-    set({ programs, activeProgram });
   },
 
   deleteProgram: (id) => {
@@ -269,7 +257,11 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     const programs = get().programs.map((prog) => ({
       ...prog,
       sessions: prog.sessions.map((s) =>
-        s.id === sessionId ? { ...s, exercises: [...s.exercises, ex] } : s
+        // limelog#299: after deletions a count is no longer past the last
+        // number, and the new exercise would sort above the existing ones.
+        s.id === sessionId
+          ? { ...s, exercises: [...s.exercises, { ...ex, orderIndex: s.exercises.reduce((n, x) => Math.max(n, x.orderIndex + 1), ex.orderIndex) }] }
+          : s
       ),
     }));
     storage.setPrograms(programs);
@@ -289,35 +281,6 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
   },
 
-  removeSessionExercise: (sessionId, exId) => {
-    const programs = get().programs.map((prog) => ({
-      ...prog,
-      sessions: prog.sessions.map((s) =>
-        s.id === sessionId ? { ...s, exercises: s.exercises.filter((e) => e.id !== exId) } : s
-      ),
-    }));
-    storage.setPrograms(programs);
-    set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
-  },
-
-  reorderSessionExercises: (sessionId, orderedIds) => {
-    const programs = get().programs.map((prog) => ({
-      ...prog,
-      sessions: prog.sessions.map((s) => {
-        if (s.id !== sessionId) return s;
-        const reordered = orderedIds
-          .map((id, i) => {
-            const ex = s.exercises.find((e) => e.id === id);
-            return ex ? { ...ex, orderIndex: i } : null;
-          })
-          .filter(Boolean) as SessionExercise[];
-        return { ...s, exercises: reordered };
-      }),
-    }));
-    storage.setPrograms(programs);
-    set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
-  },
-
   saveAsTemplate: (name, session) => {
     const template: WorkoutTemplate = {
       id: generateId(),
@@ -330,6 +293,7 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
         targetReps: se.targetReps,
         targetRpe: se.targetRpe,
         targetWeight: se.targetWeight,
+        restSeconds: se.restSeconds,
         notes: se.notes,
       })),
     };
@@ -345,21 +309,11 @@ export const useProgramStore = create<ProgramStore>((set, get) => ({
     set({ workoutTemplates });
   },
 
-  applyTemplate: (sessionId, templateId) => {
-    const template = get().workoutTemplates.find((t) => t.id === templateId);
-    if (!template) return;
-    const newExercises: SessionExercise[] = template.exercises.map((te) => ({
-      ...te,
-      id: generateId(),
-      sessionId,
-    }));
-    const programs = get().programs.map((prog) => ({
-      ...prog,
-      sessions: prog.sessions.map((s) =>
-        s.id === sessionId ? { ...s, exercises: newExercises } : s
-      ),
-    }));
-    storage.setPrograms(programs);
-    set({ programs, activeProgram: programs.find((p) => p.status === 'active') ?? null });
+  restoreWorkoutTemplate: (template, index) => {
+    if (get().workoutTemplates.some((t) => t.id === template.id)) return;
+    const workoutTemplates = [...get().workoutTemplates];
+    workoutTemplates.splice(index, 0, template);
+    storage.setWorkoutTemplates(workoutTemplates);
+    set({ workoutTemplates });
   },
 }));

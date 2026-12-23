@@ -22,7 +22,6 @@
 .kit-section__action:focus-visible,
 .kit-btn:focus-visible,
 .kit-chip:focus-visible,
-.kit-seg__opt:focus-visible,
 .kit-stepper__btn:focus-visible,
 .kit-switch-row:focus-visible,
 .kit-row__hit:focus-visible,
@@ -75,7 +74,7 @@
   border-radius: 50%;
   border: 1px solid var(--accent-border);
   background: var(--bg-surface);
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: 14px;
   font-weight: 700;
@@ -137,7 +136,7 @@
   border: 0;
   border-radius: var(--radius-field, 10px);
   background: transparent;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-family: var(--font-display);
   font-size: 15px;
   font-weight: 700;
@@ -179,7 +178,7 @@
   cursor: pointer;
 }
 .kit-menu__item:hover { background: var(--press); }
-.kit-menu__item--danger { color: var(--danger); }
+.kit-menu__item--danger { color: var(--danger-ink); }
 
 /* ── B5 rows, B6 empty, B7 section header ───────────────────────────── */
 .kit-row {
@@ -222,7 +221,7 @@ button.kit-row__hit:hover { background: var(--press); }
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.14em;
-  color: var(--accent);
+  color: var(--accent-ink);
   border: 1px solid var(--accent-border);
   border-radius: var(--radius-sm);
   padding: 1px 6px;
@@ -294,11 +293,13 @@ button.kit-row__hit:hover { background: var(--press); }
   text-transform: uppercase;
   cursor: pointer;
 }
+.kit-btn:disabled { opacity: 0.4; cursor: default; }
 .kit-btn--outline { border-color: var(--field-border); }
 .kit-btn--outline:hover, .kit-btn--text:hover { background: var(--press); }
 .kit-btn--primary { background: var(--accent); color: var(--on-accent); }
 .kit-btn--primary:hover { background: var(--accent-hot); }
-.kit-btn--danger-text { color: var(--danger); align-self: flex-start; padding-inline: 4px; margin-block-start: 8px; }
+.kit-btn--danger { background: var(--danger-fill); color: var(--on-danger, #fff); }
+.kit-btn--danger-text { color: var(--danger-ink); align-self: flex-start; padding-inline: 4px; margin-block-start: 8px; }
 
 /* ── B2 fields ──────────────────────────────────────────────────────── */
 .kit-field { display: flex; flex-direction: column; gap: 6px; }
@@ -319,7 +320,7 @@ button.kit-row__hit:hover { background: var(--press); }
   line-height: 1.4;
   color: var(--text-secondary);
 }
-.kit-field__error { color: var(--danger); }
+.kit-field__error { color: var(--danger-ink); }
 .kit-field__error svg { flex: none; margin-block-start: 1px; }
 .kit-input {
   inline-size: 100%;
@@ -343,6 +344,8 @@ textarea.kit-input { resize: vertical; }
   padding: 13px 15px;
 }
 .kit-input[aria-invalid='true'] { border: 2px solid var(--danger); padding: 13px 15px; }
+/* limelog#355 (LL-12): the red edge stays, so focus is drawn around it. */
+.kit-input[aria-invalid='true']:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
 .kit-input:disabled { background: var(--surface-2); opacity: 0.38; }
 input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], input.kit-input[type='number'] { direction: ltr; text-align: start; }
 [dir='rtl'] input.kit-input[inputmode='decimal'], [dir='rtl'] input.kit-input[inputmode='numeric'], [dir='rtl'] input.kit-input[type='number'] { text-align: end; }
@@ -376,29 +379,6 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
 .kit-chip--multi { border-radius: 8px; }
 .kit-chip--multi.kit-chip--on { background: var(--surface-2); border-color: var(--text-primary); color: var(--text-primary); }
 [data-theme='cast-iron'] .kit-chip, [data-theme='cast-iron'] .kit-chip--multi { border-radius: 2px; }
-
-.kit-seg {
-  display: flex;
-  padding: 2px;
-  gap: 2px;
-  border: 1px solid var(--field-border);
-  border-radius: var(--radius-field, 10px);
-}
-.kit-seg__opt {
-  flex: 1;
-  min-block-size: 44px;
-  padding: 6px 10px;
-  border: 0;
-  border-radius: calc(var(--radius-field, 10px) - 2px);
-  background: transparent;
-  color: var(--text-secondary);
-  font: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-  cursor: pointer;
-}
-.kit-seg__opt--on { background: var(--accent); color: var(--on-accent); }
 
 .kit-stepper { display: inline-flex; align-items: center; gap: 4px; }
 .kit-stepper__btn {
@@ -551,7 +531,7 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
 }
 .kit-option:hover { background: var(--press); }
 .kit-option__label { flex: 1; }
-.kit-option--on { color: var(--accent); font-weight: 600; }
+.kit-option--on { color: var(--accent-ink); font-weight: 600; }
 .kit-options__none { color: var(--text-secondary); padding: 16px 8px; margin: 0; }
 
 .kit-cal__nav { display: flex; align-items: center; justify-content: space-between; }
@@ -571,13 +551,15 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
 }
 .kit-cal__day:hover { background: var(--press); }
 .kit-cal__day:disabled { opacity: 0.3; cursor: default; }
-.kit-cal__day--today { box-shadow: inset 0 0 0 1.5px var(--text-secondary); }
+.kit-cal__day--today { border: 1.5px solid var(--text-secondary); }
 .kit-cal__day--on { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 [data-theme='cast-iron'] .kit-cal__day { border-radius: 2px; }
 
 /* ── Form container and action bar ──────────────────────────────────── */
 .kit-actionbar {
   display: flex;
+  /* Long labels in some languages: the main button takes a row of its own. */
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   min-block-size: 72px;
@@ -599,12 +581,14 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
   display: flex;
   align-items: center;
   gap: 4px;
+  /* 8px clear of the status bar, as on the full-height sheets. */
   min-block-size: 64px;
-  padding-block-start: env(safe-area-inset-top, 0px);
-  padding-inline: 4px 16px;
+  padding-block-start: calc(8px + env(safe-area-inset-top, 0px));
+  padding-inline: 20px 4px;
   border-block-end: 1px solid var(--border-default);
 }
 .kit-form__title {
+  flex: 1;
   margin: 0;
   font-family: var(--font-display);
   font-size: 22px;
@@ -623,7 +607,7 @@ input.kit-input[inputmode='decimal'], input.kit-input[inputmode='numeric'], inpu
   gap: 20px;
   padding: 20px 16px 32px;
 }
-.kit-form .kit-actionbar { padding-block-end: max(12px, env(keyboard-inset-height, 0px), env(safe-area-inset-bottom, 0px)); }
+.kit-form .kit-actionbar { padding-block-end: calc(12px + max(env(keyboard-inset-height, 0px), env(safe-area-inset-bottom, 0px))); }
 
 /* The tab bar hides while any form overlay is open. */
 body[data-overlays] .app-nav { display: none; }
@@ -654,4 +638,17 @@ body[data-overlays] .app-nav { display: none; }
 @keyframes kit-pulse { to { opacity: 0.5; } }
 @media (prefers-reduced-motion: reduce) { .kit-skeleton span { animation: none; } }
 .kit-scrim--center { align-items: center; padding: 20px; }
+/* The form's own backdrop sits under the sheets its pickers open. */
+.kit-form-scrim { z-index: 250; }
+@media (min-width: 769px) {
+  .kit-form {
+    position: relative;
+    inset: auto;
+    inline-size: 560px;
+    max-block-size: 85dvh;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-dialog, 18px);
+    overflow: hidden;
+  }
+}
 .kit-sheet--dialog { inline-size: min(100%, 400px); border-radius: var(--radius-dialog, 18px); border-block-end: 1px solid var(--border-strong); }

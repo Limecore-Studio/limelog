@@ -17,7 +17,7 @@ export interface LastSessionRef {
  * Returns null when there's no prior history. Pure — caller passes the logs.
  */
 export function getLastSessionSets(
-  sessionLogs: SessionLog[],
+  sessionLogs: readonly SessionLog[],
   exerciseId: string,
   excludeSessionId: string,
 ): LastSessionRef | null {

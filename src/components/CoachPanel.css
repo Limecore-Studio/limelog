@@ -1,0 +1,82 @@
+/* v2 Coach (limelog#256): volume heatmap and stalled lifts. */
+.coach-panel { display: flex; flex-direction: column; gap: 12px; }
+.coach-panel__title {
+  margin: 0 0 4px;
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.coach-panel__sub, .coach-panel__empty, .coach-panel__note {
+  margin: 0 0 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+.coach-panel__note { margin-bottom: 0; color: var(--text-tertiary); }
+
+.coach-heat {
+  display: grid;
+  /* A column is never narrower than its word: at large text the map scrolls. */
+  grid-template-columns: minmax(72px, 1.4fr) repeat(6, minmax(min-content, 1fr));
+  gap: 3px 2px;
+  margin-inline: -8px;
+  overflow-x: auto;
+}
+.coach-heat__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(72px, 1.4fr) repeat(6, minmax(0, 1fr)); /* no subgrid */
+  grid-template-columns: subgrid;
+  gap: 3px 2px;
+  align-items: stretch;
+}
+.coach-heat__row > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: var(--bg-surface);
+}
+.coach-heat__week {
+  font-size: 11px;
+  text-align: center;
+  color: var(--text-tertiary);
+  letter-spacing: 0.02em;
+}
+.coach-heat__week.is-now { color: var(--text-primary); font-weight: 700; }
+.coach-heat__muscle {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.15;
+}
+.coach-heat__range { font-size: 11px; font-weight: 400; color: var(--text-tertiary); }
+.coach-heat__cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  background: var(--border-subtle);
+  color: var(--text-primary);
+}
+.coach-heat__cell--low { background: var(--warning-dim); color: var(--warning); }
+.coach-heat__cell--in { background: var(--accent-dim); color: var(--accent-ink); }
+.coach-heat__cell--high { background: var(--warning-dim); color: var(--warning); }
+.coach-heat__cell { flex-direction: column; line-height: 1.2; min-inline-size: 0; }
+.coach-heat__state { font-size: 11px; font-weight: 500; white-space: nowrap; }
+.coach-heat__cell.is-now { outline: 1px solid var(--border-strong); }
+
+.coach-legend { display: flex; flex-wrap: wrap; gap: 14px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 11px; color: var(--text-secondary); }
+.coach-legend li { display: flex; align-items: center; gap: 6px; }
+.coach-legend__swatch { min-inline-size: 40px; min-height: 22px; padding-inline: 4px; }
+
+.coach-stalled { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.coach-stalled__item { display: flex; flex-direction: column; gap: 2px; }
+.coach-stalled__name { font-weight: 700; }
+.coach-stalled__deload { font-family: var(--font-display); font-size: 14px; color: var(--warning); }
+.coach-stalled__why { font-size: 12px; line-height: 1.4; color: var(--text-secondary); }

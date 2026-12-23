@@ -73,16 +73,19 @@
 
   --text-primary: var(--lime-ink);
   --text-secondary: #8a9099;
-  --text-tertiary: #76818c; /* lightened from #545c66 for WCAG AA contrast on dark bg */
+  --text-tertiary: #8a949e; /* 4.7:1 on --bg-overlay (limelog#355) */
   --text-inverse: #0d0f11;
 
   --accent: var(--lime-accent);
+  /* limelog#355 (LL-11): the accent as text. Cast Iron writes it in ink. */
+  --accent-ink: var(--accent);
   --accent-hot: #d6ff3d;
   --accent-dim: rgba(200, 241, 53, 0.12);
   --accent-border: rgba(200, 241, 53, 0.30);
   --accent-veil: rgba(200, 241, 53, 0.04);
 
   --danger: #ff5757;
+  --danger-ink: #ff5757;    /* danger as text (limelog#355, LL-6) */
   --danger-dim: rgba(255, 87, 87, 0.12);
 
   /* v1.24 polish kit (design pass 2, Shared Patterns §0). --focus is its own
@@ -92,7 +95,6 @@
   --danger-fill: #d93636;   /* destructive button fill, white text 4.6:1 */
   --on-danger: #ffffff;
   --on-accent: #0d0f11;
-  --sel-bg: var(--accent-dim);
   --press: rgba(255, 255, 255, 0.06);
   --surface-2: #1d2227;
   --field-border: #60676e;   /* 3.05:1 on --bg-surface */
@@ -110,14 +112,12 @@
   --radius-sm: 4px;
   --radius-md: 6px;
   --radius-lg: 8px;
-  --radius-xl: 12px;
 
   --ease-snap: cubic-bezier(0.2, 0.9, 0.2, 1);
   --ease-strike: cubic-bezier(0.4, 0, 0.1, 1);
   --ease-rise: cubic-bezier(0.16, 1, 0.3, 1);
 
   --nav-height: 64px;
-  --header-height: 56px;
 }
 
 *, *::before, *::after {
@@ -182,6 +182,12 @@ input, select, textarea {
 
 input:focus, select:focus, textarea:focus {
   border-color: var(--accent);
+}
+
+/* limelog#344: a number field reads left to right, and sits on the right in a
+   right-to-left language unless its screen aligns it. */
+:where([dir='rtl'] input[data-number]) {
+  text-align: right;
 }
 
 select option {

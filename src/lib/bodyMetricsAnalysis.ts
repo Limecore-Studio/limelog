@@ -76,3 +76,58 @@ export function strengthToBodyweight(
   if (!oneRepMax || !bodyweightKg) return null;
   return oneRepMax / bodyweightKg;
 }
+
+// ── v2 (limelog#257) — tape-measure trends ────────────────────────────────
+
+export type GirthKey = 'chestCm' | 'waistCm' | 'hipsCm' | 'armsCm' | 'legsCm';
+
+export const GIRTH_FIELDS: ReadonlyArray<{ key: GirthKey; labelKey: string }> = [
+  { key: 'waistCm', labelKey: 'body.waist' },
+  { key: 'chestCm', labelKey: 'body.chest' },
+  { key: 'hipsCm', labelKey: 'body.hips' },
+  { key: 'armsCm', labelKey: 'body.arms' },
+  { key: 'legsCm', labelKey: 'body.legs' },
+];
+
+export interface SeriesPoint {
+  date: string;
+  value: number;
+}
+
+/** The days with this measurement, oldest first. */
+export function girthSeries(metrics: BodyMetric[], key: GirthKey): SeriesPoint[] {
+  return metrics
+    .filter((m) => m[key] != null)
+    .sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : 0))
+    .map((m) => ({ date: m.date, value: m[key]! }));
+}
+
+function dayNumber(key: string): number {
+  const [y, m, d] = key.split('-').map(Number);
+  return Math.round(Date.UTC(y, m - 1, d) / 86_400_000);
+}
+
+/**
+ * Change of a series from the last reading back to the latest one at least
+ * `windowDays` earlier. When the series is shorter than the window, the
+ * change runs from its first reading, over however many days that covers.
+ * Counted from the last reading rather than from today, so a measurement
+ * not retaken for a month still shows its last real change. Null when there
+ * are fewer than two readings.
+ */
+export function seriesChange(
+  points: SeriesPoint[],
+  windowDays: number,
+): { delta: number; days: number; from: string } | null {
+  if (points.length < 2) return null;
+  const last = points[points.length - 1];
+  const lastDay = dayNumber(last.date);
+  let base = points[0];
+  for (let i = points.length - 2; i >= 0; i--) {
+    if (lastDay - dayNumber(points[i].date) >= windowDays) {
+      base = points[i];
+      break;
+    }
+  }
+  return { delta: last.value - base.value, days: lastDay - dayNumber(base.date), from: base.date };
+}

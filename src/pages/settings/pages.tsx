@@ -130,41 +130,40 @@ export function TrainingPage({ onInjuries }: { onInjuries: () => void }) {
 }
 
 export function AppearancePage() {
+  return (
+    <Group>
+      <ThemeCard />
+    </Group>
+  );
+}
+
+/** limelog#355 (LL-9): opened from its own row in the Settings list. */
+export function LanguageSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, i18n } = useTranslation();
   const currentLang = (i18n.language || 'en').split('-')[0] as Lang;
-  const [langOpen, setLangOpen] = useState(false);
   return (
-    <>
-      <Group>
-        <ThemeCard />
-      </Group>
-      <Group label={t('settings.language')}>
-        <NavRow label={t('settings.language')} value={LANGUAGE_NAMES[currentLang]} onClick={() => setLangOpen(true)} />
-      </Group>
-
-      <Sheet open={langOpen} title={t('settings.language')} variant="full" onClose={() => setLangOpen(false)}>
-        <div role="radiogroup" aria-label={t('settings.language')} className="kit-options">
-          {SUPPORTED_LANGS.map((code) => (
-            <button
-              key={code}
-              type="button"
-              role="radio"
-              aria-checked={currentLang === code}
-              data-autofocus={currentLang === code ? true : undefined}
-              lang={code}
-              className={`kit-option${currentLang === code ? ' kit-option--on' : ''}`}
-              onClick={() => {
-                void setLanguage(code);
-                setLangOpen(false);
-              }}
-            >
-              <span className="kit-option__label">{LANGUAGE_NAMES[code]}</span>
-              {currentLang === code && <Check size={18} aria-hidden="true" />}
-            </button>
-          ))}
-        </div>
-      </Sheet>
-    </>
+    <Sheet open={open} title={t('settings.language')} variant="full" onClose={onClose}>
+      <div role="radiogroup" aria-label={t('settings.language')} className="kit-options">
+        {SUPPORTED_LANGS.map((code) => (
+          <button
+            key={code}
+            type="button"
+            role="radio"
+            aria-checked={currentLang === code}
+            data-autofocus={currentLang === code ? true : undefined}
+            lang={code}
+            className={`kit-option${currentLang === code ? ' kit-option--on' : ''}`}
+            onClick={() => {
+              void setLanguage(code);
+              onClose();
+            }}
+          >
+            <span className="kit-option__label">{LANGUAGE_NAMES[code]}</span>
+            {currentLang === code && <Check size={18} aria-hidden="true" />}
+          </button>
+        ))}
+      </div>
+    </Sheet>
   );
 }
 
@@ -190,19 +189,36 @@ export function PrivacyPage() {
 
 export interface DataPageProps {
   onExport: () => void;
-  onDeleteAccount: () => void;
+  /** `showPage`: an account holder is shown the delete page instead of the
+   *  question; a guest is asked at once. */
+  onDeleteAccount: (showPage?: () => void) => void;
   deleting: boolean;
   dataMsg: string | null;
 }
 
-export function DataPage({ onExport, onDeleteAccount, deleting, dataMsg }: DataPageProps) {
+export function DataPage({ onExport, onDeleteAccount, deleting, dataMsg, onDeletePage }: DataPageProps & { onDeletePage: () => void }) {
   const { t } = useTranslation();
   return (
     <Group>
       <NavRow label={t('settings.exportData')} onClick={onExport} />
-      <NavRow label={deleting ? t('settings.deletingAccount') : t('settings.deleteAccount')} onClick={onDeleteAccount} danger />
+      <NavRow label={deleting ? t('settings.deletingAccount') : t('settings.deleteAccount')} onClick={() => onDeleteAccount(onDeletePage)} danger />
       {dataMsg && <p className="set-msg" role="status">{dataMsg}</p>}
     </Group>
+  );
+}
+
+/** limelog#355 (LL-14): what goes, the export, then the delete. */
+export function DeleteAccountPage({ onExport, onDeleteAccount, deleting, dataMsg }: DataPageProps) {
+  const { t } = useTranslation();
+  return (
+    <div className="set-delete">
+      <p className="set-info">{t('setx.deletePageBody')}</p>
+      <button type="button" className="kit-btn kit-btn--outline" onClick={onExport}>{t('setx.exportFirst')}</button>
+      <button type="button" className="kit-btn kit-btn--danger" disabled={deleting} onClick={() => onDeleteAccount()}>
+        {deleting ? t('settings.deletingAccount') : t('settings.deleteAccount')}
+      </button>
+      {dataMsg && <p className="set-msg" role="status">{dataMsg}</p>}
+    </div>
   );
 }
 

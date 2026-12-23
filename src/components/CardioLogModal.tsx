@@ -28,9 +28,12 @@ import {
   type ActivityGroup,
   type CardioActivity,
 } from '@/types/logging';
-import { Button } from '@/components/ui';
-import { X } from 'lucide-react';
-import './CardioLogModal.css';
+import { FormSheet } from '@/components/kit/FormSheet';
+import { ChipGroup, Field, TextField } from '@/components/kit/Form';
+import { DateField } from '@/components/kit/DateField';
+import { NumberTextInput } from '@/components/NumberInput';
+import { showMessage } from '@/components/undo';
+import { parseNumberText } from '@/utils/numberText';
 
 interface Props {
   onClose: () => void;
@@ -60,6 +63,7 @@ export function CardioLogModal({ onClose }: Props) {
   const [opened] = useState(() => localParts(new Date()));
   const [date, setDate] = useState(opened.date);
   const [time, setTime] = useState(opened.time);
+  const [tried, setTried] = useState(false);
   const when = momentFromLocal(date, time);
   const inFuture = when !== null && isFutureMoment(when);
 
@@ -67,143 +71,76 @@ export function CardioLogModal({ onClose }: Props) {
   // Imperial users think in miles, metric users in kilometres — the same
   // preference that already drives kg vs lb. See formatDistance.
   const distanceUnit = unit === 'lb' ? 'mi' : 'km';
-  const mins = parseFloat(minutes);
-  const canSave = !isNaN(mins) && mins > 0 && when !== null && !inFuture;
+  const mins = parseNumberText(minutes) ?? 0;
+  const noDuration = tried && mins <= 0;
+  const dirty = Boolean(minutes || distance || notes)
+    || activity !== 'run' || date !== opened.date || time !== opened.time;
 
   function handleSave() {
-    if (!canSave) return;
-    const dist = parseFloat(distance);
+    setTried(true);
+    if (mins <= 0 || when === null || inFuture) return false;
+    const dist = parseNumberText(distance) ?? 0;
     logCardio({
       activityType: activity,
       durationSeconds: Math.round(mins * 60),
       // Stored in metres regardless of what was typed, so the database has one
       // unit and only the display layer ever converts.
       distanceMeters:
-        showsDistance && !isNaN(dist) && dist > 0
+        showsDistance && dist > 0
           ? Math.round(dist * (unit === 'lb' ? 1609.344 : 1000))
           : undefined,
       notes: notes.trim() || undefined,
-      when: when ?? undefined,
+      when,
     });
     onClose();
+    showMessage('cardio.added');
+    return true;
   }
 
   return (
-    <div className="cardio-modal-backdrop" onClick={onClose}>
-      <div
-        className="cardio-modal"
-        onClick={(e) => e.stopPropagation()}
-        role="dialog"
-        aria-modal="true"
-        aria-label={t('cardio.title')}
-      >
-        <div className="cardio-modal__header">
-          <span className="cardio-modal__title">{t('cardio.title')}</span>
-          <button className="cardio-modal__close" onClick={onClose} aria-label={t('common.cancel')}>
-            <X size={18} />
-          </button>
-        </div>
-
-        <div className="cardio-modal__body">
-          {/* `cardio.activity` is the namespace holding the activity names, so
-              the field's own label is a separate key rather than a collision. */}
-          <div className="cardio-modal__groups" role="tablist" aria-label={t('cardio.activityLabel')}>
-            {ACTIVITY_GROUPS.map((g) => (
-              <button
-                key={g}
-                type="button"
-                role="tab"
-                aria-selected={group === g}
-                className={`cardio-modal__group${group === g ? ' cardio-modal__group--active' : ''}`}
-                onClick={() => pickGroup(g)}
-              >
-                {t(`cardio.group.${g}`)}
-              </button>
-            ))}
-          </div>
-
-          <span className="cardio-modal__label">{t('cardio.activityLabel')}</span>
-          <div className="cardio-modal__activities">
-            {ACTIVITIES_BY_GROUP[group].map((a) => (
-              <button
-                key={a}
-                type="button"
-                className={`cardio-modal__activity${activity === a ? ' cardio-modal__activity--active' : ''}`}
-                aria-pressed={activity === a}
-                onClick={() => setActivity(a)}
-              >
-                {t(`cardio.activity.${a}`)}
-              </button>
-            ))}
-          </div>
-
-          <label className="cardio-modal__label">
-            {t('cardio.duration')}
-            <input
-              type="number"
-              inputMode="numeric"
-              min="1"
-              step="1"
-              value={minutes}
-              onChange={(e) => setMinutes(e.target.value)}
-              placeholder={t('cardio.durationPh')}
-              autoFocus
-            />
-          </label>
-
-          {showsDistance && (
-            <label className="cardio-modal__label">
-              {t('cardio.distance', { unit: distanceUnit })}
-              <input
-                type="number"
-                inputMode="decimal"
-                min="0"
-                step="0.1"
-                value={distance}
-                onChange={(e) => setDistance(e.target.value)}
-                placeholder={t('cardio.distancePh')}
-              />
-            </label>
-          )}
-
-          <span className="cardio-modal__label">{t('cardio.when')}</span>
-          <div className="cardio-modal__when">
-            <input
-              type="date"
-              value={date}
-              max={opened.date}
-              onChange={(e) => setDate(e.target.value)}
-              aria-label={t('cardio.whenDate')}
-            />
-            <input
-              type="time"
-              value={time}
-              onChange={(e) => setTime(e.target.value)}
-              aria-label={t('cardio.whenTime')}
-            />
-          </div>
-          {inFuture && <span className="cardio-modal__error" role="alert">{t('cardio.whenFuture')}</span>}
-
-          <label className="cardio-modal__label">
-            {t('cardio.notes')}
-            <textarea
-              rows={2}
-              value={notes}
-              onChange={(e) => setNotes(e.target.value)}
-              placeholder={t('cardio.notesPh')}
-            />
-          </label>
-        </div>
-
-        <div className="cardio-modal__footer">
-          <Button variant="ghost" size="sm" onClick={onClose}>
-            {t('common.cancel')}
-          </Button>
-          <Button variant="primary" size="sm" onClick={handleSave} disabled={!canSave}>
-            {t('common.save')}
-          </Button>
-        </div>
-      </div>
-    </div>
+    <FormSheet title={t('cardio.title')} dirty={dirty} onClose={onClose} onSubmit={handleSave} submitLabel={t('cardio.save')}>
+      <ChipGroup
+        label={t('cardio.type')}
+        value={group}
+        onChange={pickGroup}
+        options={ACTIVITY_GROUPS.map((g) => ({ value: g, label: t(`cardio.group.${g}`) }))}
+      />
+      {/* `cardio.activity` is the namespace holding the activity names, so
+          the field's own label is a separate key rather than a collision. */}
+      <ChipGroup
+        label={t('cardio.activityLabel')}
+        value={activity}
+        onChange={setActivity}
+        options={ACTIVITIES_BY_GROUP[group].map((a) => ({ value: a, label: t(`cardio.activity.${a}`) }))}
+      />
+      <Field label={t('cardio.duration')} htmlFor="cardio-duration" error={noDuration ? t('cardio.enterDuration') : null}>
+        <NumberTextInput
+          id="cardio-duration"
+          className="kit-input"
+          inputMode="numeric"
+          min={1}
+          step={1}
+          value={minutes}
+          onText={setMinutes}
+          placeholder={t('cardio.durationPh')}
+          aria-invalid={noDuration || undefined}
+          data-autofocus
+        />
+      </Field>
+      {showsDistance && (
+        <Field label={t('cardio.distance', { unit: distanceUnit })} htmlFor="cardio-distance">
+          <NumberTextInput id="cardio-distance" className="kit-input" step={0.1} value={distance} onText={setDistance} />
+        </Field>
+      )}
+      <DateField label={t('cardio.whenDate')} value={date} max={opened.date} onChange={setDate} />
+      <TextField
+        type="time"
+        label={t('cardio.whenTime')}
+        value={time}
+        onChange={setTime}
+        error={inFuture ? t('cardio.whenFuture') : tried && when === null ? t('cardio.enterTime') : null}
+      />
+      <TextField multiline label={t('cardio.notes')} value={notes} onChange={setNotes} placeholder={t('cardio.notesPh')} />
+    </FormSheet>
   );
 }

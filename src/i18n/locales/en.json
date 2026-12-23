@@ -43,7 +43,7 @@
   },
   "policy": {
     "eyebrow": "Privacy policy updated",
-    "body": "It now covers error reports, which stay off unless you switch them on, and the Android check for updates on F-Droid.",
+    "body": "If you allow it, the Body page reads last night's sleep and resting heart rate from Health Connect. They stay on this device.",
     "read": "Read it",
     "ok": "OK"
   },
@@ -63,7 +63,8 @@
     "loading": "Loading…",
     "undo": "Undo",
     "clear": "Clear",
-    "storageFull": "Storage is full, so this change could not be saved. Free up space (e.g. delete some progress photos) and try again."
+    "storageFull": "Storage is full, so this change could not be saved. Free up space (e.g. delete some progress photos) and try again.",
+    "deleteDots": "Delete…"
   },
   "nav": {
     "today": "Today",
@@ -75,9 +76,6 @@
   },
   "workout": {
     "workout": "Workout",
-    "set": "Set",
-    "rep": "Rep",
-    "weight": "Weight",
     "personalRecord": "Personal record"
   },
   "auth": {
@@ -88,25 +86,12 @@
       "offline": "Nexus sign-in needs a network connection.",
       "timedOut": "Nexus sign-in timed out. Check the connection and try again."
     },
-    "tagline": "PERIODIZED STRENGTH · LOCK IN",
-    "titleGetStarted": "Get started",
-    "titleSignInEmail": "Sign in with email",
-    "titleCreateAccount": "Create account",
-    "subGetStarted": "Sign in to sync workouts to Nexus, or continue locally.",
-    "subEmail": "Sync workouts across devices.",
     "nexus": "Continue with Nexus",
-    "nexusNote": "SIGNED IN TO NEXUS COMMAND CENTER ON THIS DEVICE",
     "google": "Continue with Google",
-    "useEmail": "Use email instead",
     "emailLabel": "Email",
     "passwordLabel": "Password",
     "signIn": "Sign in",
-    "createAccount": "Create account",
-    "needAccount": "Need an account?",
-    "haveAccount": "Have an account?",
-    "back": "Back",
     "guest": "Continue as guest",
-    "guestNote": "Local only — workouts stay on this device. You can sign in later in Settings: tap your avatar at the top.",
     "guestHeldTitle": "Continue as guest?",
     "guestHeldEmail": "This device has local data tied to {{email}}.",
     "guestHeldAccount": "This device has local data tied to the account that was signed in.",
@@ -126,19 +111,9 @@
     "errNetwork": "Couldn't reach the server. Check your connection and try again.",
     "ageNote": "You must be 16+ to create an account (13+ where local law allows). Under that age, use guest mode — nothing leaves your device.",
     "privacyLink": "Privacy policy",
-    "otpTitle": "Enter your code",
-    "otpSub": "We sent a code to",
-    "otpLabel": "Verification code",
-    "otpSubmit": "Confirm account",
-    "otpHint": "The code is valid for 60 minutes. The link in the email still works too.",
-    "otpResend": "Send a new code",
-    "otpResendIn": "Send a new code in",
-    "otpSent": "New code sent.",
-    "otpBack": "Use a different email",
-    "errOtp": "That code did not work. Check it and try again.",
+    "errOtp": "That code didn't work. Check it and try again.",
     "errOtpResend": "Could not send a new code. Try again shortly.",
-    "errOtpLength": "That code looks incomplete. Copy the whole code from the email.",
-    "otpResendCountdown": "Send a new code in {{secs}} s"
+    "errOtpLength": "That code looks incomplete. Copy the whole code from the email."
   },
   "onboarding": {
     "welcomeTitle": "Welcome to LimeLog",
@@ -184,7 +159,7 @@
     "loadTrend": "Load trend chart",
     "ormTrend": "Estimated 1RM trend",
     "needTwo": "Log at least 2 sessions to see a trend.",
-    "weightUpBody": "You hit the top of the rep range on every set for the exercises below. Confirm form was solid to apply the weight increase.",
+    "weightUpBody": "You did all planned sets, and your top sets reached the top of the rep range, for the exercises below. Confirm form was solid to apply the weight increase.",
     "fatigueRating": "Fatigue {{n}}",
     "newPrTitle_other": "{{count}} new personal records",
     "newPrTitle_one": "New personal record",
@@ -268,48 +243,35 @@
     "resumeWorkout": "Resume workout"
   },
   "settings": {
-    "exportInterrupted": "The export was interrupted because Android closed LimeLog while the file picker was open. Nothing was saved. Tap Export again.",
+    "exportInterrupted": "The file was not saved because Android closed LimeLog while the file picker was open. Try saving it again.",
     "errorReports": "Send error reports",
-    "errorReportsSub": "Off by default · account only",
     "errorReportsNote": "When the app hits an error it cannot recover from, it sends us which error it was, where in our code, the app and Android or browser version, and the screen that was open. Never what you entered. Kept 90 days.",
     "language": "Language",
     "privacy": "Privacy & AI",
-    "aiOn": "On",
-    "aiOff": "Off",
     "aiFeaturesOnSub": "AI debrief on — the note you type after a workout is sent to Google Gemini.",
     "aiFeaturesOffSub": "AI debrief off — nothing is sent to Google. Rate fatigue with the dots above.",
     "privacyPolicy": "Privacy policy",
     "yourData": "Your data",
-    "yourDataNote": "Take a copy of everything, or erase it. One account covers LimeLog, Nexus Command Center and StudyDesk.",
     "exportData": "Export my data",
     "exportDone": "Saved {{name}}",
     "exportFailed": "Export failed: {{msg}}",
     "deleteAccount": "Delete my account",
     "deletingAccount": "Deleting…",
-    "deleteAccountNote": "Schedules your account and all its data, in all three apps, for erasure after 7 days. Sign in within that time to cancel; after it, nothing can be recovered. This device is cleared at once. Progress photos, programs and templates are kept only on this device, so cancelling does not bring them back.",
-    "deleteAccountConfirm1": "Delete your account and everything in it, in all three apps? It is erased after 7 days unless you sign in and cancel.",
-    "deleteAccountConfirm2": "Last check — this also erases your Nexus Command Center and StudyDesk data. Continue?",
     "deleteAccountFailed": "Deletion failed: {{msg}}",
-    "support": "Support",
     "supportDev": "Support development",
-    "supportDevSub": "A link to Ko-fi. Supporters get the Cast Iron theme; nothing else in the app is locked behind it.",
     "discord": "Discord community",
-    "discordSub": "Questions, bug reports, and what's coming next",
     "theme": "Appearance",
     "themeName": {
       "lime": "Lime",
       "cast-iron": "Cast Iron"
     },
-    "themeLockedAria": "{{name}} — supporter theme, locked",
-    "themeSupporterNote": "Cast Iron is a supporter theme. Every workout feature stays free — this is a palette, not a paywall.",
     "about": "About",
     "fdroidCheck": "Check F-Droid for updates",
     "fdroidCheckNote": "Once a day, LimeLog asks f-droid.org for its newest version. Nothing about you is sent. Turning this off stops the request entirely.",
     "title": "Settings",
     "groupAccount": "Account",
     "groupTraining": "Training",
-    "groupPrivacy": "Privacy & data",
-    "groupSupport": "Support & feedback",
+    "groupSupport": "Help & feedback",
     "displayName": "Display name",
     "stallCount": "Stall count",
     "stallCountHelp": "Stalled sessions before a deload",
@@ -325,13 +287,13 @@
     "aiDebrief": "AI debrief",
     "moreInfo": "About {{label}}",
     "deleteTitle": "Delete your account?",
-    "deleteVerb": "Delete account",
     "kofi": "Ko-fi"
   },
   "body": {
     "savePhotoCopy": "Save a copy of the photo from {{date}}",
     "photoCopySaved": "Saved {{name}}",
     "photoCopyFailed": "The copy could not be saved.",
+    "savePhotosZip": "Save all photos",
     "photoFullTitle": "Photo storage is full",
     "photoFullConfirm": "This device keeps up to 30 progress photos. Taking a new one deletes the oldest, from {{date}}. To keep it, cancel and save a copy of it first.",
     "photoFullContinue": "Delete oldest and continue",
@@ -350,7 +312,6 @@
     "hips": "Hips",
     "arms": "Arms",
     "legs": "Legs",
-    "track": "Track",
     "logEntry": "Log entry",
     "date": "Date",
     "notes": "Notes",
@@ -376,9 +337,11 @@
     "weightChartAvg": "Weight trend with 7-day moving average",
     "photosEvicted_one": "Saved. Oldest {{count}} photo removed to free space.",
     "photosEvicted_other": "Saved. Oldest {{count}} photos removed to free space.",
+    "girth": {
+      "trends": "Measurement trends"
+    },
     "scale": {
       "chip": "Smart scale",
-      "group": "Smart scale",
       "bodyFat": "Body fat",
       "water": "Water",
       "protein": "Protein",
@@ -394,7 +357,6 @@
     },
     "height": {
       "title": "Height",
-      "current": "{{height}} (measured {{date}})",
       "none": "No height yet. Add it to see your BMI.",
       "update": "Update height",
       "ft": "ft",
@@ -448,7 +410,6 @@
     "weekRange": "Wk {{start}}–{{end}}",
     "loadTemplate": "Load template",
     "saveAsTemplate": "Save as template",
-    "templateNamePlaceholder": "Template name…",
     "noTemplates": "No saved templates yet. Build a session and save it above.",
     "load": "Load",
     "addExercise": "Add exercise",
@@ -478,15 +439,18 @@
     "renamePhase": "Rename phase",
     "phaseName": "Phase name",
     "phaseNameRequired": "Name the phase",
-    "phaseActions": "Actions for {{name}}"
+    "phaseActions": "Actions for {{name}}",
+    "loadTemplateTitle": "Load {{template}}?",
+    "loadTemplateBody_one": "The exercise in {{session}} is replaced by the {{to}} in {{template}}. This can’t be undone.",
+    "loadTemplateBody_other": "The {{count}} exercises in {{session}} are replaced by the {{to}} in {{template}}. This can’t be undone.",
+    "editSession": "Edit session",
+    "day": "Day",
+    "enterName": "Enter a name.",
+    "exercisesHeading": "Exercises",
+    "templateName": "Template name",
+    "templateSaved": "Template saved"
   },
   "library": {
-    "deleteConfirm": "Remove “{{name}}” from your library?",
-    "deleteInUseConfirm": "Remove “{{name}}” from your library? It is used in your program or in past workouts, so it stays there and in Progress. It just won’t be offered any more.",
-    "title": "Exercise Library",
-    "inLibrary_one": "{{count}} exercise in your library",
-    "inLibrary_other": "{{count}} exercises in your library",
-    "customCount": "{{count}} custom",
     "tabMy": "My Library",
     "tabBrowse": "Browse & Add",
     "searchPlaceholder": "Search by name or muscle",
@@ -495,16 +459,10 @@
     "allEquipment": "All equipment",
     "filterPatternAria": "Filter by movement pattern",
     "filterEquipAria": "Filter by equipment",
-    "clear": "Clear",
     "newCustom": "New custom exercise",
-    "namePlaceholder": "Exercise name *",
-    "primaryMusclePlaceholder": "Primary muscle",
-    "bilateral": "Bilateral",
-    "custom": "custom",
     "emptyNoneMy": "No exercises yet. Browse & Add to populate your library.",
     "emptyNoFilter": "No exercises match your filters.",
     "emptyAllAdded": "All built-in exercises are already in your library.",
-    "removeAria": "Remove {{name}} from library",
     "addAria": "Add {{name}} to my library",
     "pattern": {
       "push": "Push",
@@ -569,25 +527,13 @@
     "customMusclePlaceholder": "e.g. serratus"
   },
   "profile": {
-    "title": "Profile",
-    "tabInjuries": "Injuries",
-    "tabExercises": "Exercises",
-    "tabSettings": "Settings",
     "activeRestrictions": "Active restrictions",
-    "noRestrictionsTitle": "No active restrictions",
-    "noRestrictionsBody": "Add injury flags to gate restricted movements during logging.",
     "resolve": "Resolve",
-    "remove": "Remove",
     "resolved": "Resolved",
-    "patterns": "Patterns: {{list}}",
-    "name": "Name",
     "units": "Units",
     "unitsMetric": "Metric · kg, cm",
     "unitsImperial": "Imperial · lb, in",
     "unitsHint": "For loads, body weight and measurements.",
-    "deloadThresholds": "Deload thresholds",
-    "stallTrigger": "Stall count trigger",
-    "fatigueTrigger": "Avg fatigue trigger (1–10)",
     "severity": {
       "monitor": "Mild",
       "modify": "Moderate",
@@ -680,7 +626,6 @@
     "colDone": "Done",
     "colReps2": "Reps",
     "setDone": "Set {{n}} done",
-    "markSetDone": "Mark set {{n}} done",
     "deleteSetN": "Delete set {{n}}",
     "currentPr": "Current personal record",
     "setsProgress": "{{done}}/{{total}} sets",
@@ -695,9 +640,11 @@
     "restSeconds": "{{secs}}s rest",
     "restrictionAvoid": "{{label}} — flagged as avoid",
     "restrictionModify": "{{label}} — modify load/range",
-    "secondsShort": "{{secs}}s",
     "addToProgram": "Add to program (every {{day}})",
-    "addToProgramHelp": "Off: this stays a one-off workout. On: it's offered every {{day}} with these exercises."
+    "addToProgramHelp": "Off: this stays a one-off workout. On: it's offered every {{day}} with these exercises.",
+    "setWeightAria": "Set {{n}}, weight in {{unit}}",
+    "setRepsAria": "Set {{n}}, reps",
+    "setRpeAria": "Set {{n}}, RPE"
   },
   "notif": {
     "sessionTitle": "{{day}} session",
@@ -715,7 +662,27 @@
     "steps": "steps",
     "stepsToday": "steps today",
     "kcal": "kcal",
-    "kcalToday": "kcal today"
+    "kcalToday": "kcal today",
+    "readiness": {
+      "title": "Readiness",
+      "connectBody": "See how recovered you are from last night's sleep and your resting heart rate. Read from Health Connect on this device only, never uploaded.",
+      "connect": "Allow sleep & heart rate",
+      "level": {
+        "ready": "Ready to train",
+        "fair": "Fair",
+        "easy": "Take it easier"
+      },
+      "score": "{{score}} / 100",
+      "sleepShort": "Slept {{duration}}, under the {{target}} target",
+      "sleepOk": "Slept {{duration}}",
+      "hrUp": "Resting heart rate {{bpm}} bpm, {{delta}} bpm above your usual",
+      "hrOk": "Resting heart rate {{bpm}} bpm, in line with your usual",
+      "hrNoBase": "Resting heart rate {{bpm}} bpm",
+      "noSleep": "No sleep recorded for last night yet.",
+      "note": "A guide from sleep and resting heart rate, not medical advice. It does not change your plan or your logged sets.",
+      "sleepWeek": "Hours slept, last 7 nights",
+      "hm": "{{h}}h {{m}}m"
+    }
   },
   "sync": {
     "title": "Nexus sync",
@@ -754,14 +721,11 @@
     "retryNow": "Retry now",
     "gettingReady": "Getting your data ready…",
     "gettingReadySlow": "This is taking longer than usual.",
-    "orUseEmail": "or use email",
     "queueEmpty": "Queue empty",
     "queued_one": "{{count}} change queued",
     "queued_other": "{{count}} changes queued",
     "queuedSignedOut_one": "{{count}} change queued — will sync after sign-in.",
-    "queuedSignedOut_other": "{{count}} changes queued — will sync after sign-in.",
-    "on": "On",
-    "off": "Off"
+    "queuedSignedOut_other": "{{count}} changes queued — will sync after sign-in."
   },
   "jump": {
     "title": "Log vertical jump",
@@ -772,7 +736,9 @@
     "notesPh": "Surface, warm-up, context...",
     "condFresh": "Fresh",
     "condMorning": "Morning",
-    "condPost": "Post-session"
+    "condPost": "Post-session",
+    "enterHeight": "Enter a height.",
+    "added": "Jump added"
   },
   "debrief": {
     "title": "Debrief",
@@ -815,19 +781,22 @@
     },
     "duration": "Duration (minutes)",
     "durationPh": "e.g. 35",
-    "distance": "Distance ({{unit}})",
-    "distancePh": "optional",
-    "notes": "Notes",
+    "distance": "Distance ({{unit}}, optional)",
+    "notes": "Notes (optional)",
     "notesPh": "How did it feel?",
     "activityLabel": "Activity",
     "group": {
       "cardio": "Cardio",
       "training": "Training"
     },
-    "when": "When",
     "whenDate": "Date",
     "whenTime": "Time",
-    "whenFuture": "That time hasn't happened yet."
+    "whenFuture": "That time hasn't happened yet.",
+    "type": "Type",
+    "save": "Save activity",
+    "added": "Activity added",
+    "enterDuration": "Enter a duration.",
+    "enterTime": "Enter a time."
   },
   "referral": {
     "eyebrow": "ONE QUESTION",
@@ -1034,5 +1003,48 @@
     "deleteBody": "This can't be undone.",
     "atMin": "Lowest is {{n}}",
     "atMax": "Highest is {{n}}"
+  },
+  "coach": {
+    "tab": "Coach",
+    "label": "Coach",
+    "deloadLabel": "Deload",
+    "plateau": "No new best in {{sessions}} sessions over {{days}} days. Try one lighter session: about {{pct}}% less weight and fewer sets, stopping a few reps short. The next session then suggests building back up.",
+    "plateauBodyweight": "No new best in {{sessions}} sessions over {{days}} days. Try one lighter session: fewer reps and sets, stopping well short of your limit. The next session then suggests building back up.",
+    "reason": {
+      "hitTop": "Your top sets reached {{max}} reps at {{weight}}. Add {{inc}} and start again from {{min}} reps.",
+      "grind": "Your top sets reached {{max}} reps at {{weight}}, but at RPE {{rpe}}. Repeat it once more before adding weight.",
+      "addRep": "Your weakest set was {{lastReps}} reps at {{weight}}. Keep the weight and add a rep to each set, up to {{max}}, before adding load.",
+      "finishSets": "You did {{lastSets}} of {{sets}} planned sets at {{weight}}. Finish all {{sets}} before adding weight or reps.",
+      "repeat": "A set fell short of {{min}} reps at {{weight}}. Repeat the weight and aim for {{min}} reps on every set.",
+      "backOff": "Under {{min}} reps at {{weight}} two sessions in a row. Drop about {{pct}}% and build back up.",
+      "afterBreak": "It has been {{days}} days since you last did this. Start about {{pct}}% lighter and work back up.",
+      "afterBreakUnlogged": "There has been a long break since your last working weight. Start about {{pct}}% lighter and work back up.",
+      "rebuild": "Your last session was a lighter one. Go back to {{weight}} for {{min}} reps a set.",
+      "repsOnly": "Your weakest set was {{lastReps}} reps. Add one rep to each set."
+    },
+    "volumeTitle": "Weekly sets per muscle",
+    "volumeSub": "Hard sets per week against a target range, last 6 weeks. Each set counts under its exercise's main muscle; warm-ups are left out.",
+    "volumeEmpty": "Finish a workout to see your weekly volume.",
+    "thisWeek": "This week",
+    "cellAria": "{{muscle}}: {{sets}} sets, target {{min}} to {{max}}, {{status}}",
+    "status": {
+      "none": "None",
+      "low": "Below range",
+      "in": "In range",
+      "high": "Above range"
+    },
+    "stalledTitle": "Stalled lifts",
+    "stalledNone": "No stalled lifts. Everything you train regularly is still moving, or has too little history to judge yet.",
+    "note": "Coach gives suggestions from your own history, on this device. They never change what you log.",
+    "statusShort": {
+      "low": "Low",
+      "in": "OK",
+      "high": "High"
+    }
+  },
+  "undo": {
+    "set": "Set {{n}} deleted",
+    "removed": "“{{name}}” removed",
+    "deleted": "“{{name}}” deleted"
   }
 }

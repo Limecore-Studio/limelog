@@ -10,7 +10,9 @@ import { downloadExport, deleteAccount, wipeAllLocalData } from '@/lib/dataRight
 // in the on-demand strings, not the startup en.json.
 import '@/i18n/passwordStrings';
 import { formatEraseDate } from '@/lib/pendingDeletion';
-import { supabase, isNexusConfigured } from '@/lib/supabase';
+import { supabase, isNexusConfigured, readStoredSession } from '@/lib/supabase';
+import { readOwner } from '@/lib/accountOwner';
+import { useNexusStore } from '@/store/nexusStore';
 import './ProfilePage.css';
 import { PageHeader } from '@/components/kit/PageHeader';
 import { SettingsView } from './SettingsView';
@@ -66,16 +68,22 @@ export function ProfilePage() {
   };
 
   // ── GDPR Art. 17 — erasure ──────────────────────────────────────────────
-  // Two confirmations, because the erasure cannot be undone once it runs and
-  // one account spans all three apps — which the second confirmation says.
-  // v1.23 (limecore#136): an account is erased after 7 days, not at once;
-  // signing in within them offers Cancel (PendingDeletionBanner).
-  const onDeleteAccount = async () => {
+  // limelog#355 (LL-14): an account holder first gets a page saying what goes,
+  // with the export on it, then one question. v1.23 (limecore#136): an account
+  // is erased after 7 days, not at once; signing in within them offers Cancel
+  // (PendingDeletionBanner).
+  const onDeleteAccount = async (showPage?: () => void) => {
     if (deleting) return;
-    // v1.24 polish (limelog#230): a question title and a verb naming the object.
-    const verb = { title: t('settings.deleteTitle'), confirmLabel: t('settings.deleteVerb') };
-    if (!(await confirm({ ...verb, message: t('settings.deleteAccountConfirm1') }))) return;
-    if (!(await confirm({ ...verb, message: t('settings.deleteAccountConfirm2') }))) return;
+    // A guest has no account: the device is erased at once, so none of the
+    // account's wording (7 days to cancel) is true for them.
+    const guest = !isNexusConfigured
+      || (!useNexusStore.getState().userId && !readOwner() && !(await readStoredSession()));
+    if (guest) {
+      if (!(await confirm({ title: t('guestData.removeTitle'), message: t('guestData.removeBody'), confirmLabel: t('common.delete') }))) return;
+    } else {
+      if (showPage) return showPage();
+      if (!(await confirm({ title: t('settings.deleteTitle'), message: t('setx.deleteQuestion'), confirmLabel: t('common.delete') }))) return;
+    }
     setDataMsg(null);
     setDeleting(true);
     try {
@@ -111,6 +119,8 @@ export function ProfilePage() {
           destructive: false,
         });
       }
+      // A reload must not come back to the page that deletes an account.
+      setParams({ view: 'data' }, { replace: true });
       window.location.reload();
     } catch (e) {
       setDataMsg(t('settings.deleteAccountFailed', { msg: (e as Error).message }));

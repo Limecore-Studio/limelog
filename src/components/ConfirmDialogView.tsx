@@ -3,6 +3,7 @@
 // centred card, focus starts on Cancel, Esc cancels, Tab stays on the two
 // buttons; the provider returns focus to the trigger.
 import { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { onBack } from '@/lib/backStack';
 import type { ConfirmOptions } from './confirmContext';
@@ -14,11 +15,16 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
   // limelog#239: Android Back cancels, as Esc does. Mounted per dialog, so
   // each confirm sits above whatever opened it on the back stack.
   useEffect(() => onBack(() => settle(false)), [settle]);
-  return (
+  // On <body>, like the full-screen form and the kit sheet: inside #root (its
+  // own stacking context) no z-index gets above them, and the dialog raised
+  // from one was drawn behind it.
+  return createPortal(
     <div
       className="cfd-backdrop"
-      role="dialog"
+      role="alertdialog"
       aria-modal="true"
+      aria-labelledby={pending.title ? 'cfd-title' : 'cfd-message'}
+      aria-describedby="cfd-message"
       // Dismissing by backdrop is a cancel, matching the native dialog.
       onClick={() => settle(false)}
       // B4: Esc cancels; Tab stays on the two buttons.
@@ -41,8 +47,8 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
       }}
     >
       <div className="cfd-card" onClick={(e) => e.stopPropagation()}>
-        {pending.title && <h2 className="cfd-title">{pending.title}</h2>}
-        <p className="cfd-message">{pending.message}</p>
+        {pending.title && <h2 className="cfd-title" id="cfd-title">{pending.title}</h2>}
+        <p className="cfd-message" id="cfd-message">{pending.message}</p>
         <div className="cfd-actions">
           {!pending.notice && (
             // B4: focus starts on Cancel.
@@ -59,11 +65,11 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
             }}
             autoFocus={pending.notice}
           >
-            {pending.destructive !== false && !pending.notice && <span className="cfd-trash" aria-hidden="true" />}
             {pending.confirmLabel ?? t('common.confirm')}
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body,
   );
 }

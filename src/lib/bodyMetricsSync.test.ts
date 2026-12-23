@@ -72,7 +72,7 @@ vi.mock('./supabase', () => ({
   },
 }));
 
-const { pushBodyMetricToNexus, deleteBodyMetricFromNexus } = await import('./nexusSync');
+const { pushBodyMetricToNexus, deleteBodyMetricFromNexus } = await import('./nexusPush');
 
 beforeEach(() => {
   db.rows = [];

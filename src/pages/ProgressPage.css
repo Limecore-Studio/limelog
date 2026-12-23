@@ -5,15 +5,6 @@
   gap: 14px;
 }
 
-.progress-page__title {
-  font-family: var(--font-display);
-  font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  line-height: 1;
-}
-
 .progress-stalls {
   background: var(--danger-dim);
   border: 1px solid rgba(255,87,87,0.2);
@@ -28,7 +19,7 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 .progress-stall-item {
   display: flex;
@@ -38,7 +29,7 @@
 }
 .progress-stall-item__type {
   font-size: 12px;
-  color: var(--danger);
+  color: var(--danger-ink);
 }
 
 .progress-jump-header {
@@ -60,7 +51,7 @@
   font-family: var(--font-display);
   font-size: 22px;
   font-weight: 700;
-  color: var(--accent);
+  color: var(--accent-ink);
   margin-inline-end: 8px;
 }
 .jump-entry__condition {
@@ -108,7 +99,7 @@
   color: var(--text-secondary);
 }
 .history-entry__fatigue {
-  color: var(--accent);
+  color: var(--accent-ink);
   font-weight: 500;
 }
 
@@ -119,7 +110,7 @@
   display: flex;
   flex-direction: column;
   gap: 1px;
-  background: var(--surface-border, #2a2f37);
+  background: var(--border-default);
   border-radius: 6px;
   overflow: hidden;
 }
@@ -131,14 +122,14 @@
   color: var(--text-tertiary);
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  background: var(--bg-elevated, #181c22);
+  background: var(--bg-raised);
 }
 .progress-orm-row {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   padding: 10px 12px;
-  background: var(--bg-elevated, #181c22);
+  background: var(--bg-raised);
   font-size: 13px;
 }
 .progress-orm-row__name {
@@ -150,13 +141,13 @@
 .progress-orm-row__value {
   font-family: var(--font-display);
   font-weight: 600;
-  color: var(--accent);
+  color: var(--accent-ink);
   font-variant-numeric: tabular-nums;
 }
 /* v1.2 — strength-to-bodyweight ratio suffix on the leaderboard row. Renders
    in a muted tone so the 1RM stays the row's hero metric. */
 .progress-orm-row__ratio {
-  color: var(--text-tertiary, var(--text-muted));
+  color: var(--text-tertiary);
   font-size: 12px;
   font-weight: 500;
   margin-inline-start: 4px;

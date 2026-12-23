@@ -16,6 +16,27 @@ import { useOverlayOpen } from './useOverlayOpen';
 import { onBack } from '@/lib/backStack';
 import './kit.css';
 
+const FOCUSABLE = 'button:not([disabled]), [href], input:not([disabled]), select, textarea, [tabindex]:not([tabindex="-1"])';
+
+/** Tab goes round the form, and through the Undo bar when one is up. */
+function keepTabInside(e: KeyboardEvent, form: HTMLElement | null) {
+  if (!form) return;
+  const inside = [...form.querySelectorAll<HTMLElement>(FOCUSABLE)];
+  const bar = [...document.querySelectorAll<HTMLElement>('.undo-bar button')];
+  if (!inside.length) return;
+  const at = document.activeElement as HTMLElement;
+  const step = e.shiftKey ? -1 : 1;
+  const edge = (list: HTMLElement[]) => list[step === 1 ? 0 : list.length - 1];
+  const leaving = (list: HTMLElement[]) => at === list[step === 1 ? list.length - 1 : 0];
+  let to: HTMLElement | undefined;
+  if (bar.includes(at)) to = leaving(bar) ? edge(inside) : undefined;
+  else if (!form.contains(at)) to = edge(inside);
+  else if (leaving(inside)) to = edge(bar.length ? bar : inside);
+  if (!to) return;
+  e.preventDefault();
+  to.focus();
+}
+
 interface FormSheetProps {
   title: string;
   /** True once anything was edited: closing then asks first. */
@@ -40,6 +61,7 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
   const { t } = useTranslation();
   const confirm = useConfirm();
   const body = useRef<HTMLDivElement>(null);
+  const panel = useRef<HTMLDivElement>(null);
   const titleId = useId();
   useOverlayOpen(true);
 
@@ -66,12 +88,16 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
 
   useEffect(() => {
     const back = document.activeElement as HTMLElement | null;
-    body.current?.querySelector<HTMLElement>('input, textarea, button')?.focus({ preventScroll: true });
+    const first = body.current?.querySelector<HTMLElement>('[data-autofocus]') ?? body.current?.querySelector<HTMLElement>('input, textarea, button');
+    first?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !document.querySelector('.kit-scrim, .cfd-backdrop')) {
+      // A sheet or a question over the form handles its own keys.
+      if (document.querySelector('.kit-scrim:not(.kit-form-scrim), .cfd-backdrop')) return;
+      if (e.key === 'Escape' && !e.defaultPrevented) {
         e.preventDefault();
         void tryCloseRef.current();
       }
+      if (e.key === 'Tab') keepTabInside(e, panel.current);
     };
     document.addEventListener('keydown', onKey);
     // limelog#239: Android Back closes the form as Esc does, so a dirty one
@@ -84,6 +110,10 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
     };
   }, []);
 
+  // A press that began inside the form and ended outside it (selecting text)
+  // is not a tap on the scrim.
+  const pressedOutside = useRef(false);
+
   const submit = async () => {
     if (await onSubmit()) return;
     // Let the error messages render, then take the user to the first one.
@@ -94,13 +124,19 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
     });
   };
 
+  // limelog#355 (LL-7): full screen on the phone, a dialog from 769 px.
   return createPortal(
-    <div className="kit-form" role="dialog" aria-modal="true" aria-labelledby={titleId}>
+    <div
+      className="kit-scrim kit-scrim--center kit-form-scrim"
+      onPointerDown={(e) => { pressedOutside.current = e.target === e.currentTarget; }}
+      onClick={(e) => { if (e.target === e.currentTarget && pressedOutside.current) void tryClose(); }}
+    >
+    <div ref={panel} className="kit-form" role="dialog" aria-modal="true" aria-labelledby={titleId}>
       <div className="kit-form__top">
+        <h1 id={titleId} className="kit-form__title">{title}</h1>
         <button type="button" className="kit-icon-btn" aria-label={t('common.close')} title={t('common.close')} onClick={() => void tryClose()}>
           <X size={22} aria-hidden="true" />
         </button>
-        <h1 id={titleId} className="kit-form__title">{title}</h1>
       </div>
       <form
         className="kit-form__body"
@@ -130,6 +166,7 @@ export function FormSheet({ title, dirty, onClose, onSubmit, submitLabel, discar
           <button type="submit" className="kit-btn kit-btn--primary">{submitLabel}</button>
         </div>
       </form>
+    </div>
     </div>,
     document.body,
   );

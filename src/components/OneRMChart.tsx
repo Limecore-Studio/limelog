@@ -83,33 +83,38 @@ export function OneRMChart({ exerciseId, sessionLogs, unit, empty }: Props) {
     'Z',
   ].join(' ');
 
+  // Every second date when crowded, always the last.
+  const labelStep = points.length > 6 ? 2 : 1;
+
   return (
     <div className="load-chart">
       <svg viewBox={`0 0 ${W} ${H}`} className="load-chart__svg" role="img" aria-label={t('progress.ormTrend')}>
         <defs>
           <linearGradient id="orm-grad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#c8f135" stopOpacity="0.18" />
-            <stop offset="100%" stopColor="#c8f135" stopOpacity="0" />
+            <stop offset="0%" className="load-chart__stop" stopOpacity="0.18" />
+            <stop offset="100%" className="load-chart__stop" stopOpacity="0" />
           </linearGradient>
         </defs>
         <path d={areaD} fill="url(#orm-grad)" />
-        <path d={pathD} fill="none" stroke="#c8f135" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
+        <path d={pathD} fill="none" className="load-chart__line" strokeWidth="1.5" strokeLinejoin="round" strokeLinecap="round" />
         {points.map((p, i) => (
           <g key={i}>
-            <circle cx={p.x} cy={p.y} r="3" fill="#c8f135">
+            <circle cx={p.x} cy={p.y} r="3" className="load-chart__dot">
               <title>
                 {t('progress.ormPoint', { weight: formatNumber(p.d.weight, 1, true), setWeight: formatNumber(p.d.setWeight, 1, true), unit, reps: p.d.setReps })}
               </title>
             </circle>
-            <text x={p.x} y={H - 6} textAnchor="middle" fontSize="9" fill="#545c66">
-              {p.d.label}
-            </text>
+            {(points.length - 1 - i) % labelStep === 0 && (
+              <text x={p.x} y={H - 6} textAnchor="middle" className="load-chart__axis">
+                {p.d.label}
+              </text>
+            )}
           </g>
         ))}
-        <text x={padLeft - 4} y={padTop + 4} textAnchor="end" fontSize="9" fill="#545c66">
+        <text x={padLeft - 4} y={padTop + 4} textAnchor="end" className="load-chart__axis">
           {formatNumber(max, 1, true)}
         </text>
-        <text x={padLeft - 4} y={padTop + chartH} textAnchor="end" fontSize="9" fill="#545c66">
+        <text x={padLeft - 4} y={padTop + chartH} textAnchor="end" className="load-chart__axis">
           {formatNumber(min, 1, true)}
         </text>
       </svg>

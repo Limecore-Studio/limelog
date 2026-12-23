@@ -11,6 +11,7 @@
 import type { Session } from '@supabase/supabase-js';
 import { Capacitor } from '@capacitor/core';
 import { SaveFile } from './saveFile';
+import { localDateKey } from '@/utils/localDate';
 import { storage } from '@/utils/storage';
 import { supabase, isNexusConfigured, readStoredSession, clearStoredSession } from './supabase';
 import { listPhotos } from './progressPhotos';
@@ -93,6 +94,7 @@ export const SERVER_TABLES: readonly ServerTable[] = [
   { table: 'watchlist_items' },
   { table: 'recurring_rules' },
   { table: 'goals' },
+  { table: 'roadmaps' },
   { table: 'tasks' },
   { table: 'task_shares', orderBy: ['user_id'] },
   { table: 'habits' },
@@ -270,7 +272,8 @@ export async function buildExport(
     notes: {
       progressPhotos: 'Photos are stored only on this device and are never '
         + 'uploaded. Only the dates they were taken are listed here. To keep the '
-        + 'images, save a copy of each from Body > Progress photos.',
+        + 'images, use "Save all photos" (one zip) or save a copy of each from '
+        + 'Body > Progress photos.',
       server: 'Everything the account holds on the server, across NCC, StudyDesk '
         + 'and LimeLog, as read with your sign-in. A table that could not be read '
         + 'says so instead of being left out.',
@@ -320,7 +323,7 @@ export async function downloadExport(
 ): Promise<string | null> {
   const payload = await buildExport(user);
   const json = JSON.stringify(payload, null, 2);
-  const name = `limelog-export-${new Date().toISOString().slice(0, 10)}.json`;
+  const name = `limelog-export-${localDateKey(new Date())}.json`;
   if (Capacitor.isNativePlatform()) {
     const { saved } = await SaveFile.save({ filename: name, mimeType: 'application/json', data: json });
     return saved ? name : null;

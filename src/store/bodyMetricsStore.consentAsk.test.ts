@@ -5,7 +5,7 @@ import { describe, it, expect, beforeEach, vi } from 'vitest';
 // nothing on the server to ask about.
 
 const h = vi.hoisted(() => ({ owner: null as string | null, asks: 0, consent: 'unasked' }));
-vi.mock('@/lib/outbox', () => ({ enqueue: () => {} }));
+vi.mock('@/lib/outbox', () => ({ enqueue: () => {}, cancel: () => 0 }));
 vi.mock('@/lib/syncSetting', () => ({ syncAllowed: () => true }));
 vi.mock('@/lib/accountOwner', () => ({ readOwner: () => h.owner }));
 vi.mock('@/lib/healthConsent', () => ({

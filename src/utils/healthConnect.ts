@@ -21,7 +21,7 @@ interface HealthCapability {
   needsInstall?: boolean;
 }
 
-type RecordType = 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned';
+type RecordType = 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned' | 'SleepSession' | 'RestingHeartRate';
 
 interface PermissionsResponse {
   read: RecordType[];
@@ -38,7 +38,7 @@ interface HealthRecordJson {
   kcal?: number;
   metadata?: { dataOrigin?: string };
 }
-type ReadType = 'Steps' | 'ActiveCaloriesBurned' | 'TotalCaloriesBurned';
+type ReadType = RecordType;
 
 interface HealthConnectModule {
   HealthConnect: {
@@ -62,7 +62,9 @@ interface HealthConnectModule {
 
 let cached: HealthConnectModule | null | undefined;
 
-async function loadPlugin(): Promise<HealthConnectModule | null> {
+export type { HealthConnectModule, ReadType };
+
+export async function loadPlugin(): Promise<HealthConnectModule | null> {
   if (cached !== undefined) return cached;
   if (!Capacitor.isNativePlatform()) {
     cached = null;
@@ -115,8 +117,9 @@ export async function requestHealthPermissions(): Promise<{ ok: boolean; reason?
   if (!mod) return { ok: false, reason: 'Plugin missing.' };
   try {
     const result = await mod.HealthConnect.requestPermissions({ read: READ_PERMS, write: [] });
-    const granted = result.read ?? [];
-    if (granted.length === 0) {
+    // limelog#276: sleep and heart rate (the readiness card) are granted
+    // separately; this card needs steps.
+    if (!(result.read ?? []).includes('Steps')) {
       return { ok: false, reason: 'No permissions granted. Allow Steps + Active calories in Health Connect.' };
     }
     return { ok: true };
@@ -130,7 +133,7 @@ export async function hasHealthPermissions(): Promise<boolean> {
   if (!mod) return false;
   try {
     const result = await mod.HealthConnect.getGrantedPermissions();
-    return (result.read?.length ?? 0) > 0;
+    return (result.read ?? []).includes('Steps');
   } catch {
     return false;
   }
@@ -179,7 +182,7 @@ export function onePerDay(
 const stepCount = (r: HealthRecordJson) => r.count ?? 0;
 
 /** Every record of `type` in [start, end), following page tokens. */
-async function readAll(mod: HealthConnectModule, type: ReadType, start: Date, end: Date): Promise<Array<HealthRecordJson | string>> {
+export async function readAll(mod: HealthConnectModule, type: ReadType, start: Date, end: Date): Promise<Array<HealthRecordJson | string>> {
   const out: Array<HealthRecordJson | string> = [];
   let pageToken: string | undefined;
   do {

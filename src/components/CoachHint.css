@@ -1,0 +1,35 @@
+/* v2 Coach (limelog#256): the next-session suggestion under LAST. */
+.coach-hint {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding: 7px 10px;
+  margin-bottom: 8px;
+  border-radius: 9px;
+  border: 1px dashed var(--accent-border);
+}
+.coach-hint--deload {
+  border-color: var(--warning);
+}
+.coach-hint__label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+.coach-hint--deload .coach-hint__label {
+  color: var(--warning);
+}
+.coach-hint__target {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+}
+.coach-hint__why {
+  flex-basis: 100%;
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}

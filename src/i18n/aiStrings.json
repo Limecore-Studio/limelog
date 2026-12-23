@@ -140,14 +140,14 @@
     "testing": "A testar…",
     "testOk": "A chave funciona.",
     "needKey": "Adicione a sua própria chave do Gemini para ativar a IA.",
-    "keyHelp": "Obtenha uma chave gratuita em aistudio.google.com. Fica guardada apenas neste dispositivo e só é enviada à Google.",
-    "terms": "Os pedidos vão deste dispositivo diretamente para a Google, nos termos da sua própria conta Google. O nível gratuito da Google pode usar o que envia para melhorar os seus modelos e não está disponível na UE, no Reino Unido nem na Suíça.",
+    "keyHelp": "Obtenha uma chave gratuita em aistudio.google.com. Ela fica salva apenas neste dispositivo e só é enviada ao Google.",
+    "terms": "Os pedidos vão deste dispositivo diretamente para o Google, sob os termos da sua própria conta Google. O nível gratuito do Google pode usar o que você envia para melhorar os modelos dele e não está disponível na UE, no Reino Unido nem na Suíça.",
     "err": {
-      "no-key": "Adicione a sua chave do Gemini em Definições para analisar a nota.",
-      "invalid-key": "A Google recusou a chave. Verifique-a nas Definições.",
+      "no-key": "Adicione sua chave do Gemini em Configurações para analisar a nota.",
+      "invalid-key": "O Google recusou a chave. Verifique-a nas Configurações.",
       "quota": "A quota da sua chave esgotou. Tente mais tarde.",
-      "model": "A Google não conhece esse modelo. Verifique o nome do modelo nas Definições.",
-      "network": "Não foi possível contactar a Google. Verifique a ligação.",
+      "model": "O Google não conhece esse modelo. Verifique o nome do modelo nas Configurações.",
+      "network": "Não foi possível acessar o Google. Verifique a conexão.",
       "other": "O pedido de IA falhou. Tente mais tarde."
     }
   },

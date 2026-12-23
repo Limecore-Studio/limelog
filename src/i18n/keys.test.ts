@@ -7,13 +7,15 @@ import consent from './consentStrings.json';
 import health from './healthStrings.json';
 import ai from './aiStrings.json';
 import setx from './settingsStrings.json';
+import si from './signinStrings.json';
 
 // limecore#73 — the auth.pw* strings load on demand (i18n/passwordStrings.ts).
 // v1.21.1 (limecore#87) — and the consent.* strings (i18n/consentStrings.ts).
 // v1.22 (limecore#122) — and the ai.* strings (i18n/aiStrings.ts).
 // v1.22 (limecore#91) — and the healthConsent.* strings (i18n/healthStrings.ts).
 // limelog#250 — and the setx.* strings (i18n/settingsStrings.ts).
-const en = { ...enBase, auth: { ...enBase.auth, ...pw.en }, consent: consent.en, ai: ai.en, healthConsent: health.en, setx: setx.en };
+// limecore#147 — and the si.* strings (i18n/signinStrings.ts).
+const en = { ...enBase, auth: { ...enBase.auth, ...pw.en }, consent: consent.en, ai: ai.en, healthConsent: health.en, setx: setx.en, si: si.en };
 
 // v1.17 (limecore#12) — every literal key passed to `t()` must exist in
 // en.json. A missing key has no fallback: i18next prints the key itself, in
@@ -66,7 +68,7 @@ describe('i18n keys', () => {
   it('the v1.18.1 keys exist in every locale', () => {
     const KEYS = [
       'log.lastSession', 'log.restSeconds', 'log.restrictionAvoid', 'log.restrictionModify',
-      'sync.on', 'sync.off', 'sync.queued_other', 'sync.queueEmpty', 'sync.queuedSignedOut_other',
+      'sync.queued_other', 'sync.queueEmpty', 'sync.queuedSignedOut_other',
       'progress.unknownSession', 'progress.loadCaption', 'progress.ormCaption', 'body.photosEvicted_other',
       'notif.channelName', 'notif.channelDescription', 'notif.startAction',
       'today.startedOn', 'today.resumeWorkout', 'log.targetWeight',
@@ -89,7 +91,7 @@ describe('i18n keys', () => {
       'debrief.mood.great', 'debrief.mood.good', 'debrief.mood.neutral', 'debrief.mood.bad', 'debrief.mood.terrible',
       'progress.fatigueHint.fresh', 'progress.fatigueHint.moderate', 'progress.fatigueHint.hard', 'progress.fatigueHint.veryHigh',
       'progress.bwRatio', 'progress.jumpEntries_other', 'progress.setsCount_other', 'progress.ormPoint',
-      'auth.otpResendCountdown', 'body.daysShort', 'log.secondsShort',
+      'body.daysShort',
       'plate.barOnly', 'plate.stack', 'plate.unmade',
       'plate.ariaEmptyKg', 'plate.ariaEmptyLb', 'plate.ariaLoadedKg', 'plate.ariaLoadedLb',
     ];
@@ -126,5 +128,16 @@ describe('i18n keys', () => {
     const langs = Object.keys(health);
     expect(langs.sort()).toEqual(readdirSync(join(__dirname, 'locales')).map((f) => f.replace('.json', '')).sort());
     for (const l of langs) expect(Object.keys((health as Record<string, object>)[l]).sort(), l).toEqual(Object.keys(health.en).sort());
+  });
+
+  // limecore#147: the same for the sign-in strings, placeholders included.
+  it('the sign-in strings exist in every language, with the same placeholders', () => {
+    const holes = (text: string) => (text.match(/\{\{\w+\}\}/g) ?? []).sort();
+    const want = si.en as Record<string, string>;
+    expect(Object.keys(si).sort()).toEqual(readdirSync(join(__dirname, 'locales')).map((f) => f.replace('.json', '')).sort());
+    for (const [l, strings] of Object.entries(si as Record<string, Record<string, string>>)) {
+      expect(Object.keys(strings).sort(), l).toEqual(Object.keys(want).sort());
+      for (const k of Object.keys(want)) expect(holes(strings[k]), `${l} ${k}`).toEqual(holes(want[k]));
+    }
   });
 });

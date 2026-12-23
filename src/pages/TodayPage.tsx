@@ -6,7 +6,7 @@ import { useLogStore } from '@/store/logStore';
 import { useUserStore } from '@/store/userStore';
 import type { SessionTemplate } from '@/types/program';
 import { getDayOfWeek, formatWeight, formatDate } from '@/utils/helpers';
-import { sessionsForDay, resolvePhase, deloadTargetReps, todaysLog, resumableLogs, activeWorkoutId } from '@/lib/todaySessions';
+import { sessionsForDay, resolvePhase, deloadTargetReps, todaysLog, resumableLogs, recentlyFinished, activeWorkoutId } from '@/lib/todaySessions';
 import { bestEstimateForExercise, missedRepRatio } from '@/utils/oneRepMax';
 import { EmptyState, Button, Badge } from '@/components/ui';
 import { Dumbbell, AlertTriangle, CheckCircle2, TrendingUp, ChevronRight, Footprints } from 'lucide-react';
@@ -23,6 +23,7 @@ import { PageHeader } from '@/components/kit/PageHeader';
 // Each sits in its own Suspense with no fallback: suspending to Layout's
 // boundary would blank the whole page while the chunk loads.
 const CardioLogModal = lazy(() => import('@/components/CardioLogModal').then((m) => ({ default: m.CardioLogModal })));
+const UndoBar = lazy(() => import('@/components/UndoBar').then((m) => ({ default: m.UndoBar })));
 const HealthTodayStrip = lazy(() => import('@/components/HealthConnect').then((m) => ({ default: m.HealthTodayStrip })));
 
 export function TodayPage() {
@@ -33,6 +34,10 @@ export function TodayPage() {
   // someone who only runs has no program, so gating it behind the program view
   // would hide it from exactly the person it exists for.
   const [showCardio, setShowCardio] = useState(false);
+  // For `Activity added`: mounted with the form, so it is there to be announced.
+  const [cardioOpened, setCardioOpened] = useState(false);
+  if (showCardio && !cardioOpened) setCardioOpened(true);
+  const savedBar = cardioOpened && <OptionalChunk><UndoBar /></OptionalChunk>;
   const [starting, setStarting] = useState(false);
   // v1.22 (limelog#149, M part): log a lift without building a program first.
   const startEmpty = () => {
@@ -114,6 +119,30 @@ export function TodayPage() {
     </div>
   ));
 
+  // limelog#319 — Undo for a workout finished today that has no card below.
+  // Not one whose program was deleted: undone, it could not be opened (#334).
+  const planned = programs.flatMap((p) => p.sessions);
+  const undoable = recentlyFinished(sessionLogs, todaySessions, now)
+    .filter((l) => planned.some((s) => s.id === l.sessionTemplateId));
+  const doneCards = undoable.map((l) => (
+    <div key={l.id} className="today-session">
+      <div className="today-session__header">
+        <div className="today-session__title-block">
+          <span className="today-session__name">
+            {planned.find((s) => s.id === l.sessionTemplateId)!.name}
+          </span>
+          <span className="today-session__sub">{t('today.startedOn', { date: formatDate(l.loggedAt) })}</span>
+        </div>
+        <div className="today-session__done-row">
+          <Badge label={t('today.done')} variant="success" />
+          <button className="today-session__undo" onClick={() => unfinalizeSession(l.id)}>
+            {t('today.undo')}
+          </button>
+        </div>
+      </div>
+    </div>
+  ));
+
   // v1.2 — deload suggestion. Walks the last 3 finalized sessions and
   // compares logged reps to each exercise's targetReps lower-bound.
   // ≥30% missed-rep ratio surfaces a soft "consider deload" banner.
@@ -168,6 +197,7 @@ export function TodayPage() {
       <PageHeader title={dayName} date={dateStr} />
       <div className="today-page">
         {resumeCards}
+        {doneCards}
         {programs.length === 0 ? (
           // v1.22 (limelog#149, owner decision): no program at all, which is
           // the first launch. A ready full-body program, or build your own as
@@ -220,6 +250,7 @@ export function TodayPage() {
             <CardioLogModal onClose={() => setShowCardio(false)} />
           </OptionalChunk>
         )}
+        {savedBar}
       </div>
       </>
     );
@@ -251,6 +282,7 @@ export function TodayPage() {
       </div>
 
       {resumeCards}
+      {doneCards}
 
       {/* v1.9 (Item 4) — a run or ride belongs to no program, so it sits
           outside the session list rather than inside it. */}
@@ -264,6 +296,7 @@ export function TodayPage() {
           <CardioLogModal onClose={() => setShowCardio(false)} />
         </OptionalChunk>
       )}
+      {savedBar}
 
       {activeStalls.length > 0 && (
         <div className="today-alert">
