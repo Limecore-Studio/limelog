@@ -1,3 +1,5 @@
 Perbaikan kecil.
 
 Coach tidak lagi menghitung latihan yang masih berjalan di perangkat lain; latihan itu ikut dihitung setelah satu jam tanpa perubahan. Dalam bahasa Arab, angka dan satuan seperti 80 kg kini tampil dengan urutan yang benar.
+
+Latihan tetap memakai namanya setelah kamu masuk lagi. Riwayat menampilkan tahun. Membuang latihan juga menghentikan timer istirahatnya. Lewat tengah malam, Hari ini pindah ke hari baru.

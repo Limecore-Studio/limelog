@@ -1,3 +1,5 @@
 Pequeñas correcciones.
 
 Coach ya no cuenta un entrenamiento que sigue en curso en otro dispositivo; lo incluye cuando lleva una hora sin cambios. En árabe, los números y las unidades como 80 kg ahora aparecen en el orden correcto.
+
+Los entrenamientos conservan su nombre al volver a iniciar sesión. El historial muestra el año. Descartar un entrenamiento también detiene el descanso. Tras la medianoche, Hoy pasa al nuevo día.

@@ -1,3 +1,5 @@
 Pieniä korjauksia.
 
 Coach ei enää laske mukaan treeniä, joka on vielä kesken toisella laitteella; se tulee mukaan, kun treeni on ollut tunnin muuttumatta. Arabiaksi luvut ja yksiköt, kuten 80 kg, ovat nyt oikeassa järjestyksessä.
+
+Treenit säilyttävät nimensä, kun kirjaudut uudelleen sisään. Historia näyttää vuoden. Treenin hylkääminen pysäyttää myös lepoajastimen. Keskiyön jälkeen Tänään siirtyy uuteen päivään.
