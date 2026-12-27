@@ -56,6 +56,11 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
               {pending.cancelLabel ?? t('common.cancel')}
             </button>
           )}
+          {pending.altLabel && (
+            <button className="cfd-btn" onClick={() => { pending.onAlt?.(); settle(false); }}>
+              {pending.altLabel}
+            </button>
+          )}
           <button
             className={`cfd-btn cfd-btn--${pending.destructive === false ? 'primary' : 'danger'}`}
             onClick={() => {

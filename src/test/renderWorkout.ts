@@ -5,7 +5,7 @@ import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import i18n, { i18nReady } from '@/i18n';
-import { ConfirmContext } from '@/components/confirmContext';
+import { ConfirmContext, type Confirm } from '@/components/confirmContext';
 import { WorkoutPage } from '@/pages/WorkoutPage';
 import { useProgramStore } from '@/store/programStore';
 import { useLogStore } from '@/store/logStore';
@@ -37,6 +37,8 @@ export async function renderWorkout(opts: {
   library?: Exercise[];
   /** The session is in a phase of this type. */
   phase?: PhaseType;
+  /** Answers the confirm dialogs; yes to everything by default. */
+  confirm?: Confirm;
 } = {}): Promise<HTMLElement> {
   await i18nReady;
   await i18n.changeLanguage('en');
@@ -52,7 +54,7 @@ export async function renderWorkout(opts: {
   root = createRoot(host);
   await act(async () => {
     root!.render(
-      createElement(ConfirmContext.Provider, { value: async () => true },
+      createElement(ConfirmContext.Provider, { value: opts.confirm ?? (async () => true) },
         createElement(MemoryRouter, { initialEntries: ['/workout/log-now'] },
           createElement(Routes, null,
             createElement(Route, { path: '/workout/:logId', element: createElement(WorkoutPage) }),
