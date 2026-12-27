@@ -79,6 +79,8 @@
   border: 1px solid var(--field-border, rgba(255, 255, 255, 0.3));
   color: var(--text-primary);
 }
+/* Three answers: the main one gets its own row. */
+.cfd-actions--three .cfd-btn:last-child { flex-basis: 100%; }
 .cfd-btn:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; }
 
 .cfd-btn--danger {

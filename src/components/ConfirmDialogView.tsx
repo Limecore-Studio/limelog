@@ -49,7 +49,7 @@ export function ConfirmDialogView({ pending, settle }: { pending: ConfirmOptions
       <div className="cfd-card" onClick={(e) => e.stopPropagation()}>
         {pending.title && <h2 className="cfd-title" id="cfd-title">{pending.title}</h2>}
         <p className="cfd-message" id="cfd-message">{pending.message}</p>
-        <div className="cfd-actions">
+        <div className={`cfd-actions${pending.altLabel ? ' cfd-actions--three' : ''}`}>
           {!pending.notice && (
             // B4: focus starts on Cancel.
             <button className="cfd-btn" onClick={() => settle(false)} autoFocus>
