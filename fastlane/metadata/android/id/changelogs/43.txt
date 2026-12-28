@@ -1,0 +1,5 @@
+Saat latihan diselesaikan, LimeLog kini menanyakan set yang sudah kamu isi tetapi belum dicentang: centang, jangan sertakan, atau kembali.
+
+Latihan kosong tidak lagi disimpan; kamu bisa membuangnya.
+
+Gangguan server tidak lagi membuatmu keluar dari akun.

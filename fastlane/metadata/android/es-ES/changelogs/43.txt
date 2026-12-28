@@ -1,0 +1,5 @@
+Al terminar, LimeLog te pregunta por las series que rellenaste pero no marcaste: marcarlas, no incluirlas o volver atrás.
+
+Un entrenamiento vacío ya no se guarda; puedes descartarlo.
+
+Los errores del servidor ya no cierran tu sesión.
