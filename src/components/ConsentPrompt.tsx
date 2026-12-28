@@ -64,10 +64,12 @@ export function ConsentPrompt() {
     if (saved.updateCheck) void import('@/lib/fdroidUpdate').then((m) => m.checkFdroidUpdate());
   };
 
+  const title = t(ask.items.length === 1 ? 'consent.titleOne' : 'consent.title');
+
   return (
-    <div className="ref-card consent-card" role="dialog" aria-live="polite" aria-label={t('consent.title')}>
+    <div className="ref-card consent-card" role="dialog" aria-live="polite" aria-label={title}>
       <div className="ref-eyebrow">{t('consent.eyebrow')}</div>
-      <div className="ref-title">{t('consent.title')}</div>
+      <div className="ref-title">{title}</div>
       {ask.items.map((item) => (
         <div key={item} className="consent-item">
           <div className="consent-item__label">{t(`consent.${item}`)}</div>
