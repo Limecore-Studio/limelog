@@ -581,7 +581,6 @@
     "newSession": "جلسة جديدة",
     "addSession": "إضافة جلسة",
     "addPhase": "إضافة مرحلة",
-    "phaseNamePlaceholder": "اسم المرحلة",
     "weekStart": "أسبوع البداية",
     "weekEnd": "أسبوع النهاية",
     "weekRange": "أسبوع {{start}}–{{end}}",

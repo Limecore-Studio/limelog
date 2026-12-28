@@ -412,7 +412,6 @@
     "newSession": "Nouvelle séance",
     "addSession": "Ajouter une séance",
     "addPhase": "Ajouter une phase",
-    "phaseNamePlaceholder": "Nom de la phase",
     "weekStart": "Semaine de début",
     "weekEnd": "Semaine de fin",
     "weekRange": "Sem. {{start}}–{{end}}",

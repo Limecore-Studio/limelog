@@ -412,7 +412,6 @@
     "newSession": "Nueva sesión",
     "addSession": "Añadir sesión",
     "addPhase": "Añadir fase",
-    "phaseNamePlaceholder": "Nombre de la fase",
     "weekStart": "Semana inicial",
     "weekEnd": "Semana final",
     "weekRange": "Sem. {{start}}–{{end}}",

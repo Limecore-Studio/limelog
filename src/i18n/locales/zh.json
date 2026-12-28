@@ -395,7 +395,6 @@
     "newSession": "新训练",
     "addSession": "添加训练",
     "addPhase": "添加阶段",
-    "phaseNamePlaceholder": "阶段名称",
     "weekStart": "起始周",
     "weekEnd": "结束周",
     "weekRange": "第 {{start}}–{{end}} 周",

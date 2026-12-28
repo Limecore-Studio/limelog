@@ -402,7 +402,6 @@
     "newSession": "Neue Einheit",
     "addSession": "Einheit hinzufügen",
     "addPhase": "Phase hinzufügen",
-    "phaseNamePlaceholder": "Phasenname",
     "weekStart": "Startwoche",
     "weekEnd": "Endwoche",
     "weekRange": "Wo. {{start}}–{{end}}",

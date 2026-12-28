@@ -542,7 +542,6 @@
     "newSession": "Novo treino",
     "addSession": "Adicionar treino",
     "addPhase": "Adicionar fase",
-    "phaseNamePlaceholder": "Nome da fase",
     "weekStart": "Semana inicial",
     "weekEnd": "Semana final",
     "weekRange": "Sem {{start}}–{{end}}",
