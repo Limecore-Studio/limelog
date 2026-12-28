@@ -64,6 +64,11 @@ function get<T>(key: string): T | null {
   }
 }
 
+/** v2.1: the app's own notice, set by App once it is up. Until then the
+ *  browser's alert is the only thing that can show. */
+let storageFullNotice: (() => void) | null = null;
+export function onStorageFull(show: (() => void) | null): void { storageFullNotice = show; }
+
 /** v1.22 (limelog#127) — tells the user a write did not persist when the
  *  cause is a full storage. For writers that must not throw (the outbox, the
  *  body log); set() below uses it and then throws. */
@@ -74,7 +79,8 @@ export function reportWriteFailure(key: string, e: unknown): void {
     (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22);
   if (!quota) return;
   try {
-    alert(i18n.t('common.storageFull'));
+    if (storageFullNotice) storageFullNotice();
+    else alert(i18n.t('common.storageFull'));
   } catch {
     /* alert unavailable (non-UI context) — the console.error above still fires */
   }
