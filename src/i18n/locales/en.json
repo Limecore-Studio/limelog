@@ -402,7 +402,6 @@
     "newSession": "New session",
     "addSession": "Add session",
     "addPhase": "Add phase",
-    "phaseNamePlaceholder": "Phase name",
     "weekStart": "Week start",
     "weekEnd": "Week end",
     "weekRange": "Wk {{start}}–{{end}}",

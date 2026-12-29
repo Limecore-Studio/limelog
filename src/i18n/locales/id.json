@@ -518,7 +518,6 @@
     "newSession": "Sesi baru",
     "addSession": "Tambah sesi",
     "addPhase": "Tambah fase",
-    "phaseNamePlaceholder": "Nama fase",
     "weekStart": "Minggu awal",
     "weekEnd": "Minggu akhir",
     "weekRange": "Mgg {{start}}–{{end}}",

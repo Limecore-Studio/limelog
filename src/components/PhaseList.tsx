@@ -11,6 +11,7 @@ import { ChevronDown, ChevronUp, Plus } from 'lucide-react';
 import { MoreMenu } from '@/components/kit/Menu';
 import { Sheet } from '@/components/kit/Sheet';
 import { TextField } from '@/components/kit/Form';
+import { PickerField } from '@/components/kit/PickerField';
 import './PhaseList.css';
 import { shownName } from '@/i18n/names';
 
@@ -146,11 +147,11 @@ export function PhaseList({ program }: Props) {
 
       {addingPhase ? (
         <div className="phase-form">
-          <input placeholder={t('program.phaseNamePlaceholder')} value={phaseForm.name}
-            onChange={(e) => setPhaseForm((f) => ({ ...f, name: e.target.value }))} autoFocus />
-          <select value={phaseForm.type} onChange={(e) => setPhaseForm((f) => ({ ...f, type: e.target.value as PhaseType }))}>
-            {PHASE_TYPES.map((pt) => <option key={pt} value={pt}>{t(`program.phaseType.${pt}`)}</option>)}
-          </select>
+          <TextField label={t('program.phaseName')} value={phaseForm.name}
+            onChange={(name) => setPhaseForm((f) => ({ ...f, name }))} autoFocus />
+          <PickerField label={t('cardio.type')} value={phaseForm.type}
+            options={PHASE_TYPES.map((pt) => ({ value: pt, label: t(`program.phaseType.${pt}`) }))}
+            onChange={(type) => setPhaseForm((f) => ({ ...f, type }))} />
           <div className="phase-form__weeks">
             <label>{t('program.weekStart')}<NumberInput whole min={1} step={1} value={phaseForm.weekStart}
               onValue={(n) => setPhaseForm((f) => ({ ...f, weekStart: n ?? 0 }))} /></label>
