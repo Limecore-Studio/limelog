@@ -132,6 +132,24 @@ html, body, #root {
   overflow: hidden;
 }
 
+/* v2.1: a soft dim while pressed, for controls without a press style. */
+:where(button, a, summary, select, [role='button'], [role='option'], [role='tab']):where(:not(:disabled)):active { opacity: 0.75; }
+
+/* v2.1: a long press on a touch screen no longer selects the page's text.
+   Fields and error details stay selectable. */
+@media (pointer: coarse) {
+  body { -webkit-user-select: none; user-select: none; }
+  input, textarea, pre, code, .crash__meta { -webkit-user-select: text; user-select: text; }
+}
+a, img { -webkit-user-drag: none; }
+:root { accent-color: var(--accent); }
+::selection { background: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+/* The browser's own tint on a filled-in email or password never arrives. */
+input:-webkit-autofill {
+  transition: background-color 0s 600000s, color 0s 600000s;
+}
+
 body {
   font-family: var(--font-body);
   font-size: 15px;
@@ -194,15 +212,11 @@ select option {
   background: var(--bg-overlay);
 }
 
-::-webkit-scrollbar {
-  width: 4px;
-}
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border-default);
-  border-radius: 2px;
+/* Phones and tablets keep the system's own fading scrollbar. */
+@media (pointer: fine) {
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-default); border-radius: 2px; }
 }
 
 /* v1.8 RTL — Unicode arrows are bidi-neutral and are NOT mirrored by the layout

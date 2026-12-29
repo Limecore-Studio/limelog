@@ -31,6 +31,7 @@ import { OptionalChunk } from '@/components/OptionalChunk';
 import { useDataReady, showsSignIn } from '@/lib/dataReady';
 import { DataHold } from '@/components/DataHold';
 import { useConfirm } from '@/components/confirmContext';
+import { onStorageFull } from '@/utils/storage';
 import { initDeepLinks, onDeepLink } from '@/lib/deepLinks';
 
 // v1.17 (limecore#13): every page a launch does not open on is its own chunk,
@@ -367,6 +368,18 @@ export default function App() {
     return () => {
       void handle.then((h) => h.remove());
     };
+  }, [confirm, t]);
+
+  // v2.1: "storage is full" in LimeLog's own dialog, once, not the browser's.
+  useEffect(() => {
+    let open = false;
+    onStorageFull(() => {
+      if (open) return;
+      open = true;
+      void confirm({ message: t('common.storageFull'), notice: true, destructive: false, confirmLabel: t('common.close') })
+        .finally(() => { open = false; });
+    });
+    return () => onStorageFull(null);
   }, [confirm, t]);
 
   // Auth gate: show the first-launch screen on a fresh install (no email,

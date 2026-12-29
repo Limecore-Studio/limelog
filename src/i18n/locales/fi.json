@@ -402,7 +402,6 @@
     "newSession": "Uusi harjoitus",
     "addSession": "Lisää harjoitus",
     "addPhase": "Lisää vaihe",
-    "phaseNamePlaceholder": "Vaiheen nimi",
     "weekStart": "Alkuviikko",
     "weekEnd": "Loppuviikko",
     "weekRange": "Vk {{start}}–{{end}}",
