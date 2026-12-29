@@ -16,6 +16,7 @@ import { ghostCount, ghostWeightKg } from '@/lib/ghostSets';
 import { resolveDone } from '@/lib/setCompletion';
 import { nextSetNumber, slotHistory, slotSets } from '@/lib/slotSets';
 import { finishOffer } from '@/lib/finishProgression';
+import { untickedSets } from '@/lib/finishCheck';
 import type { SetLog, SessionLog, ExercisePR } from '@/types/logging';
 import { WeightUpModal, type QualifyingExercise } from '@/components/WeightUpModal';
 import { FatigueRating } from '@/components/FatigueRating';
@@ -241,8 +242,8 @@ export function WorkoutPage() {
   // v1.18.1 (LimeLog#77) — shown in the rest bar, so it is translated.
   const idleRestLabel = currentExerciseObj ? exerciseLabel(currentExerciseObj.name) : t('workout.workout');
 
-  function computeQualifying(): QualifyingExercise[] {
-    if (!log || !session) return [];
+  function computeQualifying(log: SessionLog, sessionLogs: SessionLog[]): QualifyingExercise[] {
+    if (!session) return [];
     // limelog#331: a deload phase is lifted lighter on purpose.
     if (deloads.has(session.id)) return [];
     const result: QualifyingExercise[] = [];
@@ -269,8 +270,38 @@ export function WorkoutPage() {
     haptic.success();
   }
 
-  function handleFinish() {
-    const qualifying = computeQualifying();
+  async function handleFinish() {
+    // limelog#390: only ticked sets are synced and counted, so sets typed but
+    // not ticked are asked about. Closing the question goes back to the workout.
+    const unticked = untickedSets(log!, orderedExercises, (id) => slotInfo.get(id)?.lastSession?.sets);
+    if (unticked.length > 0) {
+      let leaveOut = false;
+      const tick = await confirm({
+        title: t('log.untickedTitle'),
+        message: t('log.untickedBody', { count: unticked.length }),
+        confirmLabel: t('log.untickedTick'),
+        altLabel: t('log.untickedLeave'),
+        onAlt: () => { leaveOut = true; },
+        destructive: false,
+      });
+      if (!tick && !leaveOut) return;
+      if (tick) for (const s of unticked) updateSet(log!.id, s.id, s.updates);
+    }
+    // Read again: the sets may just have been ticked.
+    const logs = useLogStore.getState().sessionLogs;
+    const now = logs.find((l) => l.id === log!.id);
+    if (!now) return;
+    // limelog#389: nothing done is not a workout, so it is not saved as one.
+    if (!now.sets.some((s) => s.completed)) {
+      const discard = await confirm({
+        title: t('log.nothingDoneTitle'),
+        message: t('log.nothingDoneBody'),
+        confirmLabel: t('log.discardWorkout'),
+      });
+      if (discard) discardNow();
+      return;
+    }
+    const qualifying = computeQualifying(now, logs);
     if (qualifying.length > 0) {
       setModal({ qualifying });
     } else {
@@ -303,6 +334,10 @@ export function WorkoutPage() {
   async function handleDiscard() {
     // Was a hardcoded English string in a native confirm() — see TodayPage.
     if (!(await confirm({ message: t('log.discardConfirm') }))) return;
+    discardNow();
+  }
+
+  function discardNow() {
     discardSession(log!.id);
     clearActiveRest();
     navigate('/today');

@@ -1,0 +1,5 @@
+Treenin lopetus kysyy nyt sarjoista, jotka täytit mutta et merkinnyt tehdyiksi: merkitse ne, jätä ne pois tai palaa takaisin.
+
+Tyhjää treeniä ei enää tallenneta, vaan voit hylätä sen.
+
+Palvelinvirheet eivät enää kirjaa sinua ulos.

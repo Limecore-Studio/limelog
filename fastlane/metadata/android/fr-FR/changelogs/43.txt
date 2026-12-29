@@ -1,0 +1,5 @@
+À la fin d’une séance, LimeLog vous demande quoi faire des séries remplies mais non cochées : les cocher, ne pas les inclure ou revenir en arrière.
+
+Une séance vide n’est plus enregistrée ; vous pouvez l’abandonner.
+
+Une erreur du serveur ne vous déconnecte plus.

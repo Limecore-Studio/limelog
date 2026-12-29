@@ -1,0 +1,5 @@
+Beim Beenden fragt LimeLog jetzt nach Sätzen, die du ausgefüllt, aber nicht abgehakt hast: abhaken, weglassen oder zurückgehen.
+
+Ein leeres Training wird nicht mehr gespeichert, sondern lässt sich verwerfen.
+
+Serverfehler melden dich nicht mehr ab.

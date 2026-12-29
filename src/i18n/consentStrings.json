@@ -2,6 +2,7 @@
   "en": {
     "eyebrow": "Your choice",
     "title": "Two optional extras",
+    "titleOne": "One optional extra",
     "updateCheck": "Check F-Droid for updates",
     "updateCheckNote": "Once a day, asks f-droid.org for the newest version. Nothing about you is sent.",
     "appOpens": "Record the days you open LimeLog",
@@ -9,11 +10,12 @@
     "yes": "Yes",
     "no": "No",
     "done": "Done",
-    "later": "You can change these in Settings."
+    "later": "You can change this in Settings."
   },
   "fi": {
     "eyebrow": "Sinun valintasi",
     "title": "Kaksi valinnaista lisää",
+    "titleOne": "Yksi valinnainen lisä",
     "updateCheck": "Tarkista päivitykset F-Droidista",
     "updateCheckNote": "Kerran päivässä kysyy f-droid.orgilta uusinta versiota. Sinusta ei lähetetä mitään.",
     "appOpens": "Tallenna päivät, joina avaat LimeLogin",
@@ -21,11 +23,12 @@
     "yes": "Kyllä",
     "no": "Ei",
     "done": "Valmis",
-    "later": "Voit muuttaa näitä Asetuksissa."
+    "later": "Voit muuttaa tätä Asetuksissa."
   },
   "fr": {
     "eyebrow": "Votre choix",
     "title": "Deux options facultatives",
+    "titleOne": "Une option facultative",
     "updateCheck": "Vérifier les mises à jour sur F-Droid",
     "updateCheckNote": "Une fois par jour, demande à f-droid.org la dernière version. Rien sur vous n’est envoyé.",
     "appOpens": "Enregistrer les jours où vous ouvrez LimeLog",
@@ -38,6 +41,7 @@
   "de": {
     "eyebrow": "Deine Wahl",
     "title": "Zwei optionale Extras",
+    "titleOne": "Ein optionales Extra",
     "updateCheck": "Auf F-Droid nach Updates suchen",
     "updateCheckNote": "Fragt einmal täglich f-droid.org nach der neuesten Version. Es wird nichts über dich gesendet.",
     "appOpens": "Tage speichern, an denen du LimeLog öffnest",
@@ -50,6 +54,7 @@
   "es": {
     "eyebrow": "Tú eliges",
     "title": "Dos extras opcionales",
+    "titleOne": "Un extra opcional",
     "updateCheck": "Buscar actualizaciones en F-Droid",
     "updateCheckNote": "Una vez al día, pregunta a f-droid.org por la versión más reciente. No se envía nada sobre ti.",
     "appOpens": "Registrar los días que abres LimeLog",
@@ -62,6 +67,7 @@
   "zh": {
     "eyebrow": "由你决定",
     "title": "两个可选功能",
+    "titleOne": "一个可选功能",
     "updateCheck": "在 F-Droid 检查更新",
     "updateCheckNote": "每天一次向 f-droid.org 查询最新版本。不会发送任何关于你的信息。",
     "appOpens": "记录你打开 LimeLog 的日期",
@@ -74,6 +80,7 @@
   "hi": {
     "eyebrow": "आपकी पसंद",
     "title": "दो वैकल्पिक सुविधाएँ",
+    "titleOne": "एक वैकल्पिक सुविधा",
     "updateCheck": "F-Droid पर अपडेट जाँचें",
     "updateCheckNote": "दिन में एक बार f-droid.org से नवीनतम संस्करण पूछता है। आपके बारे में कुछ नहीं भेजा जाता।",
     "appOpens": "वे दिन दर्ज करें जब आप LimeLog खोलते हैं",
@@ -81,11 +88,12 @@
     "yes": "हाँ",
     "no": "नहीं",
     "done": "हो गया",
-    "later": "आप इन्हें सेटिंग्स में बदल सकते हैं।"
+    "later": "आप इसे सेटिंग्स में बदल सकते हैं।"
   },
   "pt": {
     "eyebrow": "Você escolhe",
     "title": "Dois extras opcionais",
+    "titleOne": "Um extra opcional",
     "updateCheck": "Verificar atualizações no F-Droid",
     "updateCheckNote": "Uma vez por dia, pergunta ao f-droid.org pela versão mais recente. Nada sobre você é enviado.",
     "appOpens": "Registrar os dias em que você abre o LimeLog",
@@ -98,6 +106,7 @@
   "id": {
     "eyebrow": "Pilihanmu",
     "title": "Dua tambahan opsional",
+    "titleOne": "Satu tambahan opsional",
     "updateCheck": "Periksa pembaruan di F-Droid",
     "updateCheckNote": "Sekali sehari, menanyakan versi terbaru ke f-droid.org. Tidak ada data tentangmu yang dikirim.",
     "appOpens": "Catat hari kamu membuka LimeLog",
@@ -110,6 +119,7 @@
   "ar": {
     "eyebrow": "اختيارك",
     "title": "ميزتان اختياريتان",
+    "titleOne": "ميزة اختيارية واحدة",
     "updateCheck": "التحقق من التحديثات على F-Droid",
     "updateCheckNote": "مرة يوميًا، يسأل f-droid.org عن أحدث إصدار. لا يُرسل أي شيء عنك.",
     "appOpens": "تسجيل الأيام التي تفتح فيها LimeLog",

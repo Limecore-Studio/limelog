@@ -16,6 +16,10 @@ export interface ConfirmOptions {
   confirmLabel?: string;
   /** Defaults to common.cancel. */
   cancelLabel?: string;
+  /** A third answer, between the two. The promise resolves false; `onAlt` runs
+   *  first, so the caller can tell it from a cancel. */
+  altLabel?: string;
+  onAlt?: () => void;
   /** Renders the confirm button in the danger colour. Default true — every
    *  current caller guards a destructive action. */
   destructive?: boolean;

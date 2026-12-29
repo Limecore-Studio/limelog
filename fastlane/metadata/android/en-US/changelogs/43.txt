@@ -1,0 +1,5 @@
+Finish now asks about sets you filled in but didn't tick: tick them, leave them out, or go back.
+
+An empty workout is no longer saved. Finish offers to discard it instead.
+
+Server errors no longer sign you out.

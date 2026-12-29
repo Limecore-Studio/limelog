@@ -2,6 +2,7 @@ import { createClient, type SupportedStorage, type User } from '@supabase/supaba
 import { Capacitor } from '@capacitor/core';
 import { App as CapacitorApp } from '@capacitor/app';
 import { Preferences } from '@capacitor/preferences';
+import { keepSessionOnOutage } from '@/lib/authRefresh';
 
 // Supabase backend — overridable at build time via Vite env vars so the app
 // can be re-built against a self-hosted Supabase instance without forking
@@ -84,6 +85,7 @@ const capacitorStorage: SupportedStorage = {
 const STORAGE_KEY = 'wt_nexus_auth';
 
 export const supabase = createClient(url, anonKey, {
+  global: { fetch: async (input, init) => keepSessionOnOutage(input, await fetch(input, init)) },
   auth: {
     // Web keeps localStorage: there is no Preferences plugin in a browser, the
     // eviction problem is an Android WebView one, and wrapping a synchronous
