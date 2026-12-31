@@ -1,21 +1,22 @@
 // v1.7 — first-run onboarding wizard for LimeLog.
 //
 // Shows once on a fresh install, after the auth gate, when no sessions have
-// been logged yet. Three steps: welcome → training-goal prompt (display only)
-// → "how logging works" explainer → land on Today. Skippable at every step.
+// been logged yet. Three steps: language → welcome → how to start (limelog#402:
+// the three choices of Today's empty state, so setup ends in a workout or a
+// program). Skippable at every step; Today then offers the same choices.
 //
 // Matches the FirstLaunchAuth industrial-brutalist lime language (Barlow
 // Condensed wordmark, lime accent, dark base) so the two first-surfaces feel
-// continuous. The goal choice is informational (seeds a future AI narrative);
-// no logic gate.
+// continuous.
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui';
-import { Dumbbell, Target, ListChecks, Globe } from 'lucide-react';
+import { Dumbbell, ListChecks, Globe } from 'lucide-react';
 import { setLanguage, SUPPORTED_LANGS, LANGUAGE_NAMES, type Lang } from '@/i18n';
 import { useScrollSelectedIntoView } from '@/utils/useScrollSelectedIntoView';
-import { setOnboarded, setTrainingGoal, type TrainingGoal } from '@/lib/onboarding';
+import { setOnboarded } from '@/lib/onboarding';
+import { useProgramStore } from '@/store/programStore';
 import './OnboardingFlow.css';
 
 interface Props {
@@ -24,30 +25,63 @@ interface Props {
   onDone: () => void;
 }
 
-const GOALS: { key: TrainingGoal; labelKey: string }[] = [
-  { key: 'strength', labelKey: 'onboarding.goalStrength' },
-  { key: 'hypertrophy', labelKey: 'onboarding.goalHypertrophy' },
-  { key: 'sport', labelKey: 'onboarding.goalSport' },
-  { key: 'general', labelKey: 'onboarding.goalGeneral' },
-];
-
 export function OnboardingFlow({ onDone }: Props) {
   const { t, i18n } = useTranslation();
   const currentLang = (i18n.language || 'en').split('-')[0] as Lang;
   const scrollRef = useScrollSelectedIntoView<HTMLDivElement>();
   const [step, setStep] = useState(0);
-  const [goal, setGoal] = useState<TrainingGoal | null>(null);
+  // limelog#402 — set by the first tap on a choice. A ref, because the second
+  // tap of a double tap arrives before a re-render could disable the button.
+  const picked = useRef(false);
+  const [busy, setBusy] = useState(false);
 
   function finish() {
-    if (goal) setTrainingGoal(goal);
     setOnboarded();
     onDone();
   }
 
-  function skip() {
-    setOnboarded();
-    onDone();
+  // The router is not mounted yet: it reads the address when the app renders.
+  // Today goes underneath, so Back from the chosen screen lands there.
+  function openAt(route: string) {
+    window.history.replaceState(null, '', '/today');
+    if (route !== '/today') window.history.pushState(null, '', route);
+    finish();
   }
+
+  /** Run one choice and open what it made. Each one calls what Today's empty
+   *  state calls. If it fails, the app opens on Today, which offers it again. */
+  async function pick(run: () => Promise<string>) {
+    if (picked.current) return;
+    picked.current = true;
+    setBusy(true);
+    let route = '/today';
+    try {
+      route = await run();
+    } catch (e) {
+      console.error('[setup] could not start:', e);
+    }
+    openAt(route);
+  }
+
+  const pickStarter = () =>
+    pick(async () => {
+      const { createStarterProgram } = await import('@/data/starterProgram');
+      // Programs stay on the device over a sign-out, and Today only offers the
+      // ready-made one when there is none: never make a second copy of it.
+      const { programs, setActiveProgram } = useProgramStore.getState();
+      const have = programs.find((p) => p.nameKey === 'today.starterProgramName');
+      if (have) setActiveProgram(have.id);
+      else await createStarterProgram(t);
+      return '/today';
+    });
+
+  const pickEmpty = () =>
+    pick(async () => {
+      const { startEmptyWorkout } = await import('@/lib/emptyWorkout');
+      return `/workout/${startEmptyWorkout(t)}`;
+    });
+
+  const pickOwn = () => pick(async () => '/program');
 
   return (
     <div className="onb-wrap">
@@ -63,10 +97,10 @@ export function OnboardingFlow({ onDone }: Props) {
         <div className="onb-progress">
           <span className="onb-count">
             <b>{String(step + 1).padStart(2, '0')}</b>
-            <span className="onb-count-total">/ 04</span>
+            <span className="onb-count-total">/ 03</span>
           </span>
           <div className="onb-bars">
-            {[0, 1, 2, 3].map((i) => (
+            {[0, 1, 2].map((i) => (
               <span key={i} className={`onb-bar${i <= step ? ' on' : ''}`} />
             ))}
           </div>
@@ -103,34 +137,20 @@ export function OnboardingFlow({ onDone }: Props) {
 
           {step === 2 && (
             <div className="onb-step">
-              <div className="onb-icon"><Target size={28} aria-hidden="true" /></div>
-              <h1 className="onb-title">{t('onboarding.goalTitle')}</h1>
-              <p className="onb-sub">{t('onboarding.goalBody')}</p>
-              <div className="onb-goals">
-                {GOALS.map((g) => (
-                  <button
-                    key={g.key}
-                    className={`onb-goal${goal === g.key ? ' is-selected' : ''}`}
-                    onClick={() => setGoal(g.key)}
-                    aria-pressed={goal === g.key}
-                  >
-                    {t(g.labelKey)}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {step === 3 && (
-            <div className="onb-step">
               <div className="onb-icon"><ListChecks size={28} aria-hidden="true" /></div>
-              <h1 className="onb-title">{t('onboarding.howTitle')}</h1>
-              <p className="onb-sub">{t('onboarding.howBody')}</p>
-              <ol className="onb-howlist">
-                <li>{t('onboarding.howStep1')}</li>
-                <li>{t('onboarding.howStep2')}</li>
-                <li>{t('onboarding.howStep3')}</li>
-              </ol>
+              <h1 className="onb-title">{t('onboarding.startTitle')}</h1>
+              <p className="onb-sub">{t('today.starterBody')}</p>
+              <div className="onb-choices">
+                <Button variant="primary" size="lg" disabled={busy} onClick={pickStarter}>
+                  {t('today.starterUse')}
+                </Button>
+                <Button variant="ghost" size="lg" disabled={busy} onClick={pickEmpty}>
+                  {t('today.emptyWorkout')}
+                </Button>
+                <Button variant="ghost" size="lg" disabled={busy} onClick={pickOwn}>
+                  {t('today.starterOwn')}
+                </Button>
+              </div>
             </div>
           )}
         </div>
@@ -140,17 +160,14 @@ export function OnboardingFlow({ onDone }: Props) {
 
       {/* limelog#355 (LL-5): always in view, however far the step scrolls. */}
       <div className="onb-actions">
-        <button className="onb-skip" onClick={skip}>
+        <button className="onb-skip" onClick={finish} disabled={busy}>
           {t('onboarding.skip')}
         </button>
-        <Button
-          variant="primary"
-          size="lg"
-          disabled={step === 2 && !goal}
-          onClick={step === 3 ? finish : () => setStep(step + 1)}
-        >
-          {t(step === 1 ? 'onboarding.getStarted' : step === 3 ? 'onboarding.start' : 'common.continue')}
-        </Button>
+        {step < 2 && (
+          <Button variant="primary" size="lg" onClick={() => setStep(step + 1)}>
+            {t(step === 1 ? 'onboarding.getStarted' : 'common.continue')}
+          </Button>
+        )}
       </div>
     </div>
   );
