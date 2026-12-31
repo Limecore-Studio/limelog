@@ -1,8 +1,16 @@
 # Limelog
 
-A personal workout tracker for periodized strength programs — phases, sessions, per-set RPE, vertical jump tracking, injury-restriction gating. Built because Strong / Hevy / JEFIT can't combine phase awareness, sport-specific metrics, and injury flags in one place.
+<img src="fastlane/metadata/android/en-US/images/featureGraphic.png" alt="LimeLog banner" width="720">
 
-**Studio:** [Limecore](https://github.com/Limekana) · **Stack:** React 18 · TypeScript · Vite · Capacitor (Android) · Zustand · Supabase
+A workout log for Android. Build a program, log every set, and see what you lifted last time while you train.
+
+Free and open source. It works offline, and an account is only needed for sync.
+
+- **Android:** [F-Droid](https://f-droid.org/packages/com.limecore.workouttracker/), or the APK from the [latest release](https://github.com/Limecore-Studio/limelog/releases/latest)
+- **Screenshots and more:** [limecore.dev/limelog](https://limecore.dev/limelog/)
+- **Questions and ideas:** [Discord](https://discord.gg/g8VuB4yXHY), or open an issue
+
+Made by [Limecore Studio](https://limecore.dev). Finished workouts also show up in [Nexus Command Center](https://github.com/Limecore-Studio/nexus-command-center) if you use it.
 
 ---
 
