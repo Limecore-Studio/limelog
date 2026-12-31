@@ -48,19 +48,22 @@ export function OnboardingFlow({ onDone }: Props) {
     finish();
   }
 
-  /** Run one choice and open what it made. Each one calls what Today's empty
-   *  state calls. If it fails, the app opens on Today, which offers it again. */
-  async function pick(run: () => Promise<string>) {
+  /** Run one choice. Each one calls what Today's empty state calls, then
+   *  `openAt`. If it fails, the app opens on Today, which offers it again.
+   *
+   *  `openAt` must follow what creates a workout with no `await` in between:
+   *  the app's gate drops setup as soon as one exists, and the router reads
+   *  the address then. */
+  async function pick(run: () => Promise<void>) {
     if (picked.current) return;
     picked.current = true;
     setBusy(true);
-    let route = '/today';
     try {
-      route = await run();
+      await run();
     } catch (e) {
       console.error('[setup] could not start:', e);
+      openAt('/today');
     }
-    openAt(route);
   }
 
   const pickStarter = () =>
@@ -72,16 +75,16 @@ export function OnboardingFlow({ onDone }: Props) {
       const have = programs.find((p) => p.nameKey === 'today.starterProgramName');
       if (have) setActiveProgram(have.id);
       else await createStarterProgram(t);
-      return '/today';
+      openAt('/today');
     });
 
   const pickEmpty = () =>
     pick(async () => {
       const { startEmptyWorkout } = await import('@/lib/emptyWorkout');
-      return `/workout/${startEmptyWorkout(t)}`;
+      openAt(`/workout/${startEmptyWorkout(t)}`);
     });
 
-  const pickOwn = () => pick(async () => '/program');
+  const pickOwn = () => pick(async () => openAt('/program'));
 
   return (
     <div className="onb-wrap">

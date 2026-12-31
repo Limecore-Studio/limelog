@@ -133,3 +133,27 @@ it('can be skipped, which makes nothing and saves no goal', async () => {
   expect(localStorage.getItem('limelog.trainingGoal')).toBeNull();
   expect(localStorage.getItem('limelog.onboarded')).toBe('1');
 });
+
+// The app's gate drops setup as soon as a workout exists, and the router then
+// reads the address. It has to be the workout's by then. Outside act(), so
+// that React flushes when it does in the app.
+it('has the workout address set before the new workout ends setup', async () => {
+  let seen = '';
+  const Gate = () => {
+    const count = useLogStore((s) => s.sessionLogs.length);
+    if (count === 0) return createElement(OnboardingFlow, { onDone: done });
+    seen ||= window.location.pathname;
+    return null;
+  };
+  await act(async () => root.render(createElement(Gate)));
+  await toChoices();
+  (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = false;
+  try {
+    button('today.emptyWorkout').click();
+    await vi.waitFor(() => expect(seen).not.toBe(''));
+    expect(seen).toBe(`/workout/${useLogStore.getState().sessionLogs[0].id}`);
+    expect(done).toHaveBeenCalledTimes(1);
+  } finally {
+    (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+  }
+});
