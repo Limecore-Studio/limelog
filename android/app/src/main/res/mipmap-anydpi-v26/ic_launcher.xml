@@ -1,9 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background>
-        <inset android:drawable="@mipmap/ic_launcher_background" android:inset="16.7%" />
-    </background>
+    <!-- limelog#404: the whole 108dp, so a launcher that moves or zooms the icon shows no edge. -->
+    <background android:drawable="@mipmap/ic_launcher_background" />
     <foreground>
-        <inset android:drawable="@mipmap/ic_launcher_foreground" android:inset="16.7%" />
+        <!-- limelog#404: the logo fills its picture, so it is drawn at half size. A round icon
+             then shows all of it, inside Android's 66dp safe circle. -->
+        <inset android:drawable="@mipmap/ic_launcher_foreground" android:inset="24.6%" />
     </foreground>
 </adaptive-icon>
