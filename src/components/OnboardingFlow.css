@@ -109,7 +109,7 @@
   min-block-size: 48px;
 }
 
-.onb-goals {
+.onb-choices {
   display: flex;
   flex-direction: column;
   gap: 8px;
@@ -141,22 +141,6 @@
   border-color: var(--accent);
   color: var(--accent-ink);
   font-weight: 700;
-}
-
-.onb-howlist {
-  text-align: start;
-  margin: 0;
-  padding-inline-start: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  width: 100%;
-}
-
-.onb-howlist li {
-  font-size: 14px;
-  color: var(--text-secondary);
-  line-height: 1.45;
 }
 
 .onb-skip {
@@ -228,6 +212,6 @@
   background: var(--accent); border-color: var(--accent);
   box-shadow: 0 0 12px -2px rgba(200, 241, 53, 0.6);
 }
-/* sharpen selectable chips (goals + langs) */
+/* sharpen selectable chips (languages) */
 .onb-goal { border-radius: 0; border-width: 1.5px; }
 .onb-goal.is-selected { box-shadow: 4px 4px 0 rgba(200, 241, 53, 0.25); }

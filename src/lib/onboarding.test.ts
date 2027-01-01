@@ -32,7 +32,7 @@ vi.mock('./supabase', () => ({
   },
 }));
 
-import { canAnswerLocallyNow, hydrateOnboardedFromCloud, isOnboarded, releaseOnboardingOnSignOut, setOnboarded, setTrainingGoal } from './onboarding';
+import { canAnswerLocallyNow, hydrateOnboardedFromCloud, isOnboarded, releaseOnboardingOnSignOut, setOnboarded } from './onboarding';
 
 function storage() {
   const m = new Map<string, string>();
@@ -59,7 +59,7 @@ afterEach(() => {
 describe('releaseOnboardingOnSignOut', () => {
   it('drops the goal, keeps the flag as done for a guest, and leaves the rest', () => {
     setOnboarded();
-    setTrainingGoal('strength');
+    localStorage.setItem('limelog.trainingGoal', 'strength'); // saved by an older version
     localStorage.setItem('limecore_lang', 'fi');
     releaseOnboardingOnSignOut();
     expect(localStorage.getItem('limelog.trainingGoal')).toBeNull();

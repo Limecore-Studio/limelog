@@ -1,18 +1,16 @@
-// v1.7 — first-run onboarding flag + training-goal seed.
+// v1.7 — first-run onboarding flag.
 //
 // The onboarding wizard (OnboardingFlow) shows once on a fresh install, after
 // the auth gate, when the user has no logged sessions yet. We persist a
 // "completed" flag so skipping/finishing it doesn't re-show on every cold
 // start (the session-count gate alone would re-trigger for a user who skipped
 // without logging anything).
-//
-// The chosen training goal is informational for now (per the v1.6 plan, Q3 →
-// "display only") — seeds a narrative context for a future AI debrief prompt,
-// no logic gate. Stored locally; not synced.
 
 import { supabase } from '@/lib/supabase';
 
 const DONE_KEY = 'limelog.onboarded';
+// Setup asked for a training goal until v2.2 (limelog#402). Nothing writes it
+// now; sign-out still clears what an older version saved.
 const GOAL_KEY = 'limelog.trainingGoal';
 // v1.18.1 (LimeLog#82) — the two values of DONE_KEY that mean done. '1': done
 // by whoever uses the device now (signed in, or a guest). SIGNED_OUT: done by
@@ -20,8 +18,6 @@ const GOAL_KEY = 'limelog.trainingGoal';
 // guest; only the second is reset by the next account's definite "no".
 const DONE = '1';
 const DONE_BY_SIGNED_OUT = 'signed-out';
-
-export type TrainingGoal = 'strength' | 'hypertrophy' | 'sport' | 'general';
 
 function doneValue(): string | null {
   try {
@@ -44,19 +40,10 @@ export function setOnboarded(): void {
   }
 }
 
-export function setTrainingGoal(goal: TrainingGoal): void {
-  try {
-    localStorage.setItem(GOAL_KEY, goal);
-  } catch {
-    /* best-effort */
-  }
-}
-
 /** v1.18.1 (LimeLog#82) — sign-out. Kept as they were, the next person on a
  *  shared phone skipped the wizard and inherited someone else's goal.
  *
- *  - The goal goes: it is the person's answer, local only, and nothing reads
- *    it yet (display-only, see the header).
+ *  - The goal an older version saved goes: it is the person's answer.
  *  - The flag is NOT removed. Removed, the person carrying on as a guest got
  *    the wizard at the next launch, with no account to say otherwise. It is
  *    re-marked as the signed-out account's instead: still done for a guest,
